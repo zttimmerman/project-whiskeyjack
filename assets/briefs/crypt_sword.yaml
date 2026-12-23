@@ -1,0 +1,16 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_sword
+type: prop
+source: scripted
+generator: sword
+variant: plain
+seed: 3
+brief: "A notched one-handed arming sword."
+triangle_budget: 1100
+texture_size: 256
+atlas: clutter
+size_m: [0.2, 0.92, 0.045]
+size_tolerance_m: 0.03
+pivot: base
+palette: [Wet Slate, Blackened Iron, Saddle Leather, Tarnished Gold]
+tip_end: top

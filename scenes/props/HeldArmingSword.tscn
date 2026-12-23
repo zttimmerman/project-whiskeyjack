@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_sword.glb" id="1_ho5pd"]
+
+[node name="HeldArmingSword" type="Node3D" unique_id=177619]
+
+[node name="Prop" type="Node3D" parent="." unique_id=1991025507 instance=ExtResource("1_ho5pd")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.105, 0.08, 0.02)

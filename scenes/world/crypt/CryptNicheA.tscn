@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_niche_a.glb" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="Body"]
+size = Vector3(4, 4, 0.68)
+
+[sub_resource type="BoxShape3D" id="Plinth"]
+size = Vector3(4, 0.52, 0.96)
+
+[sub_resource type="BoxShape3D" id="Coping"]
+size = Vector3(4, 0.46, 0.96)
+
+[node name="CryptNicheA" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Body" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("Body")
+
+[node name="Plinth" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+shape = SubResource("Plinth")
+
+[node name="Coping" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.77, 0)
+shape = SubResource("Coping")

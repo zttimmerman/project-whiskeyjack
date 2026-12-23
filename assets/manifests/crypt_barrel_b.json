@@ -1,0 +1,342 @@
+{
+  "asset_id": "crypt_barrel_b",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:16+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:17+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:17+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:55:46+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_barrel_b.yaml",
+          "sha256": "8c32c1df7800e01088497428b98a73b06f28ad5e1c813c4d5d0b0b544f88d2d2"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/barrel.py",
+          "sha256": "780345074c4defd4c35b42ad033aeb6ef98bacb5cb88d80a975d594b23d0689b"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/crypt_barrel_b.glb",
+          "sha256": "8693415fac067cd06c40bd5747959c2e293931d7ac8589283b118794025aa5bc"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/crypt_barrel_b.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "barrel",
+        "variant": "open",
+        "seed": 802,
+        "atlas": "clutter"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 1010,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "1010 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "0.972 x 1.008 x 0.980 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y 0.0000 to 1.008, centre x 0.008 z -0.000"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 18 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "18 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 102 px/m, 5-95% 36 to 160"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:27+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_barrel_b.yaml",
+          "sha256": "8c32c1df7800e01088497428b98a73b06f28ad5e1c813c4d5d0b0b544f88d2d2"
+        },
+        {
+          "path": "assets/meshes/crypt_barrel_b.glb",
+          "sha256": "8693415fac067cd06c40bd5747959c2e293931d7ac8589283b118794025aa5bc"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/crypt_barrel_b/front.png",
+          "sha256": "0953c40dc78e638631bb0f56168f32c76265d99a26fc774af1fdb4cf9f0f886b"
+        },
+        {
+          "path": "assets/manifests/crypt_barrel_b/right.png",
+          "sha256": "8336546049b74784d1a196c7281afde58d2eac97092ced84b5e3c33048f8e7e3"
+        },
+        {
+          "path": "assets/manifests/crypt_barrel_b/back.png",
+          "sha256": "a9ad149debe3281de88531dc7331ac4156c72411ea7086722aa3101967139c8e"
+        },
+        {
+          "path": "assets/manifests/crypt_barrel_b/top.png",
+          "sha256": "59f4f1a2c24ef6345df9c86a3853c59abfd134fac3795f098244b29ae01b9df1"
+        },
+        {
+          "path": "assets/manifests/crypt_barrel_b/clay_front.png",
+          "sha256": "f8438bbf3aa8035b0aa1bf4db537d2f87b69a6b31a3938a6ca6dc29eb3929081"
+        },
+        {
+          "path": "assets/manifests/crypt_barrel_b/wireframe_front.png",
+          "sha256": "31d38b5de78595199d54d354044ff07061f50ff34dfc4bb6a5cd9465d38492d5"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "crypt_barrel_b",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "base",
+        "palette": [
+          "Barrow Oak",
+          "Saddle Leather",
+          "Blackened Iron"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 1010
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "crypt_barrel_b",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 1010.0,
+          "budget": 1320,
+          "count": 1010
+        },
+        "vertex_metrics": {
+          "gpu_count": 1168,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_barrel_b/front.png",
+              "coverage": 0.7328
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_barrel_b/right.png",
+              "coverage": 0.7347
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_barrel_b/back.png",
+              "coverage": 0.7328
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_barrel_b/top.png",
+              "coverage": 0.6324
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_barrel_b/clay_front.png",
+              "coverage": 0.7328
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_barrel_b/wireframe_front.png",
+              "coverage": 0.2643
+            }
+          },
+          "errors": [],
+          "triangles": 1010,
+          "pieces_welded": 18
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/crypt_barrel_b.yaml",
+    "sha256": "8c32c1df7800e01088497428b98a73b06f28ad5e1c813c4d5d0b0b544f88d2d2"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-23T20:55:46+00:00"
+}

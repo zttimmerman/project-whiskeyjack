@@ -1,0 +1,347 @@
+{
+  "asset_id": "crypt_floor_d",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:45:31+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:45:31+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:45:31+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:56:10+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_floor_d.yaml",
+          "sha256": "526ee215379e25efd360a4bfc52aabd462f1e6d3f362e99d864d5cddd40ea61a"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/floor.py",
+          "sha256": "9df25b2477e8be36c63a3729dae1cf818fce5592cfa44e21f3c606514de3e885"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/crypt_floor_d.glb",
+          "sha256": "b00597066d565005cc21cc93c7302a30981bda44f6b9dcb7cd59e95cb57d948e"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/crypt_floor_d.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "floor",
+        "variant": "plain",
+        "seed": 704,
+        "atlas": "stone"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 472,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "472 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "4.454 x 0.179 x 4.000 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y -0.1600 to 0.019, centre x 0.000 z 0.000"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 24 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "24 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 70 px/m, 5-95% 57 to 84"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          },
+          {
+            "check": "joins",
+            "ok": true,
+            "detail": "misses its copy one tile along by 2.6 cm"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:56:15+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_floor_d.yaml",
+          "sha256": "526ee215379e25efd360a4bfc52aabd462f1e6d3f362e99d864d5cddd40ea61a"
+        },
+        {
+          "path": "assets/meshes/crypt_floor_d.glb",
+          "sha256": "b00597066d565005cc21cc93c7302a30981bda44f6b9dcb7cd59e95cb57d948e"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/crypt_floor_d/front.png",
+          "sha256": "83c8d68ef4f2cecf4e6fe513ea1d043b7036cefd7e227d45a72810ad87ffff73"
+        },
+        {
+          "path": "assets/manifests/crypt_floor_d/right.png",
+          "sha256": "3dfd159ca82cdd956c6abb61e965cc288f983529901c7615c9661e0932b0d6fa"
+        },
+        {
+          "path": "assets/manifests/crypt_floor_d/back.png",
+          "sha256": "42e1a938ad16a7262d7756834edf0b78830f8e30cb67acffbbb412e882e237b2"
+        },
+        {
+          "path": "assets/manifests/crypt_floor_d/top.png",
+          "sha256": "4e49eb3ed5bcb55eda199599e90508fb9f797dfa4cb01991f2e6c62e4a1ffcf5"
+        },
+        {
+          "path": "assets/manifests/crypt_floor_d/clay_front.png",
+          "sha256": "c804cc07a9475bd764cfa5fb759c827f78bff0c7182dca4d0762dfa21afafc70"
+        },
+        {
+          "path": "assets/manifests/crypt_floor_d/wireframe_front.png",
+          "sha256": "10c4b5ffcfdbdb11a103873a7b076ec2c0a200caf9e4c24f514bd4e1686724f8"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "crypt_floor_d",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "surface",
+        "palette": [
+          "Wet Slate",
+          "Rain Stone",
+          "Peat Black"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 472
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "crypt_floor_d",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 472.0,
+          "budget": 1320,
+          "count": 472
+        },
+        "vertex_metrics": {
+          "gpu_count": 821,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_floor_d/front.png",
+              "coverage": 0.0305
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_floor_d/right.png",
+              "coverage": 0.0343
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_floor_d/back.png",
+              "coverage": 0.0305
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_floor_d/top.png",
+              "coverage": 0.6923
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_floor_d/clay_front.png",
+              "coverage": 0.0305
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_floor_d/wireframe_front.png",
+              "coverage": 0.0251
+            }
+          },
+          "errors": [],
+          "triangles": 472,
+          "pieces_welded": 24
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/crypt_floor_d.yaml",
+    "sha256": "526ee215379e25efd360a4bfc52aabd462f1e6d3f362e99d864d5cddd40ea61a"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-23T20:56:15+00:00"
+}
