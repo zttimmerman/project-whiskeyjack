@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for scripts/trials/scripted_clutter/check.py (spike-scripted-clutter): each check passes on a sound
-closed box and fails on the one defect it exists to catch. Pure Python: python3 tests/tools/test_clutter_checks.py"""
+"""Tests for scripts/scripted_props/check.py (the numeric checks on scripted props): each check passes on a sound
+closed box and fails on the one defect it exists to catch. Pure Python: python3 tests/tools/test_prop_checks.py"""
 import struct
 import sys
 import tempfile
@@ -9,10 +9,10 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "trials" / "scripted_clutter"))
+sys.path.insert(0, str(ROOT / "scripts" / "scripted_props"))
 import check  # noqa: E402
 
-SPEC = {"triangle_budget": 40, "size_m": [1, 1, 1], "size_tolerance_m": 0.01, "pivot": "base_center"}
+SPEC = {"triangle_budget": 40, "size_m": [1, 1, 1], "size_tolerance_m": 0.01, "pivot": "base"}
 REGIONS = {"wood": [0, 0, 32, 32], "iron": [32, 0, 32, 32]}
 
 
@@ -56,7 +56,7 @@ def join(*parts):
     return pos, uvs, idx
 
 
-class ClutterChecks(unittest.TestCase):
+class PropChecks(unittest.TestCase):
     def results(self, mesh, spec=None, **glb):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "t.glb"
@@ -150,10 +150,51 @@ class ClutterChecks(unittest.TestCase):
         r = self.results((spike, u, i), spec)
         self.assertTrue(r["tip_end"]["ok"])
 
-    def test_wall_must_reach_both_tile_edges(self):
-        spec = {**SPEC, "tile_x_m": 1.0, "size_tolerance_m": 0.05}
+    def test_tile_must_meet_its_copy(self):
+        # joins: a copy set one tile along x must meet this one at every height, with no gap and no overlap
+        spec = {**SPEC, "joins_x_m": 1.0, "size_tolerance_m": 0.25}
         self.assert_only_fails(self.results(box(), spec))
-        self.assert_only_fails(self.results(box(lo=(-0.48, 0, -0.5), hi=(0.48, 1, 0.5)), spec), "tile_edges")
+        self.assert_only_fails(self.results(box(lo=(-0.48, 0, -0.5), hi=(0.48, 1, 0.5)), spec), "joins")
+
+    def test_toothed_edges_join(self):
+        # Courses that step in and out pass when both ends step together, and fail when they don't
+        spec = {**SPEC, "joins_x_m": 1.0, "size_tolerance_m": 0.25}
+        low = box(hi=(0.5, 0.5, 0.5))
+        self.assert_only_fails(self.results(join(low, box(lo=(-0.4, 0.5, -0.5), hi=(0.6, 1, 0.5))), spec))
+        self.assert_only_fails(self.results(join(low, box(lo=(-0.6, 0.5, -0.5), hi=(0.6, 1, 0.5))), spec), "joins")
+
+    def test_two_pieces_with_different_teeth(self):
+        a = check.edge_profile(box()[0], [(0, 1, 2)], 1)
+        self.assertEqual(a, [])
+        with tempfile.TemporaryDirectory() as d:
+            profiles = []
+            for n, hi in (("a", 0.5), ("b", 0.6)):
+                check.write_glb(Path(d) / n, *join(box(hi=(0.5, 0.5, 0.5)), box(lo=(hi - 1, 0.5, -0.5), hi=(hi, 1, 0.5))), image=png())
+                pos, _, tris = check.geometry(*check.read_glb(Path(d) / n))
+                profiles.append(check.edge_profile(pos, tris, 1))
+        self.assertLess(check.profile_gap(profiles[0], profiles[0]), 0.001)
+        self.assertGreater(check.profile_gap(*profiles), 0.09)
+
+    def test_floor_surface_sits_at_the_origin(self):
+        spec = {**SPEC, "pivot": "surface", "size_m": [1, 0.2, 1]}
+        self.assert_only_fails(self.results(box(lo=(-0.5, -0.18, -0.5), hi=(0.5, 0.02, 0.5)), spec))
+        self.assert_only_fails(self.results(box(lo=(-0.5, 0, -0.5), hi=(0.5, 0.2, 0.5)), spec), "pivot")
+
+    def test_mirrored_picture(self):
+        # Seen from outside, a picture region must read left to right
+        p, u, i = box()
+        spec = {**SPEC, "upright": ["wood"]}
+        front = [k for k in range(24) if k // 4 in (5,)]  # the +z face
+        good = list(u)
+        for k in front:
+            good[k] = ((4 + (p[k][0] + 0.5) * 24) / 64, (28 - p[k][1] * 24) / 64)
+        flipped = list(good)
+        for k in front:
+            flipped[k] = (32 / 64 - good[k][0], good[k][1])
+        tris = [t for t in range(0, 36, 3) if i[t] in front]
+        only = [i[t + k] for t in tris for k in range(3)]
+        self.assertTrue(self.results((p, good, only), spec)["mirrored"]["ok"])
+        self.assertFalse(self.results((p, flipped, only), spec)["mirrored"]["ok"])
 
 
 if __name__ == "__main__":
