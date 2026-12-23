@@ -231,6 +231,16 @@ Every stage records the SHA-256 of its inputs (brief, source GLB, spend records,
 
 **Licences:** CC0 only. Any other licence fails validation, and allowing one is the user's decision, because it brings attribution duties this pipeline doesn't track.
 
+### Scripted assets (hard-surface props and level pieces)
+
+Built by a committed, seeded Blender generator in `scripts/scripted_props/`. No spend and no concept. First set: `docs/trials/scripted-crypt-set.md`.
+
+1. **Generator:** one module per family in `generators/`, with `build(b, variant)`, on the shared `builder.py`. Pictures come from the two shared 256 px atlases painted by `atlas.py` (`stone`, `clutter`).
+2. **Brief:** `source: scripted` plus `generator`, `variant`, `seed`, `atlas`, `size_m`, `size_tolerance_m`, `pivot` (`base`, `edge` or `surface`) and `palette`; optionally `joins_x_m` and `join_family` (pieces of a family must interlock at the 4 m joins), `upright` and `tip_end`. A new look is usually a new seed: copy a brief.
+3. **Look first:** `build.py [ids]` writes to `.replay-out/scripted/`, `check.py --dir .replay-out/scripted` checks it, and `shots.tscn` photographs it in the level lighting (command in `shots.gd`, always through `quiet_godot.sh`). Look at every sheet, then at the piece in a room from the gameplay camera. At most three fix rounds.
+4. **Ship:** `pipeline.py <id> --stage all`. The clean stage builds the mesh, validate adds the numeric checks, and the manifest records the hashes of the brief, generator and helper. Changing `atlas.py` or `builder.py` makes every scripted asset stale, so re-run them all.
+5. **Determinism:** `check.py --rebuild` rebuilds every piece and compares it byte for byte. CI has no Blender, so it only runs the checks and the hashes.
+
 ## Tools
 
 `scripts/tools/import_pack.py` imports sourced kit pieces (above).
