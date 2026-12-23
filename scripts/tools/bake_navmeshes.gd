@@ -23,6 +23,8 @@ const LEVELS := {
 	"res://scenes/world/Level2.tscn": "res://scenes/world/Level2_navmesh.tres",
 	# Trial B2: brushwork built by scripts/tools/build_brush_maps.gd (docs/trials/func-godot.md)
 	"res://scenes/world/trials/CryptTrial.tscn": "res://scenes/world/trials/CryptTrial_navmesh.tres",
+	# The scripted crypt set (docs/trials/scripted-crypt-set.md)
+	"res://scenes/world/crypt/CryptRoom.tscn": "res://scenes/world/crypt/CryptRoom_navmesh.tres",
 }
 # Decorative nodes with no collision (a brush map's torches) are in this group; the bake skips them.
 const IGNORE_GROUP := "nav_ignore"

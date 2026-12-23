@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_brazier_b.glb" id="1_mesh"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFire.tscn" id="2_fire"]
+
+[sub_resource type="CylinderShape3D" id="Bowl"]
+height = 1.2
+radius = 0.42
+
+[node name="CryptBrazierB" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Bowl" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Bowl")
+
+[node name="Fire" parent="." instance=ExtResource("2_fire")]
+transform = Transform3D(-0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, -0.6428, 0, 0.93, 0)

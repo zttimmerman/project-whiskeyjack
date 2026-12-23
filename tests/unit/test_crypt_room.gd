@@ -14,6 +14,8 @@ const NAVMESH := "res://scenes/world/crypt/CryptRoom_navmesh.tres"
 const REGION := "NavigationRegion3D"
 const SET := "res://scenes/world/crypt/"
 const BOUNDS_TOLERANCE_M := 0.15
+# A wall's and floor's courses reach this far into the next bay (masonry.py TEETH), where that bay's collision is.
+const TOOTH_M := 0.25
 const DOORWAY_M := [2.2, 3.0]
 const LIGHT_SOURCE_REACH_M := 1.0
 const DAIS_POINT := Vector3(0, 1, 8)
@@ -76,12 +78,14 @@ func test_collision_matches_visible() -> void:
 		assert_vector(_room_xform(body).basis.get_scale()).is_equal_approx(Vector3.ONE, Vector3.ONE * 0.001)
 		var seen := _bounds(body, "MeshInstance3D")
 		var solid := _bounds(body, "CollisionShape3D")
+		var along := _room_xform(body).basis.x.abs().max_axis_index()
+		var toothed := ["Walls", "Floors"].has(str(body.get_parent().name))
 		for axis in 3:
 			var off := maxf(absf(seen.position[axis] - solid.position[axis]), absf(seen.end[axis] - solid.end[axis]))
 			(
 				assert_float(off)
 				. override_failure_message("%s: collision %s, visible %s" % [body.name, solid, seen])
-				. is_less_equal(BOUNDS_TOLERANCE_M)
+				. is_less_equal(TOOTH_M if toothed and axis == along else BOUNDS_TOLERANCE_M)
 			)
 
 
@@ -114,17 +118,36 @@ func test_every_light_has_a_visible_fire() -> void:
 		assert_bool(near).override_failure_message("%s lights nothing you can see" % light.name).is_true()
 
 
+# BaseEnemy looks the player up in its _ready, so an enemy placed before him in the scene never fights
+func test_enemies_come_after_the_player() -> void:
+	var player := _room.get_node("Player")
+	var enemies := _room.find_children("Enemy*", "CharacterBody3D", false, false)
+	assert_int(enemies.size()).is_equal(2)
+	for enemy: Node in enemies:
+		assert_int(enemy.get_index()).override_failure_message(enemy.name).is_greater(player.get_index())
+
+
 func test_navmesh_reaches_every_part() -> void:
+	var navmesh := load(NAVMESH) as NavigationMesh
 	var map := NavigationServer3D.map_create()
+	NavigationServer3D.map_set_cell_size(map, navmesh.cell_size)
+	NavigationServer3D.map_set_cell_height(map, navmesh.cell_height)
 	NavigationServer3D.map_set_active(map, true)
 	var region := NavigationServer3D.region_create()
 	NavigationServer3D.region_set_map(region, map)
-	NavigationServer3D.region_set_navigation_mesh(region, load(NAVMESH))
-	NavigationServer3D.map_force_update(map)
+	NavigationServer3D.region_set_navigation_mesh(region, navmesh)
+	for i in 60:  # the server builds the map on the physics step
+		await get_tree().physics_frame
+		if (
+			NavigationServer3D.map_get_iteration_id(map) > 0
+			and NavigationServer3D.map_get_closest_point_owner(map, START_POINT).is_valid()
+		):
+			break
 	for goal: Vector3 in [DAIS_POINT, VESTIBULE_POINT]:
 		var path := NavigationServer3D.map_get_path(map, START_POINT, goal, true)
 		assert_int(path.size()).is_greater(1)
-		assert_float(path[-1].distance_to(goal)).is_less(0.6)
+		if path.size() > 1:
+			assert_float(path[-1].distance_to(goal)).is_less(0.6)
 	NavigationServer3D.free_rid(region)
 	NavigationServer3D.free_rid(map)
 
@@ -149,7 +172,7 @@ func _room_xform(node: Node3D) -> Transform3D:
 func _bounds(body: Node3D, type: String) -> AABB:
 	var out := AABB()
 	for node: Node3D in body.find_children("*", type, true, false):
-		if node.get_parent().is_in_group("fire") or node.is_in_group("fire"):
+		if _in_fire(node):
 			continue
 		var local := AABB()
 		if node is MeshInstance3D:
@@ -164,3 +187,11 @@ func _bounds(body: Node3D, type: String) -> AABB:
 		var placed := _room_xform(node) * local
 		out = placed if not out.has_volume() else out.merge(placed)
 	return out
+
+
+func _in_fire(node: Node) -> bool:
+	while node != _room:
+		if node.is_in_group("fire"):
+			return true
+		node = node.get_parent()
+	return false

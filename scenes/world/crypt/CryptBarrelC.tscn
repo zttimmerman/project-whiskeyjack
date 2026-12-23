@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_barrel_c.glb" id="1_mesh"]
+
+[sub_resource type="CylinderShape3D" id="Barrel"]
+height = 1
+radius = 0.48
+
+[node name="CryptBarrelC" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Barrel" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Barrel")

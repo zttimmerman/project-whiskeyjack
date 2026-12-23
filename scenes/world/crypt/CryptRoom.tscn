@@ -1,0 +1,264 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFloorA.tscn" id="1_cryptfloora"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFloorB.tscn" id="2_cryptfloorb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFloorC.tscn" id="3_cryptfloorc"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFloorD.tscn" id="4_cryptfloord"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallA.tscn" id="5_cryptwalla"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptNicheA.tscn" id="6_cryptnichea"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallB.tscn" id="7_cryptwallb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallD.tscn" id="8_cryptwalld"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptNicheB.tscn" id="9_cryptnicheb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptNicheC.tscn" id="10_cryptnichec"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallE.tscn" id="11_cryptwalle"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallC.tscn" id="12_cryptwallc"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptDoorway.tscn" id="13_cryptdoorway"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptHalfA.tscn" id="14_crypthalfa"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptHalfB.tscn" id="15_crypthalfb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptStairs.tscn" id="16_cryptstairs"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptLedgeA.tscn" id="17_cryptledgea"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptLedgeB.tscn" id="18_cryptledgeb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptPillarA.tscn" id="19_cryptpillara"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptPillarB.tscn" id="20_cryptpillarb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBrazierA.tscn" id="21_cryptbraziera"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBrazierB.tscn" id="22_cryptbrazierb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCrateA.tscn" id="23_cryptcratea"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCrateC.tscn" id="24_cryptcratec"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCrateB.tscn" id="25_cryptcrateb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCrateD.tscn" id="26_cryptcrated"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBarrelA.tscn" id="27_cryptbarrela"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBarrelB.tscn" id="28_cryptbarrelb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBarrelC.tscn" id="29_cryptbarrelc"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptTorch.tscn" id="30_crypttorch"]
+[ext_resource type="PackedScene" path="res://scenes/props/HeldArmingSword.tscn" id="31_heldarmingsword"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="32_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BaseEnemy.tscn" id="33_baseenemy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="34_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="35_pausemenu"]
+[ext_resource type="NavigationMesh" path="res://scenes/world/crypt/CryptRoom_navmesh.tres" id="36_cryptroom_navmesh"]
+[ext_resource type="Script" path="res://scenes/world/crypt/CryptRoom.gd" id="37_cryptroom"]
+
+[sub_resource type="Environment" id="Environment_crypt"]
+background_mode = 1
+background_color = Color(0.03, 0.025, 0.02, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.5, 0.45, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+tonemap_exposure = 1.15
+fog_enabled = true
+fog_light_color = Color(0.12, 0.09, 0.07, 1)
+fog_density = 0.03
+fog_sky_affect = 0.0
+
+[node name="CryptRoom" type="Node3D"]
+script = ExtResource("37_cryptroom")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 10, 0)
+light_color = Color(0.78, 0.84, 1, 1)
+light_energy = 0.55
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_crypt")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = ExtResource("36_cryptroom_navmesh")
+
+[node name="Floors" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="FloorNW" parent="NavigationRegion3D/Floors" instance=ExtResource("1_cryptfloora")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="FloorNC" parent="NavigationRegion3D/Floors" instance=ExtResource("2_cryptfloorb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="FloorNE" parent="NavigationRegion3D/Floors" instance=ExtResource("3_cryptfloorc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="FloorMW" parent="NavigationRegion3D/Floors" instance=ExtResource("4_cryptfloord")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, 0)
+
+[node name="FloorMC" parent="NavigationRegion3D/Floors" instance=ExtResource("1_cryptfloora")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="FloorME" parent="NavigationRegion3D/Floors" instance=ExtResource("2_cryptfloorb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 0)
+
+[node name="FloorSW" parent="NavigationRegion3D/Floors" instance=ExtResource("2_cryptfloorb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="FloorSC" parent="NavigationRegion3D/Floors" instance=ExtResource("4_cryptfloord")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="FloorSE" parent="NavigationRegion3D/Floors" instance=ExtResource("1_cryptfloora")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="FloorDW" parent="NavigationRegion3D/Floors" instance=ExtResource("1_cryptfloora")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 1, 8)
+
+[node name="FloorDC" parent="NavigationRegion3D/Floors" instance=ExtResource("2_cryptfloorb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1, 8)
+
+[node name="FloorDE" parent="NavigationRegion3D/Floors" instance=ExtResource("4_cryptfloord")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 1, 8)
+
+[node name="FloorVestibule" parent="NavigationRegion3D/Floors" instance=ExtResource("3_cryptfloorc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 0, 0)
+
+[node name="Walls" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="NorthW" parent="NavigationRegion3D/Walls" instance=ExtResource("5_cryptwalla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
+
+[node name="NorthNiche" parent="NavigationRegion3D/Walls" instance=ExtResource("6_cryptnichea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="NorthE" parent="NavigationRegion3D/Walls" instance=ExtResource("7_cryptwallb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -6)
+
+[node name="WestN" parent="NavigationRegion3D/Walls" instance=ExtResource("8_cryptwalld")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, -4)
+
+[node name="WestNicheN" parent="NavigationRegion3D/Walls" instance=ExtResource("9_cryptnicheb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 0)
+
+[node name="WestNicheS" parent="NavigationRegion3D/Walls" instance=ExtResource("10_cryptnichec")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 4)
+
+[node name="WestDais" parent="NavigationRegion3D/Walls" instance=ExtResource("11_cryptwalle")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 8)
+
+[node name="EastN" parent="NavigationRegion3D/Walls" instance=ExtResource("12_cryptwallc")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, -4)
+
+[node name="EastDoorway" parent="NavigationRegion3D/Walls" instance=ExtResource("13_cryptdoorway")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, 0)
+
+[node name="EastS" parent="NavigationRegion3D/Walls" instance=ExtResource("8_cryptwalld")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, 4)
+
+[node name="EastDais" parent="NavigationRegion3D/Walls" instance=ExtResource("11_cryptwalle")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, 8)
+
+[node name="DaisNicheW" parent="NavigationRegion3D/Walls" instance=ExtResource("10_cryptnichec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 10)
+
+[node name="DaisNiche" parent="NavigationRegion3D/Walls" instance=ExtResource("9_cryptnicheb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10)
+
+[node name="DaisNicheE" parent="NavigationRegion3D/Walls" instance=ExtResource("6_cryptnichea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 10)
+
+[node name="VestibuleN1" parent="NavigationRegion3D/Walls" instance=ExtResource("14_crypthalfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -2)
+
+[node name="VestibuleN2" parent="NavigationRegion3D/Walls" instance=ExtResource("15_crypthalfb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -2)
+
+[node name="VestibuleS" parent="NavigationRegion3D/Walls" instance=ExtResource("5_cryptwalla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2)
+
+[node name="VestibuleE" parent="NavigationRegion3D/Walls" instance=ExtResource("12_cryptwallc")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 0, 0)
+
+[node name="Steps" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="Stairs" parent="NavigationRegion3D/Steps" instance=ExtResource("16_cryptstairs")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 5)
+
+[node name="LedgeW" parent="NavigationRegion3D/Steps" instance=ExtResource("17_cryptledgea")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, 6)
+
+[node name="LedgeE" parent="NavigationRegion3D/Steps" instance=ExtResource("18_cryptledgeb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 6)
+
+[node name="Pillars" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="PillarW" parent="NavigationRegion3D/Pillars" instance=ExtResource("19_cryptpillara")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 2)
+
+[node name="PillarE" parent="NavigationRegion3D/Pillars" instance=ExtResource("20_cryptpillarb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.95, 0, 2.55)
+
+[node name="PillarDaisW" parent="NavigationRegion3D/Pillars" instance=ExtResource("20_cryptpillarb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.9, 1, 6.9)
+
+[node name="PillarDaisE" parent="NavigationRegion3D/Pillars" instance=ExtResource("19_cryptpillara")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.9, 1, 6.9)
+
+[node name="Dressing" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="BrazierNW" parent="NavigationRegion3D/Dressing" instance=ExtResource("21_cryptbraziera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, -4.75)
+
+[node name="BrazierNE" parent="NavigationRegion3D/Dressing" instance=ExtResource("22_cryptbrazierb")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 1.75, 0, -4.75)
+
+[node name="BrazierDaisW" parent="NavigationRegion3D/Dressing" instance=ExtResource("22_cryptbrazierb")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -1.9, 1, 8.75)
+
+[node name="BrazierDaisE" parent="NavigationRegion3D/Dressing" instance=ExtResource("21_cryptbraziera")]
+transform = Transform3D(-0.0872, 0, 0.9962, 0, 1, 0, -0.9962, 0, -0.0872, 1.9, 1, 8.75)
+
+[node name="CrateNW1" parent="NavigationRegion3D/Dressing" instance=ExtResource("23_cryptcratea")]
+transform = Transform3D(0.9703, 0, 0.2419, 0, 1, 0, -0.2419, 0, 0.9703, -4.6, 0, -4.5)
+
+[node name="CrateNW2" parent="NavigationRegion3D/Dressing" instance=ExtResource("24_cryptcratec")]
+transform = Transform3D(0.9903, 0, -0.1392, 0, 1, 0, 0.1392, 0, 0.9903, -3.4, 0, -4.75)
+
+[node name="CrateNW3" parent="NavigationRegion3D/Dressing" instance=ExtResource("25_cryptcrateb")]
+transform = Transform3D(0.9135, 0, -0.4067, 0, 1, 0, 0.4067, 0, 0.9135, -4.35, 0.97, -4.6)
+
+[node name="CrateNW4" parent="NavigationRegion3D/Dressing" instance=ExtResource("26_cryptcrated")]
+transform = Transform3D(-0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, -0.1736, -4.75, 0, -2.95)
+
+[node name="BarrelNE1" parent="NavigationRegion3D/Dressing" instance=ExtResource("27_cryptbarrela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0, -4.7)
+
+[node name="BarrelNE2" parent="NavigationRegion3D/Dressing" instance=ExtResource("28_cryptbarrelb")]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 3.65, 0, -4.8)
+
+[node name="BarrelNE3" parent="NavigationRegion3D/Dressing" instance=ExtResource("29_cryptbarrelc")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 4.85, 0, -3.6)
+
+[node name="Torches" type="Node3D" parent="."]
+
+[node name="TorchW" parent="Torches" instance=ExtResource("30_crypttorch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.66, 2.45, -2.75)
+
+[node name="TorchE" parent="Torches" instance=ExtResource("30_crypttorch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.66, 2.45, -2.6)
+
+[node name="TorchVestibule" parent="Torches" instance=ExtResource("30_crypttorch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.66, 2.45, 0)
+
+[node name="TorchPillarW" parent="Torches" instance=ExtResource("30_crypttorch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.45, 2.3, 2)
+
+[node name="TorchPillarE" parent="Torches" instance=ExtResource("30_crypttorch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.45, 2.3, 2.55)
+
+[node name="TorchDaisW" parent="Torches" instance=ExtResource("30_crypttorch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.9, 3.3, 6.4)
+
+[node name="TorchDaisE" parent="Torches" instance=ExtResource("30_crypttorch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.9, 3.3, 6.4)
+
+[node name="Player" parent="." instance=ExtResource("32_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.5)
+held_props = {
+"hand_r": ExtResource("31_heldarmingsword")
+}
+
+[node name="EnemyDais" parent="." instance=ExtResource("33_baseenemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8.4)
+
+[node name="EnemyVestibule" parent="." instance=ExtResource("33_baseenemy")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.4, 1, 0.6)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("34_hud")]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("35_pausemenu")]

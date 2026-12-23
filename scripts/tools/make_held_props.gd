@@ -18,6 +18,12 @@ const PROPS := {
 		"rotation_deg": Vector3(0, 0, -90),  # blade (+Y) along the thumb (+X)
 		"offset": Vector3(-0.075, 0.08, 0.02),  # grip centre (7.5 cm from the pommel) in the fist
 	},
+	"res://scenes/props/HeldArmingSword.tscn":
+	{
+		"glb": "res://assets/meshes/crypt_sword.glb",
+		"rotation_deg": Vector3(0, 0, -90),
+		"offset": Vector3(-0.105, 0.08, 0.02),  # grip centre, 10.5 cm from the pommel
+	},
 	"res://scenes/props/HeldLevyBow.tscn":
 	{
 		"glb": "res://assets/meshes/prop_levy_bow.glb",

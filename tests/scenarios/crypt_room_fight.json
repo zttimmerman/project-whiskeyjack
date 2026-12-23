@@ -1,0 +1,32 @@
+{
+  "name": "crypt_room_fight",
+  "description": "A fight in the scripted crypt set: lock on to the Front-file on the raised end, wait for it to come down the stairs into the hall, dodge its first windup, land a three-hit light combo, take its second swing and finish it with a fourth light hit. It checks that enemies path-find over the stairs and that combat works on the new collision.",
+  "scene": "res://scenes/world/crypt/CryptRoom.tscn",
+  "seed": 1,
+  "player": {"position": [0, 1, 0], "yaw_deg": 180, "pitch": -0.2},
+  "remove": ["EnemyVestibule"],
+  "duration_frames": 600,
+  "steps": [
+    {"frame": 0, "action": "move_forward", "pressed": true},
+    {"frame": 20, "action": "move_forward", "pressed": false},
+    {"frame": 5, "action": "lock_on", "pressed": true},
+    {"frame": 6, "action": "lock_on", "pressed": false},
+    {"frame": 82, "action": "move_backward", "pressed": true},
+    {"frame": 83, "action": "dodge", "pressed": true},
+    {"frame": 84, "action": "dodge", "pressed": false},
+    {"frame": 114, "action": "move_backward", "pressed": false},
+    {"frame": 195, "action": "attack_light", "pressed": true},
+    {"frame": 196, "action": "attack_light", "pressed": false},
+    {"frame": 223, "action": "attack_light", "pressed": true},
+    {"frame": 224, "action": "attack_light", "pressed": false},
+    {"frame": 251, "action": "attack_light", "pressed": true},
+    {"frame": 252, "action": "attack_light", "pressed": false},
+    {"frame": 340, "action": "attack_light", "pressed": true},
+    {"frame": 341, "action": "attack_light", "pressed": false}
+  ],
+  "checks": [
+    {"id": "ttk_player_frontfile", "enemy": "EnemyDais", "target": [3, 4], "baseline": 4},
+    {"id": "cam_player_in_frame", "target": [1.0, null], "baseline": 1.0, "tolerance": 0.05},
+    {"id": "cam_wall_fill", "target": [null, 0.6], "baseline": 0.003, "tolerance": 0.05}
+  ]
+}

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/crypt/CryptFire.gd" id="1_script"]
+[ext_resource type="Shader" path="res://scenes/world/crypt/flame.gdshader" id="2_shader"]
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_flame.glb" id="3_flame"]
+[ext_resource type="Texture2D" path="res://assets/meshes/crypt_flame_clutter.png" id="4_albedo"]
+
+[sub_resource type="ShaderMaterial" id="Fire"]
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/albedo_texture = ExtResource("4_albedo")
+shader_parameter/height = 0.66
+shader_parameter/sway = 0.07
+
+[node name="CryptFire" type="Node3D" groups=["fire"]]
+script = ExtResource("1_script")
+
+[node name="Flame" parent="." instance=ExtResource("3_flame")]
+
+[node name="crypt_flame" parent="Flame" index="0"]
+cast_shadow = 0
+surface_material_override/0 = SubResource("Fire")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.6
+omni_range = 7.0
+omni_attenuation = 1.6
+
+[editable path="Flame"]
