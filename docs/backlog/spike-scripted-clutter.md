@@ -1,13 +1,13 @@
 ---
 id: spike-scripted-clutter
 title: "Spike: script props and level pieces in Blender instead of generating them"
-status: in-progress
+status: in-review
 kind: spike
 targets: []
 after: []
 phase: C
 branch: spike/scripted-clutter
-pr: null
+pr: 75
 updated: 2026-12-23
 ---
 ## Goal
@@ -34,3 +34,7 @@ Trial assets live only on the spike branch under `assets/trials/scripted_clutter
 ## Serves
 
 `phase-c-cc0-kits`, `kit-replacement`, `player-sword`.
+
+## Outcome so far
+
+Scripts work for hard surfaces: four assets and two variants, 1 to 3 fix rounds each, all numeric checks passing and byte-identical rebuilds. Clearly closer to the target look than KayKit. Renders still had to be looked at: the checks first passed an upside-down relief. Waiting on `decide-scripted-clutter`. Write-up: `docs/trials/scripted-clutter.md`.

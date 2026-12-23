@@ -20,9 +20,9 @@ Also: [detail views](scripted-clutter/4_detail_views.jpg), and [the sword and th
 | Crypt wall (seeds 8, 23) | 3 | 1,224 and 1,300 / 1,320 | under 0.1 s | Blurred rubble, over budget and past the tile edge; relief upside down, curly cracks; joints lined up |
 
 - **The shared atlas** is 256 px, takes 0.5 s to paint, and its edits are counted in the rounds above. Blender builds everything in about 2 s, and a render sheet takes about 2.5 s because it loads the GLBs without an import.
-- **Elapsed time** wasn't separable per asset: all four were written and fixed in shared passes. First build came about 9 minutes after the worktree was made, and the last asset change about 3 minutes after that.
+- **Elapsed time** wasn't separable per asset: all four were written and fixed in shared passes. The first build came 7 minutes after the worktree was made, and the last asset change 3 minutes after that (file times).
 - **Tokens** can't be read from inside the worker's session. The orchestrator can take them from the transcript; they too cover all four assets together.
-- **Cost of the next asset:** the helper, atlas, checks and render tool are about 960 lines, written once. A generator is 52 to 128 lines.
+- **Cost of the next asset:** the helper, atlas, checks and build script are about 960 lines, plus the photo tool,, written once. A generator is 52 to 128 lines.
 
 ## What the checks cover
 
@@ -34,7 +34,7 @@ Also: [detail views](scripted-clutter/4_detail_views.jpg), and [the sword and th
 
 ## What still looks wrong
 
-- **The niche reads as Christian.** The figure's sword looks like a Latin cross at gameplay distance, and two rounds didn't fix it. The world bible should say what belongs there.
+- **The niche reads as Christian.** The figure's sword looks like a Latin cross at gameplay distance, and the last round's redraw didn't fix it. The world bible should say what belongs there.
 - **Repeats show.** One wall seed used twice in view repeats its niche and crack. A room needs four or five seeds, and plain walls between niches.
 - **Stone edges are heavily outlined.** Up close the dark rims look inked, more illustrated than Souls.
 - **The crate variants are cousins, not strangers:** different lids, braces and broken boards on the same box.
