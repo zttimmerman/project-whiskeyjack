@@ -6,7 +6,7 @@
     "crate_b": {"generator": "crate", "seed": 29, "triangle_budget": 1320, "size_m": [1.0, 1.0, 1.0], "size_tolerance_m": 0.08, "pivot": "base_center"},
     "brazier": {"generator": "brazier", "seed": 5, "triangle_budget": 1320, "size_m": [0.9, 1.25, 0.9], "size_tolerance_m": 0.12, "pivot": "base_center"},
     "sword": {"generator": "sword", "seed": 3, "triangle_budget": 1100, "size_m": [0.2, 0.92, 0.045], "size_tolerance_m": 0.03, "pivot": "base_center", "tip_end": "top"},
-    "wall_a": {"generator": "wall", "seed": 7, "triangle_budget": 1320, "size_m": [4.0, 4.0, 1.0], "size_tolerance_m": 0.06, "pivot": "base_center", "tile_x_m": 4.0},
-    "wall_b": {"generator": "wall", "seed": 23, "triangle_budget": 1320, "size_m": [4.0, 4.0, 1.0], "size_tolerance_m": 0.06, "pivot": "base_center", "tile_x_m": 4.0}
+    "wall_a": {"generator": "wall", "seed": 8, "triangle_budget": 1320, "size_m": [4.0, 4.0, 1.0], "size_tolerance_m": 0.06, "pivot": "base_center", "tile_x_m": 4.0, "upright": ["slab"]},
+    "wall_b": {"generator": "wall", "seed": 23, "triangle_budget": 1320, "size_m": [4.0, 4.0, 1.0], "size_tolerance_m": 0.06, "pivot": "base_center", "tile_x_m": 4.0, "upright": ["slab"]}
   }
 }

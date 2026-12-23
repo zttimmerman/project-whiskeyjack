@@ -113,6 +113,25 @@ class ClutterChecks(unittest.TestCase):
         tiny = [(10 / 64 + a / 40, 10 / 64 + b / 40) for a, b in u]
         self.assert_only_fails(self.results((p, u[:12] + tiny[12:], i)), "texel_density")
 
+    def test_flat_region_has_no_texel_density(self):
+        # A single-colour region has no texels to stretch
+        p, u, i = box()
+        tiny = [(34 / 64 + a / 40, 4 / 64 + b / 40) for a, b in u]
+        regions = {"wood": REGIONS["wood"], "dark": REGIONS["iron"]}
+        with tempfile.TemporaryDirectory() as d:
+            check.write_glb(Path(d) / "t.glb", p, u[:12] + tiny[12:], i, image=png())
+            r = {x["check"]: x for x in check.check_asset(Path(d) / "t.glb", SPEC, regions, 64)}
+        self.assertTrue(r["texel_density"]["ok"], r["texel_density"]["detail"])
+
+    def test_upright_region_painted_upside_down(self):
+        # A picture with a top (the tomb relief) must keep it at the top: the relief once shipped head-down
+        p, u, i = box()
+        spec = {**SPEC, "upright": ["wood"]}
+        up = [(4 / 64 + (x + z + 1) * 12 / 64, (28 - y * 24) / 64) for x, y, z in p]
+        down = [(a, 32 / 64 - b) for a, b in up]
+        self.assertTrue(self.results((p, up, i), spec)["upright"]["ok"])
+        self.assertFalse(self.results((p, down, i), spec)["upright"]["ok"])
+
     def test_oversized_texture(self):
         self.assert_only_fails(self.results(box(), image=png(128)), "texture")
 
