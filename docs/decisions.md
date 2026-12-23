@@ -5,7 +5,8 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 ## Session handoff (update at the end of every session)
 
 - **Direction (2026-12-23, the user):** stop generating whole characters. One shared base body and skeleton, with outfits fitted to it; hard-surface clutter scripted in Blender; concept A is the style anchor. The PS1/PS2-level look is open to change if better-made models look more advanced: the user decides from the detail comparison. Research and measurements: `docs/trials/shared-base-body.md`.
-- **Running:** `spike-shared-base-body` and `spike-scripted-clutter`, both free, each on its own branch. The user gets photos in chat and plays the character spike at least once; neither merges before that. 15,000 triangles is a trial limit, not a budget change.
+- **Scripted props (2026-12-23, the user):** hard-surface props and level pieces are built by committed Blender scripts (PR #75, `docs/trials/scripted-clutter.md`). Tripo is for shapes scripts can't do.
+- **Running:** `spike-shared-base-body` (the user plays it at least once before it merges; 15,000 triangles is a trial limit) and `scripted-crypt-set` (one full room, shown to the user before any level changes). Both are free.
 - **Then:** make an NPC and an enemy from the same parts. If they aren't much easier than the first character, stop and rethink. After that, a 10-minute crypt slice.
 - **Waiting on the user:** an OK on `docs/upstream-issues/`; fal account setup (may no longer be needed). godot-ai 4.6.2 is out (pinned 4.3.0), so trial that instead of finishing the 4.3.0 playtests.
 - **Resume:** `python3 scripts/tools/backlog.py status`, then `next`. Spawn a `package-worker` per item and follow `docs/backlog/README.md`. Open questions are the `needs-user` items; ask them when their area comes up.

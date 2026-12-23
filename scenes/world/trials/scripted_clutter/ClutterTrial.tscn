@@ -1,0 +1,188 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/trials/CryptTrial.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/world/kit/KitFloorLarge.tscn" id="floor"]
+[ext_resource type="PackedScene" path="res://scenes/world/kit/KitWall.tscn" id="kwall"]
+[ext_resource type="PackedScene" path="res://scenes/world/kit/KitBoxSmall.tscn" id="kbox"]
+[ext_resource type="PackedScene" path="res://scenes/world/kit/KitBoxLarge.tscn" id="kboxl"]
+[ext_resource type="PackedScene" path="res://scenes/world/kit/KitBarrelSmall.tscn" id="kbarrel"]
+[ext_resource type="PackedScene" path="res://assets/meshes/prop_torch.glb" id="torch"]
+[ext_resource type="PackedScene" path="res://assets/meshes/prop_levy_blade.glb" id="levy"]
+[ext_resource type="PackedScene" path="res://scenes/world/trials/scripted_clutter/ClutterWallA.tscn" id="walla"]
+[ext_resource type="PackedScene" path="res://scenes/world/trials/scripted_clutter/ClutterWallB.tscn" id="wallb"]
+[ext_resource type="PackedScene" path="res://scenes/world/trials/scripted_clutter/ClutterCrateA.tscn" id="cratea"]
+[ext_resource type="PackedScene" path="res://scenes/world/trials/scripted_clutter/ClutterCrateB.tscn" id="crateb"]
+[ext_resource type="PackedScene" path="res://scenes/world/trials/scripted_clutter/ClutterBrazier.tscn" id="brazier"]
+[ext_resource type="PackedScene" path="res://scenes/world/trials/scripted_clutter/HeldTrialSword.tscn" id="held"]
+[ext_resource type="PackedScene" path="res://assets/trials/scripted_clutter/sword.glb" id="sword"]
+
+[sub_resource type="Environment" id="Environment_level1"]
+background_mode = 1
+background_color = Color(0.03, 0.025, 0.02, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.5, 0.45, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+tonemap_exposure = 1.15
+fog_enabled = true
+fog_light_color = Color(0.12, 0.09, 0.07, 1)
+fog_density = 0.03
+fog_sky_affect = 0.0
+
+[node name="ClutterTrial" type="Node3D"]
+script = ExtResource("script")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 10, 0)
+light_color = Color(0.78, 0.84, 1, 1)
+light_energy = 0.55
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_level1")
+
+[node name="Floor00" parent="." instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="Floor01" parent="." instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Floor02" parent="." instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="Floor10" parent="." instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Floor11" parent="." instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Floor12" parent="." instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Floor20" parent="." instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="Floor21" parent="." instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Floor22" parent="." instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="ScriptedNW" parent="." instance=ExtResource("wallb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
+
+[node name="ScriptedN" parent="." instance=ExtResource("walla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="ScriptedNE" parent="." instance=ExtResource("wallb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -6)
+
+[node name="ScriptedWN" parent="." instance=ExtResource("walla")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, -4)
+
+[node name="ScriptedW" parent="." instance=ExtResource("wallb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 0)
+
+[node name="ScriptedWS" parent="." instance=ExtResource("walla")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 4)
+
+[node name="KayKitEN" parent="." instance=ExtResource("kwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, -4)
+
+[node name="KayKitE" parent="." instance=ExtResource("kwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, 0)
+
+[node name="KayKitES" parent="." instance=ExtResource("kwall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, 4)
+
+[node name="KayKitSW" parent="." instance=ExtResource("kwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 6)
+
+[node name="KayKitS" parent="." instance=ExtResource("kwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="KayKitSE" parent="." instance=ExtResource("kwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 6)
+
+[node name="BrazierL" parent="." instance=ExtResource("brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, -4.75)
+
+[node name="BrazierR" parent="." instance=ExtResource("brazier")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 1.75, 0, -4.75)
+
+[node name="CrateA1" parent="." instance=ExtResource("cratea")]
+transform = Transform3D(0.9703, 0, 0.2419, 0, 1, 0, -0.2419, 0, 0.9703, -4.6, 0, -4.5)
+
+[node name="CrateB1" parent="." instance=ExtResource("crateb")]
+transform = Transform3D(0.9903, 0, -0.1392, 0, 1, 0, 0.1392, 0, 0.9903, -3.4, 0, -4.75)
+
+[node name="CrateB2" parent="." instance=ExtResource("crateb")]
+transform = Transform3D(0.9135, 0, -0.4067, 0, 1, 0, 0.4067, 0, 0.9135, -4.35, 0.985, -4.6)
+
+[node name="CrateA2" parent="." instance=ExtResource("cratea")]
+transform = Transform3D(-0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, -0.1736, -4.75, 0, -2.95)
+
+[node name="KayKitBox1" parent="." instance=ExtResource("kbox")]
+transform = Transform3D(0.9703, 0, 0.2419, 0, 1, 0, -0.2419, 0, 0.9703, 4.6, 0, -4.6)
+
+[node name="KayKitBox2" parent="." instance=ExtResource("kbox")]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 4.65, 0, -3.1)
+
+[node name="KayKitBox3" parent="." instance=ExtResource("kbox")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 4.6, 1, -4.55)
+
+[node name="KayKitBarrel" parent="." instance=ExtResource("kbarrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -4.75)
+
+[node name="DisplayCrate" parent="." instance=ExtResource("cratea")]
+transform = Transform3D(-0.0872, 0, 0.9962, 0, 1, 0, -0.9962, 0, -0.0872, -4.5, 0, 0.9)
+
+[node name="SwordOnCrate" parent="." instance=ExtResource("sword")]
+transform = Transform3D(0.342, 0.9397, 0, 0, 0, 1, 0.9397, -0.342, 0, -4.85, 1.03, 1.15)
+
+[node name="LevyBladeOnCrate" parent="." instance=ExtResource("levy")]
+transform = Transform3D(0.342, 0.9397, 0, 0, 0, 1, 0.9397, -0.342, 0, -4.75, 1.03, 0.8)
+
+[node name="TorchW" parent="." instance=ExtResource("torch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.65, 2.8, -2)
+
+[node name="TorchWLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 3.1, -2)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.6
+omni_range = 7.0
+omni_attenuation = 1.6
+
+[node name="TorchE" parent="." instance=ExtResource("torch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.72, 2.8, -2)
+
+[node name="TorchELight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 3.1, -2)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.6
+omni_range = 7.0
+omni_attenuation = 1.6
+
+[node name="TorchS" parent="." instance=ExtResource("torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 2.8, 5.72)
+
+[node name="TorchSLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 5.2)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.6
+omni_range = 7.0
+omni_attenuation = 1.6
+
+[node name="Player" parent="." instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.5)
+held_props = {
+"hand_r": ExtResource("held")
+}
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("hud")]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("pause")]

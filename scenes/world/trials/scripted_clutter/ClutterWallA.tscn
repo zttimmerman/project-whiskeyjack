@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/trials/scripted_clutter/wall_a.glb" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="Box0"]
+size = Vector3(4, 4, 0.66)
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(4, 0.55, 1)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(4, 0.45, 1)
+
+[node name="ClutterWallA" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Shape0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("Box0")
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("Box1")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.775, 0)
+shape = SubResource("Box2")
