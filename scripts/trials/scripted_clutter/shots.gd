@@ -109,7 +109,7 @@ func _trial(out: String) -> void:
 	view.add_child(scene)
 	(scene.get_node("CanvasLayer") as CanvasLayer).visible = false
 	var player: CharacterBody3D = scene.get_node("Player")
-	var half := TRIAL_FRAME / 2
+	var half := Vector2i(960, 540)
 	var sheet := Image.create(TRIAL_FRAME.x, TRIAL_FRAME.y + half.y, false, Image.FORMAT_RGB8)
 	for i in TRIAL_SHOTS.size():
 		var shot: Array = TRIAL_SHOTS[i]
