@@ -4,6 +4,8 @@ Derived from shipped assets and `CLAUDE.md` → Visual Style Rules. Faction grou
 
 **Style:** The look is stylized low-poly with generous budgets: dark epic fantasy after the Souls series and The Witcher. Restrained, earthy colour with saturated accents saved for fire, gold, blood and magic; the read comes from value contrast and readable silhouettes; simple albedo-only textures, worn and lived-in, over realism. (Adopted 2026-10-08 from `docs/trials/target-look.md`; it replaced "bold colors".)
 
+**Style anchor (chosen 2026-12-23):** concept A, `player_look_a` concept-1, SHA-256 `9e51c74214d0d46d57c53609e7ca5e5c40d49439075351b109b6125e716e657a` (`docs/trials/target-look.md` section 4).
+
 ## Palette
 
 Hex values are either set exactly in a scene or script, or sampled from a shipped texture. Sampled values were quantized to 24-step bins, so they're approximate.

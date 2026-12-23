@@ -143,3 +143,16 @@ As the item scopes it: multiview (10) → P1 model at `face_limit` 5,000 (50) �
 | Research, reconciliation, briefs, dry runs | 0 |
 | Concepts (4 × banana_pro) | not run; 60 estimated |
 | Multiview, model, rig of the winner | not run; about 85 estimated |
+
+## 4. Concept results (2026-10-08) and the pick (2026-12-23)
+
+Four banana_pro concepts, 15 credits each. Verdicts are in `assets/manifests/player_look_*/judge/`.
+
+| Concept | Judge | Notes |
+|---|---|---|
+| **A, Witcher gambeson** | pass | Strong face. **Chosen by the user as the style anchor** |
+| B, Souls half-helm | escalate | Teal 25.6 dE against 25; realistic face, fine mail |
+| C, Elden Ring cape | escalate | Coat 26.0 dE against 25; cape-hem stretch risk |
+| D, today's design | revise | Tunic mid-thigh instead of knee; cartoonish face |
+
+Anchor image: `.tripo-out/player_look_a/concept-1/tripo-out/stylized-low-poly-3d-game-asset-6-1f2b9768/generated_image.png` (gitignored), SHA-256 `9e51c74214d0d46d57c53609e7ca5e5c40d49439075351b109b6125e716e657a`.

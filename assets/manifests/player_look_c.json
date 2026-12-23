@@ -1,0 +1,161 @@
+{
+  "asset_id": "player_look_c",
+  "stages": {
+    "concept": {
+      "status": "awaiting_approval",
+      "timestamp": "2026-10-08T15:50:43+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/player_look_c.yaml",
+          "sha256": "ef1fb8f7c95dd2bcca3acec590c901279a1a86186e691e1176ff1fab7408d55a"
+        },
+        {
+          "path": "docs/art-bible.md",
+          "sha256": "ee0c8e4ae349accebcae48000ff0b3b5da0c3f1d1cc7d5697b7cfb51597a6f5e"
+        },
+        {
+          "path": ".tripo-out/player_look_c/concept-1.spend.json",
+          "sha256": "1ade232e37d97ffd92978e3fbb25df6e24add90764ea67c996e3e954c12e3f69"
+        }
+      ],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "waiting on the user's approval of one of ['concept-1']",
+      "actual_cost_credits": 15,
+      "concept_model": "banana_pro",
+      "params": {
+        "template": "t_pose",
+        "aspect_ratio": "3:4"
+      },
+      "approval": null,
+      "cost_unknown_attempts": [],
+      "cost_check": [
+        {
+          "attempt": "concept-1",
+          "status": "generated",
+          "estimate_credits": 15,
+          "actual_balance_delta": 15,
+          "cli_reported_credits": 15,
+          "estimate_error": 0
+        }
+      ],
+      "tripo_attempts": [
+        {
+          "status": "generated",
+          "started_at": "2026-10-08T15:23:24Z",
+          "user_confirmed_at": "2026-10-08T15:23:24Z",
+          "tripo_cli_version": "0.5.1",
+          "model_version": "banana_pro",
+          "region": "ov",
+          "command": "tripo generate text-to-image 'Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art. Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights. A lone wandering soldier, tall and lean. A thick very dark brown-black wool shoulder cape, hood lowered, over the shoulders and upper back. Beneath it a knee-length deep dark teal padded coat with a high collar and a wide dark reddish-brown belt, near-black charcoal vambraces and greaves, dark reddish-brown boots. Dark hair tied back, a gaunt weathered face, one small dull dark antique gold collar clasp. Muted, dark colours. Empty open hands, T-pose.' --model banana_pro --param template=t_pose --param aspect_ratio=3:4 -o .tripo-out/player_look_c/concept-1 --no-open --json",
+          "prompt": "Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art. Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights. A lone wandering soldier, tall and lean. A thick very dark brown-black wool shoulder cape, hood lowered, over the shoulders and upper back. Beneath it a knee-length deep dark teal padded coat with a high collar and a wide dark reddish-brown belt, near-black charcoal vambraces and greaves, dark reddish-brown boots. Dark hair tied back, a gaunt weathered face, one small dull dark antique gold collar clasp. Muted, dark colours. Empty open hands, T-pose.",
+          "params": {
+            "template": "t_pose",
+            "aspect_ratio": "3:4"
+          },
+          "dry_run": {
+            "valid": true,
+            "warnings": [],
+            "cost_notes": []
+          },
+          "estimate_credits": 15,
+          "estimate_source": "observed banana_pro t2i 2026-09-27",
+          "balance_before": {
+            "balance": 335,
+            "frozen": 0
+          },
+          "note": "first submit rejected HTTP 429 (concurrency limit 1), no task created, no charge; resubmitted sequentially",
+          "balance_after": {
+            "balance": 320,
+            "frozen": 0
+          },
+          "actual_spend": 15,
+          "cli_reported_credits": 15,
+          "exit_code": 0,
+          "task_ids": [
+            "1b1e8125-751e-4285-ae8f-529d134331f0"
+          ]
+        }
+      ]
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/player_look_c.yaml",
+    "sha256": "ef1fb8f7c95dd2bcca3acec590c901279a1a86186e691e1176ff1fab7408d55a"
+  },
+  "total_cost_credits": 15,
+  "updated_at": "2026-10-08T15:52:03+00:00",
+  "judgments": [
+    {
+      "kind": "verdict",
+      "stage": "concept",
+      "recorded_at": "2026-10-08T15:52:03+00:00",
+      "packet": "assets/manifests/player_look_c/judge/concept-1/packet.json",
+      "packet_sha256": "d282d5ce1e0af336e8dc1c1cea6f1b550808f14ba33f55b473a0b6b12bc969a5",
+      "subject": {
+        "kind": "concept image",
+        "attempt": "concept-1",
+        "path": ".tripo-out/player_look_c/concept-1/tripo-out/stylized-low-poly-3d-game-asset-8-1b1e8125/generated_image.png",
+        "sha256": "820b3f4b8a620f5298cc9cbe66ccbf174a71d02441ef523b2229f5ddb31c0c01"
+      },
+      "images": [
+        {
+          "role": "concept",
+          "path": "assets/manifests/player_look_c/judge/concept-1/01_concept.png",
+          "sha256": "ca63046f44b8fda2f6a05b6e5236eb812ebf19b967114b6919c4afbdf1c132b1",
+          "source": ".tripo-out/player_look_c/concept-1/tripo-out/stylized-low-poly-3d-game-asset-8-1b1e8125/generated_image.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [
+        "palette color present: Garrison Teal",
+        "palette color present: Tarnished Gold"
+      ],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "color",
+          "severity": "major",
+          "observation": "Coat reads near-black grey-teal #1E2426 (24%), 26.0 dE from Garrison Teal (limit 25).",
+          "evidence": "assets/manifests/player_look_c/judge/concept-1/01_concept.png (coat)"
+        },
+        {
+          "check": "color",
+          "severity": "minor",
+          "observation": "Gold collar clasp present (#5A4A30, 0.2%); assertion fails by construction.",
+          "evidence": "assets/manifests/player_look_c/judge/concept-1/01_concept.png (collar clasp)"
+        },
+        {
+          "check": "pose",
+          "severity": "minor",
+          "observation": "A-pose ~45 degrees down rather than T-pose; arms clear.",
+          "evidence": "assets/manifests/player_look_c/judge/concept-1/01_concept.png (arms)"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "Separated fingers will merge at 5000 faces.",
+          "evidence": "assets/manifests/player_look_c/judge/concept-1/01_concept.png (hands)"
+        },
+        {
+          "check": "color",
+          "severity": "minor",
+          "observation": "Belt and boots slightly greyer than Saddle Leather (21.6, passes).",
+          "evidence": "assets/manifests/player_look_c/judge/concept-1/01_concept.png (belt, boots)"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "Tarnished Gold fails by construction; user accepts it or exempts accent colours from the 3% presence check. Coat teal 1 over; refine edit: 'Keep everything exactly as it is except the long coat: make the coat a richer deep dark teal, clearly teal rather than grey, still muted and worn.'",
+      "summary": "Matches the prompt element by element and is clean; the coat is marginally too grey (26.0 vs 25) and the Tarnished Gold failure is misleading (one small clasp can't reach 3%).",
+      "next": "surface to the user: the escalation reason and findings"
+    }
+  ]
+}

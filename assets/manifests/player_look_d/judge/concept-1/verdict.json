@@ -1,0 +1,45 @@
+{
+  "verdict": "revise",
+  "summary": "The concept has every element the prompt names in the right colors, in a clean A-pose with flat lighting, but the tunic stops at mid-thigh where the brief asks for knee-length, and one concept edit fixes that.",
+  "findings": [
+    {
+      "check": "concept_match",
+      "severity": "major",
+      "observation": "The prompt asks for a knee-length tunic that flares at the hem. Here it ends at mid-thigh with only a slight flare, so a band of trouser shows above the knee. The skirt line carries the silhouette from behind and is what skirt_reweight acts on.",
+      "evidence": "assets/manifests/player_look_d/judge/concept-1/01_concept.png (hem at mid-thigh, both legs)"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "The trousers are olive green, a colour the prompt doesn't name. Small area; a longer tunic hides most of it.",
+      "evidence": "assets/manifests/player_look_d/judge/concept-1/01_concept.png (thighs)"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "Separate, slightly spread fingers; likely merge into a mitten shape at face_limit 5000 rather than break.",
+      "evidence": "assets/manifests/player_look_d/judge/concept-1/01_concept.png (both hands)"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "The hair is short, spiky and swept back, but reads dry, not damp.",
+      "evidence": "assets/manifests/player_look_d/judge/concept-1/01_concept.png (head)"
+    }
+  ],
+  "revise": {
+    "action": "refine_concept",
+    "edit_prompt": "Keep everything exactly as it is except the deep dark teal tunic: lengthen it so the hem reaches the knees, just above the tops of the tall dark reddish-brown boots, flaring outward gently at the hem."
+  },
+  "questions_answered": [
+    "All named elements present; not matching: the knee-length hem.",
+    "Nothing seriously malformed.",
+    "A-pose, arms clear, hands empty, full body in frame.",
+    "Near-flat lighting on uniform mid-grey.",
+    "Garrison Teal 20.4, Saddle Leather 15.0, Blackened Iron 3.9 (limit 25) all pass.",
+    "Eyes, nose, mouth clearly present."
+  ],
+  "images_seen": [
+    "assets/manifests/player_look_d/judge/concept-1/01_concept.png"
+  ]
+}

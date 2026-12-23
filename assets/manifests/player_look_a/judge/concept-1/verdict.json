@@ -1,0 +1,47 @@
+{
+  "verdict": "pass",
+  "summary": "Every element the prompt names, in the brief's colours, clean A-pose, empty hands, flat lighting, readable face; only minor findings.",
+  "findings": [
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "Front split present; back split unverifiable until multiview.",
+      "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png (gambeson front)"
+    },
+    {
+      "check": "color",
+      "severity": "minor",
+      "observation": "Garrison Teal not asserted in this packet; gambeson #243130 estimated ~20 dE, inside 25.",
+      "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png (gambeson)"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "Separate fingers and a narrow belt tail; may soften at 5000 faces, not breaking.",
+      "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png (hands, belt tail)"
+    },
+    {
+      "check": "color",
+      "severity": "minor",
+      "observation": "Small olive-brown undersleeve not named in the brief; fits the palette.",
+      "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png (forearms)"
+    },
+    {
+      "check": "pose",
+      "severity": "minor",
+      "observation": "A-pose ~45 degrees rather than T-pose; arms clear.",
+      "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png"
+    }
+  ],
+  "questions_answered": [
+    "All named elements present; A-pose not T-pose.",
+    "Nothing malformed; quilting is painted.",
+    "A-pose, arms clear, hands empty, full body.",
+    "Even, shadowless on uniform mid-grey.",
+    "Saddle Leather 21.0 and Blackened Iron 4.2 pass.",
+    "Eyes, nose, mouth clearly present."
+  ],
+  "images_seen": [
+    "assets/manifests/player_look_a/judge/concept-1/01_concept.png"
+  ]
+}

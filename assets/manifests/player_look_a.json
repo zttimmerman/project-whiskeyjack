@@ -1,0 +1,158 @@
+{
+  "asset_id": "player_look_a",
+  "stages": {
+    "concept": {
+      "status": "awaiting_approval",
+      "timestamp": "2026-10-08T15:50:42+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/player_look_a.yaml",
+          "sha256": "0ec871778ab24c0d0543b35c2b5cb0c33e870e72a46d298a56fd62a26b4ea9e4"
+        },
+        {
+          "path": "docs/art-bible.md",
+          "sha256": "ee0c8e4ae349accebcae48000ff0b3b5da0c3f1d1cc7d5697b7cfb51597a6f5e"
+        },
+        {
+          "path": ".tripo-out/player_look_a/concept-1.spend.json",
+          "sha256": "8de5052acac79827351b0f63182d6df6360737ae7156488fb9305bec33706075"
+        }
+      ],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "waiting on the user's approval of one of ['concept-1']",
+      "actual_cost_credits": 15,
+      "concept_model": "banana_pro",
+      "params": {
+        "template": "t_pose",
+        "aspect_ratio": "3:4"
+      },
+      "approval": null,
+      "cost_unknown_attempts": [],
+      "cost_check": [
+        {
+          "attempt": "concept-1",
+          "status": "generated",
+          "estimate_credits": 15,
+          "actual_balance_delta": 15,
+          "cli_reported_credits": 15,
+          "estimate_error": 0
+        }
+      ],
+      "tripo_attempts": [
+        {
+          "status": "generated",
+          "started_at": "2026-10-08T15:23:24Z",
+          "user_confirmed_at": "2026-10-08T15:23:24Z",
+          "tripo_cli_version": "0.5.1",
+          "model_version": "banana_pro",
+          "region": "ov",
+          "command": "tripo generate text-to-image 'Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art. Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights. A weathered frontier soldier in his thirties, broad shoulders, lean build. A thick quilted deep dark teal gambeson to the knee, split front and back, cinched by a wide dark reddish-brown belt. A short dark reddish-brown shoulder mantle, near-black charcoal bracers, tall dark reddish-brown boots. Short cropped dark hair, stubble, a tired face. Rain-darkened colours, dark overall, lighter face. Empty open hands, T-pose.' --model banana_pro --param template=t_pose --param aspect_ratio=3:4 -o .tripo-out/player_look_a/concept-1 --no-open --json",
+          "prompt": "Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art. Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights. A weathered frontier soldier in his thirties, broad shoulders, lean build. A thick quilted deep dark teal gambeson to the knee, split front and back, cinched by a wide dark reddish-brown belt. A short dark reddish-brown shoulder mantle, near-black charcoal bracers, tall dark reddish-brown boots. Short cropped dark hair, stubble, a tired face. Rain-darkened colours, dark overall, lighter face. Empty open hands, T-pose.",
+          "params": {
+            "template": "t_pose",
+            "aspect_ratio": "3:4"
+          },
+          "dry_run": {
+            "valid": true,
+            "warnings": [],
+            "cost_notes": []
+          },
+          "estimate_credits": 15,
+          "estimate_source": "observed banana_pro t2i 2026-09-27",
+          "balance_before": {
+            "balance": 365,
+            "frozen": 0
+          },
+          "note": "four concepts run in parallel; balances cover the batch",
+          "balance_after": {
+            "balance": 350,
+            "frozen": 0
+          },
+          "actual_spend": 15,
+          "cli_reported_credits": 15,
+          "exit_code": 0,
+          "task_ids": [
+            "1f2b9768-da9a-463e-8c2c-28d45fa3d342"
+          ]
+        }
+      ]
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/player_look_a.yaml",
+    "sha256": "0ec871778ab24c0d0543b35c2b5cb0c33e870e72a46d298a56fd62a26b4ea9e4"
+  },
+  "total_cost_credits": 15,
+  "updated_at": "2026-10-08T15:52:16+00:00",
+  "judgments": [
+    {
+      "kind": "verdict",
+      "stage": "concept",
+      "recorded_at": "2026-10-08T15:52:16+00:00",
+      "packet": "assets/manifests/player_look_a/judge/concept-1/packet.json",
+      "packet_sha256": "6ea27e914b99e5a6145f4c446d57b8f2c8c5f9169ef493555a6e14268c359aad",
+      "subject": {
+        "kind": "concept image",
+        "attempt": "concept-1",
+        "path": ".tripo-out/player_look_a/concept-1/tripo-out/stylized-low-poly-3d-game-asset-6-1f2b9768/generated_image.png",
+        "sha256": "9e51c74214d0d46d57c53609e7ca5e5c40d49439075351b109b6125e716e657a"
+      },
+      "images": [
+        {
+          "role": "concept",
+          "path": "assets/manifests/player_look_a/judge/concept-1/01_concept.png",
+          "sha256": "ab098b692a5b8c285ecc94417a769ae7bab3e3a75fd03346936f0c000487efa9",
+          "source": ".tripo-out/player_look_a/concept-1/tripo-out/stylized-low-poly-3d-game-asset-6-1f2b9768/generated_image.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "concept_match",
+          "severity": "minor",
+          "observation": "Front split present; back split unverifiable until multiview.",
+          "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png (gambeson front)"
+        },
+        {
+          "check": "color",
+          "severity": "minor",
+          "observation": "Garrison Teal not asserted in this packet; gambeson #243130 estimated ~20 dE, inside 25.",
+          "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png (gambeson)"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "Separate fingers and a narrow belt tail; may soften at 5000 faces, not breaking.",
+          "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png (hands, belt tail)"
+        },
+        {
+          "check": "color",
+          "severity": "minor",
+          "observation": "Small olive-brown undersleeve not named in the brief; fits the palette.",
+          "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png (forearms)"
+        },
+        {
+          "check": "pose",
+          "severity": "minor",
+          "observation": "A-pose ~45 degrees rather than T-pose; arms clear.",
+          "evidence": "assets/manifests/player_look_a/judge/concept-1/01_concept.png"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "Every element the prompt names, in the brief's colours, clean A-pose, empty hands, flat lighting, readable face; only minor findings.",
+      "next": "proceed to the next stage"
+    }
+  ]
+}
