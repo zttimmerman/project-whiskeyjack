@@ -1,13 +1,13 @@
 ---
 id: spike-shared-base-body
 title: "Spike: one shared base body, with outfits fitted to it"
-status: in-progress
+status: in-review
 kind: spike
 targets: []
 after: []
 phase: C
 branch: spike/shared-base-body
-pr: null
+pr: 78
 updated: 2026-12-23
 ---
 ## Goal
