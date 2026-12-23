@@ -1,0 +1,13 @@
+{
+ "status": "trial only (docs/trials/shared-base-body.md); nothing in the game uses these files",
+ "license": "CC0-1.0",
+ "author": "Quaternius",
+ "packs": [
+  {"name": "Universal Base Characters [Standard]", "url": "https://quaternius.itch.io/universal-base-characters", "downloaded": "2026-12-23", "sha256": "fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40", "license_file": "LICENSE_Universal_Base_Characters.txt", "used": ["Superhero_Male_FullBody (head, hands, garment source, eyebrows, eyes)", "Hair_SimpleParted", "Hair_Buzzed", "Hair_Beard"]},
+  {"name": "Modular Character Outfits - Fantasy [Standard]", "url": "https://quaternius.itch.io/modular-character-outfits-fantasy", "downloaded": "2026-12-23", "sha256": "d7d1196601ddeadedfb7288f8e5624c35ad1a7287fc68de97c223b6e8ce2b926", "license_file": "LICENSE_Modular_Character_Outfits_Fantasy.txt", "used": ["Legacy Male_Ranger", "Legacy Male_Peasant boots", "Ranger, Peasant and Regular Male textures"]}
+ ],
+ "generator_dir": "scripts/tools/trials/shared_body/",
+ "generator_order": ["lock_skeleton.py", "seed_import.py", "build_library.gd", "dump_poses.gd", "build_characters.py"],
+ "tools": {"blender": "5.0.1", "godot": "4.7.2"},
+ "changes": "Free body refitted to the outfits' skeleton, covered faces removed, triangles reduced, one packed and recoloured texture per character."
+}
