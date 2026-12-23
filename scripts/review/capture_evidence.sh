@@ -10,7 +10,7 @@
 #   capture.jsonl       the run's event log; it is compared with the headless run1.jsonl when that exists
 # Hands off the keyboard and mouse while the window runs: the replay ignores real devices. The window is
 # kept on top (--always-on-top): covered, macOS throttles it and Movie Maker records stale frames (63 of 542
-# rendered once). Rendered capture stays on the Mac (Linux llvmpipe colours differ).
+# rendered once). quiet_godot.sh mutes it and hands keyboard focus back. Rendered capture stays on the Mac (Linux llvmpipe colours differ).
 # Godot comes from $GODOT_BIN, else /Applications/Godot.app; ffmpeg from $FFMPEG, else /opt/homebrew/bin/ffmpeg.
 set -uo pipefail
 
@@ -48,7 +48,7 @@ done
 
 echo "== $name: rendering (Movie Maker)"
 with_timeout GODOT_TIMEOUT_CAPTURE 1200 "capture_evidence.sh: $name rendered run" \
-	"$GODOT" --always-on-top --fixed-fps 60 --write-movie "$out/frames/frame.png" --path "$ROOT" res://scripts/review/replay.tscn -- \
+	"$ROOT/scripts/tools/quiet_godot.sh" "$GODOT" --always-on-top --fixed-fps 60 --write-movie "$out/frames/frame.png" --path "$ROOT" res://scripts/review/replay.tscn -- \
 	--scenario "$scenario_abs" --event-log "$out/capture.jsonl" --save-slot=replay < /dev/null > "$out/capture.log" 2>&1
 code=$?
 if [ $code -ne 0 ] || ! grep -q '"event":"scenario_end"' "$out/capture.jsonl" 2> /dev/null; then

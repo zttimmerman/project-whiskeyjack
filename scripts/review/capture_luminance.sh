@@ -42,7 +42,7 @@ for scenario in "${scenarios[@]}"; do
 	mkdir -p "$out/shots"
 	echo "== $name: rendering (every $every frames)"
 	with_timeout GODOT_TIMEOUT_CAPTURE 1200 "capture_luminance.sh: $name rendered run" \
-		"$GODOT" --always-on-top --fixed-fps 60 --path "$ROOT" res://scripts/review/replay.tscn -- \
+		"$ROOT/scripts/tools/quiet_godot.sh" "$GODOT" --always-on-top --fixed-fps 60 --path "$ROOT" res://scripts/review/replay.tscn -- \
 		--scenario "$scenario_abs" --event-log "$out/capture.jsonl" --save-slot=replay \
 		--luminance "$out/luminance.json" --luminance-every "$every" \
 		--luminance-shots "$out/shots" < /dev/null > "$out/capture.log" 2>&1

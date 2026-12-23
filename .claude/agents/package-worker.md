@@ -27,6 +27,7 @@ You implement **one backlog item** end to end and hand back a PR. The orchestrat
 - **Generated files change only through their generators:** `data/animations/` (`build_animation_library.gd`), `data/rigs/`, `assets/meshes/`, `scenes/props/Held*.tscn`, `scenes/world/*_navmesh.tres` (`bake_navmeshes.gd`), brush scenes (`build_brush_maps.gd`), `assets/textures/surfaces/` (`make_textures.py`).
 - **Hooks stay on** (`core.hooksPath .githooks`): pre-commit runs gdformat/gdlint, pre-push the warnings check and the tests. Format with `gdformat --line-length=120`. Never `--no-verify`.
 - **CI must be green** (import, validate, data-lint, lint, hooks, gdunit4, navmesh, replays). New warnings fail.
+- **Stay quiet:** run Godot `--headless` unless you need pixels, and windowed runs through `scripts/tools/quiet_godot.sh` (no sound, no focus stealing).
 - **No Godot MCP or Blender MCP** unless the item says so. **No paid calls** (Tripo, video models, purchases): anything that costs money, and any design decision, comes back as an open question.
 - **Docs:** don't edit `docs/decisions.md` or `CLAUDE.md` unless the item says so; put proposed text in your report. You may update your own item's file (status, branch, pr, Outcome) and add `proposed` items for work you found.
 - **Commits** are atomic, with an imperative subject and body bullets, ending `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. Never rewrite pushed commits (revert instead). Scan for tokens before pushing.

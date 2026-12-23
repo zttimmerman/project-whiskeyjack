@@ -22,7 +22,7 @@ run() {  # variant room mode [extra godot args]
 	case "$v" in B3* | C-PBR) extra=(--rendering-method forward_plus) ;; esac
 	[ "$mode" = stills ] && extra+=(--fixed-fps 30)
 	echo "== $v $room $mode"
-	timeout 600 "$GODOT" --always-on-top ${extra[@]+"${extra[@]}"} --path "$ROOT" res://scenes/lookdev/LookDev.tscn -- \
+	timeout 600 "$ROOT/scripts/tools/quiet_godot.sh" "$GODOT" --always-on-top ${extra[@]+"${extra[@]}"} --path "$ROOT" res://scenes/lookdev/LookDev.tscn -- \
 		--variant "$v" --room "$room" --mode "$mode" --out "$SHOTS" "$@" < /dev/null > "$SHOTS/${v}_${room}_${mode}${2:+_$2}.log" 2>&1 \
 		|| { echo "failed: see $SHOTS/${v}_${room}_${mode}${2:+_$2}.log" >&2; return 1; }
 }
