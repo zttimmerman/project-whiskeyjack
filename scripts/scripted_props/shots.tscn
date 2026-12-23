@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/trials/scripted_clutter/shots.gd" id="1_shots"]
+[ext_resource type="Script" path="res://scripts/scripted_props/shots.gd" id="1_shots"]
 
-[node name="ClutterShots" type="Node"]
+[node name="PropShots" type="Node"]
 script = ExtResource("1_shots")

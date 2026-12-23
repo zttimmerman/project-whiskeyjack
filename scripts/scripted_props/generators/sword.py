@@ -7,7 +7,7 @@ import numpy as np
 GRIP_CENTRE = 0.105  # m above the pommel end; make_held.gd seats this in the fist
 
 
-def build(b):
+def build(b, variant):
     rng = b.rng
     guard, tip = 0.165, 0.92
     rings = []

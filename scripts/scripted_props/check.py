@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Numeric checks for the scripted clutter trial (docs/trials/scripted-clutter.md). Stdlib only, so CI can run it.
+"""Numeric checks for scripted props (scripts/scripted_props/). Stdlib only, so CI can run it.
 
-    python3 scripts/trials/scripted_clutter/check.py [asset ...] [--json out.json]   # the committed GLBs
-    python3 scripts/trials/scripted_clutter/check.py --rebuild                       # also rebuild in Blender and
-                                                                                     # require byte-identical GLBs
-    python3 scripts/trials/scripted_clutter/check.py --godot     # also the pipeline's validate check (godot_validate.gd)
-Reads each GLB in assets/trials/scripted_clutter/ against specs.json and the atlas's atlas.json (named
-rectangles, in pixels). Exit code: 0 all pass, 2 a check failed. What it can't judge is whether a thing looks good.
+    python3 scripts/scripted_props/check.py [asset-id ...] [--dir DIR]   # default: the shipped GLBs, assets/meshes/
+    python3 scripts/scripted_props/check.py --rebuild                    # also rebuild in Blender and require
+                                                                         # byte-identical GLBs
+Reads each GLB against its brief (assets/briefs/<id>.yaml, `source: scripted`) and its atlas's named rectangles
+(assets/atlases/scripted/<atlas>.json, in pixels). The pipeline's validate stage and ci/validate_assets.py run the same
+checks through scripted_errors() in scripts/pipeline.py. Exit code: 0 all pass, 2 a check failed. What it can't judge is
+whether a thing looks good.
 """
 import argparse
 import hashlib
@@ -20,15 +21,17 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-ASSETS = ROOT / "assets" / "trials" / "scripted_clutter"
+ROOT = HERE.parents[1]
+MESHES = ROOT / "assets" / "meshes"
+ATLASES = ROOT / "assets" / "atlases" / "scripted"
 WELD = 1e-5
 TOUCH = 0.003  # m: how far each edge is stretched when testing whether two parts touch
 DENSITY_RATIO_MAX = 8.0  # 95th over 5th percentile of texels per metre, by surface area
 UV_COLLAPSED_SHARE_MAX = 0.005
 PALETTE_DE_MAX = 25.0
 FLAT = {"dark"}  # one colour: no texels to stretch, so left out of texel density
-EFFECT = {"flame"}  # the fire placeholder, drawn unshaded: not a surface colour, so left out of the palette check
+JOIN_GAP_MAX = 0.03  # m: how far a tile's edge may miss its neighbour's, course by course
+EFFECT = {"flame"}  # fire, drawn unshaded: not a surface colour, so left out of the palette check
 PALETTE = {"Saddle Leather": "4A2A10", "Barrow Oak": "8C5933", "Old Bone": "CCB484", "Wet Slate": "736B66",
            "Rain Stone": "4D4740", "Peat Black": "2E2926", "Blackened Iron": "242424", "Torch Amber": "FFCC80",
            "Tarnished Gold": "9C7A2E"}
@@ -189,6 +192,50 @@ def lab(rgb):
     return 116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])
 
 
+def edge_profile(pos, tris, up=1, levels=48):
+    """The x extent of the piece's face at `levels` heights (up=1, a wall) or depths (up=2, a floor): [(left, right) or
+    None, ...]. Only the face counts: the core behind the stones is cut square, and never shows."""
+    out_axis = 2 if up == 1 else 1
+    face = 0.5 * max(p[2] for p in pos) if up == 1 else -0.045
+    lo, hi = min(p[up] for p in pos), max(p[up] for p in pos)
+    out = []
+    for k in range(levels):
+        at = lo + (hi - lo) * (k + 0.5) / levels
+        xs = []
+        for t in tris:
+            for i in range(3):
+                p, q = pos[t[i]], pos[t[(i + 1) % 3]]
+                if (p[up] - at) * (q[up] - at) < 0:
+                    s = (at - p[up]) / (q[up] - p[up])
+                    if p[out_axis] + (q[out_axis] - p[out_axis]) * s >= face:
+                        xs.append(p[0] + (q[0] - p[0]) * s)
+        out.append((min(xs), max(xs)) if xs else None)
+    return out
+
+
+def profile_gap(a, b, tile_a, tile_b):
+    """How far (m) a's right edge misses b's left edge when b stands beside it: the 95th percentile over the levels, so
+    a level that falls in a mortar bed doesn't decide it."""
+    miss = sorted(abs((right - tile_a / 2) - (left + tile_b / 2)) for p, q in zip(a, b) if p and q for right, left in ((p[1], q[0]),))
+    return miss[int(0.95 * (len(miss) - 1))] if miss else math.inf
+
+
+def join_errors(briefs, folder=MESHES):
+    """Pieces of one join_family interlock in any order: each one's right edge meets every other's left edge."""
+    families, errs = defaultdict(list), []
+    for b in briefs:
+        if "join_family" in b:
+            pos, _, tris = geometry(*read_glb(folder / f"{b['asset_id']}.glb"))
+            families[b["join_family"]].append((b["asset_id"], edge_profile(pos, tris, 2 if b["pivot"] == "surface" else 1), b["joins_x_m"]))
+    for pieces in families.values():
+        for name_a, a, tile_a in pieces:
+            for name_b, b, tile_b in pieces:
+                gap = profile_gap(a, b, tile_a, tile_b)
+                if gap > JOIN_GAP_MAX:
+                    errs.append(f"{name_a} and {name_b} miss by {gap * 100:.1f} cm where they join")
+    return errs
+
+
 # ── Checks ───────────────────────────────────────────────────────────────────
 def palette_check(png, regions):
     """Every atlas region's median colour sits near a palette colour (CIE76, art-bible.md -> Palette)."""
@@ -219,9 +266,12 @@ def check_asset(path, spec, regions, texture_size):
     size, tol = [hi[i] - lo[i] for i in range(3)], spec["size_tolerance_m"]
     add("size", all(abs(size[i] - spec["size_m"][i]) <= tol for i in range(3)),
         " x ".join(f"{s:.3f}" for s in size) + " m")
-    # Base on the floor; the centre may drift with the silhouette, by at most the size tolerance
-    add("pivot", abs(lo[1]) <= 0.002 and all(abs(lo[i] + hi[i]) / 2 <= tol for i in (0, 2)),
-        f"base at y {lo[1]:.4f}, centre x {(lo[0] + hi[0]) / 2:.3f} z {(lo[2] + hi[2]) / 2:.3f}")
+    # base: on the floor, centred (the centre may drift with the silhouette, by at most the size tolerance). edge: the
+    # same, but its back lies on the tile edge (z 0). surface: a floor, its walking surface at y 0
+    placed = {"base": abs(lo[1]) <= 0.002 and abs(lo[2] + hi[2]) / 2 <= tol, "edge": abs(lo[1]) <= 0.002 and abs(lo[2]) <= 0.06,
+              "surface": abs(hi[1]) <= 0.03 and abs(lo[2] + hi[2]) / 2 <= tol}[spec["pivot"]]
+    add("pivot", placed and abs(lo[0] + hi[0]) / 2 <= tol,
+        f"y {lo[1]:.4f} to {hi[1]:.3f}, centre x {(lo[0] + hi[0]) / 2:.3f} z {(lo[2] + hi[2]) / 2:.3f}")
 
     # Welded topology: UV and normal seams arrive split
     key = [tuple(round(c / WELD) for c in p) for p in pos]
@@ -263,7 +313,11 @@ def check_asset(path, spec, regions, texture_size):
         parts.append({"tris": t, "edges": [(points[a], points[b]) for a, b in edges], "box": bounds([p for x in t for p in x]),
                       "volume": sum(dot(x[0], cross(x[1], x[2])) for x in t) / 6})
     inverted = sum(1 for p in parts if p["volume"] <= 0)
-    add("winding", inverted == 0 or boundary > 0, f"{inverted} of {len(parts)} parts inside out")
+    # Two faces that agree on which way is out cross their shared edge in opposite directions
+    directed = Counter(e for f in faces for e in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0])))
+    split = sum(1 for n in directed.values() if n > 1)
+    add("winding", (inverted == 0 or boundary > 0) and split == 0,
+        f"{inverted} of {len(parts)} parts inside out, {split} edges between faces that face opposite ways")
     joined, queue = {0}, [0]
     while queue:
         cur = queue.pop()
@@ -276,7 +330,7 @@ def check_asset(path, spec, regions, texture_size):
     add("floating_parts", not loose_at, f"{len(parts)} parts, {len(loose_at)} not attached {loose_at[:4]}")
 
     # UVs: each triangle inside one atlas region, no collapsed triangles, an even texel density
-    bleeding, collapsed, density, upside_down = 0, 0.0, [], 0
+    bleeding, collapsed, density, upside_down, mirrored = 0, 0.0, [], 0, 0
     for t, a in zip(tris, areas):
         uv = [(uvs[i][0] * texture_size, uvs[i][1] * texture_size) for i in t]
         home = next((n for n, (x, y, w, h) in regions.items()
@@ -288,6 +342,9 @@ def check_asset(path, spec, regions, texture_size):
             lo_i, hi_i = order[0], order[2]
             rise = pos[t[hi_i]][1] - pos[t[lo_i]][1]
             upside_down += rise > 0.05 and uv[hi_i][1] >= uv[lo_i][1]
+            # Triangles wind counter-clockwise seen from outside; with v running down, so does a picture that reads right
+            turn = (uv[1][0] - uv[0][0]) * (uv[2][1] - uv[0][1]) - (uv[2][0] - uv[0][0]) * (uv[1][1] - uv[0][1])
+            mirrored += turn > 0.05
         px = abs((uv[1][0] - uv[0][0]) * (uv[2][1] - uv[0][1]) - (uv[2][0] - uv[0][0]) * (uv[1][1] - uv[0][1])) / 2
         if px < 0.05:
             collapsed += a
@@ -296,6 +353,7 @@ def check_asset(path, spec, regions, texture_size):
     add("uv_regions", bleeding == 0, f"{bleeding} triangles outside or across atlas regions")
     if "upright" in spec:
         add("upright", upside_down == 0, f"{upside_down} triangles with their picture upside down")
+        add("mirrored", mirrored == 0, f"{mirrored} triangles with their picture mirrored")
     share = collapsed / sum(areas)
     add("uv_area", share <= UV_COLLAPSED_SHARE_MAX, f"{share:.2%} of the surface has collapsed UVs")
     if density:
@@ -321,9 +379,10 @@ def check_asset(path, spec, regions, texture_size):
         bottom = section([p for p in pos if p[1] <= lo[1] + 0.05 * size[1]])
         add("tip_end", (long_axis or size[1] >= max(size) - tol) and top < 0.8 * bottom,
             f"tip section {top * 1e4:.2f} cm2, pommel {bottom * 1e4:.2f} cm2")
-    if "tile_x_m" in spec:
-        half = spec["tile_x_m"] / 2
-        add("tile_edges", abs(lo[0] + half) <= 0.005 and abs(hi[0] - half) <= 0.005, f"x from {lo[0]:.3f} to {hi[0]:.3f}")
+    if "joins_x_m" in spec:
+        edge = edge_profile(pos, tris, 2 if spec["pivot"] == "surface" else 1)
+        gap = profile_gap(edge, edge, spec["joins_x_m"], spec["joins_x_m"])
+        add("joins", gap <= JOIN_GAP_MAX, f"misses its copy one tile along by {gap * 100:.1f} cm")
     return out
 
 
@@ -331,56 +390,57 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def godot_validate(name, spec, texture_size, tmp):
-    """The asset pipeline's own validate stage, on a trial GLB (no brief or manifest, so called directly)."""
-    sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "tools")]
+def scripted_briefs(names=()):
+    """The briefs of these assets, or of every scripted one."""
+    sys.path.insert(0, str(ROOT / "scripts"))
     import pipeline
-    params, out = tmp / "params.json", tmp / f"{name}.json"
-    params.write_text(json.dumps({"type": "prop", "triangle_budget": spec["triangle_budget"], "texture_size": texture_size}))
-    pipeline.godot_timeout.run([pipeline.GODOT, "--headless", "--path", ROOT, "-s", pipeline.GODOT_SCRIPT, "--", "--glb",
-                                ASSETS / f"{name}.glb", "--params", params, "--report", out],
-                               f"validate {name}", "GODOT_TIMEOUT_RUN", 120, capture_output=True, text=True)
-    r = json.loads(out.read_text())
-    return {"check": "godot_validate", "ok": r["status"] == "pass" and not r["warnings"],
-            "detail": f"{r['status']}, {r['triangles']['count']} triangles in Godot {r['errors'] + r['warnings']}"}
+    briefs = [pipeline.load_brief(n) for n in names or sorted(p.stem for p in pipeline.BRIEFS.glob("*.yaml"))]
+    other = [b["asset_id"] for b in briefs if not pipeline.is_scripted(b)]
+    if names and other:
+        raise SystemExit(f"not scripted: {', '.join(other)}")
+    return [b for b in briefs if pipeline.is_scripted(b)]
+
+
+def atlas_regions(name):
+    return json.loads((ATLASES / f"{name}.json").read_text())["regions"]
+
+
+def check_brief(brief, folder=MESHES, atlases=ATLASES):
+    """Every check on one asset, its atlas's palette included."""
+    regions = json.loads((atlases / f"{brief['atlas']}.json").read_text())["regions"]
+    return check_asset(folder / f"{brief['asset_id']}.glb", brief, regions, brief["texture_size"])
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("assets", nargs="*")
+    ap.add_argument("--dir", type=Path, help="check GLBs and atlases built here (build.py --out) instead of the shipped ones")
     ap.add_argument("--rebuild", action="store_true")
-    ap.add_argument("--godot", action="store_true")
-    ap.add_argument("--json")
+    ap.add_argument("--verbose", action="store_true", help="print the checks that pass too")
     args = ap.parse_args()
-    specs = json.loads((HERE / "specs.json").read_text())
-    regions = json.loads((ASSETS / "atlas.json").read_text())["regions"]
-    report, ok = {}, True
-    names = args.assets or list(specs["assets"])
-    for name in names:
-        results = check_asset(ASSETS / f"{name}.glb", specs["assets"][name], regions, specs["texture_size"])
-        report[name] = {"sha256": sha256(ASSETS / f"{name}.glb"), "checks": results}
-    if not args.assets:
-        report["atlas"] = {"checks": [palette_check((ASSETS / "atlas.png").read_bytes(), regions)]}
-    if args.godot:
-        with tempfile.TemporaryDirectory() as d:
-            for name in names:
-                report[name]["checks"].append(godot_validate(name, specs["assets"][name], specs["texture_size"], Path(d)))
+    briefs = scripted_briefs(args.assets)
+    meshes, atlases = args.dir or MESHES, args.dir or ATLASES
+    report = {b["asset_id"]: check_brief(b, meshes, atlases) for b in briefs}
+    for name in sorted({b["atlas"] for b in briefs}):
+        regions = json.loads((atlases / f"{name}.json").read_text())["regions"]
+        report[f"atlas {name}"] = [palette_check((atlases / f"{name}.png").read_bytes(), regions)]
+    joins = join_errors(briefs, meshes)
+    report["joins"] = [{"check": "families", "ok": not joins, "detail": "; ".join(joins) or "every piece meets every other of its family"}]
     if args.rebuild:
         import build
         with tempfile.TemporaryDirectory() as d:
-            build.run_blender(names, Path(d))
-            for name in names:
-                same = sha256(Path(d) / f"{name}.glb") == report[name]["sha256"]
-                report[name]["checks"].append({"check": "deterministic", "ok": same, "detail": "rebuild is byte-identical" if same
-                                               else "rebuild differs from the committed GLB"})
-    for name, entry in report.items():
-        bad = [r for r in entry["checks"] if not r["ok"]]
+            build.run_blender(briefs, Path(d), Path(d))
+            files = {b["asset_id"]: f"{b['asset_id']}.glb" for b in briefs} | {f"atlas {n}": f"{n}.png" for n in {b["atlas"] for b in briefs}}
+            for name, file in files.items():
+                same = sha256(Path(d) / file) == sha256((atlases if name.startswith("atlas ") else meshes) / file)
+                report[name].append({"check": "deterministic", "ok": same, "detail": "the rebuild " + ("is byte-identical" if same else "differs")})
+    ok = True
+    for name, checks in report.items():
+        bad = [r for r in checks if not r["ok"]]
         ok = ok and not bad
-        print(f"{name}: {'FAIL' if bad else 'PASS'}")
-        for r in entry["checks"]:
+        print(f"{name}: {'FAIL' if bad else 'PASS'}" + "".join(f", {r['detail']}" for r in checks if r["check"] == "triangles"))
+        for r in checks if args.verbose else bad:
             print(f"  {'ok  ' if r['ok'] else 'FAIL'} {r['check']}: {r['detail']}")
-    if args.json:
-        Path(args.json).write_text(json.dumps(report, indent=2) + "\n")
     return 0 if ok else 2
 
 

@@ -2,7 +2,7 @@
 import numpy as np
 
 
-def build(b):
+def build(b, variant):
     rng = b.rng
     half = 0.44
     b.beam((0, 0, 0.07), (0, 0, 0.90), 0.80, 0.80, (0, -1, 0), "dark", wobble=0, wear=0.02, ends=("dark", "dark"), jag=0)
@@ -12,7 +12,7 @@ def build(b):
         for sy in (-1, 1):
             x, y = sx * (half - 0.015), sy * (half - 0.015)
             top = 0.90 + rng.uniform(-0.02, 0.03)
-            b.beam((x, y, 0.05), (x + rng.uniform(-0.01, 0.01), y, top), 0.125, 0.125, (sx, sy * 0.02, 0), b.pick("plank", 5), segs=2)
+            b.beam((x, y, 0.05), (x + rng.uniform(-0.01, 0.01), y, top), 0.125, 0.125, (sx, sy * 0.02, 0), b.pick("post", 3), segs=2, square=True)
     broken = rng.choice([0, 1, 3]), rng.integers(1, 3)  # (side, row) of the smashed board
     braced = rng.permutation([k for k in range(4) if k != broken[0]])[:rng.integers(1, 4)]
     for side in range(4):

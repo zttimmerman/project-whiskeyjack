@@ -1,4 +1,4 @@
-"""Paints the one shared 256 px albedo atlas (numpy, seeded). Colours are mixes of art-bible palette values.
+"""Paints the two shared 256 px albedo atlases, stone and clutter (numpy, seeded). Colours are mixes of art-bible palette values.
 
 Every surface is a small height field with a fixed top-left light rubbed into the colour, the way a hand-painted
 texture is shaded, then quantised softly so it reads as brush patches. Painted at 4x and box-filtered down.
@@ -7,14 +7,29 @@ import numpy as np
 
 SIZE = 256
 SS = 4
-REGIONS = {  # name: [x, y, width, height] in pixels from the top left
-    **{f"stone{i}": [64 * (i % 2), 40 * (i // 2), 64, 40] for i in range(8)},
-    "rubble": [0, 160, 56, 48], "slab": [56, 160, 56, 96], "stone_side": [112, 160, 16, 96],
-    "end0": [0, 208, 28, 28], "end1": [28, 208, 28, 28], "dark": [0, 236, 28, 20], "wax": [28, 236, 28, 20],
-    **{f"plank{i}": [128, 16 * i, 128, 16] for i in range(5)}, "plank5": [128, 204, 128, 16], "plank6": [128, 220, 128, 16],
-    "iron": [128, 80, 64, 64], "soot": [192, 80, 64, 32], "embers": [192, 112, 64, 32], "strap": [128, 144, 128, 12],
-    "blade": [128, 156, 128, 24], "leather": [128, 180, 64, 24], "brass": [192, 180, 32, 24], "steel": [224, 180, 32, 24],
-    "flame": [128, 236, 128, 20],
+# region: [x, y, width, height, seed key], in pixels from the top left. The seed key fixes a region's random stream, so
+# moving, adding or repainting one region leaves the others as they are.
+ATLASES = {
+    "stone": {  # masonry and what lies on it: walls, floors, pillars, stairs, the burial niches
+        **{f"stone{i}": [64 * (i % 2), 40 * (i // 2), 64, 40, i] for i in range(8)},
+        "rubble": [0, 160, 56, 48, 8], "slab0": [56, 160, 56, 96, 9], "stone_side": [112, 160, 16, 96, 10],
+        "dark": [0, 208, 28, 20, 13], "wax": [28, 208, 28, 20, 14], "levy_blade": [0, 228, 56, 14, 40],
+        "bone": [0, 242, 28, 14, 41], "wrap": [28, 242, 28, 14, 42],
+        **{f"flag{i}": [128 + 64 * (i % 2), 64 * (i // 2), 64, 64, 43 + i] for i in range(4)},
+        "slab1": [128, 128, 56, 96, 47], "slab2": [184, 128, 56, 96, 48], "grit": [240, 128, 16, 96, 49],
+        "lintel": [128, 224, 128, 32, 50],
+    },
+    "clutter": {  # wood, iron and fire: crates, barrels, braziers, weapons
+        **{f"stave{i}": [0, 20 * i, 128, 20, 60 + i] for i in range(4)},
+        **{f"post{i}": [0, 80 + 16 * i, 128, 16, 64 + i] for i in range(3)},
+        "flame": [0, 128, 64, 80, 28], "head": [64, 128, 64, 64, 68],
+        "end0": [0, 208, 28, 28, 11], "end1": [28, 208, 28, 28, 12], "dark": [0, 236, 28, 20, 13],
+        **{f"plank{i}": [128, 16 * i, 128, 16, 15 + i] for i in range(5)},
+        "plank5": [128, 204, 128, 16, 20], "plank6": [128, 220, 128, 16, 21],
+        "iron": [128, 80, 64, 64, 22], "soot": [192, 80, 64, 32, 23], "embers": [192, 112, 64, 32, 24],
+        "strap": [128, 144, 128, 12, 25], "blade": [128, 156, 128, 24, 26], "leather": [128, 180, 64, 24, 27],
+        "brass": [192, 180, 32, 24, 29], "steel": [224, 180, 32, 24, 30],
+    },
 }
 
 
@@ -101,14 +116,14 @@ def edge_distance(h, w):
     return np.minimum(np.minimum(yy, h - 1 - yy), np.minimum(xx, w - 1 - xx)) / SS
 
 
-def stone(rng, h, w, tone, rim=True, cracks=1):
+def stone(rng, h, w, tone, rim=True, cracks=1, streaks=True):
     big, fine = fbm(rng, h, w, 3, 4, 3), fbm(rng, h, w, 12, 18, 2)
     height = big * 5 + fine * 1.6
     worn = np.ones((h, w))
     if rim:  # an irregular, broken arris: the mortar shadow bites into it unevenly
-        d = edge_distance(h, w) + (fbm(rng, h, w, 6, 9, 2) - 0.62) * 9
-        worn = step(-0.5, 4.5, d)
-        height += worn * 5
+        d = edge_distance(h, w) + (fbm(rng, h, w, 6, 9, 2) - 0.55) * 7
+        worn = step(-2.5, 4.0, d)
+        height += worn * 3
     near, _ = worley(rng, h, w, int(h * w / SS / SS / 22))
     pits = (1 - step(0.5, 1.5, near + fine * 1.2)) * step(0.40, 0.55, big)
     height -= pits * 1.3
@@ -121,14 +136,14 @@ def stone(rng, h, w, tone, rim=True, cracks=1):
     col = mix(mix(PEAT, RAIN, 0.55), mix(RAIN, SLATE, 0.10 + 1.05 * tone), soft_steps(t, 6))
     col = mix(col, SLATE * 1.22, step(0.72, 1.0, t) * 0.55)
     streak = step(0.55, 0.8, fbm(rng, h, w, 1, 14, 2)) * np.linspace(1, 0.25, h)[:, None]
-    col = mix(col, PEAT, streak * 0.38)
+    col = mix(col, PEAT, streak * 0.38 * streaks)
     lichen = step(0.66, 0.74, fbm(rng, h, w, 5, 8, 3)) * step(0.45, 0.6, big)
     col = mix(col, mix(BONE, RAIN, 0.55), lichen * 0.40)
-    col = mix(col, BLACK, (1 - worn) * 0.80)
+    col = mix(col, PEAT * 0.7, (1 - worn) * 0.70)
     return mix(col, BLACK, np.maximum(seam * 0.85, pits * 0.30))
 
 
-def plank(rng, h, w, age, wet=0.0):
+def plank(rng, h, w, age, wet=0.0, nails=True):
     yy, xx = np.mgrid[0:h, 0:w] / SS
     ph, pw = h / SS, w / SS
     warp = (fbm(rng, h, w, 2, 5, 2) - 0.5) * 5
@@ -147,10 +162,10 @@ def plank(rng, h, w, age, wet=0.0):
     height = grain * -7 + fbm(rng, h, w, 2, 6, 2) * 3
     d = np.minimum(yy, ph - yy) + (fbm(rng, h, w, 2, 16, 2) - 0.5) * 3.5
     ends = np.minimum(xx, pw - xx) + (fbm(rng, h, w, 6, 3, 2) - 0.5) * 9
-    t = 0.45 + (fbm(rng, h, w, 2, 7, 3) - 0.5) * 0.9 + light(height, 0.3) * 0.45
+    t = 0.45 + (fbm(rng, h, w, 1, 3, 2) - 0.5) * 0.45 + light(height, 0.3) * 0.45
     base = mix(mix(LEATHER, PEAT, 0.45), mix(mix(OAK, LEATHER, 0.45), SLATE, 0.15 + age), soft_steps(t, 6))
     col = mix(base, mix(OAK, SLATE, 0.6) * 1.12, step(0.72, 1.0, t) * 0.5)
-    col = mix(col, BLACK, groove * 0.62)
+    col = mix(col, BLACK, groove * 0.50)
     col = mix(col, BLACK, np.maximum(knots * 0.75, ring * 0.35))
     col = mix(col, PEAT * 0.8, (1 - step(0.0, 2.6, d)) * 0.75)
     col = mix(col, BLACK, (1 - step(-1.0, 7.0, ends)) * 0.60)
@@ -158,7 +173,7 @@ def plank(rng, h, w, age, wet=0.0):
         for _ in range(2):
             c = crack(rng, h, w, (x0, rng.uniform(0.2, 0.8) * ph), 0 if side > 0 else np.pi, rng.uniform(8, 26), 0.08)
             col = mix(col, BLACK, (1 - step(0.3, 0.9, c)) * 0.9)
-    for x0 in (6.5, pw - 6.5):  # hand-forged nails and the rust they weep
+    for x0 in (6.5, pw - 6.5) if nails else ():  # hand-forged nails and the rust they weep
         for y0 in (ph * 0.3, ph * 0.72):
             nx, ny = x0 + rng.normal(0, 0.8), y0 + rng.normal(0, 0.7)
             weep = np.exp(-((xx - nx) / 1.3) ** 2) * step(ny - 1, ny, yy) * np.exp(-np.maximum(yy - ny, 0) / 5)
@@ -166,7 +181,7 @@ def plank(rng, h, w, age, wet=0.0):
             r = np.hypot(xx - nx, yy - ny)
             col = mix(col, IRON * 0.8, 1 - step(0.9, 1.5, r))
             col = mix(col, SLATE, (1 - step(0.2, 0.7, np.hypot(xx - nx + 0.4, yy - ny + 0.4))) * 0.7)
-    return mix(col, BLACK, wet * step(0.35, 0.65, fbm(rng, h, w, 2, 6, 2)) * 0.6)
+    return mix(col, BLACK, wet * (0.3 + 0.4 * fbm(rng, h, w, 1, 3, 2)) * 0.8)
 
 
 def end_grain(rng, h, w):
@@ -240,56 +255,115 @@ def embers(rng, h, w):
     return mix(col, mix(SLATE, RAIN, 0.3), step(0.62, 0.75, fbm(rng, h, w, 6, 10, 2)) * 0.45)
 
 
-def slab(rng, h, w):
-    """A worn tomb relief: a shrouded figure holding a sword down its middle, in a raised border."""
+def slab(rng, h, w, crack_at=0.70, lines=(0.40, 0.475, 0.55)):
+    """A sealed burial slab: a shrouded shape worn almost flat, and the Keepers' three stacked lines cut across its
+    chest and rubbed with soot. Its outline (SLAB_OUTLINE in generators/wall.py) is the standing dead."""
     yy, xx = np.mgrid[0:h, 0:w] / SS
     x, y = xx / (w / SS) - 0.5, yy / (h / SS)
     rough = (fbm(rng, h, w, 9, 6, 2) - 0.5) * 0.05
-    head = np.hypot(x / 0.13, (y - 0.225) / 0.095) - 1
-    half = np.interp(y, [0.27, 0.34, 0.42, 0.66, 0.90], [0.09, 0.25, 0.27, 0.20, 0.24])
-    body = np.maximum(np.abs(x) - half, np.maximum(0.29 - y, y - 0.90)) / 0.12
-    figure = 1 - step(-0.18, 0.12, np.minimum(head, body) + rough * 4)
-    face = 1 - step(-0.35, 0.05, np.hypot(x / 0.075, (y - 0.24) / 0.062) - 1)
-    sx = np.abs(x + rough * 0.3)
-    sword = ((sx < 0.036 - 0.03 * step(0.74, 0.86, y)) & (y > 0.53) & (y < 0.86) | (sx < 0.085) & (np.abs(y - 0.525) < 0.013)
-             | (sx < 0.018) & (y > 0.43) & (y < 0.53) | (np.hypot(x / 0.045, (y - 0.415) / 0.028) < 1))
-    folds = np.sin((x * (1.6 - y) * 42) + rough * 30) * step(0.45, 0.65, y) * figure * (1 - sword)
-    border = 1 - step(3.0, 4.6, edge_distance(h, w) + rough * 20)
-    height = figure * 5 + border * 5 + sword * 2.2 - face * 4 + folds * 0.8 + fbm(rng, h, w, 14, 9, 3) * 3.5
-    c = crack(rng, h, w, (0, h / SS * 0.62), -0.45, 70, 0.35)
-    height += step(0.3, 2.0, c) * 2
+    head = np.hypot(x / 0.15, (y - 0.15) / 0.10)
+    hollow = 1 - step(0.35, 1.0, head + rough * 4)
+    folds = np.sin(x * (2.0 - y) * 30 + rough * 40) * step(0.58, 0.80, y) * (1 - step(0.30, 0.46, np.abs(x)))
+    bowed = 0.02 * np.cos(x * 6) + (fbm(rng, h, w, 1, 7, 2) - 0.5) * 0.022
+    cut = np.zeros((h, w))
+    for at in lines:
+        reach = 0.31 + rng.uniform(-0.02, 0.03)
+        cut = np.maximum(cut, (1 - step(0.010, 0.019, np.abs(y + bowed - at - 0.02))) * (1 - step(reach - 0.015, reach + 0.01, np.abs(x + rough * 0.4))))
+    near = np.zeros((h, w))
+    for at in lines:
+        near = np.maximum(near, np.exp(-((y - at) / 0.035) ** 2) * (1 - step(0.26, 0.44, np.abs(x))))
+    height = -hollow * 4 + folds * 1.0 - cut * 3.5 + fbm(rng, h, w, 14, 9, 3) * 3.5
+    c = crack(rng, h, w, (0, h / SS * crack_at), -0.35, 70, 0.35)
+    height += step(0.3, 2.0, c) * 1.6
     big = fbm(rng, h, w, 5, 3, 3)
-    t = 0.40 + (big - 0.5) * 0.7 + light(height, 0.30) * 0.6 + figure * 0.12
-    col = mix(PEAT * 0.8, mix(SLATE, BONE, 0.12), soft_steps(t, 6))
-    col = mix(col, BLACK, np.maximum(face * 0.8, (1 - step(0.4, 1.2, c)) * 0.85))
-    return mix(col, PEAT * 0.8, step(0.6, 1.0, y) * 0.45 + step(0.55, 0.75, fbm(rng, h, w, 1, 9, 2)) * 0.25)
+    t = 0.50 + (big - 0.5) * 0.7 + light(height, 0.30) * 0.6
+    col = mix(PEAT * 0.95, mix(SLATE, BONE, 0.20), soft_steps(t, 6))
+    col = mix(col, PEAT * 0.8, hollow * 0.45)
+    col = mix(col, BLACK, near * step(0.35, 0.65, fbm(rng, h, w, 12, 5, 2)) * 0.45)
+    col = mix(col, BLACK * 0.8, np.maximum(cut * 0.95, (1 - step(0.4, 1.2, c)) * 0.75))
+    return mix(col, PEAT * 0.8, step(0.75, 1.0, y) * 0.45 + step(0.55, 0.75, fbm(rng, h, w, 1, 9, 2)) * 0.22)
+
+
+def lintel(rng, h, w):
+    """The long stone over a doorway, with the three lines running its length."""
+    y = np.mgrid[0:h, 0:w][0] / h
+    col = stone(rng, h, w, 0.6, cracks=0)
+    wander = (fbm(rng, h, w, 1, 9, 2) - 0.5) * 0.10
+    for at in (0.34, 0.52, 0.70):
+        d = np.abs(y + wander - at)
+        worn = step(0.30, 0.45, fbm(rng, h, w, 2, 12, 2))
+        col = mix(col, SLATE * 1.05, (1 - step(0.0, 0.035, np.abs(y + wander - at - 0.075))) * 0.45 * worn)
+        col = mix(col, BLACK, (1 - step(0.028, 0.052, d)) * (0.45 + 0.5 * worn))
+    return col
+
+
+def levy_blade(rng, h, w):
+    """Black, pitted iron with a paler ragged edge, along x from the shoulders to the point."""
+    a = np.abs(np.mgrid[0:h, 0:w][0] / h - 0.5) * 2
+    col = iron(rng, h, w, 0.55, 0.06, 10)
+    return mix(col, SLATE * 1.15, step(0.62, 0.95, a + (value_noise(rng, h, w, 2, 18) - 0.5) * 0.5) * 0.75)
+
+
+def barrel_head(rng, h, w):
+    """Four boards across a round lid."""
+    parts = [plank(rng, h // 4, w, 0.35 + 0.1 * (i % 2), 0.3, nails=False) for i in range(4)]
+    return np.concatenate(parts)
 
 
 def flame(rng, h, w):
-    along = np.linspace(0, 1, w)[None, :] + (fbm(rng, h, w, 3, 8, 2) - 0.5) * 0.30
-    col = mix(np.broadcast_to(AMBER, (h, w, 3)), mix(AMBER, RED, 0.55), step(0.15, 0.65, along))
-    return mix(col, mix(RED, LEATHER, 0.5), step(0.65, 1.05, along))
+    """Along x from the root to the tip, across y from the hot heart to the edge."""
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w])[:, None, None]
+    lick = (fbm(rng, h, w, 5, 3, 3) - 0.5) * 0.5
+    heat = np.clip(xx * 0.75 + yy * 0.45 + lick * (0.3 + xx), 0, 1)
+    col = mix(np.broadcast_to(np.minimum(AMBER * 1.05, 1), (h, w, 3)), mix(AMBER, RED, 0.45), step(0.20, 0.55, heat))
+    return mix(col, mix(RED, LEATHER, 0.35), step(0.60, 0.95, heat))
 
 
-def paint(seed=1):
-    """(SIZE, SIZE, 3) floats, top row first. Each region has its own generator, so editing one leaves the rest."""
-    out = np.empty((SIZE, SIZE, 3))
-    out[:] = PEAT
+def bone(rng, h, w):
+    t = 0.55 + (fbm(rng, h, w, 3, 8, 3) - 0.5) * 1.1
+    return mix(mix(BONE, LEATHER, 0.55), BONE * 1.02, soft_steps(t, 4))
+
+
+def flagstone(rng, h, w, tone, cracks):
+    """Paving: trodden smooth and paler in the middle, dirt in the hollows and along the edges."""
+    col = stone(rng, h, w, tone, cracks=cracks, streaks=False)
+    d = edge_distance(h, w) / (min(h, w) / SS / 2)
+    col = mix(col, mix(RAIN, SLATE, 0.75), step(0.25, 0.9, d) * step(0.35, 0.6, fbm(rng, h, w, 3, 3, 3)) * 0.35)
+    return mix(col, mix(PEAT, LEATHER, 0.15), step(0.52, 0.72, fbm(rng, h, w, 4, 4, 3)) * 0.45)
+
+
+def grit(rng, h, w):
+    return mix(BLACK, mix(PEAT, RAIN, 0.4), soft_steps(fbm(rng, h, w, 30, 5, 2), 4))
+
+
+def makers():
+    """name -> painter(rng, h, w), for both atlases."""
     tones = [0.85, 0.55, 0.30, 0.70, 0.45, 0.95, 0.15, 0.60]
-    makers = {f"stone{i}": lambda r, h, w, i=i: stone(r, h, w, tones[i], cracks=[0, 1, 0, 0, 1, 0, 0, 0][i]) for i in range(8)}
-    makers |= {f"plank{i}": lambda r, h, w, i=i: plank(r, h, w, [0.35, 0.55, 0.2, 0.7, 0.45, 0.3, 0.5][i], [0, 0, 0.3, 0, 0, 0.8, 0.9][i])
-               for i in range(7)}
-    makers |= {
-        "rubble": lambda r, h, w: rubble(r, h, w), "slab": slab, "stone_side": lambda r, h, w: stone(r, h, w, 0.2, False, 0) * 0.8,
-        "end0": end_grain, "end1": end_grain, "dark": lambda r, h, w: np.broadcast_to(BLACK, (h, w, 3)),
+    out = {f"stone{i}": lambda r, h, w, i=i: stone(r, h, w, tones[i], cracks=[0, 1, 0, 0, 1, 0, 0, 0][i]) for i in range(8)}
+    out |= {f"plank{i}": lambda r, h, w, i=i: plank(r, h, w, [0.35, 0.55, 0.2, 0.7, 0.45, 0.3, 0.5][i], [0, 0, 0.3, 0, 0, 0.8, 0.9][i])
+            for i in range(7)}
+    out |= {f"stave{i}": lambda r, h, w, i=i: plank(r, h, w, [0.25, 0.45, 0.15, 0.6][i], [0.2, 0, 0.5, 0][i], nails=False) for i in range(4)}
+    out |= {f"post{i}": lambda r, h, w, i=i: plank(r, h, w, [0.3, 0.5, 0.2][i], nails=False) for i in range(3)}
+    out |= {f"flag{i}": lambda r, h, w, i=i: flagstone(r, h, w, [0.75, 0.5, 0.9, 0.6][i], [0, 1, 0, 0][i]) for i in range(4)}
+    return out | {
+        "rubble": rubble, "slab0": slab, "slab1": lambda r, h, w: slab(r, h, w, 0.86), "slab2": lambda r, h, w: slab(r, h, w, 0.66),
+        "stone_side": lambda r, h, w: stone(r, h, w, 0.2, False, 0) * 0.8, "lintel": lintel, "levy_blade": levy_blade, "bone": bone,
+        "wrap": leather, "grit": grit, "end0": end_grain, "end1": end_grain, "head": barrel_head,
+        "dark": lambda r, h, w: np.broadcast_to(BLACK, (h, w, 3)),
         "wax": lambda r, h, w: mix(mix(BONE, SLATE, 0.55), mix(BONE, SLATE, 0.1), soft_steps(fbm(r, h, w, 2, 8, 3) * 1.5 - 0.25, 4)),
         "iron": iron, "soot": lambda r, h, w: iron(r, h, w, 0.15, -0.2) * 0.75, "embers": embers, "strap": strap, "blade": blade,
         "leather": leather, "steel": lambda r, h, w: iron(r, h, w, 0.25, 0.28, 12),
         "brass": lambda r, h, w: mix(LEATHER * 0.55, GOLD * 0.85, soft_steps(fbm(r, h, w, 5, 6, 3) * 1.7 - 0.35, 5)), "flame": flame,
     }
-    for k, (name, (x, y, w, h)) in enumerate(REGIONS.items()):
-        rng = np.random.default_rng([seed, k])
-        big = np.clip(makers[name](rng, h * SS, w * SS), 0, 1)
+
+
+def paint(atlas, seed=1):
+    """(SIZE, SIZE, 3) floats, top row first."""
+    out = np.empty((SIZE, SIZE, 3))
+    out[:] = PEAT
+    paint_region = makers()
+    for name, (x, y, w, h, key) in ATLASES[atlas].items():
+        big = np.clip(paint_region[name](np.random.default_rng([seed, key]), h * SS, w * SS), 0, 1)
         out[y:y + h, x:x + w] = big.reshape(h, SS, w, SS, 3).mean((1, 3))
     return np.round(out * 255) / 255
 

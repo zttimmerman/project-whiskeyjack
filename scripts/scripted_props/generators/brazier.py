@@ -4,7 +4,7 @@ import math
 import numpy as np
 
 
-def build(b):
+def build(b, variant):
     rng = b.rng
     # Bowl: one closed skin, outside up to a rolled lip, then down the inside
     b.lathe([(0.10, 0.60), (0.24, 0.64), (0.335, 0.76), (0.365, 0.89), (0.385, 0.90), (0.375, 0.935), (0.335, 0.93), (0.30, 0.80)], 11,
@@ -48,15 +48,3 @@ def build(b):
     b.tube(ring, 0.026, 4, "iron", closed=True, rough=0.1, density=140)
     b.lathe([(0.05, 0.50), (0.085, 0.55), (0.11, 0.63)], 7, "steel", caps=("iron", "iron"))
     b.ground()
-
-
-def flame(b):
-    """The fire placeholder for the trial scene: three leaning tongues. Drawn unshaded there."""
-    for x, y, r, h in ((0.0, 0.02, 0.15, 0.62), (-0.12, -0.05, 0.10, 0.40), (0.12, -0.03, 0.09, 0.34)):
-        lean = b.jit(0.05, 2)
-        rings = []
-        for t, k in ((0.0, 0.55), (0.18, 1.0), (0.45, 0.72), (0.75, 0.34), (1.0, 0.03)):
-            sway = 0.05 * math.sin(t * 5 + x * 20)
-            rings.append([(x + lean[0] * t + sway + r * k * math.cos(q), y + lean[1] * t + r * k * math.sin(q), h * t)
-                          for q in (2 * math.pi * i / 6 + t * 1.5 for i in range(6))])
-        b.loft(rings, "flame", ("flame", "flame"))

@@ -87,6 +87,11 @@ class PropChecks(unittest.TestCase):
         p, u, i = box()
         self.assert_only_fails(self.results((p, u, i[::-1])), "winding")
 
+    def test_one_face_inside_out(self):
+        # The trial's lofts shipped with one end cap facing inward, which draws as a hole
+        p, u, i = box()
+        self.assert_only_fails(self.results((p, u, i[:6][::-1] + i[6:])), "winding")
+
     def test_unused_vertex_is_loose(self):
         p, u, i = box()
         self.assert_only_fails(self.results((p + [(0, 0.5, 0)], u + [(0.1, 0.1)], i)), "loose")
@@ -164,16 +169,14 @@ class PropChecks(unittest.TestCase):
         self.assert_only_fails(self.results(join(low, box(lo=(-0.6, 0.5, -0.5), hi=(0.6, 1, 0.5))), spec), "joins")
 
     def test_two_pieces_with_different_teeth(self):
-        a = check.edge_profile(box()[0], [(0, 1, 2)], 1)
-        self.assertEqual(a, [])
         with tempfile.TemporaryDirectory() as d:
             profiles = []
             for n, hi in (("a", 0.5), ("b", 0.6)):
                 check.write_glb(Path(d) / n, *join(box(hi=(0.5, 0.5, 0.5)), box(lo=(hi - 1, 0.5, -0.5), hi=(hi, 1, 0.5))), image=png())
                 pos, _, tris = check.geometry(*check.read_glb(Path(d) / n))
                 profiles.append(check.edge_profile(pos, tris, 1))
-        self.assertLess(check.profile_gap(profiles[0], profiles[0]), 0.001)
-        self.assertGreater(check.profile_gap(*profiles), 0.09)
+        self.assertLess(check.profile_gap(profiles[0], profiles[0], 1, 1), 0.001)
+        self.assertGreater(check.profile_gap(*profiles, 1, 1), 0.09)
 
     def test_floor_surface_sits_at_the_origin(self):
         spec = {**SPEC, "pivot": "surface", "size_m": [1, 0.2, 1]}

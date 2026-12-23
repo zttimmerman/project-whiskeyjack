@@ -1,0 +1,17 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_ledge_b
+type: prop
+source: scripted
+generator: steps
+variant: ledge
+seed: 502
+brief: "A 4 m retaining wall, 1 m high, its back flush with the tile edge."
+triangle_budget: 1320
+texture_size: 256
+atlas: stone
+size_m: [4.32, 1.0, 0.42]
+size_tolerance_m: 0.08
+pivot: edge
+palette: [Wet Slate, Rain Stone, Peat Black]
+joins_x_m: 4.0
+join_family: ledge
