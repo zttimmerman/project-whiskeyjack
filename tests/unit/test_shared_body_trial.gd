@@ -1,4 +1,5 @@
 extends GdUnitTestSuite
+@warning_ignore_start("redundant_await")
 
 # Shared-body trial (docs/trials/shared-base-body.md): every trial model plays the player's clips through the
 # existing BoneMap, holds the sword and stays within the trial's triangle limit; the scene switches models.
@@ -53,6 +54,7 @@ func test_current_rules_models_stay_within_the_trial_limit() -> void:
 		var triangles := 0
 		for mesh: MeshInstance3D in _switch.current_model().find_children("Character*", "MeshInstance3D", true, false):
 			for s in mesh.mesh.get_surface_count():
+				@warning_ignore("integer_division")
 				triangles += (mesh.mesh as ArrayMesh).surface_get_array_index_len(s) / 3
 		assert_int(triangles).is_between(1, TRIANGLE_LIMIT)
 
