@@ -1,0 +1,217 @@
+{
+  "asset_id": "player_look_d",
+  "stage": "concept",
+  "created_at": "2026-10-08T15:50:55+00:00",
+  "replay": null,
+  "packet_dir": "assets/manifests/player_look_d/judge/concept-1",
+  "brief": {
+    "type": "character",
+    "brief": "The player, a Frontier Line soldier, in the target look (Souls series and The Witcher: dark epic\nfantasy). The camera sits behind them, so the back and shoulders read most.",
+    "prompt": "A young frontier soldier, lean build, in a knee-length Garrison Teal wool tunic that flares at the\nhem, a fitted Saddle Leather vest with two straps crossing the chest, a wide belt, Blackened Iron\nbracers and tall Saddle Leather boots. Short spiky dark hair, damp and swept back, a serious, tired\nface. Rain-darkened colours, dark overall, lighter face. Empty open hands, T-pose.",
+    "face_limit": 5000,
+    "triangle_budget": 5500,
+    "texture_size": 1024,
+    "target_size_m": 1.8,
+    "pivot": "base",
+    "tip_end": null,
+    "rigid_parts": null,
+    "skirt_reweight": true,
+    "source": null,
+    "source_scale": null,
+    "orientation": null
+  },
+  "brief_palette": {
+    "Garrison Teal": {
+      "hex": "#0C5454",
+      "plain": "deep dark teal"
+    },
+    "Saddle Leather": {
+      "hex": "#4A2A10",
+      "plain": "dark reddish-brown"
+    },
+    "Blackened Iron": {
+      "hex": "#242424",
+      "plain": "near-black charcoal"
+    }
+  },
+  "art_bible": {
+    "brief_section": null,
+    "form_block": "Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art.",
+    "concept_lighting_block": "Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights.",
+    "tolerances": "## Judge tolerances\n\nThe numeric assertions the asset judge checks (`scripts/judge.py`, which reads this table; nothing else holds these numbers). \u0394E is CIE76 in Lab. Each value is set on principle and checked against the replays in `assets/manifests/judge_replays/`: the known-bad inputs fail, and where a shipped asset or clip fails too, it's a real finding recorded in `docs/decisions.md`, not a reason to loosen the limit.\n\n| Check | Limit | Applies to | Why |\n|---|---|---|---|\n| `concept_palette_de` | 25 | concept | A brief palette color counts as present when one of the concept's main colors (\u2265 3% of the figure) sits within this distance. Loose on purpose: the player's approved \"deep dark teal\" rendered as navy #14313F. |\n| `color_min_share` | 0.05 | model, mesh | Colors covering less of the concept (or texture) than this are details, not checked. |\n| `color_kept_ratio` | 0.33 | model, mesh | A concept color must keep at least this fraction of its concept share in the texture, or the model lost it. |\n| `color_dab_after` | 5 | model, mesh | Hue/saturation distance (Lab a, b) between a corrected texture cluster and its concept color. |\n| `palette_de_before` | 20 | model, mesh | Concept-less assets (sourced ones measured over their UV footprint): distance before correction for a palette group covering at least `color_min_share`. Correction can repaint a wrong color: blade attempt 1's olive-green blade grouped under Old Bone (27.5 \u0394E) and came out bone-colored. |\n| `palette_de_after` | 12 | model, mesh | Concept-less assets: distance between a corrected palette group's median and its palette color. |\n| `mesh_max_holes` | 10 | model, mesh (generated) | Open boundary loops after welding. Fewer are reported for the judge to weigh (the blade's 4 grip slits are recorded and accepted). |\n| `mesh_kit_max_loops_per_part` | 2 | mesh (**sourced kits**, the rule for them instead of `mesh_max_holes`) | Open boundary loops on any one welded part. Kit pieces are open-backed shells: a KayKit wall is a body plus 22 raised blocks set flush on its face, each open at the back (23 loops), and a barrel hoop is an open band (2). Allowed only where no loop is visible from the judge's views, which is the judge's call. |\n| `motion_root_travel_bh` | 0.0834 | death, in-place clips | Horizontal root (Hips) travel from the first frame, in body heights (see the note below the table): 0.15 m on a humanoid. The pre-fix `Death01` travelled 0.45\u20130.51 m; shipped idles and runs stay under 0.07 m. |\n| `motion_foot_slide_bhps` | 0.2778 | in-place clips | 90th-percentile ground-relative speed of a planted foot (near its lowest point and not moving vertically), at the clip's gameplay speed, in body heights per second: 0.5 m/s on a humanoid, 10% of the player's run. Reported only for action clips (attacks and rolls pivot on planted feet on purpose) and deaths (the feet kick out as the body collapses onto its pinned Hips; `Death01` can't meet both this and the travel limit, since keeping 30% of its travel still slid 0.80 m/s). Per body height the 1 m Tripo boar's walk (0.38) and the 4.6 m Gobkit one (0.53) both fail, as they look; in metres the small one passed. |\n| `motion_bind_deviation_bh` | 1.0 | every clip | Largest vertex displacement from the bind pose in the root's (Hips) frame, in body heights: a character's height (1.8 m on a humanoid), because no attached vertex gets that far from the hips. Normal humanoid clips reach 0.5\u20131.6 m (arms swinging from the T-pose). |\n| `motion_gait_lift_bh` | 0.005 | locomotion clips (a walk, run, jog, trot, gallop or sprint, or `--locomotion`) | Every foot in the limb map lifts at least this far above its contact level (its lowest point in the clip) once per cycle, in body heights: 9 mm on a humanoid. A liveness floor, not a step height: the Gobkit walk's stub legs shuffle at 0.008\u20130.015, humanoid runs lift 0.12\u20130.21. Tripo's quadruped walk froze the boar's front feet (0 lift), and a frozen foot reads as planted with no slide, so no other gate saw it. |\n| `motion_gait_swing_bh` | 0.05 | locomotion clips | Every foot swings at least this far relative to the root once per cycle (the widest horizontal distance between two of its root-relative positions), in body heights: 9 cm on a humanoid. The Gobkit walk reaches 0.09\u20130.25, humanoid runs 0.39\u20130.77; Tripo's frozen front feet 0. |\n| `motion_edge_stretch` | 1.0 | every clip | Largest relative length change of any mesh edge of at least 1 cm from the bind pose: an edge has doubled. Rigid-part characters read 0. |\n| `motion_handover_snap_mps` | 5 | every clip's game handovers (motion review game-path pass); adopted by the user 2026-10-01, asserted by the judge | Across a handover played the game's way (`play()` with the scene's blend settings, per physics frame, cut-short one-shots at four phases, enemy windups posed as `BaseEnemy` poses them), how much faster any hand or foot moves, in the character's own frame, than it ever moves in either clip on its own. 5 m/s is a one-frame pop of about 8 cm at 60 fps. Hard cuts (no blend time) read 16\u201369 m/s on most handovers; with the per-transition blend times in the character scenes every handover reads 4.3 or less (worst: Back-file attack to stagger). `tests/unit/test_anim_blends.gd` holds every game handover to this limit. |\n\n**Motion limits per body height** (adopted by the user 2026-10-02, `motion-gates-gait-and-scale`). Root travel, foot slide and bind deviation are measured in body heights: the rig's height in the bind pose (the vertical extent of its skinned mesh, `body_height_m` in the motion metrics), so a creature is held to the same gait whatever its size. Every humanoid character is 1.8 m tall, so its limits are the metre values these replaced, and its results didn't change: `motion_root_travel_m` 0.15, `motion_foot_slide_mps` 0.5, `motion_bind_deviation_m` 1.8 (each relative limit is the metre value over 1.8, rounded up). The motion review's contact thresholds (3 cm above the lowest point, 0.25 m/s vertical) scale the same way. Height rather than length, because a humanoid's length is its height and the two boars' heights keep their lengths' ratio (3.53 / 0.77 m against 4.6 / 1.0 m). `motion_handover_snap_mps` stays in m/s until a creature's handovers are measured."
+  },
+  "design_notes": [],
+  "images": [
+    {
+      "role": "concept",
+      "path": "assets/manifests/player_look_d/judge/concept-1/01_concept.png",
+      "sha256": "0d36bd5bcdcd456c75df1dbfb5b6acb29cfa8655f98d6ee2bd5268b962aacb20",
+      "source": ".tripo-out/player_look_d/concept-1/tripo-out/stylized-low-poly-3d-game-asset-9-0d3c88f3/generated_image.png",
+      "source_sha256": "288c41f46f9019f9afb36699c279d9bb614949fc44cfd3548814483f92880d78",
+      "size": [
+        765,
+        1024
+      ]
+    }
+  ],
+  "metrics": {
+    "concept_main_colors": {
+      "background": "#7E7E7E",
+      "foreground_share": 0.2309,
+      "colors": [
+        {
+          "hex": "#22292A",
+          "lab": [
+            16.1,
+            -3.2,
+            -1.3
+          ],
+          "share": 0.245
+        },
+        {
+          "hex": "#3B2520",
+          "lab": [
+            17.1,
+            10.0,
+            7.6
+          ],
+          "share": 0.214
+        },
+        {
+          "hex": "#303735",
+          "lab": [
+            22.2,
+            -3.3,
+            -0.1
+          ],
+          "share": 0.14
+        },
+        {
+          "hex": "#513A31",
+          "lab": [
+            26.6,
+            8.9,
+            9.3
+          ],
+          "share": 0.109
+        },
+        {
+          "hex": "#1B1817",
+          "lab": [
+            8.4,
+            1.1,
+            1.1
+          ],
+          "share": 0.105
+        },
+        {
+          "hex": "#383227",
+          "lab": [
+            21.1,
+            0.4,
+            7.9
+          ],
+          "share": 0.097
+        },
+        {
+          "hex": "#A58F7F",
+          "lab": [
+            60.9,
+            5.8,
+            11.4
+          ],
+          "share": 0.058
+        },
+        {
+          "hex": "#836B5E",
+          "lab": [
+            47.2,
+            7.5,
+            11.1
+          ],
+          "share": 0.032
+        }
+      ]
+    },
+    "concept_palette_presence": [
+      {
+        "palette": "Garrison Teal",
+        "hex": "#0C5454",
+        "nearest": "#303735",
+        "nearest_share": 0.14,
+        "delta_e": 20.4
+      },
+      {
+        "palette": "Saddle Leather",
+        "hex": "#4A2A10",
+        "nearest": "#513A31",
+        "nearest_share": 0.109,
+        "delta_e": 15.0
+      },
+      {
+        "palette": "Blackened Iron",
+        "hex": "#242424",
+        "nearest": "#22292A",
+        "nearest_share": 0.245,
+        "delta_e": 3.9
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "palette color present: Garrison Teal",
+      "passed": true,
+      "value": 20.4,
+      "limit": 25.0,
+      "detail": "nearest main color #303735 (14% of the image)"
+    },
+    {
+      "name": "palette color present: Saddle Leather",
+      "passed": true,
+      "value": 15.0,
+      "limit": 25.0,
+      "detail": "nearest main color #513A31 (11% of the image)"
+    },
+    {
+      "name": "palette color present: Blackened Iron",
+      "passed": true,
+      "value": 3.9,
+      "limit": 25.0,
+      "detail": "nearest main color #22292A (24% of the image)"
+    }
+  ],
+  "questions": [
+    "Does the image show every element the brief's prompt names, in the named colors? List each element as present or absent.",
+    "Is anything malformed, or too fine to survive the brief's face_limit: thin separate strands, paired parallel bones, gaps narrower than a finger, individual fingers, fused or duplicated limbs? (Art bible: judge concepts as low-poly game assets; a detailed concept makes a detailed mesh that face_limit destroys.)",
+    "Characters: is it a T- or A-pose with the arms clear of the body, hands empty, the full body in frame?",
+    "Lighting: flat and shadowless on a plain uniform background, per the CONCEPT LIGHTING block?",
+    "Colors: do the color assertions pass? Name any brief palette color the image lacks, or any large area in a color the brief doesn't ask for.",
+    "Face (characters): in the closeups (or the concept), list the eyes, nose and mouth, each as clearly present, faint, or absent. A faint or absent feature the concept shows is a missing finding."
+  ],
+  "escalate_rules": [
+    "Open style or taste questions (is it appealing, is the silhouette strong enough, is this the right design) are not yours: escalate them.",
+    "A deliberate, recorded design change (see design_notes) is not a defect: don't flag it again, but say so if the asset contradicts the note.",
+    "When the evidence can't settle a question (the view that would show it is missing), escalate rather than guess.",
+    "Revise only when one concrete edit would fix every blocker and major finding. Otherwise escalate."
+  ],
+  "refine_budget": {
+    "per_stage": 1,
+    "used": 0
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "blender": "Blender 5.0.1",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "tripo": "0.5.1"
+  },
+  "subject": {
+    "kind": "concept image",
+    "attempt": "concept-1",
+    "path": ".tripo-out/player_look_d/concept-1/tripo-out/stylized-low-poly-3d-game-asset-9-0d3c88f3/generated_image.png",
+    "sha256": "288c41f46f9019f9afb36699c279d9bb614949fc44cfd3548814483f92880d78"
+  },
+  "refine_hint": {
+    "refine_of": 1
+  },
+  "assertions_failed": 0
+}

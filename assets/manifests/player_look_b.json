@@ -1,0 +1,161 @@
+{
+  "asset_id": "player_look_b",
+  "stages": {
+    "concept": {
+      "status": "awaiting_approval",
+      "timestamp": "2026-10-08T15:50:43+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/player_look_b.yaml",
+          "sha256": "6d1e6214c52a65ae68ef5412a1cd9f471c77c237c6bb336ebc445e18aea67666"
+        },
+        {
+          "path": "docs/art-bible.md",
+          "sha256": "ee0c8e4ae349accebcae48000ff0b3b5da0c3f1d1cc7d5697b7cfb51597a6f5e"
+        },
+        {
+          "path": ".tripo-out/player_look_b/concept-1.spend.json",
+          "sha256": "fad5ee196b2046c71a79a28507cd642948147e47ca60996d2c6de8663ecbdee6"
+        }
+      ],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "waiting on the user's approval of one of ['concept-1']",
+      "actual_cost_credits": 15,
+      "concept_model": "banana_pro",
+      "params": {
+        "template": "t_pose",
+        "aspect_ratio": "3:4"
+      },
+      "approval": null,
+      "cost_unknown_attempts": [],
+      "cost_check": [
+        {
+          "attempt": "concept-1",
+          "status": "generated",
+          "estimate_credits": 15,
+          "actual_balance_delta": 15,
+          "cli_reported_credits": 15,
+          "estimate_error": 0
+        }
+      ],
+      "tripo_attempts": [
+        {
+          "status": "generated",
+          "started_at": "2026-10-08T15:23:24Z",
+          "user_confirmed_at": "2026-10-08T15:23:24Z",
+          "tripo_cli_version": "0.5.1",
+          "model_version": "banana_pro",
+          "region": "ov",
+          "command": "tripo generate text-to-image 'Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art. Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights. A grim imperial footsoldier, heavy armoured silhouette. A rounded near-black charcoal half-helm with a long leather neck flap, face visible. A near-black charcoal mail shirt to the hips over a knee-length deep dark teal wool tabard, wide rounded near-black charcoal pauldrons, a broad dark reddish-brown belt with one dull dark antique gold buckle, dark reddish-brown gloves and boots. Matte, soot-darkened colours. Empty open hands, T-pose.' --model banana_pro --param template=t_pose --param aspect_ratio=3:4 -o .tripo-out/player_look_b/concept-1 --no-open --json",
+          "prompt": "Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art. Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights. A grim imperial footsoldier, heavy armoured silhouette. A rounded near-black charcoal half-helm with a long leather neck flap, face visible. A near-black charcoal mail shirt to the hips over a knee-length deep dark teal wool tabard, wide rounded near-black charcoal pauldrons, a broad dark reddish-brown belt with one dull dark antique gold buckle, dark reddish-brown gloves and boots. Matte, soot-darkened colours. Empty open hands, T-pose.",
+          "params": {
+            "template": "t_pose",
+            "aspect_ratio": "3:4"
+          },
+          "dry_run": {
+            "valid": true,
+            "warnings": [],
+            "cost_notes": []
+          },
+          "estimate_credits": 15,
+          "estimate_source": "observed banana_pro t2i 2026-09-27",
+          "balance_before": {
+            "balance": 350,
+            "frozen": 0
+          },
+          "note": "first submit rejected HTTP 429 (concurrency limit 1), no task created, no charge; resubmitted sequentially",
+          "balance_after": {
+            "balance": 335,
+            "frozen": 0
+          },
+          "actual_spend": 15,
+          "cli_reported_credits": 15,
+          "exit_code": 0,
+          "task_ids": [
+            "b36853e4-6b2d-4206-bc95-7a858754326f"
+          ]
+        }
+      ]
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/player_look_b.yaml",
+    "sha256": "6d1e6214c52a65ae68ef5412a1cd9f471c77c237c6bb336ebc445e18aea67666"
+  },
+  "total_cost_credits": 15,
+  "updated_at": "2026-10-08T15:52:03+00:00",
+  "judgments": [
+    {
+      "kind": "verdict",
+      "stage": "concept",
+      "recorded_at": "2026-10-08T15:52:03+00:00",
+      "packet": "assets/manifests/player_look_b/judge/concept-1/packet.json",
+      "packet_sha256": "e574484bbc7bd037eda2f7ffa9df436a3757a3d7efed55c104b0c3d6d1e80194",
+      "subject": {
+        "kind": "concept image",
+        "attempt": "concept-1",
+        "path": ".tripo-out/player_look_b/concept-1/tripo-out/stylized-low-poly-3d-game-asset-7-b36853e4/generated_image.png",
+        "sha256": "e461155f8157ba1877f141d057be45bb9e0c131f1c74932eb153af6e2b9a481e"
+      },
+      "images": [
+        {
+          "role": "concept",
+          "path": "assets/manifests/player_look_b/judge/concept-1/01_concept.png",
+          "sha256": "d83815d274aaf4433527c27ac8c4c1763f1da8bc5dd4561e20aba83ab8cfcf5e",
+          "source": ".tripo-out/player_look_b/concept-1/tripo-out/stylized-low-poly-3d-game-asset-7-b36853e4/generated_image.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [
+        "palette color present: Garrison Teal",
+        "palette color present: Tarnished Gold"
+      ],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "color",
+          "severity": "major",
+          "observation": "Tabard reads teal-grey: #1C2426 is 25.6 dE from Garrison Teal (limit 25).",
+          "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (tabard)"
+        },
+        {
+          "check": "color",
+          "severity": "minor",
+          "observation": "Tarnished Gold buckle present (#AA936F, 0.1%); the 3% main-colour check can never count a single buckle. Misleading failure.",
+          "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (belt buckle)"
+        },
+        {
+          "check": "concept_match",
+          "severity": "minor",
+          "observation": "Layering reversed: tabard over mail on the chest; neck flap reads as a short coif collar.",
+          "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (chest, helm)"
+        },
+        {
+          "check": "other",
+          "severity": "minor",
+          "observation": "Leans realistic: wrinkled photoreal face, fine mail rings that must bake to texture at 5000 faces.",
+          "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (face, mail)"
+        },
+        {
+          "check": "lighting",
+          "severity": "minor",
+          "observation": "Mild highlights on helm and pauldrons.",
+          "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (helm)"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "Tarnished Gold assertion misleading by construction; Garrison Teal 0.6 over. User decides accept or refine ('Keep everything exactly as it is except make the tabard a richer deep dark teal.'), and whether the realistic face and mail fit the stylized look.",
+      "summary": "Every element present in a clean A-pose; Tarnished Gold fails by construction (one buckle, 0.1% share, can't reach 3%), Garrison Teal misses by 0.6 dE (tabard soot-darkened).",
+      "next": "surface to the user: the escalation reason and findings"
+    }
+  ]
+}

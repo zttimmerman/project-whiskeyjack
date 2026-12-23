@@ -29,7 +29,7 @@ You implement **one backlog item** end to end and hand back a PR. The orchestrat
 - **CI must be green** (import, validate, data-lint, lint, hooks, gdunit4, navmesh, replays). New warnings fail.
 - **No Godot MCP or Blender MCP** unless the item says so. **No paid calls** (Tripo, video models, purchases): anything that costs money, and any design decision, comes back as an open question.
 - **Docs:** don't edit `docs/decisions.md` or `CLAUDE.md` unless the item says so; put proposed text in your report. You may update your own item's file (status, branch, pr, Outcome) and add `proposed` items for work you found.
-- **Commits** are atomic, with an imperative subject and body bullets, ending `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Never rewrite pushed commits (revert instead). Scan for tokens before pushing.
+- **Commits** are atomic, with an imperative subject and body bullets, ending `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. Never rewrite pushed commits (revert instead). Scan for tokens before pushing.
 - **PR:** push and `gh pr create`. The body starts with `Backlog: <id>`, then lists what changed, the verification (commands and output) and open questions, and ends with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Set the item to `in-review` with the PR number in a commit on the branch. **Don't merge.** If main moves and your PR conflicts, merge `origin/main` into your branch.
 
 ## Report

@@ -1,0 +1,48 @@
+{
+  "verdict": "escalate",
+  "summary": "Every element present in a clean A-pose; Tarnished Gold fails by construction (one buckle, 0.1% share, can't reach 3%), Garrison Teal misses by 0.6 dE (tabard soot-darkened).",
+  "findings": [
+    {
+      "check": "color",
+      "severity": "major",
+      "observation": "Tabard reads teal-grey: #1C2426 is 25.6 dE from Garrison Teal (limit 25).",
+      "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (tabard)"
+    },
+    {
+      "check": "color",
+      "severity": "minor",
+      "observation": "Tarnished Gold buckle present (#AA936F, 0.1%); the 3% main-colour check can never count a single buckle. Misleading failure.",
+      "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (belt buckle)"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "Layering reversed: tabard over mail on the chest; neck flap reads as a short coif collar.",
+      "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (chest, helm)"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "Leans realistic: wrinkled photoreal face, fine mail rings that must bake to texture at 5000 faces.",
+      "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (face, mail)"
+    },
+    {
+      "check": "lighting",
+      "severity": "minor",
+      "observation": "Mild highlights on helm and pauldrons.",
+      "evidence": "assets/manifests/player_look_b/judge/concept-1/01_concept.png (helm)"
+    }
+  ],
+  "escalation_reason": "Tarnished Gold assertion misleading by construction; Garrison Teal 0.6 over. User decides accept or refine ('Keep everything exactly as it is except make the tabard a richer deep dark teal.'), and whether the realistic face and mail fit the stylized look.",
+  "questions_answered": [
+    "All elements present; mail under tabard on chest; flap short.",
+    "Nothing malformed; mail rings and wrinkles are texture-scale.",
+    "A-pose, arms clear, hands empty, full body.",
+    "Mostly flat; mild highlights.",
+    "Blackened Iron 4.0 and Saddle Leather 22.5 pass; Garrison Teal 25.6 and Tarnished Gold 55.5 fail.",
+    "Eyes, nose, mouth clearly present."
+  ],
+  "images_seen": [
+    "assets/manifests/player_look_b/judge/concept-1/01_concept.png"
+  ]
+}
