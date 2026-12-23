@@ -9,7 +9,7 @@ brief: "Five worn steps, 4 m wide, rising 1 m over 2 m."
 triangle_budget: 1320
 texture_size: 256
 atlas: stone
-size_m: [4.3, 1.0, 2.0]
+size_m: [4.0, 1.0, 2.0]
 size_tolerance_m: 0.06
 pivot: base
 palette: [Wet Slate, Rain Stone, Peat Black]

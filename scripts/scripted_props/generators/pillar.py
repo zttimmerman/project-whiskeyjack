@@ -10,13 +10,14 @@ def build(b, variant):
     blocks = [(0.0, 0.36, 0.70, 0.02), (0.36, 0.62, 0.58, 0.03)]
     blocks += [(drums[i], drums[i + 1], 0.455 - 0.008 * i, 0.05) for i in range(4)]
     blocks += [(3.30, 3.50, 0.52, 0.03), (3.50, 3.72, 0.62, 0.03), (3.72, 4.0, 0.74, 0.03)]
-    b.beam((0, 0, 0.05), (0, 0, 3.95), 0.78, 0.78, (0, -1, 0), "dark", wobble=0, wear=0.02, ends=("dark", "dark"), jag=0)
-    chipped = int(rng.integers(2, 6))
+    b.beam((0, 0, 0.05), (0, 0, 3.95), 0.5, 0.5, (0, -1, 0), "dark", wobble=0, wear=0.02, ends=("dark", "dark"), jag=0)
+    ruin = 1.0 if variant == "worn" else 0.0
+    chipped = set(rng.permutation(4)[:1 + int(2 * ruin)] + 2)
     for k, (z0, z1, half, chamfer) in enumerate(blocks):
         shaft = 2 <= k <= 5
-        slip = rng.uniform(-0.018, 0.018, 2) * shaft
-        turn = rng.uniform(-0.05, 0.05) * shaft
-        block(b, z0 + (0.006 if k else 0), z1 - (0.006 if k < 8 else 0), half, chamfer + 0.02, slip, turn, k == chipped or (k in (0, 8) and rng.random() < 0.7))
+        slip = rng.uniform(-0.018, 0.018, 2) * shaft * (1 + ruin)
+        turn = rng.uniform(-0.05, 0.05) * shaft * (1 + ruin)
+        block(b, z0 + (0.006 if k else 0), z1 - (0.006 if k < 8 else 0), half, chamfer + 0.02, slip, turn, k in chipped or (k in (0, 8) and rng.random() < 0.7))
 
 
 def block(b, z0, z1, half, cut, slip, turn, chipped):

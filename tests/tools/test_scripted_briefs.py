@@ -16,9 +16,11 @@ GOOD = """asset_id: demo
 type: prop
 source: scripted
 generator: wall
+variant: plain
 seed: 3
 brief: "A wall."
 triangle_budget: 1320
+atlas: stone
 texture_size: 256
 size_m: [4.0, 4.0, 1.0]
 size_tolerance_m: 0.06

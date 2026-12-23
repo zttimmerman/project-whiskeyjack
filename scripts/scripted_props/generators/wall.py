@@ -4,12 +4,12 @@ coping. Variants: plain, breach (stones fallen out of the face), half (2 m), doo
 slab snapped from inside)."""
 import numpy as np
 
+from atlas import SLAB_OUTLINE
 from generators.masonry import BEDS, TEETH, TOP, core, course, stone
 
 PLINTH, COPING = BEDS[1], BEDS[6]
+SLABS = {"sealed": (0, 1), "levy": (2, 0), "broken": (1, 2)}  # the slab painting on each face
 DOOR_HALF = 1.25  # 2.5 m clear at the floor
-# The burial slab's outline, (fraction from the top, fraction of the half width): head, shoulders, straight down
-SLAB_OUTLINE = [(0.0, 0.30), (0.05, 0.47), (0.17, 0.52), (0.245, 0.80), (0.31, 0.97), (0.62, 0.92), (1.0, 0.98)]
 
 
 def build(b, variant):
@@ -19,6 +19,7 @@ def build(b, variant):
     if variant in ("sealed", "levy", "broken"):
         return niche(b, variant)
     rng = b.rng
+    holes = rng.permutation([1, 2, 3, 4])[:rng.integers(1, 3)] if variant == "breach" else ()
     for i in range(7):
         whole = [(-half + TEETH[i], half + TEETH[i], 0, 0)]
         if i == 0:
@@ -26,7 +27,7 @@ def build(b, variant):
         elif i == 6:
             course(b, BEDS[6], TOP, whole, 0.43, 0.05, 1.0, chip=0.9)
         else:
-            gone = (int(rng.integers(1, 4)),) if variant == "breach" and i in (2, 3) else ()
+            gone = (int(rng.integers(1, 4)),) if i in holes else ()
             course(b, BEDS[i], BEDS[i + 1], whole, 0.30, 0.04, 0.80, stagger=0.20 * (-1) ** i, missing=gone)
     core(b, [(-half, 0.02), (half, 0.02), (half, 3.9), (-half, 3.9)], 0.20)
     if variant == "breach":
@@ -59,7 +60,7 @@ def niche(b, variant):
     course(b, 0.0, PLINTH, [(-2 + TEETH[0], 2 + TEETH[0], 0, 0)], 0.44, 0.045, 1.3)
     for i in range(1, 5):
         spans = [(-2 + TEETH[i], -wide[i], 0, wide[i] - wide[i + 1]), (wide[i], 2 + TEETH[i], wide[i + 1] - wide[i], 0)]
-        course(b, BEDS[i], BEDS[i + 1], spans, 0.30, 0.04, 0.80, stagger=0.18 * (-1) ** i, chip=0.3)
+        course(b, BEDS[i], BEDS[i + 1], spans, 0.30, 0.04, 0.92, stagger=0.18 * (-1) ** i, chip=0.3)
     ends, reach = (-2 + TEETH[5], 2 + TEETH[5]), 1.02
     for x0, x1 in ((ends[0], -reach), (reach, ends[1])):
         stone(b, (x0, x0), (x1, x1), BEDS[5] + 0.008, BEDS[6] - 0.008, 0.30, 0.04, 0, ends)
@@ -85,12 +86,12 @@ def slab(b, side, variant):
     """The dead stand behind this: an upright slab, head and shoulders, set back in the opening and leaning on it."""
     rng = b.rng
     low, high, half = PLINTH - 0.04, 2.84, 0.565
-    region = b.pick("slab", 3)
+    region = f"slab{SLABS[variant][side > 0]}"
     points = [(x * half * s, 1 - f) for s, order in ((1, SLAB_OUTLINE), (-1, SLAB_OUTLINE[::-1])) for f, x in order]
     points = [(x + rng.uniform(-0.012, 0.012), v + (rng.uniform(-0.008, 0.008) if v > 0 else 0)) for x, v in points]
     if variant == "broken":  # snapped through the marks: the lower part still stands, the rest lies on the ledge
         cut = [(half * 0.93, 0.47), (half * 0.42, 0.535), (half * 0.12, 0.49), (-half * 0.28, 0.63), (-half * 0.66, 0.60), (-half * 0.93, 0.70)]
-        points = [points[6], *cut, points[7]]
+        points = [points[len(SLAB_OUTLINE) - 1], *cut, points[len(SLAB_OUTLINE)]]
     n = len(points)
     lean = rng.uniform(0.015, 0.035)
 
@@ -114,9 +115,9 @@ def slab(b, side, variant):
     coords += [[b.uv("dark", 0.5 + p[0] / 2, p[1]) for p in rows[0]], [pic(p) for p in rows[2]]]
     b._part([at(*p) for r in rows for p in r], faces, coords)
     if variant == "broken":
-        for x, s in ((-0.30, 0.30), (0.02, 0.22), (0.30, 0.26)):
+        for x, s in ((-0.24, 0.40), (0.10, 0.27), (0.32, 0.36)):
             x += rng.uniform(-0.05, 0.05)
-            b.lump((x, side * rng.uniform(0.26, 0.33), PLINTH + s * 0.22), (s * 1.3, s * 0.7, s * 0.6), b.pick("stone", 8))
+            b.lump((x, side * rng.uniform(0.26, 0.33), PLINTH + s * 0.24), (s * 1.3, s * 0.6, s * 0.65), b.pick("stone", 8))
 
 
 def candles(b, side):

@@ -132,14 +132,17 @@ def stone(rng, h, w, tone, rim=True, cracks=1, streaks=True):
         c = crack(rng, h, w, (rng.uniform(0.15, 0.85) * w / SS, 0), np.pi / 2 + rng.normal(0, 0.5), rng.uniform(0.35, 0.8) * h / SS, 0.22)
         seam = np.maximum(seam, 1 - step(0.4, 1.3, c))
         height += step(0.3, 2.5, c) * 1.2
-    t = 0.42 + (big - 0.5) * 0.9 + light(height, 0.34) * 0.5
+    t = 0.42 + (big - 0.5) * 1.0 + light(height, 0.38) * 0.6
     col = mix(mix(PEAT, RAIN, 0.55), mix(RAIN, SLATE, 0.10 + 1.05 * tone), soft_steps(t, 6))
     col = mix(col, SLATE * 1.22, step(0.72, 1.0, t) * 0.55)
     streak = step(0.55, 0.8, fbm(rng, h, w, 1, 14, 2)) * np.linspace(1, 0.25, h)[:, None]
     col = mix(col, PEAT, streak * 0.38 * streaks)
     lichen = step(0.66, 0.74, fbm(rng, h, w, 5, 8, 3)) * step(0.45, 0.6, big)
     col = mix(col, mix(BONE, RAIN, 0.55), lichen * 0.40)
-    col = mix(col, PEAT * 0.7, (1 - worn) * 0.70)
+    if rim:
+        arris = np.exp(-((d - 3.6) / 1.5) ** 2) * step(0.42, 0.62, fbm(rng, h, w, 7, 10, 2))
+        col = mix(col, mix(SLATE, BONE, 0.25), arris * 0.40)
+    col = mix(col, PEAT * 0.6, (1 - worn) * 0.82)
     return mix(col, BLACK, np.maximum(seam * 0.85, pits * 0.30))
 
 
@@ -255,33 +258,45 @@ def embers(rng, h, w):
     return mix(col, mix(SLATE, RAIN, 0.3), step(0.62, 0.75, fbm(rng, h, w, 6, 10, 2)) * 0.45)
 
 
-def slab(rng, h, w, crack_at=0.70, lines=(0.40, 0.475, 0.55)):
-    """A sealed burial slab: a shrouded shape worn almost flat, and the Keepers' three stacked lines cut across its
-    chest and rubbed with soot. Its outline (SLAB_OUTLINE in generators/wall.py) is the standing dead."""
+# The burial slab's outline, (fraction from the top, fraction of the half width): head, neck, shoulders, straight down
+SLAB_OUTLINE = [(0.0, 0.20), (0.035, 0.38), (0.105, 0.43), (0.175, 0.40), (0.225, 0.70), (0.285, 0.93), (0.62, 0.90), (1.0, 0.98)]
+
+
+def slab(rng, h, w, crack_at=0.70, lines=(0.385, 0.46, 0.54)):
+    """A sealed burial slab in worn relief: a shrouded figure inside a raised edge, and the Keepers' three stacked lines
+    cut straight across its chest and rubbed with soot."""
     yy, xx = np.mgrid[0:h, 0:w] / SS
-    x, y = xx / (w / SS) - 0.5, yy / (h / SS)
+    ph, pw = h / SS, w / SS
+    x, y = xx / pw - 0.5, yy / ph
     rough = (fbm(rng, h, w, 9, 6, 2) - 0.5) * 0.05
-    head = np.hypot(x / 0.15, (y - 0.15) / 0.10)
-    hollow = 1 - step(0.35, 1.0, head + rough * 4)
-    folds = np.sin(x * (2.0 - y) * 30 + rough * 40) * step(0.58, 0.80, y) * (1 - step(0.30, 0.46, np.abs(x)))
-    bowed = 0.02 * np.cos(x * 6) + (fbm(rng, h, w, 1, 7, 2) - 0.5) * 0.022
-    cut = np.zeros((h, w))
+    half = np.interp(y, *zip(*SLAB_OUTLINE)) / 2
+    inside = (half - np.abs(x)) * pw + rough * 30  # px in from the slab's edge
+    groove = np.exp(-((inside - 5.0) / 1.3) ** 2) * step(0.03, 0.08, y)
+    body = np.clip((inside - 6.0) / 9.0, 0, 1)
+    face = np.hypot(x / 0.115, (y - 0.115) / 0.060)
+    hollow = 1 - step(0.55, 1.05, face + rough * 5)
+    sweep = x * 34 + np.abs(x) * 26 * (1 - y) + rough * 26  # the shroud hangs from the shoulders and gathers at the feet
+    folds = (0.5 + 0.5 * np.sin(sweep)) ** 2 * step(0.56, 0.72, y) * body
+    cut, below, soot = np.zeros((h, w)), np.zeros((h, w)), np.zeros((h, w))
     for at in lines:
-        reach = 0.31 + rng.uniform(-0.02, 0.03)
-        cut = np.maximum(cut, (1 - step(0.010, 0.019, np.abs(y + bowed - at - 0.02))) * (1 - step(reach - 0.015, reach + 0.01, np.abs(x + rough * 0.4))))
-    near = np.zeros((h, w))
-    for at in lines:
-        near = np.maximum(near, np.exp(-((y - at) / 0.035) ** 2) * (1 - step(0.26, 0.44, np.abs(x))))
-    height = -hollow * 4 + folds * 1.0 - cut * 3.5 + fbm(rng, h, w, 14, 9, 3) * 3.5
-    c = crack(rng, h, w, (0, h / SS * crack_at), -0.35, 70, 0.35)
+        tilt, thick = rng.uniform(-0.035, 0.035), rng.uniform(0.0105, 0.0135)
+        d = y - at - tilt * x + (value_noise(rng, h, w, 1, 9) - 0.5) * 0.012
+        reach = 1 - step(-0.01, 0.02, np.abs(x) - 0.335 + rng.uniform(-0.03, 0.02) * np.sign(x))
+        cut = np.maximum(cut, (1 - step(thick * 0.6, thick * 1.35, np.abs(d))) * reach)
+        below = np.maximum(below, np.exp(-((d - thick * 1.9) / 0.006) ** 2) * reach)
+        soot = np.maximum(soot, np.exp(-(d / 0.030) ** 2) * reach)
+    height = np.sqrt(body) * 5 - groove * 3 - hollow * 5 + folds * 2.2 - cut * 4 + fbm(rng, h, w, 14, 9, 3) * 3.5
+    c = crack(rng, h, w, (0, ph * crack_at), -0.35, 70, 0.35)
     height += step(0.3, 2.0, c) * 1.6
     big = fbm(rng, h, w, 5, 3, 3)
-    t = 0.50 + (big - 0.5) * 0.7 + light(height, 0.30) * 0.6
-    col = mix(PEAT * 0.95, mix(SLATE, BONE, 0.20), soft_steps(t, 6))
-    col = mix(col, PEAT * 0.8, hollow * 0.45)
-    col = mix(col, BLACK, near * step(0.35, 0.65, fbm(rng, h, w, 12, 5, 2)) * 0.45)
-    col = mix(col, BLACK * 0.8, np.maximum(cut * 0.95, (1 - step(0.4, 1.2, c)) * 0.75))
-    return mix(col, PEAT * 0.8, step(0.75, 1.0, y) * 0.45 + step(0.55, 0.75, fbm(rng, h, w, 1, 9, 2)) * 0.22)
+    t = 0.44 + (big - 0.5) * 0.7 + light(height, 0.32) * 0.75 + body * 0.08
+    col = mix(PEAT * 0.9, mix(SLATE, BONE, 0.22), soft_steps(t, 6))
+    col = mix(col, BLACK, np.maximum(groove * 0.55, hollow * 0.60))
+    col = mix(col, BLACK, soot * step(0.30, 0.65, fbm(rng, h, w, 12, 5, 2)) * 0.55)
+    col = mix(col, mix(SLATE, BONE, 0.35), below * 0.55)
+    col = mix(col, BLACK * 0.8, np.maximum(cut * 0.92, (1 - step(0.4, 1.2, c)) * 0.75))
+    col = mix(col, PEAT * 0.6, (1 - step(0.0, 3.0, inside)) * 0.5)
+    return mix(col, PEAT * 0.8, step(0.70, 1.0, y) * 0.45 + step(0.55, 0.75, fbm(rng, h, w, 1, 9, 2)) * 0.22)
 
 
 def lintel(rng, h, w):
@@ -289,11 +304,13 @@ def lintel(rng, h, w):
     y = np.mgrid[0:h, 0:w][0] / h
     col = stone(rng, h, w, 0.6, cracks=0)
     wander = (fbm(rng, h, w, 1, 9, 2) - 0.5) * 0.10
-    for at in (0.34, 0.52, 0.70):
-        d = np.abs(y + wander - at)
-        worn = step(0.30, 0.45, fbm(rng, h, w, 2, 12, 2))
-        col = mix(col, SLATE * 1.05, (1 - step(0.0, 0.035, np.abs(y + wander - at - 0.075))) * 0.45 * worn)
-        col = mix(col, BLACK, (1 - step(0.028, 0.052, d)) * (0.45 + 0.5 * worn))
+    x = np.mgrid[0:h, 0:w][1] / w
+    for at in (0.30, 0.50, 0.70):  # stopping short of the ends, and worn away in places
+        reach = step(0.09, 0.115, x + rng.uniform(-0.02, 0.02)) * step(0.09, 0.115, 1 - x + rng.uniform(-0.02, 0.02))
+        worn = step(0.22, 0.40, fbm(rng, h, w, 1, 7, 2)) * reach
+        d = y + wander * 0.45 - at
+        col = mix(col, SLATE * 1.12, np.exp(-((d - 0.075) / 0.025) ** 2) * 0.55 * worn)
+        col = mix(col, BLACK, (1 - step(0.026, 0.050, np.abs(d))) * 0.95 * worn)
     return col
 
 
@@ -328,8 +345,8 @@ def flagstone(rng, h, w, tone, cracks):
     """Paving: trodden smooth and paler in the middle, dirt in the hollows and along the edges."""
     col = stone(rng, h, w, tone, cracks=cracks, streaks=False)
     d = edge_distance(h, w) / (min(h, w) / SS / 2)
-    col = mix(col, mix(RAIN, SLATE, 0.75), step(0.25, 0.9, d) * step(0.35, 0.6, fbm(rng, h, w, 3, 3, 3)) * 0.35)
-    return mix(col, mix(PEAT, LEATHER, 0.15), step(0.52, 0.72, fbm(rng, h, w, 4, 4, 3)) * 0.45)
+    col = mix(col, mix(RAIN, SLATE, 0.75), step(0.25, 0.9, d) * step(0.35, 0.6, fbm(rng, h, w, 3, 3, 3)) * 0.75)
+    return mix(col, mix(PEAT, LEATHER, 0.15), step(0.52, 0.72, fbm(rng, h, w, 4, 4, 3)) * 0.30)
 
 
 def grit(rng, h, w):
@@ -339,7 +356,7 @@ def grit(rng, h, w):
 def makers():
     """name -> painter(rng, h, w), for both atlases."""
     tones = [0.85, 0.55, 0.30, 0.70, 0.45, 0.95, 0.15, 0.60]
-    out = {f"stone{i}": lambda r, h, w, i=i: stone(r, h, w, tones[i], cracks=[0, 1, 0, 0, 1, 0, 0, 0][i]) for i in range(8)}
+    out = {f"stone{i}": lambda r, h, w, i=i: stone(r, h, w, tones[i], cracks=0) for i in range(8)}
     out |= {f"plank{i}": lambda r, h, w, i=i: plank(r, h, w, [0.35, 0.55, 0.2, 0.7, 0.45, 0.3, 0.5][i], [0, 0, 0.3, 0, 0, 0.8, 0.9][i])
             for i in range(7)}
     out |= {f"stave{i}": lambda r, h, w, i=i: plank(r, h, w, [0.25, 0.45, 0.15, 0.6][i], [0.2, 0, 0.5, 0][i], nails=False) for i in range(4)}

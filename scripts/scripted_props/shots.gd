@@ -5,6 +5,7 @@ extends Node
 # through the quiet wrapper:
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 640x360 res://scripts/scripted_props/shots.tscn -- \
 #       --sheet bay|walls|niches|stone|clutter|set [--dir <folder of GLBs>] --out <png>
+#   ... --time <scene>              median frame time at the player's spawn, looking four ways
 #   ... --room 1 --out <png>        the crypt room through the player's own camera, one frame per ROOM_SHOTS entry
 # --dir defaults to the shipped assets/meshes/; build.py writes to .replay-out/scripted/.
 
@@ -92,10 +93,13 @@ const SHEETS := {
 	[
 		["barrel a", ["crypt_barrel_a"], PROP],
 		["barrel b", ["crypt_barrel_b"], PROP],
-		["brazier", ["crypt_brazier", "crypt_flame@0,0.93,0"], [Vector3(0.8, 1.55, 2.0), Vector3(0, 0.72, 0)]],
+		["brazier", ["crypt_brazier_a", "crypt_flame@0,0.93,0"], [Vector3(0.8, 1.55, 2.0), Vector3(0, 0.72, 0)]],
 		["crate a", ["crypt_crate_a"], PROP],
 		["crate b", ["crypt_crate_b"], PROP],
-		["crate a, back", ["crypt_crate_a@0,0,0,180"], PROP],
+		["crate c", ["crypt_crate_c"], PROP],
+		["crate d", ["crypt_crate_d"], PROP],
+		["brazier b", ["crypt_brazier_b"], PROP],
+		["barrel c", ["crypt_barrel_c"], PROP],
 	],
 	"set":
 	[
@@ -118,20 +122,23 @@ const SHEETS := {
 		["floor a", ["crypt_floor_a"], FLOOR],
 		["floor b", ["crypt_floor_b"], FLOOR],
 		["floor c", ["crypt_floor_c"], FLOOR],
+		["floor d", ["crypt_floor_d"], FLOOR],
 		[
-			"barrels a, b",
-			["crypt_barrel_a@-0.6,0,0", "crypt_barrel_b@0.6,0,0"],
-			[Vector3(0.6, 1.6, 2.7), Vector3(0, 0.45, 0)]
+			"barrels a, b, c",
+			["crypt_barrel_a@-1.05,0,0", "crypt_barrel_b", "crypt_barrel_c@1.05,0,0"],
+			[Vector3(0.6, 1.8, 3.3), Vector3(0, 0.45, 0)]
+		],
+		["crates a, b", ["crypt_crate_a@-0.65,0,0", "crypt_crate_b@0.65,0,0"], PAIR],
+		["crates c, d", ["crypt_crate_c@-0.65,0,0", "crypt_crate_d@0.65,0,0"], PAIR],
+		[
+			"braziers a, b and flame",
+			["crypt_brazier_a@-0.6,0,0", "crypt_flame@-0.6,0.93,0", "crypt_brazier_b@0.6,0,0,40"],
+			[Vector3(0.6, 1.7, 2.6), Vector3(0, 0.72, 0)]
 		],
 		[
-			"crates a, b",
-			["crypt_crate_a@-0.65,0,0", "crypt_crate_b@0.65,0,0"],
-			[Vector3(0.6, 1.6, 2.7), Vector3(0, 0.45, 0)]
-		],
-		[
-			"brazier and flame",
-			["crypt_brazier", "crypt_flame@0,0.93,0"],
-			[Vector3(0.8, 1.55, 2.0), Vector3(0, 0.72, 0)]
+			"sword, torch flame",
+			["crypt_sword@-0.2,0,0", "crypt_flame_torch@0.25,0.3,0"],
+			[Vector3(0.3, 0.9, 1.5), Vector3(0, 0.45, 0)]
 		],
 	],
 }
@@ -141,6 +148,9 @@ const ROOM_SHOTS := [
 	[Vector3(-1.8, 0.95, -1.5), 180.0, 0.0],
 	[Vector3(1.6, 0.95, 0.2), -72.0, 0.0],
 	[Vector3(0.6, 0.95, 1.0), 68.0, 0.0],
+	[Vector3(-2.9, 0.95, 0.9), 90.0, 0.0],
+	[Vector3(0.6, 1.95, 7.9), 172.0, 0.0],
+	[Vector3(0.5, 1.95, 7.6), -10.0, -0.12],
 ]
 
 var _env: Environment
@@ -156,7 +166,9 @@ func _ready() -> void:
 	for i in range(0, argv.size() - 1, 2):
 		args[argv[i].trim_prefix("--")] = argv[i + 1]
 	_dir = args.get("dir", _dir)
-	if args.has("room"):
+	if args.has("time"):
+		await _time(args["time"])
+	elif args.has("room"):
 		await _room(args["out"])
 	else:
 		await _sheet(SHEETS[args["sheet"]], args["out"])
@@ -213,6 +225,38 @@ func _room(out: String) -> void:
 		print("SAVED ", path)
 
 
+func _time(path: String) -> void:
+	var view := SubViewport.new()
+	view.size = FRAME
+	view.own_world_3d = true
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(view)
+	var scene: Node = (load(path) as PackedScene).instantiate()
+	view.add_child(scene)
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		(enemy as Node).set_physics_process(false)
+	var player: CharacterBody3D = scene.get_node("Player")
+	for heading: float in [0.0, 90.0, 180.0, 270.0]:
+		var yaw := deg_to_rad(heading)
+		player.apply_view_state({"facing": yaw, "camera_yaw": yaw, "camera_pitch": -0.1})
+		for i in 120:
+			await get_tree().process_frame
+		var ms: Array[float] = []
+		for i in 400:
+			var from := Time.get_ticks_usec()
+			await get_tree().process_frame
+			ms.append((Time.get_ticks_usec() - from) / 1000.0)
+		ms.sort()
+		var draws := view.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
+		var tris := view.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)
+		print(
+			(
+				"TIME %s heading %3d: median %.2f ms, 95%% %.2f ms, %d draws, %d triangles"
+				% [path.get_file(), heading, ms[200], ms[380], draws, tris]
+			)
+		)
+
+
 func _cell(cell: Array) -> SubViewport:
 	var view := SubViewport.new()
 	view.size = CELL
@@ -243,7 +287,7 @@ func _cell(cell: Array) -> SubViewport:
 	mat.roughness = 1.0
 	plane.material = mat
 	ground.mesh = plane
-	ground.position.y = -0.17
+	ground.position.y = -0.17 if (cell[1] as Array).any(func(r: String) -> bool: return "floor" in r) else 0.0
 	view.add_child(ground)
 	for ref: String in cell[1]:
 		_place(view, ref, torch)

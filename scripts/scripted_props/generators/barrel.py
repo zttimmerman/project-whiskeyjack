@@ -19,7 +19,7 @@ def build(b, variant):
     cuts = np.r_[0, np.cumsum(widths)] / widths.sum() * 2 * math.pi
     short = int(rng.integers(n)) if variant == "open" else -1
     for i in range(n):
-        a0, a1 = cuts[i] + 0.012, cuts[i + 1] - 0.012
+        a0, a1 = cuts[i] + 0.017, cuts[i + 1] - 0.017
         proud, top = rng.uniform(-0.006, 0.006), 1.0 + rng.uniform(-0.012, 0.014)
         rings = []
         for k, (z, r) in enumerate(PROFILE):
@@ -34,7 +34,7 @@ def build(b, variant):
         name = b.pick("stave", 4)
         flip = rng.random() < 0.5
         face = (name, 0.97, 0.03) if flip else (name, 0.03, 0.97)
-        b.loft(rings, [face, (name, 0.8, 1.0), (name, 0.2, 0.8) if variant == "open" else ("dark", 0, 1), (name, 0.2, 0.0)], ("end0", "end1"),
+        b.loft(rings, [face, ("dark", 0, 1), (name, 0.2, 0.8) if variant == "open" else ("dark", 0, 1), ("dark", 0, 1)], ("end0", "end1"),
                (0.0, 1.0) if rng.random() < 0.5 else (1.0, 0.0))
     # Heads: boards set just inside the rim. The core touches the staves, so nothing floats
     b.lathe([(0.375, 0.03), (0.43, 0.24), (0.45, 0.5), (0.43, 0.70), (0.42, 0.74)] if variant == "open" else

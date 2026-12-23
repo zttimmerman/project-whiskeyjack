@@ -3,7 +3,7 @@ asset_id: crypt_pillar_b
 type: prop
 source: scripted
 generator: pillar
-variant: plain
+variant: worn
 seed: 602
 brief: "A stacked stone pillar with a capital of three stepped slabs."
 triangle_budget: 1320

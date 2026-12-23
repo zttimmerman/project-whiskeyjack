@@ -4,16 +4,14 @@ import numpy as np
 
 from generators.masonry import core, course
 
-TEETH = [0.14, -0.18, 0.10, -0.12, 0.16]
-
 
 def build(b, variant):
     ledge(b) if variant == "ledge" else stairs(b)
 
 
 def ledge(b):
-    course(b, 0.0, 0.46, [(-2 + TEETH[0], 2 + TEETH[0], 0, 0)], 0.27, 0.045, 0.95, back=-0.04)
-    course(b, 0.46, 1.0, [(-2 + TEETH[1], 2 + TEETH[1], 0, 0)], 0.33, 0.05, 1.15, chip=0.8, back=-0.04)
+    course(b, 0.0, 0.46, [(-2, 2, 0, 0)], 0.27, 0.045, 0.95, back=-0.04)
+    course(b, 0.46, 1.0, [(-2, 2, 0, 0)], 0.33, 0.05, 1.15, chip=0.8, back=-0.04)
     core(b, [(-2, 0.02), (2, 0.02), (2, 0.93), (-2, 0.93)], 0.15, back=0.0)
 
 
@@ -22,9 +20,9 @@ def stairs(b):
     # Under the steps, so the joints show grit
     core_steps = [(-1.0 + 0.06, 0.01)] + [p for i in range(5) for p in ((-1.0 + 0.4 * i + 0.06, 0.2 * i + 0.13), (-1.0 + 0.4 * (i + 1) + 0.06, 0.2 * i + 0.13))]
     core_steps = [(min(y, 1.0), z) for y, z in core_steps] + [(1.0, 0.01)]
-    b.loft([[(x, y, z) for y, z in core_steps] for x in (-2.0, 2.0)], "dark")
+    b.loft([[(x, y, z) for y, z in core_steps] for x in (-1.97, 1.97)], "dark", ("rubble", "rubble"))
     for i in range(5):
-        x0, x1 = -2 + TEETH[i], 2 + TEETH[i]
+        x0, x1 = -2.0, 2.0
         n = int(rng.integers(3, 5))
         cuts = np.linspace(x0, x1, n + 1)
         cuts[1:-1] += rng.uniform(-0.18, 0.18, n - 1) * 4 / n
@@ -46,5 +44,5 @@ def tread(b, x0, x1, y0, z0):
         end = 0.012 if u in (0.0, 1.0) else 0.0
         rings.append([(x, y0 + out + end, z0), (x, y0 + out + end, z1 - dish - nose), (x, y0 + out + nose + end, z1 - dish - end), (x, y1, z1 - dish * 0.4 - end), (x, y1, z0)])
     face, top = b.pick("stone", 8), b.pick("flag", 4)
-    s = rng.uniform(0, 0.3)
-    b.loft(rings, [(face, 0.95, 0.25), (face, 0.25, 0.05), (top, 0.95, 0.35), ("dark", 0, 1), ("dark", 0, 1)], (face, face), (s, s + 0.7))
+    s, t = rng.uniform(0, 0.1), rng.uniform(0.0, 0.45)
+    b.loft(rings, [(face, t + 0.42, t + 0.08), (face, t + 0.08, t), (top, t + 0.55, t), ("dark", 0, 1), ("dark", 0, 1)], (face, face), (s, s + 0.9))

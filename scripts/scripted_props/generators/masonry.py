@@ -81,13 +81,28 @@ def course(b, z0, z1, spans, depth, bulge, width, missing=(), chip=0.5, stagger=
             left = (cuts[i] + (g if i else 0), cuts[i] + (g + lean[i] if i else s0))
             right = (cuts[i + 1] - (g if i < n - 1 else 0), cuts[i + 1] + (lean[i + 1] - g if i < n - 1 else s1))
             if laid in missing and 0 < i < n - 1:
-                core(b, [(left[0], z0), (right[0], z0), (right[1], z1), (left[1], z1)], 0.215 + rng.uniform(0, 0.02))
+                hole(b, [(left[0], z0), (right[0], z0), (right[1], z1), (left[1], z1)], 0.215 + rng.uniform(0, 0.02))
                 for side in (-1, 1):
                     s = rng.uniform(0.20, 0.32)
                     b.lump((rng.uniform(left[0] + 0.24, right[0] - 0.24), side * 0.20, z0 + s * 0.4), (s * 1.4, s, s), b.pick("stone", 8))
             else:
                 stone(b, left, right, z0 + g, z1 - g, depth + rng.uniform(-0.025, 0.03), bulge, chip, outer, back=back)
             laid += 1
+
+
+def hole(b, corners, depth):
+    """Packed rubble where a stone has gone. Each face shows its own patch of the picture, so no two holes match."""
+    rng = b.rng
+    verts = [(x, y, z) for y in (-depth, depth) for x, z in corners]
+    faces, uvs = [[0, 1, 2, 3], [4, 5, 6, 7]], []
+    for _ in range(2):
+        s, t = rng.uniform(0, 0.32), rng.uniform(0, 0.40)
+        box = [(s, t), (s + 0.68, t), (s + 0.68, t + 0.60), (s, t + 0.60)]
+        turn = int(rng.integers(4)) if rng.random() < 0.5 else 0
+        uvs.append([b.uv("rubble", *box[(k + turn) % 4]) for k in range(4)])
+    faces += [[k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k] for k in range(4)]
+    uvs += [[b.uv("dark", 0, 0), b.uv("dark", 1, 0), b.uv("dark", 1, 1), b.uv("dark", 0, 1)]] * 4
+    b._part(verts, faces, uvs)
 
 
 def core(b, outline, depth, region="rubble", back=None):

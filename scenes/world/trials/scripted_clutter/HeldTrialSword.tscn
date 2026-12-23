@@ -1,8 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://assets/trials/scripted_clutter/sword.glb" id="1_sword"]
-
-[node name="HeldTrialSword" type="Node3D"]
-
-[node name="Prop" parent="." instance=ExtResource("1_sword")]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.105, 0.08, 0.02)

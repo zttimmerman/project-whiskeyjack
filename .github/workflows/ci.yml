@@ -90,8 +90,11 @@ jobs:
         run: python3 tests/tools/test_brief_parts.py
       - name: Test the brief's smooth_shading flag (scripts/pipeline.py)
         run: python3 tests/tools/test_brief_shading.py
-      - name: Test the scripted clutter checks, then run them on the committed trial GLBs (docs/trials/scripted-clutter.md)
-        run: python3 tests/tools/test_clutter_checks.py && python3 scripts/trials/scripted_clutter/check.py
+      - name: Test the scripted props' checks and briefs, then check the committed pieces (scripts/scripted_props/)
+        run: |
+          python3 tests/tools/test_prop_checks.py
+          python3 tests/tools/test_scripted_briefs.py
+          python3 scripts/scripted_props/check.py
       - name: Run scripts/godot_validate.gd on every asset with a brief, plus the assets/sources.json check (no Blender renders)
         run: python3 ci/validate_assets.py
       - name: Test the 3D texture import settings and check the committed ones (scripts/tools/texture_imports.py)
@@ -231,10 +234,10 @@ jobs:
           fi
       - name: Rebake the navmeshes and fail if the committed bake is stale
         # scripts/tools/bake_navmeshes.gd is the only writer of scenes/world/*_navmesh.tres (and the
-        # trial's scenes/world/trials/*_navmesh.tres).
+        # trials' and the crypt room's).
         run: |
           mkdir -p /tmp/committed
-          for f in scenes/world/*_navmesh.tres scenes/world/Level*.tscn scenes/world/trials/*_navmesh.tres scenes/world/trials/CryptTrial.tscn; do
+          for f in scenes/world/*_navmesh.tres scenes/world/Level*.tscn scenes/world/trials/*_navmesh.tres scenes/world/trials/CryptTrial.tscn scenes/world/crypt/*_navmesh.tres scenes/world/crypt/CryptRoom.tscn; do
             cp --parents "$f" /tmp/committed/
           done
           scripts/tools/godot_timeout.sh GODOT_TIMEOUT_RUN 600 "bake_navmeshes" godot --headless --path . -s res://scripts/tools/bake_navmeshes.gd < /dev/null 2>&1 | tee bake.log
