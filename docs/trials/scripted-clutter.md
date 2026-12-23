@@ -56,7 +56,7 @@ Level 1's environment, key light and torch settings. North and west are scripted
 ```
 python3 scripts/trials/scripted_clutter/build.py
 python3 scripts/trials/scripted_clutter/check.py --rebuild --godot
-/Applications/Godot.app/Contents/MacOS/Godot --path . res://scripts/trials/scripted_clutter/shots.tscn -- --sheet contact --out <png>
+/Applications/Godot.app/Contents/MacOS/Godot --audio-driver Dummy --path . res://scripts/trials/scripted_clutter/shots.tscn -- --sheet contact --out <png>
 ```
 
 All code and art here is our own; neither of the two reference repositories was opened, and nothing was copied.

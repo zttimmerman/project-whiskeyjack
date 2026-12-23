@@ -3,7 +3,7 @@ extends Node
 # Photos of the scripted clutter (docs/trials/scripted-clutter.md): a grid of cells, each one asset under Level 1's
 # environment and key light plus one torch at Level 1's settings, composed into one PNG. GLBs load at runtime, so
 # there's no import between a rebuild and a look. Review tool, not part of the game. Windowed (headless can't render):
-#   godot --path . res://scripts/trials/scripted_clutter/shots.tscn -- \
+#   godot --audio-driver Dummy --path . res://scripts/trials/scripted_clutter/shots.tscn -- \
 #       --sheet contact|compare|detail|trial|held --out <png>
 # trial: the walkable scene through the player's own camera rig, one large frame over two half-size ones.
 # held: the player holding the scripted sword, then the Levy Blade, from the side.
@@ -92,7 +92,7 @@ func _ready() -> void:
 	for i in views.size():
 		var img := views[i].get_texture().get_image()
 		img.convert(Image.FORMAT_RGB8)
-		sheet.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(i % 3, i / 3) * CELL)
+		sheet.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(i % 3, floori(i / 3.0)) * CELL)
 	sheet.save_png(args["out"])
 	print("SAVED ", args["out"])
 	_sun.free()
