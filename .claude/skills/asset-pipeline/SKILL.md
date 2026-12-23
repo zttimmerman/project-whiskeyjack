@@ -116,7 +116,7 @@ python3 scripts/judge.py log <asset-id>
 **Motion review** (the motion stage's evidence), a windowed Godot run:
 
 ```
-godot --path . res://scripts/review/motion_review.tscn -- --model res://assets/meshes/<id>.glb --library res://data/animations/<lib>.tres \
+scripts/tools/quiet_godot.sh /Applications/Godot.app/Contents/MacOS/Godot --path . res://scripts/review/motion_review.tscn -- --model res://assets/meshes/<id>.glb --library res://data/animations/<lib>.tres \
     [--clips a,b] [--ground-speed run=<m/s>] [--raw UAL1:Death01=death_raw] --out .tripo-out/<id>/motion[/<variant>]
 ```
 
