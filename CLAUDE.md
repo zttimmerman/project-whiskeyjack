@@ -312,7 +312,10 @@ All meshes live in `assets/meshes/` as `.glb` files. There are two tools:
 
 ### AI Model Generation (Tripo CLI)
 
-Base meshes should be **AI-generated** whenever possible, then brought within the triangle budget and texture rules (see Visual Style Rules). Do not hand-code complex geometry vertex-by-vertex — that's only appropriate for simple shapes (hair spikes, flat panels, accessories).
+**Which route (decided 2026-12-23, `docs/trials/scripted-clutter.md`):**
+- **Hard-surface props and level pieces are scripted:** a committed, seeded Blender generator per family (walls, crates, metalwork, simple weapons) on the shared helper and atlas, run headless. Each must pass the numeric checks and rebuild byte for byte, and an agent looks at fixed-view renders in the level's lighting before the user does. At most three fix rounds, then generate or source it.
+- **Faces, bodies, creatures and carved figures start from a sourced or AI-generated mesh,** brought within the triangle budget and texture rules (see Visual Style Rules). Characters are moving to one shared base body (`spike-shared-base-body`).
+- **Blender MCP is for exploring,** never the source of record: whatever it works out becomes a committed script. Geometry is never typed in vertex by vertex.
 
 - **Two skills, two layers:** the **asset-pipeline** skill (`scripts/pipeline.py <asset-id> --stage concept|multiview|model|rig|clean|validate|all`) orchestrates briefs, stages, Blender cleanup, Godot validation and manifests. The Tripo chain is text-to-image → image-to-multiview → multiview-to-3D, and the pipeline stops after the concept until the user approves it (`--approve-concept N`). Characters are rigged from the **raw** download before cleaning, because Tripo's rigger expects its own +X orientation. The **tripo** skill is the vendor adapter, and every paid `tripo` call goes through it (dry run → the user confirms the cost → paid run). `pipeline.py` only prints `tripo` commands; it never runs a paid one.
 - **Judge every stage:** after each stage `pipeline.py` prints a `judge:` command. Build the packet (`scripts/judge.py packet`), spawn the `asset-judge` subagent on it, and `record` its verdict. `revise` gets one auto-refine per stage (paid refines still go through the tripo skill's confirmation), and an `escalate` goes to the user with its findings. Animation clips are judged from the motion review (`scripts/review/motion_review.tscn`). Details are in the asset-pipeline skill; tolerances are in the art bible. The judge misses faint facial features, so check faces on new characters yourself.
@@ -366,7 +369,7 @@ Use direct bmesh/Python scripting via MCP for:
 - Simple procedural shapes (spikes, flat panels, gem shapes)
 - Vertex color adjustments and albedo material fixes
 
-**Do NOT** hand-code complex organic meshes (characters, creatures, weapons with curves). Generate those via AI instead. Make geometry edits **before** a mesh is skinned; don't edit geometry on a rigged mesh via MCP.
+**Do NOT** hand-code organic meshes (characters, creatures). Source or generate those instead. Make geometry edits **before** a mesh is skinned; don't edit geometry on a rigged mesh via MCP.
 
 Editing workflow:
 1. **Import** into a cleared scene (`import_scene.gltf(filepath=...)`), then **inspect** before changing anything: `get_scene_info`, `get_viewport_screenshot`, and bmesh (color attributes, materials, counts, bounding boxes)
