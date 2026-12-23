@@ -1,13 +1,13 @@
 ---
 id: scripted-crypt-set
 title: "Build one full scripted crypt set to replace KayKit in a room"
-status: in-progress
+status: in-review
 kind: asset
 targets: []
 after: [decide-scripted-clutter]
 phase: C
 branch: asset/scripted-crypt-set
-pr: null
+pr: 79
 updated: 2026-12-23
 ---
 ## Goal
@@ -33,3 +33,7 @@ A crypt room with no KayKit in view, built from seeded generators, to show the a
 ## Serves
 
 `kit-replacement`, `phase-c-cc0-kits`.
+
+## Outcome
+
+In review: 32 pieces and a walkable room, in `docs/trials/scripted-crypt-set.md`. Every piece passes the checks and rebuilds byte for byte within three fix rounds. About 40 minutes from worktree to pull request; tokens are the orchestrator's to record from the transcript. The look is the user's call (`judge-scripted-crypt-set`).
