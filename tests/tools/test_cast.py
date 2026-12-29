@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for telling people apart (scripts/tools/cast.py): heights, and the check that no two shared-body characters read
-as the same person. tests/fixtures/people/ holds the two pairs the user judged alike (2026-12-29), as they were.
+as the same person. tests/fixtures/people/ holds the two pairs the user judged alike (2026-12-29), as they were, and new/ their new briefs.
 Pure Python: python3 tests/tools/test_cast.py"""
 import copy
 import sys
@@ -18,6 +18,11 @@ JUDGED = ROOT / "tests" / "fixtures" / "people"
 HEIGHTS = {"test_smith": 1.81, "village_miller": 1.81, "test_shepherd": 1.64, "herb_seller": 1.68}
 
 
+def new_people():
+    """The same four with new briefs, and four more: the cast photographed for people-variety."""
+    return [P.parse_brief_yaml(p.read_text(), p) for p in sorted((JUDGED / "new").glob("*.yaml"))]
+
+
 def judged(name):
     path = JUDGED / f"{name}.yaml"
     return {**P.parse_brief_yaml(path.read_text(), path), "height": HEIGHTS[name]}
@@ -30,6 +35,12 @@ class Alike(unittest.TestCase):
                 errors = cast.errors(judged(new), [judged(old)])
                 self.assertTrue(errors, f"{new} passed beside {old}")
                 self.assertIn(old, errors[0])
+
+    def test_the_same_people_with_new_briefs_pass(self):
+        people = new_people() + cast.committed()
+        self.assertEqual({b["asset_id"] for b in new_people()} & set(HEIGHTS), set(HEIGHTS))
+        for person in new_people():
+            self.assertEqual(cast.errors(person, people), [], person["asset_id"])
 
     def test_the_failure_says_what_to_change(self):
         message = " ".join(cast.errors(judged("test_smith"), [judged("village_miller")]))

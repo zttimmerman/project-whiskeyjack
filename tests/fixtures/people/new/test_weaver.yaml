@@ -1,0 +1,27 @@
+asset_id: test_weaver
+type: character
+source: shared_body
+brief: |
+  A weaver in her fifties: the tallest woman in the village, spare and long-boned, a hooked nose, a strong chin and grey hair pinned up.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.8
+skeleton: assets/shared_body/female_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_woman_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: craggy, length: 0.6, age: 0.5, nose_hook: 0.8, chin: 0.5, eye_spacing: -0.4, brow: -0.3, skin: fair, eye_color: grey}
+build: -0.4
+parts:
+  - {part: f_head}
+  - {part: f_hands, keep: 0.7}
+  - {part: f_hair_up, keep: 0.6, dye: grey_hair}
+  - {part: f_brows, keep: 0.4, dye: grey_hair}
+  - {part: f_eyes, keep: 0.5}
+  - {part: f_sleeves, keep: 0.85, cloth: peat, leather: peat}
+  - {part: f_loose_tunic, cloth: peat, leather: oak, metal: peat}
+  - {part: f_loose_trousers, cloth: olive, leather: olive}
+  - {part: f_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}
