@@ -19,14 +19,15 @@ Use the first row that fits. Decided by the user on 2026-12-23 and 2026-12-28, a
 |---|---|---|
 | Walls, floors, ceilings, doors, furniture, clutter, racks, simple weapons | **Scripted:** a seeded Blender generator (Scripted assets, below). Free | `docs/trials/scripted-crypt-set.md` |
 | A human: the player, an NPC, a human enemy | **Shared body:** one body and locked skeleton, artist-made outfits and hair, chosen and dyed in the brief (`source: shared_body`). Free | `docs/trials/shared-base-body.md` |
-| Rigid armour on a human (helmet, plate, bracer) | A script-made or sourced piece, bound 100% to one bone | the same |
+| Rigid armour on a human (helmet, plate, bracer) | A script-made or sourced piece, bound 100% to one bone. Photograph it with `scripts/review/worn_photos.tscn`, and check it against the collar in every clip | `docs/backlog/spike-helmet-two-ways.md` |
 | A creature, a carved figure, or anything the rows above can't do | A sourced CC0 mesh first, then **Tripo** (paid, through the tripo skill) | Sourced assets, below |
 
 - **Tripo is the fallback, not the default.** The concept, multiview, model and rig stages below apply only to that route.
 - **When to give up on a free route:** after at most three fix rounds that still don't pass, try a sourced CC0 mesh. If none fits, use Tripo with the reason recorded in the brief: `tripo_reason: "<what was tried, or why each free route can't>"`, one line.
 - **The code enforces it.** `pipeline.py` exits 1 instead of printing any paid `tripo` command while the brief has no `tripo_reason`. Write a true reason, never a filler to get past the gate. It **doesn't replace the user's credit confirmation**: every paid run still needs their yes. Shipped assets don't need the key until they're regenerated; don't add it to their briefs before then, because a brief edit makes the manifest stale.
 - **Why scripts work now:** the agent looks at photos of its own work in the game's lighting and fixes it, up to three rounds, and every piece shares one set of proportions, one atlas and one palette. Never skip the looking.
-- **Blender MCP is for exploring.** What it works out becomes a committed script.
+- **Blender MCP is for exploring.** What it works out becomes a committed script. In a blind test (one helmet each, 2026-12-29) it came out about level with a script and took longer, so start with a script and go live only when a shape is stuck.
+- **Keep emblems symmetrical** unless the lopsidedness is obvious from play distance: a notched badge read as a mistake.
 - **Show the user photos before merging** a new character or level, on a photo page (The human check, below), then a build to play.
 
 ## Command
@@ -152,7 +153,7 @@ The user's preferred way to approve looks (2026-12-29) is a private Claude artif
 
 1. **Take the photos** with a committed shot scene, never by hand: the same cameras, light and size for every option. Include the gameplay camera, and the current version or something already approved beside the new one.
 2. **Look at every photo yourself first** and fix what you can. Write what's still wrong in `known_flaws`.
-3. **Build the page:** `python3 scripts/review/photo_page.py spec.json <new-dir>` (the format is in its docstring). It refuses a missing view, mismatched sizes or missing flaws. Use `"blind": true` when comparing methods.
+3. **Build the page:** `python3 scripts/review/photo_page.py spec.json <new-dir>` (the format is in its docstring), into the session's scratchpad folder, because the publishing tool can't read other worktrees. It refuses a missing view, mismatched sizes or missing flaws. Use `"blind": true` when comparing methods.
 4. **Create a private artifact** from the folder with `mcp__claude-artifacts__publish_files`. For another round, update the same artifact. Never include the `.key.json`. Without that tool, show the user the images directly.
 5. **Ask one question in chat** with the link, your pick (except on a blind page, where a pick would bias them) and what happens next. Record the answer in the backlog item, with the link.
 
@@ -270,7 +271,7 @@ These steps are the Tripo route. Scripted and shared-body assets have their own 
 
 Built by a committed, seeded Blender generator in `scripts/scripted_props/`. No spend and no concept. First set: `docs/trials/scripted-crypt-set.md`.
 
-1. **Generator:** one module per family in `generators/`, with `build(b, variant)`, on the shared `builder.py`. Pictures come from the two shared 256 px atlases painted by `atlas.py` (`stone`, `clutter`).
+1. **Generator:** one module per family in `generators/`, with `build(b, variant)`, on the shared `builder.py`. Pictures come from the shared 256 px atlases painted by `atlas.py` (`stone`, `clutter`, and `wares` for small carried things).
 2. **Brief:** `source: scripted` plus `generator`, `variant`, `seed`, `atlas`, `size_m`, `size_tolerance_m`, `pivot` (`base`, `edge`, `surface`, or `soffit` for pieces that hang overhead: the underside sits at y 0) and `palette`; optionally `joins_x_m` and `join_family` (pieces of a family must interlock at the 4 m joins), `upright` and `tip_end`. A new look is usually a new seed: copy a brief.
 3. **Look first:** `build.py [ids]` writes to `.replay-out/scripted/`, `check.py --dir .replay-out/scripted` checks it, and `shots.tscn` photographs it in the level lighting (command in `shots.gd`, always through `quiet_godot.sh`). Look at every sheet, then at the piece in a room from the gameplay camera. At most three fix rounds.
 4. **Ship:** `pipeline.py <id> --stage all`. The clean stage builds the mesh, validate adds the numeric checks, and the manifest records the hashes of the brief, generator and helper. Changing `atlas.py` or `builder.py` makes every scripted asset stale, so re-run them all.

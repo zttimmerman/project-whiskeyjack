@@ -4,9 +4,9 @@ extends Node
 # at runtime, so a rebuild needs no import before a look. Review tool, not part of the game. It needs pixels, so run it
 # through the quiet wrapper:
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 640x360 res://scripts/scripted_props/shots.tscn -- \
-#       --sheet bay|walls|niches|stone|clutter|set [--dir <folder of GLBs>] --out <png>
+#       --sheet bay|walls|niches|stone|clutter|hall|leftovers|set [--dir <folder of GLBs>] --out <png>
 #   ... --time <scene>              median frame time at the player's spawn, looking four ways
-#   ... --room crypt|level1 --out <png>    a room through the player's own camera, one frame per ROOMS entry
+#   ... --room crypt|level1|leftovers --out <png>    a room through the player's own camera, one frame per ROOMS entry
 # --dir defaults to the shipped assets/meshes/; build.py writes to .replay-out/scripted/.
 
 const CELL := Vector2i(640, 480)
@@ -145,6 +145,15 @@ const SHEETS := {
 		],
 		["sill, half floor", ["crypt_floor_a@-1,0,0", "crypt_floor_half@2,0,0", "crypt_sill@3,0,0,90"], FLOOR],
 	],
+	"leftovers":
+	[
+		["weapon rack", ["crypt_weapon_rack"], [Vector3(0.9, 1.5, 2.2), Vector3(0, 0.8, 0)]],
+		["weapon rack, front", ["crypt_weapon_rack"], [Vector3(0, 1.1, 2.4), Vector3(0, 0.8, 0)]],
+		["weapon rack, back", ["crypt_weapon_rack"], [Vector3(-1.2, 1.6, -2.0), Vector3(0, 0.8, 0)]],
+		["bottle", ["crypt_bottle"], [Vector3(0.12, 0.3, 0.5), Vector3(0, 0.13, 0)]],
+		["bottle, back", ["crypt_bottle"], [Vector3(-0.2, 0.3, -0.48), Vector3(0, 0.13, 0)]],
+		["bottle by a crate", ["crypt_crate_a", "crypt_bottle@0,0.97,0"], PROP],
+	],
 	"set":
 	[
 		["wall a", ["crypt_wall_a"], WALL],
@@ -186,7 +195,8 @@ const SHEETS := {
 		],
 	],
 }
-# Rooms from the player's camera: [scene, [player position, heading in degrees, pitch in radians]...]
+# Rooms from the player's camera: [scene, [player position, heading in degrees, pitch in radians]...]. A shot of two
+# points is a free camera instead: [camera position, look-at]
 const ROOMS := {
 	"crypt":
 	[
@@ -215,6 +225,16 @@ const ROOMS := {
 		[Vector3(21.0, 0.95, 27.0), -40.0, 0.0],  # exit room, looking back
 		[Vector3(22.0, 0.95, 3.0), -45.0, 0.6],  # central room, looking up
 		[Vector3(0.0, 0.95, 3.0), 0.0, 0.6],  # start room, looking up
+	],
+	"leftovers":
+	[
+		"res://scenes/world/Level1.tscn",
+		[Vector3(26.9, 0.95, 23.0), -90.0, -0.1],  # exit room, at the weapon rack
+		[Vector3(23.0, 0.95, 26.5), -65.0, 0.0],  # exit room, the rack from across the room
+		[Vector3(7.7, 0.95, -27.5), 0.0, -0.15],  # side room, at the potion
+		[Vector3(8.5, 0.95, -18.0), 0.0, 0.0],  # side room, towards the potion
+		[Vector3(27.6, 1.5, 23.2), Vector3(29.4, 0.8, 24.0)],  # the rack, close
+		[Vector3(8.95, 1.45, -28.35), Vector3(8.5, 1.13, -29.21)],  # the potion, close
 	],
 }
 
@@ -275,6 +295,15 @@ func _room(room: Array, out: String) -> void:
 	var player: CharacterBody3D = scene.get_node("Player")
 	for i in range(1, room.size()):
 		var shot: Array = room[i]
+		if shot.size() == 2:
+			var cam := Camera3D.new()
+			cam.fov = 50
+			view.add_child(cam)
+			cam.look_at_from_position(shot[0], shot[1])
+			cam.make_current()
+			player.visible = false
+			await _save_frame(view, out, i)
+			continue
 		player.global_position = shot[0]
 		player.velocity = Vector3.ZERO
 		player.apply_view_state(
@@ -282,12 +311,18 @@ func _room(room: Array, out: String) -> void:
 		)
 		for frame in 90:
 			await get_tree().physics_frame
-		await RenderingServer.frame_post_draw
-		var img := view.get_texture().get_image()
-		img.convert(Image.FORMAT_RGB8)
-		var path := "%s_%d.png" % [out.trim_suffix(".png"), i]
-		img.save_png(path)
-		print("SAVED ", path)
+		await _save_frame(view, out, i)
+
+
+func _save_frame(view: SubViewport, out: String, i: int) -> void:
+	for frame in 3:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var img := view.get_texture().get_image()
+	img.convert(Image.FORMAT_RGB8)
+	var path := "%s_%d.png" % [out.trim_suffix(".png"), i]
+	img.save_png(path)
+	print("SAVED ", path)
 
 
 func _time(path: String) -> void:

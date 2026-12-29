@@ -1,0 +1,31 @@
+{
+  "verdict": "pass",
+  "summary": "The idle holds in place with both feet planted, no broken pose or visible tear, and all six assertions pass; only small, close-up clothing stretch and a shoulder overlap remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Single clothing edges stretch to 2.0-2.6x their bind length at both short-sleeve hems above the elbows (worst on the right arm), at the top of the left sleeve under the shoulder plate, and at one spot on each glove. The cloth stays closed in both views, with no tear, spike or hole.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-idle-2/04_stretch_detail.png; metric edge_stretch_max 1.563 (reported only); assertion 'clothing stretch in idle' passes at 1.552 against 1.854"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report 28 of 1809 covered vertices poking through by up to 0.10 m, and a seam gap of up to 0.069 m, both at the left shoulder where the mantle, sleeve and shoulder plate meet. In the front and back close-ups the mantle corner and teal sleeve top sit against the inner edge of the plate, with no open hole or exposed skin. The close-up is at t=0.07 s, not the metrics' worst times (0.3 s and 0.6 s), but the pose barely changes across the strip and nothing breaks there at strip scale.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-idle-2/04_stretch_detail.png; assets/manifests/line_soldier/judge/motion-idle-2/01_frame_strip.png; metrics seam_gap.poke_through_max_m 0.1005, seam_gap.seam_gap_max_m 0.069"
+    }
+  ],
+  "questions_answered": [
+    "The body stays in place: the first and last silhouettes nearly coincide in the side and top views, with only a slight upper-body sway. Hips travel peaks at 0.008 m and returns to 0.",
+    "Yes. Both feet are planted for the whole clip, with foot speed at 0.023 m/s (90th percentile) and 0.046 m/s at most. The root matches the 0 m/s gameplay speed, swaying under 1 cm and returning to its start.",
+    "Not applicable: this is an idle, not a locomotion clip. Both feet stay planted, as intended.",
+    "No broken pose in any of the 14 frames. The stance is staggered with arms at the sides; in the side view the far elbow sits behind the torso line, but the 3/4 row and the close-up show the arms hanging normally. No limb passes through the body, no joint is twisted or collapsed, and there is no visible tear; the stretch is limited to the minor areas listed.",
+    "All six assertions pass: root travel 0.0042 (limit 0.0834), foot slide 0.0125 (0.2778), bind deviation 0.4572 (1.0), clothing stretch 1.552 (1.854), wrong-clip frames 0 (0), and handover snap 3.0 m/s (5.0). The images agree with the travel, foot, deviation and stretch results; the two handover checks rest on the metrics alone, since no image shows a handover."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-idle-2/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-idle-2/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-idle-2/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-idle-2/04_stretch_detail.png"
+  ]
+}

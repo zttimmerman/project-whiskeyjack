@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "summary": "The dodge roll reads as a clean dive, tuck and rise that stays around the origin; all four assertions pass and only minor, close-up issues remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Sleeve edges at both elbows stretch up to 4.8x their bind length at t=0.17 s (the 12 worst edges run 2.9-4.8x). The marked areas are small patches at the elbow points, and the sleeves show no visible tear or hole around them, though the red lines cover the worst edges themselves. This is outside the accepted skirt stretch, but under 5x and within the clothing stretch gate.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-dodge_roll-2/04_stretch_detail.png; edge_stretch_max 3.799 (LeftUpperArm); assertion 'clothing stretch in dodge_roll' 1.639 against 1.865"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The body appears to dip a few centimetres below the floor line in the tucked part of the roll: the hips joint drops to about 0.06 m at t=0.33 s, and a mid-clip silhouette shows slightly below the origin marker in the side view. The depth is an estimate from the image, not a measurement.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-dodge_roll-2/02_onion_skin.png (side view); assets/manifests/line_soldier/judge/motion-dodge_roll-2/03_plots.png (heights plot)"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report 107 covered vertices poking through by up to 9.2 cm at t=0.5 s, with the worst point near one shoulder. No poke-through is distinguishable in the last strip frame at its resolution, and the stretch close-up shows a different moment (t=0.17 s), so this is reported from the metric only. It has no assertion or limit in the packet.",
+      "evidence": "metrics seam_gap.poke_through_max_m 0.0918, poke_through_vertices 107, poke_through_worst_t 0.5; assets/manifests/line_soldier/judge/motion-dodge_roll-2/01_frame_strip.png (frame 14)"
+    }
+  ],
+  "questions_answered": [
+    "It stays around the origin with no fling or lasting drift: the Hips move at most 0.19 m during the roll and finish 0.03 m from the start. That peak (0.1045 body heights) is over the 0.0834 in-place limit, but this is an action clip and the packet does not assert that limit on it.",
+    "Not throughout: the feet are still moving fast at touchdown (about 6 m/s left at 0.40 s, about 4 m/s right at 0.43 s) and settle to near zero by 0.47 s. The p90 slide of 2.547 m/s is reported only for action clips and fits feet landing out of a roll. The clip's ground speed is 0, and the root oscillates around the origin instead of travelling.",
+    "Not a locomotion clip. Neither foot is frozen: they lift 0.99 m (left) and 1.02 m (right) and swing 1.70 m and 1.35 m.",
+    "No broken pose seen: the dive, hand reach, tuck, sit-up and rise follow on clearly, with no limb visibly through the body and no collapsed joint. The stretch close-up shows small stretched patches at both elbows without a visible tear.",
+    "Yes, all four pass: bind deviation 0.6743 of 1.0, clothing stretch 1.639 of 1.865, wrong-clip frames 0, and handover snap 4.61 of 5.0 m/s (run to dodge_roll, left hand, the closest to its limit)."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-dodge_roll-2/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-dodge_roll-2/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-dodge_roll-2/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-dodge_roll-2/04_stretch_detail.png"
+  ]
+}

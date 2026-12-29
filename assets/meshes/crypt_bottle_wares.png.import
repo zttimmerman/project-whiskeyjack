@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc2cfbloburhf"
-path.s3tc="res://.godot/imported/prop_weapon_rack_Material_1.png-b60a218d672d9df78bcb4123a4489c40.s3tc.ctex"
+uid="uid://bcuv2x7q6fd6l"
+path.s3tc="res://.godot/imported/crypt_bottle_wares.png-87a7643118734a9ea73b15d7a84456f7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "328fa2372d228496c5b8b5410990323e"
+"md5": "0866a53654aa055da8d9dafa0b6d3ccd"
 }
 
 [deps]
 
-source_file="res://assets/meshes/prop_weapon_rack_Material_1.png"
-dest_files=["res://.godot/imported/prop_weapon_rack_Material_1.png-b60a218d672d9df78bcb4123a4489c40.s3tc.ctex"]
+source_file="res://assets/meshes/crypt_bottle_wares.png"
+dest_files=["res://.godot/imported/crypt_bottle_wares.png-87a7643118734a9ea73b15d7a84456f7.s3tc.ctex"]
 
 [params]
 

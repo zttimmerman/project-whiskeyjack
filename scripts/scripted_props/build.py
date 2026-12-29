@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds scripted props and their two shared atlases in headless Blender:
+"""Builds scripted props and their shared atlases in headless Blender:
 
     python3 scripts/scripted_props/build.py [asset-id ...] [--out DIR]     # default: every scripted brief
 
@@ -20,7 +20,7 @@ sys.path[:0] = [str(HERE), str(ROOT / "scripts"), str(ROOT / "scripts" / "tools"
 
 
 def run_blender(briefs, out, atlases=None):
-    """Builds these briefs' GLBs into `out`, and the two atlases into `atlases` when given."""
+    """Builds these briefs' GLBs into `out`, and every atlas into `atlases` when given."""
     import pipeline
     out.mkdir(parents=True, exist_ok=True)
     if atlases:

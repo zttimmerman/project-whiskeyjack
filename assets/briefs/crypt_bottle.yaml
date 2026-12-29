@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_bottle
+type: prop
+source: scripted
+generator: bottle
+variant: draught
+seed: 1211
+brief: "A small dark-glass flask of deep red draught, its cork sealed with wax, a cord and vellum tag at the neck."
+triangle_budget: 1320
+texture_size: 256
+atlas: wares
+size_m: [0.177, 0.32, 0.19]
+size_tolerance_m: 0.02
+pivot: base
+palette: [Peat Black, Saddle Leather, Old Bone]
