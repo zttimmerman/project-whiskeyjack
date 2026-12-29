@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueUI.tscn" id="7_dlgui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="8_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/QuestLogUI.tscn" id="9_questlog"]
-[ext_resource type="PackedScene" uid="uid://cui1gyiyh5sam" path="res://assets/meshes/prop_weapon_rack.glb" id="11_weaponrack"]
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_weapon_rack.glb" id="11_weaponrack"]
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_sword.glb" id="11_sword"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/NPC.tscn" id="12_npc"]
 [ext_resource type="NavigationMesh" uid="uid://ng0iyhnebc2k" path="res://scenes/world/Level1_navmesh.tres" id="navmesh_baked"]
 [ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBarrelA.tscn" id="c_barrela"]
@@ -871,6 +872,10 @@ transform = Transform3D(1, 0, -0.0059, 0, 1, 0, 0.0059, 0, 1, 11, 0, -20.7)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.45, 0.8, 24)
 
 [node name="Mesh" parent="NavigationRegion3D/Dressing/WeaponRack" instance=ExtResource("11_weaponrack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+
+[node name="Sword" parent="NavigationRegion3D/Dressing/WeaponRack" instance=ExtResource("11_sword")]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -0.3, 0.6, 0.09)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Dressing/WeaponRack"]
 shape = SubResource("BoxShape3D_weaponrack")
