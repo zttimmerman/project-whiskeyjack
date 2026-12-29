@@ -6,14 +6,14 @@ extends RefCounted
 
 
 # [{"role": "model" | "library" | "clip", "path": <project-relative>, "sha256"}]; a raw pack counts as a library
-static func files(model: String, library: String, packs: Array) -> Array:
+static func files(model: String, library: String, pack_files: Array) -> Array:
 	var out := [_record("model", model)]
 	if library != "":
 		out.append(_record("library", library))
 		for dep in ResourceLoader.get_dependencies(library):
 			# "uid::type::path" when the reference has a UID, else the path alone
 			out.append(_record("clip", dep.get_slice("::", dep.get_slice_count("::") - 1)))
-	for pack: String in packs:
+	for pack: String in pack_files:
 		out.append(_record("library", pack))
 	return out
 
