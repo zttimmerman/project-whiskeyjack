@@ -11,13 +11,14 @@ You implement **one backlog item** end to end and hand back a PR. The orchestrat
 
 ## Before you start
 
-- Read `CLAUDE.md`, your item (`python3 scripts/tools/backlog.py show <id>`), the design-bible sections and target IDs it serves (`docs/design-bible.md`), and `docs/decisions.md` (the handoff, Settled and Decided). Read any skill the work touches (asset-pipeline, tripo).
+- Read `CLAUDE.md`, your item (`python3 scripts/tools/backlog.py show <id>`), the design-bible sections and target IDs it serves (`docs/design-bible.md`), and `docs/decisions.md` (the handoff, Settled and Decided). Read any skill the work touches: asset-pipeline (meshes, characters, animation), level-building (levels and rooms), live-blender, tripo, godot-mcp.
 - List the files you'll change before writing code. GDScript only; preserve existing signals and public methods.
 
 ## Worktree
 
 - `git -C /Users/zach/Documents/repos/project-whiskeyjack worktree add -b <branch> /Users/zach/Documents/repos/project-whiskeyjack-<short-id> origin/main`.
 - Work only there, with `git -C <worktree>` and absolute paths; fail closed if the directory is missing (`test -d <dir> || exit 1`). Never touch the human's checkout or another package's worktree; other packages may run in parallel.
+- Building a shared-body character also needs the outfit packs copied in (asset-pipeline skill → Getting the outfit packs).
 - A fresh worktree needs one `/Applications/Godot.app/Contents/MacOS/Godot --headless --path <worktree> --import` first (Godot 4.7.2).
 
 ## Rules
@@ -28,7 +29,7 @@ You implement **one backlog item** end to end and hand back a PR. The orchestrat
 - **Hooks stay on** (`core.hooksPath .githooks`): pre-commit runs gdformat/gdlint, pre-push the warnings check and the tests. Format with `gdformat --line-length=120`. Never `--no-verify`.
 - **CI must be green** (import, validate, data-lint, lint, hooks, gdunit4, navmesh, replays). New warnings fail.
 - **Stay quiet:** run Godot `--headless` unless you need pixels, and windowed runs through `scripts/tools/quiet_godot.sh` (no sound, no focus stealing).
-- **No Godot MCP or Blender MCP** unless the item says so. **No paid calls** (Tripo, video models, purchases): anything that costs money, and any design decision, comes back as an open question.
+- **No Godot MCP or Blender MCP** unless the item says so. An item that allows live Blender follows the live-blender skill, and the orchestrator tells the user before you start; if your brief doesn't say they've been told, use the script route. **No paid calls** (Tripo, video models, purchases): anything that costs money, and any design decision, comes back as an open question.
 - **Docs:** don't edit `docs/decisions.md` or `CLAUDE.md` unless the item says so; put proposed text in your report. You may update your own item's file (status, branch, pr, Outcome) and add `proposed` items for work you found.
 - **Stop at three fix rounds.** If the same fault is still there, stop and report it with photos or numbers instead of working around it. Always report how many fix rounds you used, and what a second one of these would cost.
 - **Commits** are atomic, with an imperative subject and body bullets, ending `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. Never rewrite pushed commits (revert instead). Scan for tokens before pushing.

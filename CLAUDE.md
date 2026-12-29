@@ -44,7 +44,7 @@ res://
 │   └── AudioManager.gd      # Audio buses, music, SFX helpers
 ├── addons/
 │   ├── stylized_materials/  # glTF import extension: specular 0 on every imported material
-│   ├── godot_ai/            # Godot MCP editor plugin, pinned v4.2.3 (see Godot MCP); never updated in place
+│   ├── godot_ai/            # Godot MCP editor plugin, pinned v4.3.0 (see Godot MCP); never updated in place
 │   ├── gdUnit4/             # test framework, pinned v6.2.1; never updated in place
 │   ├── dialogue_manager/    # Dialogue Manager, pinned v4.1.0 + local patches; never updated in place
 │   └── func_godot/          # .map brush builder, pinned 2025.12; disabled, used only by build_brush_maps.gd
@@ -68,11 +68,13 @@ res://
 │   ├── judge.py             # asset judge packets and verdict log
 │   ├── judge_images.py      # judge image copies and color metrics (headless Blender)
 │   ├── make_texture_overlay.py
-│   ├── tools/               # build_animation_library, make_bone_maps, make_held_props, playtest-branch.sh
-│   └── review/              # motion_review, anim_sheet, level1_play_capture, level1_compare
+│   ├── scripted_props/      # seeded generators for props and level pieces, their checks, and shots.tscn (photos)
+│   ├── shared_body/         # assembles human characters from CC0 body and outfit parts
+│   ├── tools/               # build_animation_library, bake_navmeshes, import_pack, quiet_godot.sh, playtest-branch.sh, backlog.py
+│   └── review/              # motion_review, replays, level_luminance, player_photos, worn_photos, photo_page.py (the user's photo page)
 ├── data/
 │   ├── items/               # Item .tres resources
-│   ├── dialogues/           # JSON dialogue trees
+│   ├── dialogues/           # .dialogue files (Dialogue Manager)
 │   ├── quests/              # JSON quest definitions
 │   ├── rigs/                # BoneMaps and per-rig SocketMaps
 │   └── animations/          # per-character AnimationLibraries and shared clips (built, don't hand-edit)
@@ -82,7 +84,8 @@ res://
     ├── briefs/              # per-asset brief YAML (copied from the art bible)
     ├── manifests/           # per-asset pipeline manifests and judge logs (JSON committed, images local)
     ├── meshes/              # cleaned, shipped .glb files
-    ├── atlases/             # shared kit atlases, corrected once per pack
+    ├── atlases/             # shared atlases: one per kit pack, and the scripted set's
+    ├── shared_body/         # the locked skeleton human characters are built on
     ├── overlays/            # texture overlays composited at clean time
     ├── animations/          # Quaternius packs (CC0)
     ├── textures/
@@ -90,7 +93,7 @@ res://
     ├── fonts/
     └── sources.json         # provenance of every downloaded asset (CC0 only)
 ```
-Outside `res://`: `.claude/skills/` (asset-pipeline, tripo, playtest-branch), `.claude/agents/` (asset-judge, package-worker), `.claude/hooks/` (the Godot MCP guard), `.mcp.json` (the Godot MCP server), `.github/workflows/ci.yml` and `ci/` (CI and its baselines), `.githooks/` (pre-commit and pre-push), `tests/` (gdUnit4 suites, replay scenarios, critical paths), and the gitignored `.tripo-out/` (raw Tripo downloads, spend records, scratch work), `.downloads/` (CC0 packs) and `.replay-out/` and `reports/` (replay and test output).
+Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blender, tripo, godot-mcp, playtest-branch), `.claude/agents/` (asset-judge, package-worker), `.claude/hooks/` (the Godot MCP guard), `.mcp.json` (the Godot MCP server), `.github/workflows/ci.yml` and `ci/` (CI and its baselines), `.githooks/` (pre-commit and pre-push), `tests/` (gdUnit4 suites, replay scenarios, critical paths), and the gitignored `.tripo-out/` (raw Tripo downloads, spend records, scratch work), `.downloads/` (CC0 packs) and `.replay-out/` and `reports/` (replay and test output).
 
 ---
 
@@ -206,7 +209,7 @@ See the file itself: one `~ start` cue branching on quest state and world flags,
 ---
 
 ## Scene Files (.tscn)
-- Claude builds scenes itself — do not ask the user to set up scenes manually in the editor. **Prefer the Godot MCP** (node, scene and signal tools) for hand-authored scenes when the agent's editor is running: Godot writes valid UIDs, types and properties. Otherwise write the `.tscn` directly. **Never hand-edit generated scenes** (`scenes/props/Held*.tscn`); rerun their generator
+- Claude builds scenes itself — do not ask the user to set up scenes manually in the editor. **Prefer the Godot MCP** (node, scene and signal tools) for hand-authored scenes when the agent's editor is running: Godot writes valid UIDs, types and properties. Otherwise write the `.tscn` directly. **Levels follow the level-building skill.** **Never hand-edit generated scenes** (`scenes/props/Held*.tscn`); rerun their generator
 - Always create the `.tscn` alongside its `.gd` when building a new scene
 - UIDs (`uid://...`) in `.tscn` files may be regenerated by Godot on first open — this is harmless
 - When instancing one scene inside another, reference it via `[ext_resource type="PackedScene"]` and an `instance=ExtResource(...)` node entry
@@ -252,47 +255,25 @@ See the file itself: one `~ start` cue branching on quest state and world flags,
 
 ## Godot MCP (godot-ai)
 
-The `addons/godot_ai` editor plugin (pinned v4.2.3, signature-verified; research and the full permission table in `docs/godot-ai-integration.md`) exposes the running Godot editor and game to Claude through `.mcp.json` (server `godot-ai`, telemetry off, 18 tool domains excluded at the server: materials, particles, UI, themes, animation, filesystem, autoloads, input map and more).
+The `addons/godot_ai` editor plugin (pinned v4.3.0) lets Claude drive a running Godot editor and game through `.mcp.json`. **Read the `godot-mcp` skill before any `mcp__godot-ai__*` call, playtest or plugin update.**
 
 **Which route for which work (every skill states its own Execution):**
 - **Scripted and headless, never the MCP:** anything that must reproduce exactly: the asset pipeline, the judge, the motion review, the animation library build, validation and imports. These run without an open editor.
 - **The Godot MCP:** live work in the editor or game: playtests (input, screenshots, the live scene tree, logs), diagnosing a running editor or game, and hand-authored scene, UI-layout and signal edits.
-- **Generated files are changed only by their generators**, whatever the tool (`data/animations/`, `data/rigs/`, `assets/meshes/`, `scenes/props/Held*.tscn`, `scenes/world/*_navmesh.tres`, written only by `scripts/tools/bake_navmeshes.gd`: rerun it after changing level geometry and commit the result; CI fails a stale bake; `scenes/world/trials/*_brushes.tscn`, built from `.map` files by `scripts/tools/build_brush_maps.gd`; and `assets/textures/surfaces/`, written only by `scripts/tools/make_textures.py` from the `.ptex` graphs and ramps in `assets/textures/src/` with Material Maker 1.5p1 in the gitignored `.tools/`, Mac only; CI runs `--check`).
 
-**One editor per worktree.** The agent works in its own worktree with its own Godot editor, so the human can keep building in theirs:
-- **One server, one session per editor.** Every editor connects to the same local server as a session (`<worktree-dir>@<hex>`). Pass the agent's `session_id` on every call. Never use `session_activate`, which moves the server-global default and can point calls at the human's editor.
-- **Launch the agent's editor** from its worktree: `GODOT_AI_DISABLE_TELEMETRY=true GODOT_AI_TELEMETRY_ENDPOINT=invalid WHISKEYJACK_SAVE_SLOT=agent /Applications/Godot.app/Contents/MacOS/Godot --path . -e &`. The save slot keeps its playtests off the human's `save.json`, which every checkout shares (`user://` is keyed by the project name).
-- **Keep the editor's hands off the setup.** Never press the plugin dock's Configure or Update, which rewrite client configs or the addon. Editor settings for 4.7 (shared by every 4.7 editor on the machine) keep telemetry off, the domain exclusions, and `save_before_running = false`.
+**Generated files are changed only by their generators,** whatever the tool. CI fails stale ones where it can rebuild them.
 
-**The guard.** `.claude/settings.json` plus `.claude/hooks/godot_ai_guard.py` (fail-closed, with tests) enforce:
-- the agent's session on every call;
-- a per-op allow/ask/deny table;
-- `project_run(autosave=false)`;
-- no writes to generated paths.
+| Files | Their only writer |
+|---|---|
+| `data/animations/` | `scripts/tools/build_animation_library.gd` |
+| `data/rigs/*_bone_map.tres` | `scripts/tools/make_bone_maps.gd`; the rest of `data/rigs/` is off limits to the MCP |
+| `assets/meshes/` | `scripts/pipeline.py` |
+| `scenes/props/Held*.tscn` | `scripts/tools/make_held_props.gd` |
+| `scenes/world/**/*_navmesh.tres` | `scripts/tools/bake_navmeshes.gd`: rerun it after changing level geometry, and commit the result |
+| `scenes/world/trials/*_brushes.tscn` | `scripts/tools/build_brush_maps.gd`, from `.map` files |
+| `assets/textures/surfaces/` | `scripts/tools/make_textures.py`, from the `.ptex` graphs and ramps in `assets/textures/src/`, with Material Maker 1.5p1 in the gitignored `.tools/` (Mac only) |
 
-A denial is a project rule: don't retry it or work around it. Change the guard only with the user's OK. It applies only to Claude sessions started in a checkout that contains it.
-
-**Playtests** run as a headless Claude session in the agent's worktree, so the guard applies:
-```
-GODOT_AI_GUARD_PROFILE=playtest claude -p "$(cat <brief>)" --mcp-config .mcp.json --strict-mcp-config \
-  --allowedTools mcp__godot-ai Read --disallowedTools Bash Edit Write NotebookEdit WebFetch WebSearch --output-format json
-```
-- **The profile** allows running, stopping, stepping and input; edits stay blocked.
-- **Briefs and reports** go in `docs/playtests/`.
-- **No lockstep in godot-ai 4.2.3.** `input_sequence` blocks until the sequence ends, and input sent to a suspended game is silently dropped. So time inputs inside one `input_sequence`, and read the outcome afterwards; don't try to observe mid-sequence. Real-time play through tool calls lets 8–20 s of game time pass per call. The event log is how outcomes get checked: launch the agent's editor with `WHISKEYJACK_EVENT_LOG=<path>` and the game writes frame-stamped JSONL. For exact numbers, use a replay scenario instead (Testing). An input pressed during physics frame N reads as just-pressed on N+1.
-- **Input:** every gameplay input is an Input Map action polled in the physics step (`move_*`, `attack_light`, `attack_heavy`, `dodge`, `lock_on`, `interact`), so frame-timed `input_sequence` drives movement and combat alike. Only UI keys (inventory, pause, mouse look) are read in `_input`.
-- **Screenshots** reach the playtester only (there's no save-to-disk), so the report must describe them.
-
-**Updates.** The pin (`addons/godot_ai/plugin.cfg` and `godot-ai==X` in `.mcp.json`) only changes deliberately:
-- **The check:** a SessionStart hook runs `scripts/tools/godot_ai_update.py check --hook`. It queries GitHub at most weekly and is silent unless a newer stable release exists or the two pins disagree. Tell the user when it reports one. Run `godot_ai_update.py check --force` for the full list and changelog link.
-- **Never update in place:** no dock Update button, and no editing the pin by hand on `main`.
-- **An update is a trial on `chore/godot-ai-<version>`,** held to the same bar as the Godot 4.7.2 upgrade:
-  1. Verify the new signed release with its own verifier. The signing key's SPKI fingerprint must match the one in `docs/godot-ai-integration.md`, and a changed key stops the update.
-  2. Swap `addons/godot_ai/` and the `.mcp.json` pin, keeping the editor settings' domain exclusions in step.
-  3. Diff the server's tool surface against the guard's tables. The hook denies anything unknown, so new tools can't slip in, but new ops and changed defaults get reviewed on purpose.
-  4. Re-run the guard tests, validate, the motion metrics, the movement test and the saved playtest scenarios; they must match the pinned version.
-  5. Open a PR with the changelog, the surface diff and the results.
-- **Wanted features** (pausing mid-sequence, screenshots saved to disk) are reasons to look at a release sooner; **security fixes** are reasons to update promptly.
+**Always:** the agent works in its own worktree with its own editor, passes its own `session_id` on every call, and never uses `session_activate` or the plugin dock's Configure or Update. A guard denial is a project rule: don't retry it or work around it, and change the guard only with the user's OK.
 
 **The human playtesting the agent's work:** use the `playtest-branch` skill. It opens a disposable review copy, and the human's checkout is never touched.
 
@@ -300,97 +281,42 @@ GODOT_AI_GUARD_PROFILE=playtest claude -p "$(cat <brief>)" --mcp-config .mcp.jso
 
 ## 3D Asset Workflow
 
-All meshes live in `assets/meshes/` as `.glb` files. There are two tools:
-- **Tripo CLI** (`tripo`): AI generation of base meshes. Every generation goes through the **`tripo` project skill** (`.claude/skills/tripo/`), which owns the procedure, the manifests and spend tracking.
-- **Blender MCP:** inspection, cleanup and simple manual edits. It isn't used for generation.
+**Start at the `asset-pipeline` skill's route table** for any mesh, character, clothing or animation, and at the **`level-building` skill** for any level or room. The skills hold the steps; the rules below hold everywhere. All shipped meshes are `.glb` files in `assets/meshes/`.
 
-### Setup
-- **Tripo CLI:** `tripo-cli` is installed globally under Node 20. The nvm default is Node 16, so the wrapper `~/.local/bin/tripo` pins Node 20; always call plain `tripo`.
-- **Tripo auth:** `tripo login` (browser device flow) saves the API key to `~/.tripo/config.json`. Never paste keys into chat, code, docs or logs.
-- **Tripo credits:** buy API credits in the console at https://platform.tripo3d.ai (API credits are separate from studio.tripo3d.ai). `tripo topup` opens a stale page.
-- **Blender MCP install:** `claude mcp add blender uvx blender-mcp` (user-level, one-time)
-- **Every Blender session:** if the `mcp__blender__*` tools are missing, ask the user to open Blender, enable the BlenderMCP addon (Edit → Preferences → Add-ons), click "Start Server" in its sidebar panel, and restart the Claude Code session if the MCP was just installed
+| Making | Route |
+|---|---|
+| Props, level pieces, anything repeated or sized to the grid | A committed, seeded Blender script, run headless (`scripts/scripted_props/`) |
+| A one-off sculpted hero piece (ornate helmet, statue, garment shape) | Shaped live in the user's open Blender first (`live-blender` skill), otherwise by script. Either way it ships as a committed script that rebuilds it byte for byte |
+| Human characters | One shared body and locked skeleton with artist-made outfits (`scripts/shared_body/`); scripts make only rigid pieces for them, each bound 100% to one bone |
+| Creatures, and what the rows above can't do | A sourced CC0 mesh, then Tripo as the paid fallback (`tripo` skill) |
 
-### AI Model Generation (Tripo CLI)
-
-**Which route (decided 2026-12-23, `docs/trials/scripted-clutter.md`):**
-- **Hard-surface props and level pieces are scripted:** a committed, seeded Blender generator per family (walls, crates, metalwork, simple weapons) on the shared helper and atlas, run headless. Each must pass the numeric checks and rebuild byte for byte, and an agent looks at fixed-view renders in the level's lighting before the user does. At most three fix rounds, then generate or source it. The generators are in `scripts/scripted_props/`; the steps are in the asset-pipeline skill → Scripted assets.
-- **Faces, bodies, creatures and carved figures start from a sourced or AI-generated mesh,** brought within the triangle budget and texture rules (see Visual Style Rules). **Human characters share one body and one locked skeleton** (`docs/trials/shared-base-body.md`). Soft clothing comes from artist-made outfits fitted to it; scripts make only rigid pieces, each bound 100% to one bone.
-- **Blender MCP is for exploring,** never the source of record: whatever it works out becomes a committed script. Geometry is never typed in vertex by vertex.
-
-- **Two skills, two layers:** the **asset-pipeline** skill (`scripts/pipeline.py <asset-id> --stage concept|multiview|model|rig|clean|validate|all`) orchestrates briefs, stages, Blender cleanup, Godot validation and manifests. The Tripo chain is text-to-image → image-to-multiview → multiview-to-3D, and the pipeline stops after the concept until the user approves it (`--approve-concept N`). Characters are rigged from the **raw** download before cleaning, because Tripo's rigger expects its own +X orientation. The **tripo** skill is the vendor adapter, and every paid `tripo` call goes through it (dry run → the user confirms the cost → paid run). `pipeline.py` only prints `tripo` commands; it never runs a paid one.
-- **Human checks of looks use a photo page:** a private Claude artifact built by `scripts/review/photo_page.py`, only when the asset-pipeline skill → The human check calls for one.
-- **Judge every stage:** after each stage `pipeline.py` prints a `judge:` command. Build the packet (`scripts/judge.py packet`), spawn the `asset-judge` subagent on it, and `record` its verdict. `revise` gets one auto-refine per stage (paid refines still go through the tripo skill's confirmation), and an `escalate` goes to the user with its findings. Animation clips are judged from the motion review (`scripts/review/motion_review.tscn`). Details are in the asset-pipeline skill; tolerances are in the art bible. The judge misses faint facial features, so check faces on new characters yourself.
-- **Art-bible parameters:** `--param pbr=false --param texture=true --param face_limit=<from the brief>`, GLB output only. Never use the `--for` presets; they request PBR materials, 15K faces and 2048² FBX conversion.
-- **Manifest:** `assets/manifests/<asset-id>.json` (committed), written by `pipeline.py`. Each stage records its inputs and outputs (with hashes), the prompt, parameters, the actual credit cost, tool versions (tripo, Blender, Godot, Python) and a timestamp. The CLI is a moving dependency, so versions are always recorded.
-- **Output URLs expire ~5 minutes after a task succeeds:** download in the same run. Resuming is file-based (raw output in the gitignored `.tripo-out/`), never task-ID-based.
-- **Prompt tips:** include "no weapons, empty hands" to avoid baked-in weapons; include "T-pose" or "A-pose" so the model can be fitted to the shared humanoid skeleton; AI may still generate unwanted items — regenerate rather than attempting mesh surgery
-- **Don't use Blender MCP's generation tools** (`mcp__blender__generate_*`, including its Rodin, Hunyuan and Tripo integrations). They bypass the manifest and credit tracking.
-
-**Sourced CC0 kits (KayKit, Quaternius, Kenney):** download with curl into the gitignored `.downloads/<pack>/`, then import with `scripts/tools/import_pack.py` (asset-pipeline skill → Sourced assets). They skip generation and run clean and validate like any asset; `assets/sources.json` is committed, and only CC0 passes validate.
-
-**Sourced assets** (when generation isn't the right fit) go through `scripts/tools/import_pack.py` with provenance in `assets/sources.json` (CC0 only) and follow the same budget and albedo-only rules. Sketchfab search needs a free API key in the BlenderMCP sidebar ("Use assets from Sketchfab"): `search_sketchfab_models` → `get_sketchfab_model_preview` → `download_sketchfab_model`.
+- **Three fix rounds at most** on a route; then the next one, or stop and report. An agent looks at photos of its own work in the game's lighting before the user does.
+- **Never hand-code a body, face or creature, or type geometry in vertex by vertex,** and don't repair generated meshes by script (baked-in weapons, hands, faces): regenerate with a better prompt, or fix them by hand in Blender's GUI.
+- **Everything goes through `scripts/pipeline.py`** and gets a committed manifest: brief, clean, validate. Clean drops every map but the albedo and fails anything over budget; it never decimates.
+- **Judge every stage that prints a `judge:` command** (scripted assets don't): run it, with the `asset-judge` subagent. `escalate` goes to the user. The judge misses faint facial features, so check faces on new characters yourself.
+- **The user checks looks on a photo page** (`scripts/review/photo_page.py`), only when the asset-pipeline skill → The human check calls for one.
+- **Sourced assets are CC0 only,** with provenance in `assets/sources.json`. Raw packs stay in the gitignored `.downloads/`.
+- **Blender MCP:** it's the user's open program. Read the `live-blender` skill before any call, tell the user first, and never use its generators, libraries or cloud render (`generate_*`, `rig_model`, `render_cloud`, `search_assets`, `import_asset`): they bypass the manifest, the licence check and the spend cap.
 
 ### API Spend Safeguards
 
-**Hard rules — Claude must follow these without exception:**
-- **500 credits max per session** (1 credit = $0.01; a textured text-to-3D model is ~20 credits)
-- **Always state the estimated cost and get explicit user confirmation** before every paid `tripo` command, with no silent spend. The CLI auto-confirms when run non-interactively, so the confirmation must come from the user in chat. `.claude/settings.json` also forces a permission prompt on paid `tripo` subcommands and on Blender MCP generation tools.
-- **Track a running total** of *actual* spend (the balance difference) in the conversation; display `used / 500` with each confirmation prompt
-- **Stop and warn** at 400 credits
-- **Refuse to generate** if the session cap would be exceeded, unless the user explicitly raises the limit for that session
-- Failed or unusable generations still count, at whatever the balance difference shows
-
-### Post-Generation Cleanup (pipeline stage 3)
-
-Every generated or sourced mesh goes through `python3 scripts/pipeline.py <asset-id> --stage clean` (headless Blender, `scripts/blender_cleanup.py`) before it lands in `assets/meshes/`. The asset-pipeline skill describes what it does:
-1. **Scale, pivot, facing:** to the brief's target size, with the base or center at the origin, and characters facing −Y
-2. **Budget:** asserted, never fixed by decimation. Over budget fails loudly; regenerate at the brief's `face_limit`
-3. **Albedo only:** the material is rebuilt as base color (plus cutout alpha); normal, metallic/roughness, occlusion, emissive and specular maps are dropped; the texture is downscaled to the brief's size and its color corrected toward the approved concept (hue and saturation fully, lightness lifted only; the palette when there's no concept), since Tripo's delight pass desaturates and darkens
-4. **Shading:** continuous-skin characters (brief `smooth_shading: true`) keep the source's smooth normals; everything else is cleared and flat-shaded over 30°
-5. **Do NOT attempt fine mesh surgery** (removing baked-in weapons, rebuilding hands, fixing faces) via MCP scripting — it burns tokens and damages the mesh. Regenerate with a better prompt instead, or fix manually in Blender's GUI
+**Hard rules, without exception** (the procedure is in the `tripo` skill):
+- **500 credits max per session** (1 credit = $0.01). Refuse to generate past it unless the user raises the limit for that session; **stop and warn** at 400.
+- **State the estimated cost and get the user's explicit yes in chat** before every paid `tripo` command. The CLI auto-confirms when run non-interactively, so nothing else will ask reliably. `.claude/settings.json` also prompts on paid `tripo` subcommands.
+- **Every paid call goes through the `tripo` skill.** `pipeline.py` only prints `tripo` commands, and only when the brief has a true `tripo_reason`.
+- **Track actual spend** (the balance difference) and show `used / 500` with each request. Failed and unusable generations count.
 
 ### Rigging & Animation
 
-- **Do not build armatures, paint weights, or keyframe animations via MCP scripting.** Animation comes from a shared animation library that is retargeted onto each character; it is not authored per model. **For any animation work (a new character's clips, a clip swap, a speed or trim change), use the asset-pipeline skill → Animation library, then judge the clips with the motion review. To fix a bad clip, follow that skill's fix ladder; Quaternius stays the source.** The exceptions below are deterministic algorithms or committed scripts, never unreproducible hand-tuning
-- **One exception: rigid rebinding.** For characters built from rigid, disconnected parts (brief `rigid_parts: true`, e.g. the Barrow-levy skeleton), the clean stage binds each part at weight 1.0 to its nearest weighted bone. It never applies to continuous-skin characters such as the player
-- **Second exception: skirt reweighting.** For characters with a skirt (brief `skirt_reweight: true`, e.g. the player's tunic), the clean stage identifies the skirt as the region between knee and waist further than a trouser radius from both thigh bones, and grades it from Hips at the waist to the thighs at the hem, with zero shin weight. Auto-riggers bind skirts to the legs, so they stretch when walking. Separate skirt bones aren't used, because the Quaternius clips wouldn't drive them
-- **Third exception: scripted keyframe clips.** For motions the shared library can't supply (non-humanoid body plans first), an agent may author a clip as a committed keyframe script (`scripts/tools/keyframe_clips/<asset>_<clip>.py`) that headless Blender re-runs to produce the clip. Live MCP keyframing is never the source of record. Clips are generated only by their scripts, carry reference provenance (reference video hash, prompt, model) in the manifest, and pass the same motion gates as library clips. Weights still come from the rigger or a deterministic clean step, never hand-painted
-- **Fourth exception: weight transfer onto clothing shells.** For characters built as a body plus separate garment shells (brief `parts`), the clean stage copies skin weights from one continuous body (or a body proxy) onto each shell with a deterministic transfer (nearest-face interpolation, or weight inpainting), and hides body faces fully covered by a garment. It's an algorithm applied to identified parts, not hand-painted weights; rigid pieces keep the rigid-rebind rule
-- **Animation library:** Quaternius UAL1 and UAL2 (CC0) in `assets/animations/quaternius/`, retargeted through `data/rigs/*_bone_map.tres` in the GLBs' import settings; per-character AnimationLibraries in `data/animations/`, built by `scripts/tools/build_animation_library.gd` (the mapping table is in the asset-pipeline skill). Retargeted bones use SkeletonProfileHumanoid names, so socket maps do too
-- **Bone geometry in scripts:** measure a bone as its joint span (head to its child's head), never head to tail; Blender's glTF importer invents display tails, and they differ between files
-- **Rig model follows body plan, not recency:** Tripo rig `v1.0-20240301` (server default) is the humanoid rigger and the pipeline default; `v2.5-20260210` is the creature rigger (quadruped, hexapod, octopod, serpentine, aquatic, avian), passed with `--rig-model` (e.g. for the Sett-boar)
-- Character models must use a humanoid skeleton that maps onto Godot's `SkeletonProfileHumanoid`, so the shared library can be retargeted through the `BoneMap` in the GLB's import settings. If a model has no such skeleton, stop and ask the user how it should be rigged
-- **Socket bones:** every new character needs its socket bones (`hand_r`, `hand_l`, …) mapped in a `SocketMap` resource at `data/rigs/<rig>_sockets.tres`, assigned to the scene's `socket_map` export. That file is the single place to update when a rig changes or is regenerated. Never write bone names in scripts, scenes or call sites; characters (enemies and the player) attach props via `held_props` (socket → PackedScene) through `scripts/combat/HeldProps.gd`, with alignment in a `scenes/props/Held*.tscn` wrapper
-- Game code plays animations by name, so retargeted clips must be exposed under these names — player: `idle`, `run`, `dodge_roll`, `attack_light`, `attack_heavy`, `death`; enemies: `idle`, `run`, `attack`, `stagger`, `death`
-
-### Manual MCP Editing (for modifications, not base meshes)
-
-Use direct bmesh/Python scripting via MCP for:
-- Modifying existing geometry (hair restyling, adding accessories, patching gaps)
-- Simple procedural shapes (spikes, flat panels, gem shapes)
-- Vertex color adjustments and albedo material fixes
-
-**Do NOT** hand-code organic meshes (characters, creatures). Source or generate those instead. Make geometry edits **before** a mesh is skinned; don't edit geometry on a rigged mesh via MCP.
-
-Editing workflow:
-1. **Import** into a cleared scene (`import_scene.gltf(filepath=...)`), then **inspect** before changing anything: `get_scene_info`, `get_viewport_screenshot`, and bmesh (color attributes, materials, counts, bounding boxes)
-2. **Preserve vertex colors:** set the color attribute on every loop of every new face, or it renders black
-3. **Check coverage against real positions:** for geometry that covers other geometry (hair over a skull, armor over a body), read the underlying vertices' Z; the model may extend higher than expected
-4. **After edits:** re-check the summed triangle count, and screenshot top, front, back and side for gaps
-5. **Export:** `export_scene.gltf(filepath=..., export_format='GLB', export_animations=True, export_skins=True, export_yup=True)`; Blender 5.x has no `export_colors` (vertex colors export automatically)
+- **Animation comes from the shared Quaternius library,** retargeted onto each character, never authored per model. Use the asset-pipeline skill → Animation library for any clip work, its fix ladder for a bad clip, and the motion review to judge it.
+- **No armatures, painted weights or keyframes by hand or through an MCP.** The only exceptions are deterministic steps or committed scripts: rigid rebinding, skirt reweighting, scripted keyframe clips, and weight transfer onto clothing shells. When each applies is in the asset-pipeline skill → Rigging rules.
+- **Human-shaped characters use a humanoid skeleton that maps onto `SkeletonProfileHumanoid`.** If a model has none, stop and ask the user how it should be rigged. Creatures keep their own rig, with a limb map (asset-pipeline skill).
+- **Never write bone names in scripts, scenes or call sites:** they live in the rig's `SocketMap` (`data/rigs/<rig>_sockets.tres`), and props attach through `held_props`.
+- **Clip names the game code plays:** player `idle`, `idle_guard`, `run`, `dodge_roll`, `attack_light`, `attack_heavy`, `death`; enemies `idle`, `run`, `attack`, `stagger`, `death`.
 
 ### Blender → Godot Integration Gotchas
-- **Facing direction:** models face −Y in Blender, which exports (`export_yup=True`) as +Z in Godot, backward against Godot's −Z forward. **Fix:** a 180° Y rotation on the model node: `Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)`
-- **Model grounding:** the 1.8 m collision capsule centres on the node origin, so the model node sits at Y = −0.9 to put the feet on the capsule bottom: `Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.9, 0)`
-- **Axis conversion:** Blender (X, Y, Z) → Godot (X, −Z, Y), approximately; the exporter converts bones and mesh data alike
 
-### Other MCP Gotchas
-- Hair/accessory geometry is typically disconnected from the body mesh (no shared vertices), making it safe to delete and rebuild independently
-- Always check both local and world coordinates — if `matrix_world` is identity, they're the same
-- `bmesh.ops.delete` with `context='FACES'` deletes faces but may leave orphan vertices; clean them up with a second pass
-- Don't rotate armatures in Blender to fix orientation — it breaks skinning; use Godot-side `Transform3D` rotation on the model node instead
-- `bpy.ops.ed.undo()` in MCP scripts can crash or disconnect the Blender session — avoid relying on undo; work non-destructively instead
+Models face −Y in Blender, which is backward in Godot, and the 1.8 m capsule centres on the node's origin. So a character's model node is `Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.9, 0)`. Never turn the armature instead.
 
 ---
 

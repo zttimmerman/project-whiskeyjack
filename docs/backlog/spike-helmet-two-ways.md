@@ -45,6 +45,6 @@ The asset routes for armour, statues and creature parts.
 | Rebuilds from its script | byte for byte | byte for byte, and matches the live shape |
 
 - The live agent shaped by sending code to Blender, so both routes were scripting. What differed was how it looked at its work.
-- **Script stays the default** for rigid pieces. Live Blender is worth trying when a script is stuck on a shape.
+- **Superseded the same day by the user:** one-off hero pieces are now shaped live first, and repeated ones stay scripted (the live-blender skill). This spike had concluded "script stays the default".
 - The user on A: too tall a crest, and the brow jewel isn't symmetrical (it's the Line's notched insignia, drawn on purpose, but it read as a mistake); they liked the leather neck padding. "A palace guard may wear" A; B is "more of an adventurers helm".
 - Both cut into the player's high collar in the run, attacks and dodge. Next: `helmets-to-ship`.
