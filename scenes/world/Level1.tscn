@@ -9,19 +9,60 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueUI.tscn" id="7_dlgui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="8_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/QuestLogUI.tscn" id="9_questlog"]
-[ext_resource type="PackedScene" uid="uid://bexl2exnx2xva" path="res://assets/meshes/prop_torch.glb" id="10_torch"]
 [ext_resource type="PackedScene" uid="uid://cui1gyiyh5sam" path="res://assets/meshes/prop_weapon_rack.glb" id="11_weaponrack"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/NPC.tscn" id="12_npc"]
 [ext_resource type="NavigationMesh" uid="uid://ng0iyhnebc2k" path="res://scenes/world/Level1_navmesh.tres" id="navmesh_baked"]
-[ext_resource type="PackedScene" uid="uid://b10j13xe5o14w" path="res://scenes/world/kit/KitWall.tscn" id="k_wall"]
-[ext_resource type="PackedScene" uid="uid://l3vbyjicsm1x" path="res://scenes/world/kit/KitWallHalf.tscn" id="k_wallhalf"]
-[ext_resource type="PackedScene" uid="uid://cobsu6c5xfdg" path="res://scenes/world/kit/KitWallDoorway.tscn" id="k_doorway"]
-[ext_resource type="PackedScene" uid="uid://chhkiq5eck8ch" path="res://scenes/world/kit/KitFloorLarge.tscn" id="k_floorl"]
-[ext_resource type="PackedScene" uid="uid://by6hynjgeoa1g" path="res://scenes/world/kit/KitFloorSmall.tscn" id="k_floors"]
-[ext_resource type="PackedScene" uid="uid://318fsosadpkf" path="res://scenes/world/kit/KitPillar.tscn" id="k_pillar"]
-[ext_resource type="PackedScene" uid="uid://by0qcymeo7gw6" path="res://scenes/world/kit/KitBoxSmall.tscn" id="k_boxs"]
-[ext_resource type="PackedScene" uid="uid://b7fvooeoe0yob" path="res://scenes/world/kit/KitBarrelSmall.tscn" id="k_barrels"]
-[ext_resource type="PackedScene" uid="uid://7lydti5iiesp" path="res://scenes/world/kit/KitBarrelStack.tscn" id="k_stack"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBarrelA.tscn" id="c_barrela"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBarrelB.tscn" id="c_barrelb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBarrelC.tscn" id="c_barrelc"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptButtressA.tscn" id="c_buttressa"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptButtressB.tscn" id="c_buttressb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCandlesA.tscn" id="c_candlesa"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCandlesB.tscn" id="c_candlesb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCase.tscn" id="c_case"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCeilingA.tscn" id="c_ceilinga"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCeilingB.tscn" id="c_ceilingb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCeilingC.tscn" id="c_ceilingc"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCeilingD.tscn" id="c_ceilingd"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCeilingHalf.tscn" id="c_ceilinghalf"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptChest.tscn" id="c_chest"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCorbelA.tscn" id="c_corbela"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCorbelB.tscn" id="c_corbelb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCrateA.tscn" id="c_cratea"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCrateB.tscn" id="c_crateb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCrateC.tscn" id="c_cratec"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCrateD.tscn" id="c_crated"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptDoor.tscn" id="c_door"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptDoorway.tscn" id="c_doorway"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFloorA.tscn" id="c_floora"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFloorB.tscn" id="c_floorb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFloorC.tscn" id="c_floorc"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFloorD.tscn" id="c_floord"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptFloorHalf.tscn" id="c_floorhalf"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptHalfA.tscn" id="c_halfa"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptHalfB.tscn" id="c_halfb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptKeg.tscn" id="c_keg"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptNicheA.tscn" id="c_nichea"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptNicheB.tscn" id="c_nicheb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptNicheC.tscn" id="c_nichec"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptPierA.tscn" id="c_piera"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptPierB.tscn" id="c_pierb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptPillarBanded.tscn" id="c_pillarbanded"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptPillarBroken.tscn" id="c_pillarbroken"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptPillarRound.tscn" id="c_pillarround"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptRibA.tscn" id="c_riba"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptRibB.tscn" id="c_ribb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptSill.tscn" id="c_sill"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptStackBarrels.tscn" id="c_stackbarrels"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptStackCrates.tscn" id="c_stackcrates"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptTorch.tscn" id="c_torch"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptTub.tscn" id="c_tub"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptTun.tscn" id="c_tun"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallA.tscn" id="c_walla"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallB.tscn" id="c_wallb"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallC.tscn" id="c_wallc"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallD.tscn" id="c_walld"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptWallE.tscn" id="c_walle"]
 [ext_resource type="PackedScene" path="res://scenes/items/ItemPickup.tscn" id="13_pickup"]
 [ext_resource type="Resource" uid="uid://coe4ow7byhplo" path="res://data/items/potion_health.tres" id="14_potion"]
 
@@ -30,7 +71,7 @@ background_mode = 1
 background_color = Color(0.03, 0.025, 0.02, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.56, 0.5, 0.45, 1)
-ambient_light_energy = 0.8
+ambient_light_energy = 0.5
 tonemap_mode = 2
 tonemap_exposure = 1.15
 fog_enabled = true
@@ -47,13 +88,52 @@ size = Vector3(1.136, 1.5, 0.547)
 [sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
 size = Vector3(3, 3, 1)
 
+[sub_resource type="BoxOccluder3D" id="Occluder_12_4x5_5z"]
+size = Vector3(0.06, 5.5, 12.4)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_16_4x5_5z"]
+size = Vector3(0.06, 5.5, 16.4)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_12_4x4z"]
+size = Vector3(0.06, 4, 12.4)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_4_4x5_5z"]
+size = Vector3(0.06, 5.5, 4.4)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_6_4x5_5z"]
+size = Vector3(0.06, 5.5, 6.4)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_4_4x4z"]
+size = Vector3(0.06, 4, 4.4)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_16_4x5_5x"]
+size = Vector3(16.4, 5.5, 0.06)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_6_4x5_5x"]
+size = Vector3(6.4, 5.5, 0.06)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_12_4x5_5x"]
+size = Vector3(12.4, 5.5, 0.06)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_4_4x4x"]
+size = Vector3(4.4, 4, 0.06)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_4_4x5_5x"]
+size = Vector3(4.4, 5.5, 0.06)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_4x1_4z"]
+size = Vector3(0.06, 1.4, 4)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_4x1_4x"]
+size = Vector3(4, 1.4, 0.06)
+
 [node name="Level1" type="Node3D" unique_id=1648670872]
 script = ExtResource("1_script")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1325910861]
-transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 10, 0)
-light_color = Color(0.78, 0.84, 1, 1)
-light_energy = 0.55
+transform = Transform3D(0.866, -0.4891, 0.104, 0, 0.2079, 0.9781, -0.5, -0.8471, 0.1801, 0, 10, 0)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 1.45
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_level1")
@@ -63,631 +143,729 @@ navigation_mesh = ExtResource("navmesh_baked")
 
 [node name="Floors" type="Node3D" parent="NavigationRegion3D"]
 
-[node name="StartFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="StartFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
 
-[node name="StartFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="StartFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
 
-[node name="StartFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="StartFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
 
-[node name="StartFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="StartFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
 
-[node name="StartFloor5" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="StartFloor5" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="StartFloor6" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+[node name="StartFloor6" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 4)
 
-[node name="StartFloor7" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+[node name="StartFloor7" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -4)
 
-[node name="StartFloor8" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="StartFloor8" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
-[node name="StartFloor9" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="StartFloor9" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
 
-[node name="CorridorAFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CorridorAFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 
-[node name="CorridorAFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CorridorAFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
 
-[node name="CorridorAFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floors")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -1)
+[node name="CorridorAFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorhalf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 
-[node name="CorridorAFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floors")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 1)
-
-[node name="CentralFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -6)
 
-[node name="CentralFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -2)
 
-[node name="CentralFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 2)
 
-[node name="CentralFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
+[node name="CentralFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18, 0, 6)
 
-[node name="CentralFloor5" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -6)
+[node name="CentralFloor5" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 0, -6)
 
-[node name="CentralFloor6" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -2)
+[node name="CentralFloor6" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 0, -2)
 
-[node name="CentralFloor7" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor7" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 2)
 
-[node name="CentralFloor8" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor8" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 6)
 
-[node name="CentralFloor9" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor9" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -6)
 
-[node name="CentralFloor10" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -2)
+[node name="CentralFloor10" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26, 0, -2)
 
-[node name="CentralFloor11" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor11" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 2)
 
-[node name="CentralFloor12" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 6)
+[node name="CentralFloor12" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26, 0, 6)
 
-[node name="CentralFloor13" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor13" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -6)
 
-[node name="CentralFloor14" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -2)
+[node name="CentralFloor14" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 30, 0, -2)
 
-[node name="CentralFloor15" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor15" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 2)
 
-[node name="CentralFloor16" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="CentralFloor16" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 6)
 
-[node name="CorridorBFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 10)
+[node name="CorridorBFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24, 0, 10)
 
-[node name="CorridorBFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 14)
+[node name="CorridorBFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24, 0, 14)
 
-[node name="CorridorBFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floors")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 17)
+[node name="CorridorBFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorhalf")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 0, 17)
 
-[node name="CorridorBFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floors")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 17)
+[node name="ExitFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 0, 20)
 
-[node name="ExitFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
-
-[node name="ExitFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="ExitFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 24)
 
-[node name="ExitFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 28)
+[node name="ExitFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 0, 28)
 
-[node name="ExitFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="ExitFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 20)
 
-[node name="ExitFloor5" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="ExitFloor5" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 24)
 
-[node name="ExitFloor6" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 28)
+[node name="ExitFloor6" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 0, 28)
 
-[node name="ExitFloor7" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 20)
+[node name="ExitFloor7" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28, 0, 20)
 
-[node name="ExitFloor8" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="ExitFloor8" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 24)
 
-[node name="ExitFloor9" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 28)
+[node name="ExitFloor9" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28, 0, 28)
 
-[node name="SidePassageFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -4)
+[node name="SidePassageFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.5, 0, -4)
 
-[node name="SidePassageFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -8)
+[node name="SidePassageFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.5, 0, -8)
 
-[node name="SidePassageFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -12)
+[node name="SidePassageFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.5, 0, -12)
 
-[node name="SideRoomFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="SideRoomFloor1" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -16)
 
-[node name="SideRoomFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="SideRoomFloor2" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -20)
 
-[node name="SideRoomFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -24)
+[node name="SideRoomFloor3" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, -24)
 
-[node name="SideRoomFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -28)
+[node name="SideRoomFloor4" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, -28)
 
-[node name="SideRoomFloor5" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="SideRoomFloor5" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -16)
 
-[node name="SideRoomFloor6" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="SideRoomFloor6" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -20)
 
-[node name="SideRoomFloor7" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -24)
+[node name="SideRoomFloor7" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.5, 0, -24)
 
-[node name="SideRoomFloor8" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="SideRoomFloor8" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -28)
 
-[node name="SideRoomFloor9" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -16)
+[node name="SideRoomFloor9" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.5, 0, -16)
 
-[node name="SideRoomFloor10" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -20)
+[node name="SideRoomFloor10" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.5, 0, -20)
 
-[node name="SideRoomFloor11" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="SideRoomFloor11" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -24)
 
-[node name="SideRoomFloor12" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -28)
+[node name="SideRoomFloor12" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floord")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.5, 0, -28)
 
-[node name="SideRoomFloor13" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="SideRoomFloor13" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -16)
 
-[node name="SideRoomFloor14" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="SideRoomFloor14" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -20)
 
-[node name="SideRoomFloor15" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
+[node name="SideRoomFloor15" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floorb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -24)
 
-[node name="SideRoomFloor16" parent="NavigationRegion3D/Floors" instance=ExtResource("k_floorl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -28)
+[node name="SideRoomFloor16" parent="NavigationRegion3D/Floors" instance=ExtResource("c_floora")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.5, 0, -28)
+
+[node name="SillStart" parent="NavigationRegion3D/Floors" instance=ExtResource("c_sill")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.2, 0, 0)
+
+[node name="SillPassageS" parent="NavigationRegion3D/Floors" instance=ExtResource("c_sill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -2)
+
+[node name="SillCentral" parent="NavigationRegion3D/Floors" instance=ExtResource("c_sill")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16, 0, 0)
+
+[node name="SillCorridorBN" parent="NavigationRegion3D/Floors" instance=ExtResource("c_sill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 8)
+
+[node name="SillCorridorBS" parent="NavigationRegion3D/Floors" instance=ExtResource("c_sill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 18)
+
+[node name="SillPassageN" parent="NavigationRegion3D/Floors" instance=ExtResource("c_sill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -14)
+
+[node name="SillExit" parent="NavigationRegion3D/Floors" instance=ExtResource("c_sill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 30.3)
 
 [node name="Walls" type="Node3D" parent="NavigationRegion3D"]
 
-[node name="StartWallN1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6.25)
+[node name="StartWallN1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, -6.25)
 
-[node name="StartWallS1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 6.25)
+[node name="StartWallS1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walle")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, 6.25)
 
-[node name="StartWallN2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.25)
+[node name="StartWallN2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walla")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -6.25)
 
-[node name="StartWallS2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.25)
+[node name="StartWallS2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nichea")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 6.25)
 
-[node name="StartWallN3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -6.25)
+[node name="StartWallN3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -6.25)
 
-[node name="StartWallS3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 6.25)
+[node name="StartWallS3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 6.25)
 
-[node name="StartWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="StartWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walla")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.25, 0, -4)
 
-[node name="StartWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="StartWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nicheb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.25, 0, 0)
 
-[node name="StartWallW3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="StartWallW3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.25, 0, 4)
 
-[node name="StartWallEN" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="StartWallEN" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walle")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.25, 0, -4)
 
-[node name="StartWallES" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="StartWallES" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walld")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.25, 0, 4)
 
-[node name="CorridorAWallN2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -2.25)
+[node name="CorridorAWallN2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walla")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.5, 0, -2.25)
 
-[node name="CorridorAWallS1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 2.25)
+[node name="CorridorAWallS1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nicheb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.5, 0, 2.25)
 
-[node name="CorridorAWallS2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, 2.25)
+[node name="CorridorAWallS2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.5, 0, 2.25)
 
-[node name="CentralWallN1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CentralWallN1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -8.25)
 
-[node name="CentralWallN2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CentralWallN2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nicheb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -8.25)
 
-[node name="CentralWallN3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CentralWallN3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -8.25)
 
-[node name="CentralWallN4" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CentralWallN4" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walla")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -8.25)
 
-[node name="CentralWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CentralWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32.25, 0, -6)
 
-[node name="CentralWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CentralWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nichea")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32.25, 0, -2)
 
-[node name="CentralWallE3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CentralWallE3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nicheb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32.25, 0, 2)
 
-[node name="CentralWallE4" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CentralWallE4" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walle")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32.25, 0, 6)
 
-[node name="CentralWallWN1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.75, 0, -4)
+[node name="CentralWallWN1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walla")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.75, 0, -4)
 
-[node name="CentralWallWN2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wallhalf")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.75, 0, -6)
+[node name="CentralWallWN2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_halfb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.75, 0, -7)
 
-[node name="CentralWallWS1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.75, 0, 4)
+[node name="CentralWallWS1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallc")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.75, 0, 4)
 
-[node name="CentralWallWS2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wallhalf")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.75, 0, 6)
+[node name="CentralWallWS2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_halfa")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.75, 0, 7)
 
-[node name="CentralWallSW1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 8.25)
+[node name="CentralWallSW1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walld")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18, 0, 8.25)
 
-[node name="CentralWallSW2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wallhalf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 8.25)
+[node name="CentralWallSW2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_halfa")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21, 0, 8.25)
 
-[node name="CentralWallSE1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wallhalf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 8.25)
+[node name="CentralWallSE1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_halfb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 27, 0, 8.25)
 
-[node name="CentralWallSE2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 8.25)
+[node name="CentralWallSE2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 30, 0, 8.25)
 
-[node name="CorridorBWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CorridorBWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 21.75, 0, 10.5)
 
-[node name="CorridorBWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CorridorBWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nicheb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 21.75, 0, 15.5)
 
-[node name="CorridorBWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CorridorBWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nicheb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26.25, 0, 10.5)
 
-[node name="CorridorBWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="CorridorBWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walld")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26.25, 0, 15.5)
 
-[node name="ExitWallNW" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 17.75)
+[node name="ExitWallNW" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walle")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 0, 17.75)
 
-[node name="ExitWallNE" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 17.75)
+[node name="ExitWallNE" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28, 0, 17.75)
 
-[node name="ExitWallS1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 30.25)
+[node name="ExitWallS1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walld")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 0, 30.25)
 
-[node name="ExitDoorway" parent="NavigationRegion3D/Walls" instance=ExtResource("k_doorway")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 30.25)
+[node name="ExitDoorway" parent="NavigationRegion3D/Walls" instance=ExtResource("c_doorway")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 0, 30.25)
 
-[node name="ExitWallS2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 30.25)
+[node name="ExitWallS2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28, 0, 30.25)
 
-[node name="ExitWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 30.25, 0, 20)
+[node name="ExitWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walle")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.25, 0, 20)
 
-[node name="ExitWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 20)
+[node name="ExitWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nichea")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.75, 0, 20)
 
-[node name="ExitWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 30.25, 0, 24)
+[node name="ExitWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walla")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.25, 0, 24)
 
-[node name="ExitWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 24)
+[node name="ExitWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walld")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.75, 0, 24)
 
-[node name="ExitWallE3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 30.25, 0, 28)
+[node name="ExitWallE3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nichec")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.25, 0, 28)
 
-[node name="ExitWallW3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 28)
+[node name="ExitWallW3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walla")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.75, 0, 28)
 
-[node name="SidePassageWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SidePassageWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walld")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.25, 0, -8)
 
-[node name="SidePassageWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SidePassageWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.25, 0, -12)
 
-[node name="SidePassageWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.75, 0, -4)
+[node name="SidePassageWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walle")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.75, 0, -4)
 
-[node name="SidePassageWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.75, 0, -8)
+[node name="SidePassageWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nichec")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.75, 0, -8)
 
-[node name="SidePassageWallE3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.75, 0, -12)
+[node name="SidePassageWallE3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walld")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.75, 0, -12)
 
-[node name="SideRoomWallS1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -13.75)
+[node name="SideRoomWallS1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walld")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, -13.75)
 
-[node name="SideRoomWallS2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wallhalf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -13.75)
+[node name="SideRoomWallS2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_halfa")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.5, 0, -13.75)
 
-[node name="SideRoomWallS3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wallhalf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -13.75)
+[node name="SideRoomWallS3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_halfb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.5, 0, -13.75)
 
-[node name="SideRoomWallS4" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -13.75)
+[node name="SideRoomWallS4" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.5, 0, -13.75)
 
-[node name="SideRoomWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SideRoomWallW1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.25, 0, -16)
 
-[node name="SideRoomWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SideRoomWallW2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nichec")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.25, 0, -20)
 
-[node name="SideRoomWallW3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SideRoomWallW3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walla")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.25, 0, -24)
 
-[node name="SideRoomWallW4" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SideRoomWallW4" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walle")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.25, 0, -28)
 
-[node name="SideRoomWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SideRoomWallE1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walla")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.75, 0, -16)
 
-[node name="SideRoomWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SideRoomWallE2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallb")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.75, 0, -20)
 
-[node name="SideRoomWallE3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SideRoomWallE3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nichec")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.75, 0, -24)
 
-[node name="SideRoomWallE4" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
+[node name="SideRoomWallE4" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walld")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.75, 0, -28)
 
-[node name="SideRoomWallN1" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -30.25)
+[node name="SideRoomWallN1" parent="NavigationRegion3D/Walls" instance=ExtResource("c_wallc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, -30.25)
 
-[node name="SideRoomWallN2" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -30.25)
+[node name="SideRoomWallN2" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nicheb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.5, 0, -30.25)
 
-[node name="SideRoomWallN3" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -30.25)
+[node name="SideRoomWallN3" parent="NavigationRegion3D/Walls" instance=ExtResource("c_nichea")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.5, 0, -30.25)
 
-[node name="SideRoomWallN4" parent="NavigationRegion3D/Walls" instance=ExtResource("k_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -30.25)
+[node name="SideRoomWallN4" parent="NavigationRegion3D/Walls" instance=ExtResource("c_walle")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.5, 0, -30.25)
+
+[node name="ExitDoorLeaves" parent="NavigationRegion3D/Walls" instance=ExtResource("c_door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 0, 30.25)
 
 [node name="Pillars" type="Node3D" parent="NavigationRegion3D"]
 
-[node name="Pillar1" parent="NavigationRegion3D/Pillars" instance=ExtResource("k_pillar")]
+[node name="Pillar1" parent="NavigationRegion3D/Pillars" instance=ExtResource("c_pillarround")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -3)
 
-[node name="Pillar2" parent="NavigationRegion3D/Pillars" instance=ExtResource("k_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 3)
+[node name="Pillar2" parent="NavigationRegion3D/Pillars" instance=ExtResource("c_pillarbroken")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28, 0, 3)
 
-[node name="Pillar3" parent="NavigationRegion3D/Pillars" instance=ExtResource("k_pillar")]
+[node name="Pillar3" parent="NavigationRegion3D/Pillars" instance=ExtResource("c_pillarbanded")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
 
-[node name="SidePillarW" parent="NavigationRegion3D/Pillars" instance=ExtResource("k_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -22)
+[node name="SidePillarW" parent="NavigationRegion3D/Pillars" instance=ExtResource("c_pillarbroken")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, -22)
 
-[node name="SidePillarE" parent="NavigationRegion3D/Pillars" instance=ExtResource("k_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -22)
+[node name="SidePillarE" parent="NavigationRegion3D/Pillars" instance=ExtResource("c_pillarround")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11, 0, -22)
 
 [node name="CorridorPillars" type="Node3D" parent="NavigationRegion3D"]
 
-[node name="CorridorAPillarN" parent="NavigationRegion3D/CorridorPillars" instance=ExtResource("k_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -2.5)
+[node name="CorridorAPillarN" parent="NavigationRegion3D/CorridorPillars" instance=ExtResource("c_buttressa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -2.4)
 
-[node name="CorridorAPillarS" parent="NavigationRegion3D/CorridorPillars" instance=ExtResource("k_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 2.5)
+[node name="CorridorAPillarS" parent="NavigationRegion3D/CorridorPillars" instance=ExtResource("c_buttressb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11, 0, 2.4)
 
-[node name="CorridorBPillarW" parent="NavigationRegion3D/CorridorPillars" instance=ExtResource("k_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 0, 13)
+[node name="CorridorBPillarW" parent="NavigationRegion3D/CorridorPillars" instance=ExtResource("c_buttressb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 21.6, 0, 13)
 
-[node name="CorridorBPillarE" parent="NavigationRegion3D/CorridorPillars" instance=ExtResource("k_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0, 13)
+[node name="CorridorBPillarE" parent="NavigationRegion3D/CorridorPillars" instance=ExtResource("c_buttressa")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 26.4, 0, 13)
+
+[node name="Piers" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="PierStartNW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 0, -6.05)
+
+[node name="PierStartNE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.05, 0, -6.05)
+
+[node name="PierStartSW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.05, 0, 6.05)
+
+[node name="PierStartSE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.05, 0, 6.05)
+
+[node name="PierCentralNW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, 0, -8.05)
+
+[node name="PierCentralNE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32.05, 0, -8.05)
+
+[node name="PierCentralSW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15.95, 0, 8.05)
+
+[node name="PierCentralSE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 32.05, 0, 8.05)
+
+[node name="PierExitNW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.95, 0, 17.95)
+
+[node name="PierExitNE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 30.05, 0, 17.95)
+
+[node name="PierExitSW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17.95, 0, 30.05)
+
+[node name="PierExitSE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.05, 0, 30.05)
+
+[node name="PierSideNW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -30.05)
+
+[node name="PierSideNE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.55, 0, -30.05)
+
+[node name="PierSideSW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.45, 0, -13.95)
+
+[node name="PierSideSE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.55, 0, -13.95)
+
+[node name="PierStartMouthN" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.25, 0, -2.15)
+
+[node name="PierStartMouthS" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.25, 0, 2.15)
+
+[node name="PierCentralMouthN" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.75, 0, -2.15)
+
+[node name="PierCentralMouthS" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 2.15)
+
+[node name="PierCorridorBMouthNW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 21.85, 0, 8.25)
+
+[node name="PierCorridorBMouthNE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.15, 0, 8.25)
+
+[node name="PierExitMouthW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 21.85, 0, 17.75)
+
+[node name="PierExitMouthE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.15, 0, 17.75)
+
+[node name="PierSideMouthW" parent="NavigationRegion3D/Piers" instance=ExtResource("c_piera")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.35, 0, -13.75)
+
+[node name="PierSideMouthE" parent="NavigationRegion3D/Piers" instance=ExtResource("c_pierb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.65, 0, -13.75)
 
 [node name="Dressing" type="Node3D" parent="NavigationRegion3D"]
 
-[node name="StartCornerCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -5.2)
+[node name="StartCornerCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_case")]
+transform = Transform3D(0.9999, 0, 0.0148, 0, 1, 0, -0.0148, 0, 0.9999, -5.2, 0, -5.4)
 
-[node name="StartCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -5.2)
+[node name="StartCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_chest")]
+transform = Transform3D(1, 0, -0.0093, 0, 1, 0, 0.0093, 0, 1, -3.6, 0, -5.36)
 
-[node name="StartBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -3.5)
+[node name="StartBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelb")]
+transform = Transform3D(0.9444, 0, -0.3288, 0, 1, 0, 0.3288, 0, 0.9444, -5.24, 0, -3.5)
 
-[node name="StartBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.2)
+[node name="StartBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_stackcrates")]
+transform = Transform3D(0.9997, 0, 0.0261, 0, 1, 0, -0.0261, 0, 0.9997, 0, 0, -5.24)
 
-[node name="StartBarrel2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -5.2)
+[node name="StartBarrel2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_keg")]
+transform = Transform3D(-0.7141, 0, -0.7001, 0, 1, 0, 0.7001, 0, -0.7141, 1.5, 0, -5.41)
 
-[node name="StartCornerBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0, -5.2)
+[node name="StartCornerBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_stackbarrels")]
+transform = Transform3D(0.9999, 0, -0.0139, 0, 1, 0, 0.0139, 0, 0.9999, 4.52, 0, -5.26)
 
-[node name="StartCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5.2)
+[node name="StartCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratea")]
+transform = Transform3D(-1, 0, 0.0057, 0, 1, 0, -0.0057, 0, -1, 3, 0, -5.21)
 
-[node name="StartCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 5.2)
+[node name="StartCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crateb")]
+transform = Transform3D(-0.0605, 0, -0.9982, 0, 1, 0, 0.9982, 0, -0.0605, -5.02, 0, 5.21)
 
-[node name="StartCrate4" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.2, 0, 3.9)
+[node name="StartCrate4" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crated")]
+transform = Transform3D(0.0495, 0, 0.9988, 0, 1, 0, -0.9988, 0, 0.0495, -5.21, 0, 3.9)
 
-[node name="StartBarrel3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 0, 5.2)
+[node name="StartBarrel3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrela")]
+transform = Transform3D(-0.9866, 0, 0.163, 0, 1, 0, -0.163, 0, -0.9866, -3.9, 0, 5.24)
 
-[node name="StartCornerCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 5.2)
+[node name="StartCornerCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratec")]
+transform = Transform3D(-0.0866, 0, -0.9962, 0, 1, 0, 0.9962, 0, -0.0866, 1, 0, 5.21)
 
-[node name="StartBarrel4" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 5.2)
+[node name="StartBarrel4" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_tub")]
+transform = Transform3D(-0.807, 0, -0.5905, 0, 1, 0, 0.5905, 0, -0.807, 2.6, 0, 5.1)
 
-[node name="StartCornerBarrelStack2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0, 5.2)
+[node name="StartCornerBarrelStack2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_tun")]
+transform = Transform3D(-0.9999, 0, 0.0101, 0, 1, 0, -0.0101, 0, -0.9999, 4.75, 0, 5.19)
 
-[node name="StartCrate5" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -1.5)
+[node name="StartCrate5" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crated")]
+transform = Transform3D(-0.0683, 0, 0.9977, 0, 1, 0, -0.9977, 0, -0.0683, -5.21, 0, -1.5)
 
-[node name="CentralCornerCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0, -7.2)
+[node name="CentralCornerCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_case")]
+transform = Transform3D(0.9972, 0, -0.0746, 0, 1, 0, 0.0746, 0, 0.9972, 16.8, 0, -7.4)
 
-[node name="CentralCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, -7.2)
+[node name="CentralCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratec")]
+transform = Transform3D(0.0356, 0, -0.9994, 0, 1, 0, 0.9994, 0, 0.0356, 18.6, 0, -7.21)
 
-[node name="CentralBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, -7.2)
+[node name="CentralBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelc")]
+transform = Transform3D(0.9082, 0, -0.4185, 0, 1, 0, 0.4185, 0, 0.9082, 19.8, 0, -7.24)
 
-[node name="CentralBarrel2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, -7.2)
+[node name="CentralBarrel2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelb")]
+transform = Transform3D(0.7795, 0, 0.6264, 0, 1, 0, -0.6264, 0, 0.7795, 23, 0, -7.24)
 
-[node name="CentralBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0, -7.2)
+[node name="CentralBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_tun")]
+transform = Transform3D(1, 0, 0.0032, 0, 1, 0, -0.0032, 0, 1, 26.5, 0, -7.19)
 
-[node name="CentralCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.4, 0, -7.2)
+[node name="CentralCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratea")]
+transform = Transform3D(-0.9994, 0, 0.0355, 0, 1, 0, -0.0355, 0, -0.9994, 28.4, 0, -7.21)
 
-[node name="CentralCornerBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.25, 0, -7.2)
+[node name="CentralCornerBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_stackcrates")]
+transform = Transform3D(0.9999, 0, -0.0157, 0, 1, 0, 0.0157, 0, 0.9999, 30.25, 0, -7.24)
 
-[node name="CentralCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.2, 0, -5)
+[node name="CentralCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_chest")]
+transform = Transform3D(0.0071, 0, -1, 0, 1, 0, 1, 0, 0.0071, 31.36, 0, -5)
 
-[node name="CentralBarrel3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.2, 0, -3.2)
+[node name="CentralBarrel3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_tub")]
+transform = Transform3D(-0.0349, 0, 0.9994, 0, 1, 0, -0.9994, 0, -0.0349, 31.1, 0, -3.2)
 
-[node name="CentralCornerCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.2, 0, 3.5)
+[node name="CentralCornerCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crateb")]
+transform = Transform3D(-1, 0, -0.0008, 0, 1, 0, 0.0008, 0, -1, 31.21, 0, 3.5)
 
-[node name="CentralBarrel4" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.2, 0, 5)
+[node name="CentralBarrel4" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelc")]
+transform = Transform3D(0.4606, 0, 0.8876, 0, 1, 0, -0.8876, 0, 0.4606, 31.24, 0, 5)
 
-[node name="CentralCornerCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.2, 0, 7.2)
+[node name="CentralCornerCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_chest")]
+transform = Transform3D(-1, 0, 0.0043, 0, 1, 0, -0.0043, 0, -1, 30.77, 0, 7.36)
 
-[node name="CentralCrate4" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.2, 0, 7.2)
+[node name="CentralCrate4" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crated")]
+transform = Transform3D(0.0107, 0, -0.9999, 0, 1, 0, 0.9999, 0, 0.0107, 27.2, 0, 7.21)
 
-[node name="CentralBarrel5" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.6, 0, 7.2)
+[node name="CentralBarrel5" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_keg")]
+transform = Transform3D(0.358, 0, 0.9337, 0, 1, 0, -0.9337, 0, 0.358, 28.6, 0, 7.41)
 
-[node name="CentralCrate5" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3, 0, 7.2)
+[node name="CentralCrate5" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_case")]
+transform = Transform3D(-0.9979, 0, -0.065, 0, 1, 0, 0.065, 0, -0.9979, 20.3, 0, 7.4)
 
-[node name="CentralBarrelStack2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, 7.2)
+[node name="CentralBarrelStack2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_stackbarrels")]
+transform = Transform3D(-0.9996, 0, 0.0286, 0, 1, 0, -0.0286, 0, -0.9996, 18.5, 0, 7.26)
 
-[node name="CentralBarrel6" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0, 7.2)
+[node name="CentralBarrel6" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrela")]
+transform = Transform3D(0.7621, 0, -0.6474, 0, 1, 0, 0.6474, 0, 0.7621, 16.98, 0, 7.24)
 
-[node name="CentralBarrel7" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0, -5.4)
+[node name="CentralBarrel7" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrela")]
+transform = Transform3D(0.0815, 0, 0.9967, 0, 1, 0, -0.9967, 0, 0.0815, 16.76, 0, -5.4)
 
-[node name="CentralCrate6" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0, -4.2)
+[node name="CentralCrate6" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratea")]
+transform = Transform3D(-0.9995, 0, -0.0317, 0, 1, 0, 0.0317, 0, -0.9995, 16.79, 0, -4.2)
 
-[node name="CentralBarrel8" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0, 3.9)
+[node name="CentralBarrel8" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_tub")]
+transform = Transform3D(0.7427, 0, -0.6697, 0, 1, 0, 0.6697, 0, 0.7427, 16.9, 0, 3.9)
 
-[node name="CentralCrate7" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0, 5.6)
+[node name="CentralCrate7" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratec")]
+transform = Transform3D(0.0169, 0, 0.9999, 0, 1, 0, -0.9999, 0, 0.0169, 16.79, 0, 5.6)
 
-[node name="ExitCornerCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, 0, 18.8)
+[node name="ExitCornerCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crateb")]
+transform = Transform3D(-1, 0, -0.0035, 0, 1, 0, 0.0035, 0, -1, 18.98, 0, 18.79)
 
-[node name="ExitBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 0, 18.8)
+[node name="ExitBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelc")]
+transform = Transform3D(-0.9493, 0, 0.3143, 0, 1, 0, -0.3143, 0, -0.9493, 20.8, 0, 18.76)
 
-[node name="ExitCornerBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.75, 0, 18.8)
+[node name="ExitCornerBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_tun")]
+transform = Transform3D(0.9996, 0, 0.0278, 0, 1, 0, -0.0278, 0, 0.9996, 28.75, 0, 18.81)
 
-[node name="ExitCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.2, 0, 20.8)
+[node name="ExitCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crateb")]
+transform = Transform3D(0.9983, 0, -0.059, 0, 1, 0, 0.059, 0, 0.9983, 29.21, 0, 20.8)
 
-[node name="ExitBarrel2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, 0, 21.4)
+[node name="ExitBarrel2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelb")]
+transform = Transform3D(-0.0159, 0, 0.9999, 0, 1, 0, -0.9999, 0, -0.0159, 18.76, 0, 21.4)
 
-[node name="ExitCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, 0, 26.2)
+[node name="ExitCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratea")]
+transform = Transform3D(0.9977, 0, -0.0671, 0, 1, 0, 0.0671, 0, 0.9977, 18.79, 0, 26.2)
 
-[node name="ExitCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, 0, 27.6)
+[node name="ExitCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crated")]
+transform = Transform3D(0.9972, 0, -0.0743, 0, 1, 0, 0.0743, 0, 0.9972, 18.79, 0, 27.6)
 
-[node name="ExitBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.73, 0, 29.2)
+[node name="ExitBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_stackbarrels")]
+transform = Transform3D(-0.9998, 0, -0.0181, 0, 1, 0, 0.0181, 0, -0.9998, 19.73, 0, 29.26)
 
-[node name="ExitCornerCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.2, 0, 29.2)
+[node name="ExitCornerCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratec")]
+transform = Transform3D(-0.0497, 0, -0.9988, 0, 1, 0, 0.9988, 0, -0.0497, 29.02, 0, 29.21)
 
-[node name="ExitCrate4" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.2, 0, 29.2)
+[node name="ExitCrate4" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_case")]
+transform = Transform3D(-1, 0, -0.0024, 0, 1, 0, 0.0024, 0, -1, 27.2, 0, 29.4)
 
-[node name="ExitBarrel3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.2, 0, 26.6)
+[node name="ExitBarrel3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_keg")]
+transform = Transform3D(-0.5901, 0, -0.8074, 0, 1, 0, 0.8074, 0, -0.5901, 29.41, 0, 26.6)
 
-[node name="SideCornerCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -15.1)
+[node name="SideCornerCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_chest")]
+transform = Transform3D(0.0307, 0, 0.9995, 0, 1, 0, -0.9995, 0, 0.0307, 1.14, 0, -15.23)
 
-[node name="SideBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -16.5)
+[node name="SideBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelc")]
+transform = Transform3D(0.7676, 0, 0.6409, 0, 1, 0, -0.6409, 0, 0.7676, 1.26, 0, -16.5)
 
-[node name="SideCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -18.5)
+[node name="SideCrate1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratec")]
+transform = Transform3D(0.0287, 0, 0.9996, 0, 1, 0, -0.9996, 0, 0.0287, 1.29, 0, -18.5)
 
-[node name="SideBarrel2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -21.5)
+[node name="SideBarrel2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_tub")]
+transform = Transform3D(0.4038, 0, 0.9148, 0, 1, 0, -0.9148, 0, 0.4038, 1.4, 0, -21.5)
 
-[node name="SideCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -23.5)
+[node name="SideCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratea")]
+transform = Transform3D(-0.999, 0, -0.0446, 0, 1, 0, 0.0446, 0, -0.999, 1.29, 0, -23.5)
 
-[node name="SideBarrel3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -25.5)
+[node name="SideBarrel3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelb")]
+transform = Transform3D(-0.9942, 0, 0.1071, 0, 1, 0, -0.1071, 0, -0.9942, 1.26, 0, -25.5)
 
-[node name="SideBarrel4" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -27.3)
+[node name="SideBarrel4" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrela")]
+transform = Transform3D(0.9765, 0, -0.2154, 0, 1, 0, 0.2154, 0, 0.9765, 1.26, 0, -27.3)
 
-[node name="SideCornerCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -29.2)
+[node name="SideCornerCrate2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crated")]
+transform = Transform3D(0.9999, 0, -0.0134, 0, 1, 0, 0.0134, 0, 0.9999, 1.29, 0, -29.02)
 
-[node name="SideCornerCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -15.1)
+[node name="SideCornerCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crateb")]
+transform = Transform3D(0.0734, 0, 0.9973, 0, 1, 0, -0.9973, 0, 0.0734, 15.71, 0, -15.1)
 
-[node name="SideBarrel5" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -17)
+[node name="SideBarrel5" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_keg")]
+transform = Transform3D(0.9075, 0, -0.4201, 0, 1, 0, 0.4201, 0, 0.9075, 15.91, 0, -17)
 
-[node name="SideCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -21)
+[node name="SideCrate3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_chest")]
+transform = Transform3D(-0.0217, 0, -0.9998, 0, 1, 0, 0.9998, 0, -0.0217, 15.86, 0, -21)
 
-[node name="SideBarrel6" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -23)
+[node name="SideBarrel6" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelb")]
+transform = Transform3D(-0.7913, 0, 0.6114, 0, 1, 0, -0.6114, 0, -0.7913, 15.74, 0, -23)
 
-[node name="SideCrate4" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -25)
+[node name="SideCrate4" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_case")]
+transform = Transform3D(-0.0084, 0, -1, 0, 1, 0, 1, 0, -0.0084, 15.9, 0, -25)
 
-[node name="SideCrate5" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -27.3)
+[node name="SideCrate5" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_chest")]
+transform = Transform3D(-0.0279, 0, -0.9996, 0, 1, 0, 0.9996, 0, -0.0279, 15.86, 0, -27.3)
 
-[node name="SideCornerBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -29.2)
+[node name="SideCornerBarrel1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelc")]
+transform = Transform3D(-0.8708, 0, -0.4916, 0, 1, 0, 0.4916, 0, -0.8708, 15.74, 0, -29.02)
 
-[node name="SideBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -29.4)
+[node name="SideBarrelStack1" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_stackcrates")]
+transform = Transform3D(0.9999, 0, 0.0162, 0, 1, 0, -0.0162, 0, 0.9999, 4.5, 0, -29.24)
 
-[node name="SidePayoffCrate" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -29.4)
+[node name="SidePayoffCrate" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -29.21)
 
-[node name="SideBarrelStack2" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -29.4)
+[node name="SideBarrelStack2" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_tun")]
+transform = Transform3D(0.9998, 0, 0.0192, 0, 1, 0, -0.0192, 0, 0.9998, 12.5, 0, -29.19)
 
-[node name="SideBarrelStack3" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -14.6)
+[node name="SideBarrelStack3" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_stackcrates")]
+transform = Transform3D(-0.9997, 0, 0.0243, 0, 1, 0, -0.0243, 0, -0.9997, 3.5, 0, -14.76)
 
-[node name="SideCrate6" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -14.6)
+[node name="SideCrate6" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crated")]
+transform = Transform3D(0.051, 0, 0.9987, 0, 1, 0, -0.9987, 0, 0.051, 5.6, 0, -14.79)
 
-[node name="SideCrate7" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, -14.6)
+[node name="SideCrate7" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_cratec")]
+transform = Transform3D(0.0187, 0, -0.9998, 0, 1, 0, 0.9998, 0, 0.0187, 11.4, 0, -14.79)
 
-[node name="SideBarrelStack4" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0, -14.6)
+[node name="SideBarrelStack4" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_stackbarrels")]
+transform = Transform3D(-1, 0, -0.0093, 0, 1, 0, 0.0093, 0, -1, 13.8, 0, -14.74)
 
-[node name="SidePillarBarrel" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_barrels")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -23.3)
+[node name="SidePillarBarrel" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_barrelb")]
+transform = Transform3D(0.4044, 0, 0.9146, 0, 1, 0, -0.9146, 0, 0.4044, 6, 0, -23.3)
 
-[node name="SidePillarCrate" parent="NavigationRegion3D/Dressing" instance=ExtResource("k_boxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -20.7)
+[node name="SidePillarCrate" parent="NavigationRegion3D/Dressing" instance=ExtResource("c_crated")]
+transform = Transform3D(1, 0, -0.0059, 0, 1, 0, 0.0059, 0, 1, 11, 0, -20.7)
 
 [node name="WeaponRack" type="StaticBody3D" parent="NavigationRegion3D/Dressing"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.45, 0.8, 24)
@@ -697,177 +875,722 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.45, 0.8, 24)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Dressing/WeaponRack"]
 shape = SubResource("BoxShape3D_weaponrack")
 
+[node name="Occluders" type="Node3D" parent="."]
+
+[node name="Wall1" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 2.75, 0)
+occluder = SubResource("Occluder_12_4x5_5z")
+
+[node name="Wall2" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.75, -22)
+occluder = SubResource("Occluder_16_4x5_5z")
+
+[node name="Wall3" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 2, -8)
+occluder = SubResource("Occluder_12_4x4z")
+
+[node name="Wall4" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 2.75, 4)
+occluder = SubResource("Occluder_4_4x5_5z")
+
+[node name="Wall5" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 2, -8)
+occluder = SubResource("Occluder_12_4x4z")
+
+[node name="Wall6" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 2.75, -5)
+occluder = SubResource("Occluder_6_4x5_5z")
+
+[node name="Wall7" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 2.75, 5)
+occluder = SubResource("Occluder_6_4x5_5z")
+
+[node name="Wall8" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.75, 2.75, -22)
+occluder = SubResource("Occluder_16_4x5_5z")
+
+[node name="Wall9" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 2.75, 24)
+occluder = SubResource("Occluder_12_4x5_5z")
+
+[node name="Wall10" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 2, 10.5)
+occluder = SubResource("Occluder_4_4x4z")
+
+[node name="Wall11" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 2, 15.5)
+occluder = SubResource("Occluder_4_4x4z")
+
+[node name="Wall12" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.25, 2, 10.5)
+occluder = SubResource("Occluder_4_4x4z")
+
+[node name="Wall13" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.25, 2, 15.5)
+occluder = SubResource("Occluder_4_4x4z")
+
+[node name="Wall14" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.25, 2.75, 24)
+occluder = SubResource("Occluder_12_4x5_5z")
+
+[node name="Wall15" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.25, 2.75, 0)
+occluder = SubResource("Occluder_16_4x5_5z")
+
+[node name="Wall16" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 2.75, -30.25)
+occluder = SubResource("Occluder_16_4x5_5x")
+
+[node name="Wall17" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.75, -13.75)
+occluder = SubResource("Occluder_6_4x5_5x")
+
+[node name="Wall18" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 2.75, -13.75)
+occluder = SubResource("Occluder_6_4x5_5x")
+
+[node name="Wall19" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.75, -8.25)
+occluder = SubResource("Occluder_16_4x5_5x")
+
+[node name="Wall20" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -6.25)
+occluder = SubResource("Occluder_12_4x5_5x")
+
+[node name="Wall21" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 2, -2.25)
+occluder = SubResource("Occluder_4_4x4x")
+
+[node name="Wall22" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 2, 2.25)
+occluder = SubResource("Occluder_4_4x4x")
+
+[node name="Wall23" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 2, 2.25)
+occluder = SubResource("Occluder_4_4x4x")
+
+[node name="Wall24" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 6.25)
+occluder = SubResource("Occluder_12_4x5_5x")
+
+[node name="Wall25" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 2.75, 8.25)
+occluder = SubResource("Occluder_6_4x5_5x")
+
+[node name="Wall26" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 2.75, 8.25)
+occluder = SubResource("Occluder_6_4x5_5x")
+
+[node name="Wall27" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.75, 17.75)
+occluder = SubResource("Occluder_4_4x5_5x")
+
+[node name="Wall28" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.75, 17.75)
+occluder = SubResource("Occluder_4_4x5_5x")
+
+[node name="Wall29" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.75, 30.25)
+occluder = SubResource("Occluder_12_4x5_5x")
+
+[node name="OverStart" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 4.8, 0)
+occluder = SubResource("Occluder_4x1_4z")
+
+[node name="OverCentralW" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 4.8, 0)
+occluder = SubResource("Occluder_4x1_4z")
+
+[node name="OverCentralS" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4.8, 8.25)
+occluder = SubResource("Occluder_4x1_4x")
+
+[node name="OverExit" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4.8, 17.75)
+occluder = SubResource("Occluder_4x1_4x")
+
+[node name="OverSide" type="OccluderInstance3D" parent="Occluders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 4.8, -13.75)
+occluder = SubResource("Occluder_4x1_4x")
+
+[node name="Ceilings" type="Node3D" parent="."]
+
+[node name="StartCeiling1" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5.45, -4)
+
+[node name="StartCeiling2" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 5.45, 0)
+
+[node name="StartCeiling3" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5.45, 4)
+
+[node name="StartCeiling4" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 5.45, -4)
+
+[node name="StartCeiling5" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 5.45, 0)
+
+[node name="StartCeiling6" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.45, 4)
+
+[node name="StartCeiling7" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5.45, -4)
+
+[node name="StartCeiling8" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 5.45, 0)
+
+[node name="StartCeiling9" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 5.45, 4)
+
+[node name="CorridorACeiling1" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.05, 0)
+
+[node name="CorridorACeiling2" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12, 4.05, 0)
+
+[node name="CorridorACeiling3" parent="Ceilings" instance=ExtResource("c_ceilinghalf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 4.05, 0)
+
+[node name="CentralCeiling1" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18, 5.45, -6)
+
+[node name="CentralCeiling2" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 5.45, -2)
+
+[node name="CentralCeiling3" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18, 5.45, 2)
+
+[node name="CentralCeiling4" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 5.45, 6)
+
+[node name="CentralCeiling5" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 5.45, -6)
+
+[node name="CentralCeiling6" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 5.45, -2)
+
+[node name="CentralCeiling7" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 5.45, 2)
+
+[node name="CentralCeiling8" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 5.45, 6)
+
+[node name="CentralCeiling9" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26, 5.45, -6)
+
+[node name="CentralCeiling10" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 5.45, -2)
+
+[node name="CentralCeiling11" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 5.45, 2)
+
+[node name="CentralCeiling12" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26, 5.45, 6)
+
+[node name="CentralCeiling13" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 5.45, -6)
+
+[node name="CentralCeiling14" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 5.45, -2)
+
+[node name="CentralCeiling15" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 30, 5.45, 2)
+
+[node name="CentralCeiling16" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 5.45, 6)
+
+[node name="CorridorBCeiling1" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24, 4.05, 10)
+
+[node name="CorridorBCeiling2" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 4.05, 14)
+
+[node name="CorridorBCeiling3" parent="Ceilings" instance=ExtResource("c_ceilinghalf")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 4.05, 17)
+
+[node name="ExitCeiling1" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 5.45, 20)
+
+[node name="ExitCeiling2" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 5.45, 24)
+
+[node name="ExitCeiling3" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 5.45, 28)
+
+[node name="ExitCeiling4" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 5.45, 20)
+
+[node name="ExitCeiling5" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 5.45, 24)
+
+[node name="ExitCeiling6" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 5.45, 28)
+
+[node name="ExitCeiling7" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28, 5.45, 20)
+
+[node name="ExitCeiling8" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 5.45, 24)
+
+[node name="ExitCeiling9" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 5.45, 28)
+
+[node name="SidePassageCeiling1" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.5, 4.05, -4)
+
+[node name="SidePassageCeiling2" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.5, 4.05, -8)
+
+[node name="SidePassageCeiling3" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.5, 4.05, -12)
+
+[node name="SideRoomCeiling1" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.5, 5.45, -16)
+
+[node name="SideRoomCeiling2" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.5, 5.45, -20)
+
+[node name="SideRoomCeiling3" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.5, 5.45, -24)
+
+[node name="SideRoomCeiling4" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 5.45, -28)
+
+[node name="SideRoomCeiling5" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 5.45, -16)
+
+[node name="SideRoomCeiling6" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.5, 5.45, -20)
+
+[node name="SideRoomCeiling7" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.5, 5.45, -24)
+
+[node name="SideRoomCeiling8" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 5.45, -28)
+
+[node name="SideRoomCeiling9" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.5, 5.45, -16)
+
+[node name="SideRoomCeiling10" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.5, 5.45, -20)
+
+[node name="SideRoomCeiling11" parent="Ceilings" instance=ExtResource("c_ceilingd")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.5, 5.45, -24)
+
+[node name="SideRoomCeiling12" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.5, 5.45, -28)
+
+[node name="SideRoomCeiling13" parent="Ceilings" instance=ExtResource("c_ceilingb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.5, 5.45, -16)
+
+[node name="SideRoomCeiling14" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.5, 5.45, -20)
+
+[node name="SideRoomCeiling15" parent="Ceilings" instance=ExtResource("c_ceilinga")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.5, 5.45, -24)
+
+[node name="SideRoomCeiling16" parent="Ceilings" instance=ExtResource("c_ceilingc")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14.5, 5.45, -28)
+
+[node name="StartCorbelN1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.985, -6.55)
+
+[node name="StartCorbelN2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.985, -6.55)
+
+[node name="StartCorbelN3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.985, -6.55)
+
+[node name="StartCorbelS1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 3.985, 6.55)
+
+[node name="StartCorbelS2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 3.985, 6.55)
+
+[node name="StartCorbelS3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 3.985, 6.55)
+
+[node name="StartCorbelW1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.55, 4, -4)
+
+[node name="StartCorbelW2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.55, 4, 0)
+
+[node name="StartCorbelW3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.55, 4, 4)
+
+[node name="StartCorbelE1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.55, 4, -4)
+
+[node name="StartCorbelE2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.55, 4, 0)
+
+[node name="StartCorbelE3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.55, 4, 4)
+
+[node name="StartRib1" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2, 5.03, -4)
+
+[node name="StartRib2" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2, 5.03, 0)
+
+[node name="StartRib3" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2, 5.03, 4)
+
+[node name="StartRib4" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 5.03, -4)
+
+[node name="StartRib5" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 5.03, 0)
+
+[node name="StartRib6" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 5.03, 4)
+
+[node name="CentralCorbelN1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.985, -8.55)
+
+[node name="CentralCorbelN2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.985, -8.55)
+
+[node name="CentralCorbelN3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 3.985, -8.55)
+
+[node name="CentralCorbelN4" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 3.985, -8.55)
+
+[node name="CentralCorbelS1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18, 3.985, 8.55)
+
+[node name="CentralCorbelS2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 3.985, 8.55)
+
+[node name="CentralCorbelS3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26, 3.985, 8.55)
+
+[node name="CentralCorbelS4" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 30, 3.985, 8.55)
+
+[node name="CentralCorbelW1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.45, 4, -6)
+
+[node name="CentralCorbelW2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.45, 4, -2)
+
+[node name="CentralCorbelW3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.45, 4, 2)
+
+[node name="CentralCorbelW4" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.45, 4, 6)
+
+[node name="CentralCorbelE1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 32.55, 4, -6)
+
+[node name="CentralCorbelE2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 32.55, 4, -2)
+
+[node name="CentralCorbelE3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 32.55, 4, 2)
+
+[node name="CentralCorbelE4" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 32.55, 4, 6)
+
+[node name="CentralRib1" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 5.03, -6)
+
+[node name="CentralRib2" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 5.03, -2)
+
+[node name="CentralRib3" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 5.03, 2)
+
+[node name="CentralRib4" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 5.03, 6)
+
+[node name="CentralRib5" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 5.03, -6)
+
+[node name="CentralRib6" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 5.03, -2)
+
+[node name="CentralRib7" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 5.03, 2)
+
+[node name="CentralRib8" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 5.03, 6)
+
+[node name="CentralRib9" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28, 5.03, -6)
+
+[node name="CentralRib10" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28, 5.03, -2)
+
+[node name="CentralRib11" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28, 5.03, 2)
+
+[node name="CentralRib12" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28, 5.03, 6)
+
+[node name="ExitCorbelN1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3.985, 17.45)
+
+[node name="ExitCorbelN2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.985, 17.45)
+
+[node name="ExitCorbelN3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.985, 17.45)
+
+[node name="ExitCorbelS1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 3.985, 30.55)
+
+[node name="ExitCorbelS2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 3.985, 30.55)
+
+[node name="ExitCorbelS3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28, 3.985, 30.55)
+
+[node name="ExitCorbelW1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.45, 4, 20)
+
+[node name="ExitCorbelW2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.45, 4, 24)
+
+[node name="ExitCorbelW3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.45, 4, 28)
+
+[node name="ExitCorbelE1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.55, 4, 20)
+
+[node name="ExitCorbelE2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.55, 4, 24)
+
+[node name="ExitCorbelE3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.55, 4, 28)
+
+[node name="ExitRib1" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22, 5.03, 20)
+
+[node name="ExitRib2" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22, 5.03, 24)
+
+[node name="ExitRib3" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22, 5.03, 28)
+
+[node name="ExitRib4" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26, 5.03, 20)
+
+[node name="ExitRib5" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26, 5.03, 24)
+
+[node name="ExitRib6" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26, 5.03, 28)
+
+[node name="SideCorbelN1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3.985, -30.55)
+
+[node name="SideCorbelN2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.985, -30.55)
+
+[node name="SideCorbelN3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 3.985, -30.55)
+
+[node name="SideCorbelN4" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 3.985, -30.55)
+
+[node name="SideCorbelS1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 3.985, -13.45)
+
+[node name="SideCorbelS2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.5, 3.985, -13.45)
+
+[node name="SideCorbelS3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.5, 3.985, -13.45)
+
+[node name="SideCorbelS4" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.5, 3.985, -13.45)
+
+[node name="SideCorbelW1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.05, 4, -28)
+
+[node name="SideCorbelW2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.05, 4, -24)
+
+[node name="SideCorbelW3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.05, 4, -20)
+
+[node name="SideCorbelW4" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.05, 4, -16)
+
+[node name="SideCorbelE1" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.05, 4, -28)
+
+[node name="SideCorbelE2" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.05, 4, -24)
+
+[node name="SideCorbelE3" parent="Ceilings" instance=ExtResource("c_corbela")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.05, 4, -20)
+
+[node name="SideCorbelE4" parent="Ceilings" instance=ExtResource("c_corbelb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.05, 4, -16)
+
+[node name="SideRib1" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 5.03, -18)
+
+[node name="SideRib2" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 5.03, -18)
+
+[node name="SideRib3" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 5.03, -18)
+
+[node name="SideRib4" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 5.03, -18)
+
+[node name="SideRib5" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 5.03, -22)
+
+[node name="SideRib6" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 5.03, -22)
+
+[node name="SideRib7" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 5.03, -22)
+
+[node name="SideRib8" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 5.03, -22)
+
+[node name="SideRib9" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 5.03, -26)
+
+[node name="SideRib10" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 5.03, -26)
+
+[node name="SideRib11" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 5.03, -26)
+
+[node name="SideRib12" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 5.03, -26)
+
+[node name="CorridorAWallHeadN2" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 3.63, -2.25)
+
+[node name="CorridorAWallHeadS1" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 3.63, 2.25)
+
+[node name="CorridorAWallHeadS2" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 3.63, 2.25)
+
+[node name="CorridorBWallHeadE1" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26.25, 3.63, 10.5)
+
+[node name="CorridorBWallHeadE2" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26.25, 3.63, 15.5)
+
+[node name="CorridorBWallHeadW1" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 21.75, 3.63, 10.5)
+
+[node name="CorridorBWallHeadW2" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 21.75, 3.63, 15.5)
+
+[node name="SidePassageWallHeadE1" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.75, 3.63, -4)
+
+[node name="SidePassageWallHeadE2" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.75, 3.63, -8)
+
+[node name="SidePassageWallHeadE3" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.75, 3.63, -12)
+
+[node name="SidePassageWallHeadW1" parent="Ceilings" instance=ExtResource("c_ribb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.25, 3.63, -8)
+
+[node name="SidePassageWallHeadW2" parent="Ceilings" instance=ExtResource("c_riba")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.25, 3.63, -12)
+
 [node name="Torches" type="Node3D" parent="."]
 
-[node name="TorchStartW" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 2.8, -3)
+[node name="TorchStartW" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.91, 2.45, -3)
 
-[node name="TorchStartWLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3.1, -3)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="TorchStartEN" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.91, 2.45, -3.2)
 
-[node name="TorchStartEN" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 2.8, -3)
+[node name="TorchStartES" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.91, 2.45, 3.2)
 
-[node name="TorchStartENLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.1, -3)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="TorchCorridorA" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.45, -2.01)
 
-[node name="TorchStartES" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 2.8, 3)
+[node name="TorchCentralPillar" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.45, -2.54)
 
-[node name="TorchStartESLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.1, 3)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="TorchCentralN" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.45, -7.91)
 
-[node name="TorchCorridorA" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.8, -1.95)
+[node name="TorchCentralE" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 31.91, 2.45, 0)
 
-[node name="TorchCorridorALight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.1, -1.45)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="TorchCentralS" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 2.45, 7.91)
 
-[node name="TorchCentralPillar" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.8, -2.45)
+[node name="TorchCorridorB" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 21.96, 2.45, 13)
 
-[node name="TorchCentralPillarLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3.1, -1.95)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="TorchExitW" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.09, 2.45, 24)
 
-[node name="TorchCentralN" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.8, -8)
+[node name="TorchExitE" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.91, 2.45, 24)
 
-[node name="TorchCentralNLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.1, -7.5)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="TorchExitDoorL" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21.6, 2.45, 29.91)
 
-[node name="TorchCentralE" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 32, 2.8, 0)
+[node name="TorchExitDoorR" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.4, 2.45, 29.91)
 
-[node name="TorchCentralELight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 3.1, 0)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="TorchSidePassage" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.59, 2.45, -8)
 
-[node name="TorchCentralS" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 2.8, 8)
+[node name="TorchSideRoomN" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 2.45, -29.91)
 
-[node name="TorchCentralSLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3.1, 7.5)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="TorchSideRoomW" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.59, 2.45, -22)
 
-[node name="TorchCorridorB" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.05, 2.8, 13)
+[node name="TorchSideRoomE" parent="Torches" instance=ExtResource("c_torch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.41, 2.45, -22)
 
-[node name="TorchCorridorBLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.55, 3.1, 13)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="Candles" type="Node3D" parent="."]
 
-[node name="TorchExitW" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18, 2.8, 24)
+[node name="CandlesStartW2" parent="Candles" instance=ExtResource("c_candlesa")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.915, 0.52, -0.1)
 
-[node name="TorchExitWLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 3.1, 24)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="CandlesStartS2" parent="Candles" instance=ExtResource("c_candlesb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.18, 0.52, 5.915)
 
-[node name="TorchExitE" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30, 2.8, 24)
+[node name="CandlesSideRoomN2" parent="Candles" instance=ExtResource("c_candlesa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.52, -29.915)
 
-[node name="TorchExitELight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 3.1, 24)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="CandlesSideRoomN3" parent="Candles" instance=ExtResource("c_candlesb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.68, 0.52, -29.915)
 
-[node name="TorchExitDoorL" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21.8, 2.8, 30)
+[node name="CandlesCentralN2" parent="Candles" instance=ExtResource("c_candlesa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.1, 0.52, -7.915)
 
-[node name="TorchExitDoorLLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.8, 3.1, 29.5)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="CandlesCentralE2" parent="Candles" instance=ExtResource("c_candlesb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 31.915, 0.52, -1.82)
 
-[node name="TorchExitDoorR" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.2, 2.8, 30)
+[node name="CandlesCentralE3" parent="Candles" instance=ExtResource("c_candlesa")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 31.915, 0.52, 2.1)
 
-[node name="TorchExitDoorRLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.2, 3.1, 29.5)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="CandlesExitW1" parent="Candles" instance=ExtResource("c_candlesb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.085, 0.52, 19.82)
 
-[node name="TorchSidePassage" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.5, 2.8, -8)
+[node name="CandlesCorridorAS1" parent="Candles" instance=ExtResource("c_candlesa")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.4, 0.52, 1.915)
 
-[node name="TorchSidePassageLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.1, -8)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="CandlesCorridorBE1" parent="Candles" instance=ExtResource("c_candlesb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 25.915, 0.52, 10.68)
 
-[node name="TorchSideRoomN" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 2.8, -30)
-
-[node name="TorchSideRoomNLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 3.1, -29.5)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
-
-[node name="TorchSideRoomW" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.5, 2.8, -22)
-
-[node name="TorchSideRoomWLight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.1, -22)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
-
-[node name="TorchSideRoomE" parent="Torches" instance=ExtResource("10_torch")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.5, 2.8, -22)
-
-[node name="TorchSideRoomELight" type="OmniLight3D" parent="Torches"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3.1, -22)
-light_color = Color(1, 0.7, 0.4, 1)
-light_energy = 1.6
-omni_range = 7.0
-omni_attenuation = 1.6
+[node name="CandlesCorridorBW2" parent="Candles" instance=ExtResource("c_candlesa")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.085, 0.52, 15.4)
 
 [node name="Player" parent="." unique_id=1126046969 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -905,7 +1628,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1, 24)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 1, 26)
 
 [node name="SideRoomPotion" parent="." instance=ExtResource("13_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1, -29.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1, -29.21)
 item = ExtResource("14_potion")
 
 [node name="ExitDoor" type="Area3D" parent="." unique_id=1439184929]
