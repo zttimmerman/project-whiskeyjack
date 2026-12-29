@@ -46,7 +46,7 @@ SURVEY = {
 SHAPES = {
     "jowls": ((0.775, 0.960), (0.750, 0.925), ("head", "cheeks", "jaw")),  # men's lowest *
     "cheek": ((0.885, 1.010), (0.895, 0.970), ("head", "cheeks")),
-    "skull": ((0.670, 0.900), (0.605, 0.830), ("head", "forehead")),  # both lowest *
+    "skull": ((0.670, 0.900), (0.600, 0.830), ("head", "forehead")),  # both lowest *, hers at any age
     "chin_width": ((0.195, 0.355), (0.205, 0.365), ("head", "jaw", "chin")),  # men's highest *
     "chin_height": ((0.355, 0.470), (0.350, 0.470), ("chin", "head")),
     "eye_length": ((0.160, 0.210), (0.165, 0.225), ("eyes", "head")),

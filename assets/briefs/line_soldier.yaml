@@ -11,6 +11,7 @@ triangle_budget: 15000
 texture_size: 1024
 target_size_m: 1.8
 height: 1.81
+grounded: false
 skeleton: assets/shared_body/male_skeleton.glb
 bone_map: data/rigs/quaternius_bone_map.tres
 socket_map: data/rigs/player_sockets.tres

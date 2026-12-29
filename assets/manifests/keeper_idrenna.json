@@ -3,11 +3,11 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T22:06:03+00:00",
+      "timestamp": "2026-12-29T23:43:59+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
-          "sha256": "f5eb6b259e506a2a57ac740c20fba9cdc0d72c81a71943b1e13c4f8c94a2e03e"
+          "sha256": "c60e0cafe1980e8fe9c01f922990748a1afd13a6375b76c515aeeafe2eb18bf3"
         },
         {
           "path": "assets/shared_body/female_skeleton.glb",
@@ -35,15 +35,15 @@
         },
         {
           "path": "scripts/shared_body/aging.py",
-          "sha256": "4df57f10d7a3825a1f0035dc692611c435ec40b0da558dac77890e00e5ea4c33"
+          "sha256": "b3fede06ab0137b6ed6f67cb4d1ef7f8309e7b8d2d810fc15591991b9135cba8"
         },
         {
           "path": "scripts/shared_body/bakekit.py",
-          "sha256": "9522b3e7fb0dcdf2bb4001bc60b207ffc80f986cfc59d12b6f01e2384582726b"
+          "sha256": "1ef6c504b504d6179d1afcc3629e26ec2456ddf88b845c706e75656276260fcc"
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "243d505e1549a5b746628e7c54e648c6d788f58bab4d715bf27184310b167e83"
+          "sha256": "8d9af35d23fb835057a959581827db67b84cae57a2e23cf6c9d9e06a10ff7705"
         },
         {
           "path": "scripts/shared_body/catalog.py",
@@ -55,7 +55,7 @@
         },
         {
           "path": "scripts/shared_body/faces.py",
-          "sha256": "0e87895c9cacce0f5a20e96dd018a7b8d67460f8482baca5ccb458cbee57e182"
+          "sha256": "543fc360dfab4023f2a65cc2a222e79dcb1cd8d61be2369c6a53a7e19073fc16"
         },
         {
           "path": "scripts/shared_body/heads.py",
@@ -71,7 +71,7 @@
         },
         {
           "path": "scripts/shared_body/make_heads.py",
-          "sha256": "846206fc2ab8f2576d3ba99b409ada80851c12d93fdaa4d9e0f668e5396801c3"
+          "sha256": "64e168f5c151671d2da0d7722bbcd2ed75b9c665c733d5323e5f769bef5fa0ef"
         },
         {
           "path": "scripts/shared_body/measure.py",
@@ -83,7 +83,11 @@
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "88a4a4ca43bc77e6120bbb5f80530438f81d34722e7ea17dd8c05a274c17f368"
+          "sha256": "36133533ad56808aae7650305ee0632b4f3f8fd1b5df872be4c1f3771d84b0ec"
+        },
+        {
+          "path": "scripts/shared_body/proportions.py",
+          "sha256": "48ec0bedbefb570617ceb743ce457a5ab16bfc12c085134580e9babedd6a2556"
         },
         {
           "path": "scripts/shared_body/record_sources.py",
@@ -92,6 +96,10 @@
         {
           "path": "scripts/shared_body/seed_import.py",
           "sha256": "b4de4c0d0534a8782a739276f58f23a51afdd2a25a269f56dbd3116d51583850"
+        },
+        {
+          "path": "scripts/shared_body/skin.py",
+          "sha256": "eb2397cdb8f4b5bebaccaf0fe82e8f2426fcfb114168fc872ba48e41d22c4426"
         },
         {
           "path": "scripts/shared_body/wool_sleeves.py",
@@ -103,7 +111,7 @@
         },
         {
           "path": "assets/shared_body/heads.npz",
-          "sha256": "28f149e9a3bce35c4140e0bd316108c1aae22863d441d94a4e44a85515457c57"
+          "sha256": "ae0915595da85fa869dd96213dc79aa41fbf41a15d543fdb69838d58b2e9119d"
         }
       ],
       "outputs": [
@@ -191,11 +199,31 @@
         "face": {
           "age": 1
         },
+        "grounded": false,
         "shown_at_scale": 0.9508
       },
       "report": {
         "errors": [],
         "warnings": [],
+        "proportions": {
+          "face_length": 0.795,
+          "forehead_width": 0.729,
+          "jaw_width": 0.719,
+          "jowls": 0.821,
+          "cheek": 0.947,
+          "skull": 0.803,
+          "chin_width": 0.287,
+          "chin_height": 0.4,
+          "nose_length": 0.458,
+          "nose_width": 0.257,
+          "nose_depth": 0.203,
+          "mouth_width": 0.363,
+          "eye_spacing": 0.483,
+          "eye_length": 0.22,
+          "eye_opening": 0.34,
+          "ear_height": 0.539,
+          "ear_spread": 1.23
+        },
         "garments": {
           "f_wool_sleeves": {
             "widest_cm": 10.4
@@ -3082,11 +3110,11 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T22:07:34+00:00",
+      "timestamp": "2026-12-29T23:44:06+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
-          "sha256": "f5eb6b259e506a2a57ac740c20fba9cdc0d72c81a71943b1e13c4f8c94a2e03e"
+          "sha256": "c60e0cafe1980e8fe9c01f922990748a1afd13a6375b76c515aeeafe2eb18bf3"
         },
         {
           "path": "assets/meshes/keeper_idrenna.glb",
@@ -3112,27 +3140,27 @@
       "outputs": [
         {
           "path": "assets/manifests/keeper_idrenna/front.png",
-          "sha256": "944134edd523c53877cab199dc6805cf7ba7671d68cf3f2920ee990abacee75a"
+          "sha256": "2bfdc9a3feb4b9ead19f809f6d8f4b5069c69b5898ee61d77d04c1e2977b8090"
         },
         {
           "path": "assets/manifests/keeper_idrenna/right.png",
-          "sha256": "3dd05fd68a556e55ea99dfa0c99904eae94bdea6c2a2de7b535d8b8b814a9c0f"
+          "sha256": "933aeaba49306c926e6216eb6dfca2336f09af138306b6e907f307ae274d08db"
         },
         {
           "path": "assets/manifests/keeper_idrenna/back.png",
-          "sha256": "60b50603f92d1ef4e303c6d25596665489b428361740ac7e867c01b96636d659"
+          "sha256": "eaba152fd39d6ffd161ad3367018a81bcc1b710a6e7062c29f4ae5ea4071d4cd"
         },
         {
           "path": "assets/manifests/keeper_idrenna/top.png",
-          "sha256": "113b82a4ace728e21038d9a8d4375f3d669ffb0ce50d108b5fa1154c005a851d"
+          "sha256": "766bd50740a3c3d9ae2276d79b9ccbfba4dc7ddb366e1116b227e3a95a6409d2"
         },
         {
           "path": "assets/manifests/keeper_idrenna/clay_front.png",
-          "sha256": "4a8b8a08cd70235083dfc3cc4a4c9f7945a04142b5b646300d8cae0ad3066cde"
+          "sha256": "7c5b7a492eaed26f0e4f0b0e4bbc63e383310c375090266201f1b8fcf13309e3"
         },
         {
           "path": "assets/manifests/keeper_idrenna/wireframe_front.png",
-          "sha256": "61e25a95f89fa32db9749e8ff9389750bcfc6a2a4d2e9525f4fe3ca5bac46017"
+          "sha256": "eceef59cdb21022c23e590619e6cfd29af061a8880265cd9023e9abfe097e0b0"
         }
       ],
       "tool_versions": {
@@ -3492,10 +3520,10 @@
   },
   "brief": {
     "path": "assets/briefs/keeper_idrenna.yaml",
-    "sha256": "f5eb6b259e506a2a57ac740c20fba9cdc0d72c81a71943b1e13c4f8c94a2e03e"
+    "sha256": "c60e0cafe1980e8fe9c01f922990748a1afd13a6375b76c515aeeafe2eb18bf3"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T22:07:34+00:00",
+  "updated_at": "2026-12-29T23:44:06+00:00",
   "judgments": [
     {
       "kind": "verdict",
