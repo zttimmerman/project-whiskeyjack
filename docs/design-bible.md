@@ -204,17 +204,17 @@ Units are metres; the player is 1.8 m tall.
 | `enc_first_fight_hp_cost` | 10–15% | HP lost in the scripted sensible-player 1-on-1 | 0% for the scripted perfect dodger (the skilled ceiling); no "reasonable player" scenario yet |
 | `enc_group_max_first_area` | ≤ 3 | enemies engaged in any one fight, first area | 3 |
 | `enc_spacing_s` | 20–60 s | walking time between fights on a spoke | about 5–10 s |
-| `lvl_interior_ceiling` | present | every interior space has a ceiling | none |
+| `lvl_interior_ceiling` | present | every interior space has a ceiling | Level 1: all (corridors 4.05 m, halls 5.45 m under ribs at 5.03 m); Level 2: none |
 | `lvl_corridor_width_min` | ≥ 3 m | narrowest combat corridor | 4 m |
-| `lvl_bare_wall_run_max` | ≤ 8 m | longest unbroken wall run | 16 m |
-| `lvl_dressing_density` | 1–3 per 10 m² | props per floor area, lived-in or tomb spaces | 1.05–1.18 (Level 1, KayKit dressing) |
+| `lvl_bare_wall_run_max` | ≤ 8 m | longest unbroken wall run | Level 1: 8 m or less; Level 2 not measured |
+| `lvl_dressing_density` | 1–3 per 10 m² | props per floor area, lived-in or tomb spaces | 1.05–1.18 (Level 1) |
 | `lvl_path_clearance_min` | ≥ 1.0 m | narrowest navmesh width on the critical path | 3.0 m (Level 1); 1.5 m (Level 2 vault → corridor C) |
 | `lvl_verticality` | ≥ 1 per 20 m | elevation changes of 1 m or more per 20 m of spoke path | 0 |
 | `lvl_poi_interval_s` | 30–45 s | walking time between points of interest outdoors | not applicable (no outdoor space yet) |
 | `lvl_landmark_visible` | yes | a landmark visible from each area's entrance | no |
 | `lvl_light_spacing` | 8–12 m | distance between visible light sources along interior paths | largest gap 11 m (13 torches); some 5–6 m, accepted as denser (2026-09-30) |
-| `lvl_floor_luminance_min` | ≥ 0.05 | walkable floor luminance from the gameplay camera | not measured |
-| `read_char_contrast_min` | ≥ 1.3 | character vs background luminance contrast | levy 1.57; player fixed by the fill light |
+| `lvl_floor_luminance_min` | ≥ 0.05 | walkable floor luminance from the gameplay camera | 0.135 (Level 1's darkest waypoint) |
+| `read_char_contrast_min` | ≥ 1.3 | character vs background luminance contrast | Level 1's lowest waypoint: player 1.32, enemies 1.56 |
 | `perf_fps_min` | ≥ 60 | fps at the gameplay camera, any area | not measured |
 
 ---
