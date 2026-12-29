@@ -1,7 +1,7 @@
 ---
 id: shared-body-people
 title: "Make any new man or woman from a brief: faces, ages, builds and a recipe"
-status: ready
+status: in-review
 kind: feature
 targets: []
 after: [keeper-idrenna-character, keeper-posture]
@@ -39,3 +39,15 @@ A fresh agent can make a new male or female character from a brief alone, and no
 ## Serves
 
 Every NPC and human enemy, and the shared-body direction (`docs/decisions.md`).
+
+## Outcome
+
+A brief can now hold `face: {...}` and `build:`, and the recipe is in the asset-pipeline skill (Shared-body characters). Built free.
+
+- **Settings:** eight shapes from -1 to 1 (`length`, `jaw`, `cheeks`, `nose`, `nose_width`, `brow`, `eyes`, `lips`), `age` from 0 to 1, five `skin` tones, six `scar` places, and `build` from lean to heavy. One set of tables, placed on the female head; the man's is read through six landmarks. Each was looked at on both heads at both ends, alone and combined.
+- **Idrenna** is `face: {age: 1}`. She, `line_soldier` and `line_soldier_detail` rebuild byte for byte.
+- **Added from the packs:** `hair_long` for men, `f_hair_up` and `f_hair_buzzed` for women, the men's hood, cuffs and bare arms, three hair dyes and `linen`. Hair fits under either hood.
+- **Standing:** `villager_man` and `villager_woman` libraries, with feet together. An old man still needs his own stoop (the recipe says how).
+- **Proved on two unshipped people** (a heavy smith in his fifties, a young shepherd), in 3 look rounds. They, and the fresh agents' two, are compared with `scripts/review/people_photos.tscn`.
+- **Still visible:** the women's sleeves are skin-tight and everyone wears the same loose tunic (`spike-garment-two-ways`); the female head has eyeshadow painted in; everyone's eyes are brown; a tiny ragged edge of skin at the bottom of her open collar, up close.
+- **Not done yet:** the two fresh-agent builds and the user's photo page.
