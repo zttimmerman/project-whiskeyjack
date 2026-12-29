@@ -1,12 +1,12 @@
 ---
 id: motion-review-mesh-hash
 title: "Refuse to judge a motion review made from an older mesh"
-status: proposed
+status: in-progress
 kind: chore
 targets: []
 after: []
 phase: C
-branch: null
+branch: fix/motion-review-mesh-hash
 pr: null
 updated: 2026-12-29
 ---
