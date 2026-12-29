@@ -1,13 +1,13 @@
 ---
 id: level1-crypt-rebuild
 title: "Rebuild Level 1 with the scripted crypt set"
-status: in-progress
+status: in-review
 kind: feature
 targets: [lvl_interior_ceiling, lvl_bare_wall_run_max, lvl_floor_luminance_min]
 after: [judge-scripted-crypt-set]
 phase: C
 branch: feature/level1-crypt-rebuild
-pr: null
+pr: 81
 updated: 2026-12-28
 ---
 ## Goal
@@ -35,3 +35,7 @@ Level 1 looks like the crypt room the user approved, with no KayKit in view. The
 ## Serves
 
 `kit-replacement`, `lvl_interior_ceiling`, `lvl_bare_wall_run_max`, `lvl_floor_luminance_min`.
+
+## Outcome
+
+In review. Every space in Level 1 is roofed and no KayKit piece is left. Floor luminance is 0.135 or more and player contrast 1.32 or more at every waypoint; the worst frame time at spawn went from 5.87 to about 5 ms. The light is an open choice (`decide-crypt-lighting`), and the weapon rack and placeholder NPC are still to replace (`level1-leftover-props`).
