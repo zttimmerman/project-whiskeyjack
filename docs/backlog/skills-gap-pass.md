@@ -1,13 +1,13 @@
 ---
 id: skills-gap-pass
 title: "Write down how assets and levels are made now, and test it on fresh agents"
-status: in-progress
+status: in-review
 kind: docs
 targets: []
 after: []
 phase: C
 branch: docs/skills-gap-pass
-pr: null
+pr: 91
 updated: 2026-12-29
 ---
 ## Goal
@@ -33,3 +33,7 @@ Docs and skills only.
 ## Serves
 
 Every later asset and level; tooling.
+
+## Outcome
+
+PR #91. Three new skills (`level-building`, `live-blender`, `godot-mcp`), a shorter CLAUDE.md that points to them, and the outfit packs documented. All five cold-start requests found the expected route the first time. Two were run again after their answers led to wording changes, and passed. The answers also showed that creatures and worn pieces can't ship through the pipeline yet. Follow-ups: `blender-mcp-ask-rules`, `creature-and-worn-budgets`, `level2-crypt-rebuild`.

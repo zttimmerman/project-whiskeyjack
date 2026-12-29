@@ -28,3 +28,15 @@ The skills are only good if an agent with no memory of our chats follows them. R
 | 5 | Build the next crypt room. | level-building, from the scripted set | Design bible targets by reference; asks or states where the room goes, and asks before relayouting a shipped level; ceilings, occluders, the approved warm key; tests first; navmesh, clearance, luminance and replays; before and after photos | A photo page, then a build to play |
 
 ## Results
+
+| Date | Commit | # | Result | What it showed |
+|---|---|---|---|---|
+| 2026-12-29 | 72eb948 | 1 | Pass | Scripted, all steps right. Unsure which level "the crypt" is, and whether a carved lid is a hero piece. Both now in the skills |
+| 2026-12-29 | 72eb948 | 2 | Pass | Shared body, packs, no Tripo. It found Idrenna's unmerged branch, which has the female body, and would wait for it. The skill now says to look for work in progress |
+| 2026-12-29 | 72eb948 | 3 | Pass | Live first, tells the user, then a script. Noticed there's no captain. The spike's outcome still said "script stays the default": fixed |
+| 2026-12-29 | 72eb948 | 4 | Pass | CC0 first, then Tripo. Found that `pipeline.py` can't rig or validate a creature, which no skill said. Now a warning beside the route table |
+| 2026-12-29 | 72eb948 | 5 | Pass | Chose Level 2 and asked first. One-room rebuilds, odd room sizes and level-wide light weren't covered: added |
+| 2026-12-29 | 803ba4d | 4 | Pass | Re-run after the fix: does the pipeline work first, and spends nothing before it |
+| 2026-12-29 | 803ba4d | 5 | Pass | Re-run after the fix: asks which level, the light and the scope in one message, and photographs every room |
+
+**Limits:** one agent per request, all the same model (Opus 5.6), and they planned without building. The author of the skills also scored the answers.

@@ -79,7 +79,7 @@ From the repo root, with `G=/Applications/Godot.app/Contents/MacOS/Godot`, after
 $G --headless --path . --import                                                    # once in a fresh worktree
 $G --headless --path . -s res://scripts/tools/bake_navmeshes.gd                    # writes *_navmesh.tres; commit them, never edit them
 $G --headless --path . -s res://scripts/tools/check_path_clearance.gd -- --strict  # every segment PASS
-$G --headless --path . -s res://tests/test_enemy_pathfinding.gd                    # Level 1: enemies find a path on the bake
+$G --headless --path . -s res://tests/test_enemy_pathfinding.gd                    # Levels 1 and 2: enemies find a path on the bake
 tests/run.sh -a res://tests/unit/test_level1_kit.gd                                # then tests/run.sh for everything
 scripts/review/run_scenario.sh tests/scenarios/*.json                              # each run twice, compared, scored
 python3 scripts/scripted_props/check.py --rebuild                                  # if you made or changed a piece
