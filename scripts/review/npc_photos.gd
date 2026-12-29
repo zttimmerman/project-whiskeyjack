@@ -7,7 +7,7 @@ extends Node
 # In Level 1's start room, with the game's camera: from where the player starts, at talking distance, and mid-talk.
 # Every run uses the same cameras, so two versions of a character can be compared shot for shot.
 
-const NPC := "res://scenes/npcs/NPC.tscn"
+const NPC_SCENE := "res://scenes/npcs/NPC.tscn"
 const ROOM := "res://scenes/world/crypt/CryptRoom.tscn"
 const LEVEL := "res://scenes/world/Level1.tscn"
 const SPOT := Vector3(0, 0, 1.5)  # on the floor
@@ -48,7 +48,7 @@ func _in_the_room() -> void:
 	var room := (load(ROOM) as PackedScene).instantiate()
 	add_child(room)
 	var player := _quiet(room)
-	var npc := (load(NPC) as PackedScene).instantiate() as Node3D
+	var npc := (load(NPC_SCENE) as PackedScene).instantiate() as Node3D
 	room.add_child(npc)
 	var model := npc.get_node("Model") as Node3D
 	model.rotation.y = 0.0  # facing the camera; her scene turns her towards the level's start
