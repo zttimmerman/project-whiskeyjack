@@ -13,8 +13,8 @@ socket_map: data/rigs/player_sockets.tres
 library: data/animations/villager_man_library.tres
 animations: [idle, walk]
 palette: [Peat Black, Barrow Oak]
-face: {head: long, chin: -0.5, ears: 0.8, nose_hook: 0.4, brow: -0.5, skin: fair, eye_color: blue}
-build: -0.7
+face: {head: long, chin: -0.3, ears: 0.35, nose_hook: 0.3, brow: -0.2, skin: fair, eye_color: blue}
+build: -0.6
 parts:
   - {part: head}
   - {part: bare_arms, keep: 0.7}

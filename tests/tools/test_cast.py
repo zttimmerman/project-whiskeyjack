@@ -19,7 +19,7 @@ HEIGHTS = {"test_smith": 1.81, "village_miller": 1.81, "test_shepherd": 1.64, "h
 
 
 def new_people():
-    """The same four with new briefs, and four more: the cast photographed for people-variety."""
+    """The same four with new briefs, and four more: the second cast photographed for people-variety."""
     return [P.parse_brief_yaml(p.read_text(), p) for p in sorted((JUDGED / "new").glob("*.yaml"))]
 
 

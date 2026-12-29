@@ -2,7 +2,7 @@ asset_id: village_miller
 type: character
 source: shared_body
 brief: |
-  The miller of Oskett, in his late forties: short, big-bellied and bald, clean-shaven, small eyes set close in a jowly face, large ears.
+  The miller of Oskett, in his late forties: short, big-bellied and bald, clean-shaven, small eyes set close in a heavy, jowly face.
 triangle_budget: 15000
 texture_size: 1024
 target_size_m: 1.8
@@ -13,7 +13,7 @@ socket_map: data/rigs/player_sockets.tres
 library: data/animations/villager_man_library.tres
 animations: [idle, walk]
 palette: [Peat Black, Barrow Oak]
-face: {head: pear, age: 0.4, ears: 0.8, eye_spacing: -0.7, nose: -0.5, chin: -0.5, skin: fair}
+face: {head: pear, age: 0.45, ears: 0.3, eye_spacing: -0.3, nose_width: 0.4, cheeks: 0.3, brow: 0.3, uneven: 0.3, skin: fair}
 build: 1
 parts:
   - {part: head}

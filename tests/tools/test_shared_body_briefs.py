@@ -119,6 +119,14 @@ class SharedBodyBriefs(unittest.TestCase):
         for value in ("1.5", "-1.5", "heavy"):
             self.assert_rejects(GOOD + f"build: {value}\n", "build")
 
+    def test_grounded_is_a_switch(self):
+        self.assertIs(self.load(GOOD + "grounded: false\n")["grounded"], False)
+        self.assert_rejects(GOOD + "grounded: a bit\n", "grounded")
+
+    def test_the_people_approved_before_it_are_not_grounded(self):
+        for name in ("line_soldier", "line_soldier_detail", "keeper_idrenna"):
+            self.assertIs(P.load_brief(name)["grounded"], False, name)
+
     def test_a_height_is_needed_and_bounded_by_body(self):
         self.assert_rejects(GOOD.replace("height: 1.8\n", ""), "height")
         for value in ("1.5", "2.1", "tall"):

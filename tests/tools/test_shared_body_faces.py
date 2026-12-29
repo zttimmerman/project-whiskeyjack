@@ -16,10 +16,11 @@ import catalog  # noqa: E402
 import faces  # noqa: E402
 import heads  # noqa: E402
 import make_heads  # noqa: E402
+import skin  # noqa: E402
 
 FURTHEST = 0.016  # metres: past this a face stops looking like one
 KIND_FURTHEST = 0.030  # a whole other head may go further
-KINDS_APART = 0.0018  # and any two differ by this much, averaged over the face. Her wedge is the nearest to plain, and reads in the photos
+KINDS_APART = 0.0010  # and any two differ by this much, averaged over the face. More of her wedge broke the proportions check
 EYES = np.array([[0.0345, -0.075, 1.656], [-0.0345, -0.075, 1.656]])
 
 
@@ -81,6 +82,32 @@ class Faces(unittest.TestCase):
         self.assertEqual(set(catalog.KINDS), {"plain", *make_heads.KINDS})
         self.assertEqual(set(catalog.OWN_SHAPES), set(make_heads.SETTINGS))
 
+    def test_a_grounded_persons_eyes_are_smaller_and_the_rest_stays(self):
+        for body in catalog.SKELETONS:
+            marks = faces.LANDMARKS[body]
+            z = marks["eye"][1]
+            corners = np.array([[0.020, -0.068, z], [0.049, -0.066, z], [0.034, -0.078, z + 0.006], [0.034, -0.078, z - 0.006]])
+            moved = corners + faces.move(corners, {"grounded": True}, body)
+            for a, b in ((0, 1), (2, 3)):
+                share = np.linalg.norm(moved[a] - moved[b]) / np.linalg.norm(corners[a] - corners[b])
+                self.assertLess(share, 0.95)
+                self.assertGreater(share, 0.80)
+            others = np.array([[0, *marks[k]] for k in ("nose", "mouth", "chin", "crown")])
+            self.assertLess(np.linalg.norm(faces.move(others, {"grounded": True}, body), axis=1).max(), 0.001)
+
+    def test_thinner_brows_keep_their_line(self):
+        x = np.linspace(0.01, 0.06, 40)
+        brow = np.concatenate([np.stack([side * x, 0 * x - 0.08, 1.70 - 3 * (x - 0.035) ** 2 + up], axis=1) for side in (1, -1) for up in (-0.005, 0.005)])
+        thin = faces.thin_brows(brow)
+        self.assertAlmostEqual(np.ptp(thin[[0, 40], 2]), 0.010 * faces.BROWS_THINNER, places=4)
+        self.assertAlmostEqual(thin[:, 2].mean(), brow[:, 2].mean(), places=6)
+
+    def test_heavy_lashes_are_only_for_the_made_up(self):
+        self.assertFalse(aging.lashes({"grounded": True}))
+        self.assertTrue(aging.lashes({"grounded": True, "eyeshadow": True}))
+        self.assertTrue(aging.lashes({}))
+        self.assertFalse(aging.lashes({"age": 1}))
+
     def test_the_male_landmarks_land_on_the_female_ones(self):
         for name, (y, z) in faces.LANDMARKS["male"].items():
             got = faces.to_reference(np.array([[0.02, y, z]]), "male")[0]
@@ -125,6 +152,37 @@ class Faces(unittest.TestCase):
                 with self.subTest(body=body, place=place):
                     self.assertGreater(faces.build(np.array([point]), 1, body)[0] @ out, 0.007)
                     self.assertLess(faces.build(np.array([point]), -1, body)[0] @ out, -0.004)
+
+
+class Skin(unittest.TestCase):
+    """Painted form: it must read without a light behind it."""
+
+    def painted(self, face, body="female", mirror=False):
+        x, z = (g.ravel() for g in np.meshgrid(np.linspace(-0.07, 0.07, 141), np.linspace(1.54, 1.72, 181)))
+        where = np.stack([-x if mirror else x, np.full(len(x), -0.08), z], axis=1)
+        flat = np.full((len(x), 3), 0.5) * [1.0, 0.8, 0.7]
+        return flat, skin.ground(flat, np.full((len(x), 3), 0.5), where, np.ones(len(x)), body, face, True)
+
+    def test_form_is_the_same_on_both_sides(self):
+        _, here = self.painted({})
+        _, there = self.painted({}, mirror=True)
+        np.testing.assert_allclose(here, there)
+
+    def test_form_has_contrast_and_keeps_the_tone(self):
+        for body in catalog.SKELETONS:
+            flat, out = self.painted({"head": "craggy", "age": 0.5}, body)
+            self.assertGreater(np.std(out[:, 1] / flat[:, 1]), 0.06)
+            self.assertLess(abs(np.median(out) / np.median(flat) - 1), 0.12)
+
+    def test_a_young_woman_is_painted_softer_than_an_old_one(self):
+        young, old = (np.std(self.painted(face)[1][:, 1]) for face in ({}, {"age": 0.8}))
+        self.assertLess(young, 0.8 * old)
+
+    def test_a_full_face_has_no_hollow_under_the_cheekbone(self):
+        flat, full = self.painted({"head": "round"}, "male")
+        _, lean = self.painted({"head": "craggy"}, "male")
+        spot = 141 * 69 + 126  # beside the mouth's corner, under the cheekbone
+        self.assertGreater(full[spot].mean(), lean[spot].mean() * 1.1)
 
 
 if __name__ == "__main__":

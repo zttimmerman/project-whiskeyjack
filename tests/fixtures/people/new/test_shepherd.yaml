@@ -13,7 +13,7 @@ socket_map: data/rigs/player_sockets.tres
 library: data/animations/villager_woman_library.tres
 animations: [idle, walk]
 palette: [Peat Black, Barrow Oak]
-face: {head: round, eye_spacing: 0.7, nose_hook: -0.9, nose: -0.5, brow: -1, lips: 0.4, skin: pale, eye_color: green}
+face: {head: round, eye_spacing: 0.3, nose_hook: -0.5, nose: -0.2, brow: -0.4, lips: 0.2, skin: pale, eye_color: green}
 build: 0.4
 parts:
   - {part: f_head}
