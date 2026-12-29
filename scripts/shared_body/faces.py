@@ -57,10 +57,21 @@ LENGTH_BELOW, LENGTH_ABOVE, LENGTH_WIDTH = 0.11, 0.05, -0.085
 # The build: how the torso grows at 1, by height on the female body. The man's is this much taller at the waist.
 MALE_WAIST_RISE = 0.04
 WAIST, WAIST_SPREAD = 1.07, 0.11
-LEGS, CHEST = (0.45, 0.90), (1.25, 1.42)  # grows in between; fades out past both
+HIPS, CHEST = (0.78, 0.95), (1.30, 1.44)  # grows in between; fades out past both
 ARM = (0.17, 0.24)
-AROUND, AT_WAIST, BELLY = 0.09, 0.18, 0.075
+AROUND, AT_WAIST, BELLY = 0.13, 0.18, 0.085
 BACKBONE = 0.03  # y
+# The locked skeletons' joints on the left: shoulder, elbow, wrist; hip, knee, ankle
+ARMS = {
+    "female": np.array([[0.1516, 0.0543, 1.4181], [0.3919, 0.0588, 1.4181], [0.6411, 0.0516, 1.4181]]),
+    "male": np.array([[0.1919, 0.0654, 1.4555], [0.4429, 0.0730, 1.4555], [0.6832, 0.0654, 1.4555]]),
+}
+LEGS = {
+    "female": np.array([[0.1114, 0.0518, 0.9441], [0.1114, 0.0323, 0.5347], [0.1114, 0.0765, 0.0707]]),
+    "male": np.array([[0.0906, 0.0360, 0.9712], [0.0906, 0.0361, 0.5424], [0.0906, 0.0875, 0.0865]]),
+}
+UPPER_ARM, FOREARM, THIGH, CALF, NECK_GROWS = 0.30, 0.20, 0.20, 0.12, 0.20
+INNER_THIGH = 0.4  # legs grow this much of it towards each other, so they don't meet
 
 
 def smooth(x, low, high):
@@ -118,14 +129,40 @@ def apply(v, face, body, ages):
     return out + shift if shapes(face) else out, shift
 
 
+def limb(v, joints, along, upper, lower):
+    """Each point's way out from a limb's bones, times how much the limb grows there. `along`: the axis it runs down."""
+    at, first, middle, last = v[:, along], *joints[:, along]
+    order = np.argsort(joints[:, along])
+    axis = np.stack([np.interp(at, joints[order, along], joints[order, k]) for k in range(3)], axis=1)
+    out = v - axis
+    out[:, along] = 0
+    down = (at - first) / (last - first)
+    bend = (middle - first) / (last - first)
+    grows = np.interp(down, [bend * 0.6, bend, 0.75, 0.95], [upper, (upper + lower) / 2, lower, 0])
+    return out * grows[:, None]
+
+
 def build(v, amount, body):
-    """How far a lean (-1) to heavy (1) build moves each point of the body and its clothes."""
+    """How far a lean (-1) to heavy (1) build moves each point of the body and its clothes. The face and hands stay."""
     rise = MALE_WAIST_RISE if body == "male" else 0.0
     x, y, z = v[:, 0], v[:, 1] - BACKBONE, v[:, 2] - rise
-    torso = smooth(z, *LEGS) * (1 - smooth(z, *CHEST)) * (1 - smooth(np.abs(x), *ARM))
+    side = np.abs(x)
+    torso = smooth(z, *HIPS) * (1 - smooth(z, *CHEST)) * (1 - smooth(side, *ARM))
     waist = np.exp(-(((z - WAIST) / WAIST_SPREAD) ** 2) / 2)
-    grow = amount * torso * (AROUND + AT_WAIST * waist)
-    out = np.zeros((len(v), 3))
-    out[:, 0] = x * grow
-    out[:, 1] = y * grow - max(amount, 0) * torso * waist * BELLY * smooth(-y, 0.0, 0.10)
-    return out
+    grow = torso * (AROUND + AT_WAIST * waist)
+    out = np.stack([x * grow, y * grow, np.zeros(len(v))], axis=1)
+    out[:, 1] -= max(np.sign(amount), 0) * torso * waist * BELLY * smooth(-y, 0.0, 0.10)
+
+    left = v * np.where(v[:, :1] < 0, [[-1, 1, 1]], [[1, 1, 1]])
+    arms = limb(left, ARMS[body], 0, UPPER_ARM, FOREARM)
+    arms *= (smooth(side, *ARM) * (z > 1.2))[:, None]
+    legs = limb(left, LEGS[body], 2, THIGH, CALF)
+    legs[:, 0] *= np.where(legs[:, 0] < 0, INNER_THIGH, 1)
+    legs *= ((1 - smooth(z, *HIPS)) * (side < 0.4))[:, None]
+    limbs = arms + legs
+    limbs[:, 0] *= np.sign(x)
+
+    chin = LANDMARKS[body]["chin"][1]
+    neck = smooth(v[:, 2], chin - 0.16, chin - 0.09) * (1 - smooth(v[:, 2], chin - 0.03, chin + 0.02)) * (1 - smooth(side, 0.06, 0.13))
+    out[:, :2] += np.stack([x, y], axis=1) * (neck * NECK_GROWS)[:, None]
+    return (out + limbs) * amount

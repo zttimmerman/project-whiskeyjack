@@ -152,9 +152,12 @@ def shape_person(parts, face, build, body):
         if kind in ("skin", "hair", "eyes"):
             ages = name in catalog.HEADS or "brows" in name or name == "beard"
             out, shift = faces.apply(v, face, body, ages)
+            if build and kind == "skin":
+                out = out + faces.build(v, build, body)
+                shift = shift + faces.build(v, build, body)
             if out is not v:
                 mk.set_positions(o, out)
-            if faces.shapes(face):
+            if faces.shapes(face) or build:
                 o.data.attributes.new("shift", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", shift.astype(np.float32).ravel())
         elif build:
             mk.set_positions(o, v + faces.build(v, build, body))
@@ -278,7 +281,8 @@ def run(args, report):
         mk.shade(o, paint.sharp_angle(o.name))
     size = params["texture_size"]
     bk.pack(parts, {o.name: catalog.PARTS[o.name].get("importance", 1.0) for o in parts})
-    px = paint.bake(parts, recipe, src.texture, size * SUPERSAMPLE, params.get("face"), catalog.body_of(params["skeleton"]))
+    px = paint.bake(parts, recipe, src.texture, size * SUPERSAMPLE, params.get("face"), catalog.body_of(params["skeleton"]),
+                    any("shift" in o.data.attributes for o in parts))
     albedo = args.report.parent / "albedo.png"
     bk.save(bk.halve(px, SUPERSAMPLE // 2), albedo)
     report["parts"] = reduce_to(parts, recipe, params["triangle_budget"])

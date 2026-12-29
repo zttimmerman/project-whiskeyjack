@@ -4,6 +4,7 @@ extends Node
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 1280x720 res://scripts/review/people_photos.tscn \
 #       -- <out dir> <mesh id>:<animation library>[:<height scale>] ...
 # such as line_soldier:player keeper_idrenna:keeper:0.95. In the crypt room, under its own lights, each playing `idle`.
+# Refuses (exit 1) when a mesh is older than its brief or Godot hasn't imported it.
 # Writes one sheet per shot, everyone in the order given: face, face_turned, face_side, body, body_side, body_back, and
 # play and talk (the game's own camera: across the room, and at the distance they're spoken to).
 
@@ -31,6 +32,12 @@ var _tiles := {}
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	_out = args[0]
+	for person in args.slice(1):
+		var stale := _stale(person.split(":")[0])
+		if stale:
+			push_error("people_photos: STALE, no photos taken: %s" % stale)
+			get_tree().quit(1)
+			return
 	DirAccess.make_dir_recursive_absolute(_out)
 	add_child(_camera)
 	_camera.fov = 40.0
@@ -48,6 +55,27 @@ func _ready() -> void:
 	for shot: String in _tiles:
 		_sheet(shot)
 	get_tree().quit()
+
+
+# Why photos of this mesh would show something older than its brief ("" when they wouldn't)
+func _stale(id: String) -> String:
+	var mesh := "res://assets/meshes/%s.glb" % id
+	var rebuild := "; run python3 scripts/pipeline.py %s --stage all" % id
+	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/manifests/%s.json" % id))
+	if not (manifest is Dictionary and FileAccess.file_exists(mesh)):
+		return "%s has never been built%s" % [id, rebuild]
+	var clean: Dictionary = manifest["stages"].get("clean", {})
+	for file: Dictionary in clean.get("inputs", []) + clean.get("outputs", []):
+		var path: String = file["path"]
+		if path.ends_with(".yaml") or path.ends_with(id + ".glb"):
+			if FileAccess.get_sha256("res://" + path) != file["sha256"]:
+				return "%s changed since the mesh was built%s" % [path, rebuild]
+	var settings := ConfigFile.new()
+	settings.load(mesh + ".import")
+	var imported := String(settings.get_value("remap", "path", "")).get_basename() + ".md5"
+	if not FileAccess.get_file_as_string(imported).contains(FileAccess.get_md5(mesh)):
+		return "Godot hasn't imported the latest %s%s" % [mesh, rebuild]
+	return ""
 
 
 func _photograph(person: PackedStringArray, room: Node, player: CharacterBody3D) -> void:

@@ -4,7 +4,8 @@ checks briefs against it). A brief's `parts` list picks parts by name:
     - {part: ranger_vest, keep: 0.8, cloth: teal, quilt: true}
 
 keep   share of the part's visible triangles it keeps before the whole character is scaled to the budget
-cloth, leather, metal   dyes for the areas the artist painted as cloth, leather and metal
+cloth, leather, metal   dyes. On a garment `cloth` is its main colour and `leather` its trim (dye_order); boots, belts,
+                        bracers and plate are mostly `leather` and `metal`
 
 and may give the person their own face and build (limits below; what each does: the asset-pipeline skill):
 
@@ -31,6 +32,8 @@ SKINS = {
     "brown": (0.80, 0.76, 0.72),
     "dark": (0.58, 0.54, 0.52),
 }
+# Iris colours (sRGB); without one they stay the pack's brown
+EYES = {"brown": (0.30, 0.17, 0.09), "grey": (0.46, 0.50, 0.54), "green": (0.34, 0.45, 0.28), "blue": (0.30, 0.46, 0.62)}
 SCARS = ("brow_left", "brow_right", "cheek_left", "cheek_right", "lip_left", "lip_right")  # their own left and right
 HEADS = ("head", "f_head")
 
@@ -76,7 +79,7 @@ TEXTURES = {
 }
 
 # kind: skin, hair and eyes are painted as themselves; soft is cloth (its stretch is measured); hard is leather and
-# metal. importance: texture density against the other parts. material: only the faces using it.
+# metal. main: the area the pack paints most of a garment as, when it isn't cloth. importance: texture density against the other parts. material: only the faces using it.
 PARTS = {
     "head": dict(file="body", meshes=["SuperHero_Male"], kind="skin", texture="head", importance=1.7, shape="head_on_neck"),
     "hands": dict(file="ranger", meshes=["Male_Ranger_Arms"], material="MI_Regular", kind="skin", texture="hands", importance=0.9),
@@ -97,9 +100,10 @@ PARTS = {
     "ranger_bracers": dict(file="ranger", meshes=["Male_Ranger_Arms_Bracer"], kind="hard", texture="ranger"),
     "ranger_pauldron": dict(file="ranger", meshes=["Male_Ranger_Acc_Pauldron"], kind="hard", texture="ranger", rigid=True),
     "peasant_tunic": dict(file="peasant", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
-    "peasant_cuffs": dict(file="peasant", meshes=["Male_Peasant_Arms"], material="MI_Peasant", kind="soft", texture="peasant"),
+    "peasant_cuffs": dict(file="peasant", meshes=["Male_Peasant_Arms"], material="MI_Peasant", kind="soft", texture="peasant",
+                          main="leather"),
     "bare_arms": dict(file="peasant", meshes=["Male_Peasant_Arms"], material="MI_Regular", kind="skin", texture="hands", importance=0.7),
-    "peasant_trousers": dict(file="peasant", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant"),
+    "peasant_trousers": dict(file="peasant", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant", main="leather"),
     "peasant_boots": dict(file="peasant", meshes=["Male_Peasant_Feet"], kind="hard", texture="peasant"),
     # The female skeleton's parts
     "f_head": dict(file="f_body", meshes=["Superhero_Female"], kind="skin", texture="f_head", importance=2.2, shape="head_on_neck"),
@@ -112,7 +116,7 @@ PARTS = {
     "f_hood": dict(file="f_ranger", meshes=["Female_Ranger_Head_Hood"], kind="soft", texture="ranger"),
     "f_sleeves": dict(file="f_ranger", meshes=["Female_Ranger_Arms"], material="MI_Ranger", kind="soft", texture="ranger"),
     "f_loose_tunic": dict(file="f_loose", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
-    "f_loose_trousers": dict(file="f_loose", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant"),
+    "f_loose_trousers": dict(file="f_loose", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant", main="leather"),
     "f_boots": dict(file="f_peasant", meshes=["Female_Peasant_Feet"], kind="hard", texture="peasant"),
 }
 
@@ -128,13 +132,27 @@ DYES = {
     "oak": (0.31, 0.24, 0.18),
     "linen": (0.40, 0.36, 0.29),  # Old Bone, unwashed
     "grey_hair": (0.37, 0.36, 0.34),
-    "brown_hair": (0.20, 0.135, 0.09),
-    "red_hair": (0.225, 0.118, 0.078),
-    "fair_hair": (0.40, 0.325, 0.215),
+    "brown_hair": (0.165, 0.125, 0.10),
+    "red_hair": (0.185, 0.118, 0.092),
+    "fair_hair": (0.32, 0.265, 0.20),
 }
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")
 FLAGS = ("quilt", "stubble")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
+
+
+def dye_order(name, area):
+    """The dyes tried, in order, for one painted area (cloth, leather, metal) of a part. An area with no dye of its own takes
+    the next one, so none of the pack's colours are left (its buckles are greenish enough to read as cloth on the boots)."""
+    if PARTS[name].get("main") == area:
+        return ("cloth", "leather", "metal")
+    if area == "metal" and PARTS[name]["texture"] == "peasant":  # its pale cloth is grey enough to count as metal
+        return ("cloth", "leather", "metal")
+    return {
+        "cloth": ("cloth", "metal", "leather"),
+        "leather": ("leather", "cloth", "metal"),
+        "metal": ("metal", "leather", "cloth"),
+    }[area]
 
 
 def body_of(skeleton):
@@ -162,10 +180,12 @@ def person_errors(face, build, parts):
             errors += [] if in_range(value, 0, 1) else [f"face age must be from 0 (young) to 1 (very old) (got {value!r})"]
         elif name == "skin":
             errors += [] if value in SKINS else [f"face skin {value!r} isn't one of {sorted(SKINS)}"]
+        elif name == "eye_color":
+            errors += [] if value in EYES else [f"face eye_color {value!r} isn't one of {sorted(EYES)}"]
         elif name == "scar":
             errors += [] if value in SCARS else [f"face scar {value!r} isn't one of {list(SCARS)}"]
         else:
-            errors.append(f"face setting {name!r} isn't one of {[*FACE_SHAPES, 'age', 'skin', 'scar']}")
+            errors.append(f"face setting {name!r} isn't one of {[*FACE_SHAPES, 'age', 'skin', 'eye_color', 'scar']}")
     return errors
 
 
