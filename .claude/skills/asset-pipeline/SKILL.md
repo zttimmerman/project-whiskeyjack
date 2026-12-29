@@ -467,6 +467,8 @@ Rebuilding a shared-body character needs the original packs on disk. Playing, te
 | Universal Base Characters: bodies, hair | https://quaternius.itch.io/universal-base-characters | `.downloads/ubc/u.zip` | `fdbf1804` |
 | Modular Character Outfits - Fantasy: Ranger, Peasant | https://quaternius.itch.io/modular-character-outfits-fantasy | `.downloads/mco/m.zip` | `d7d11966` |
 
+MakeHuman's head shapes (CC0 data, none of its AGPL code) are needed only to change `make_heads.py`: the folder `makehuman/data` of https://github.com/makehumancommunity/makehuman at commit `a8bc2d54ff0ac92e78ff71431b1023eda42bf482` goes to `.downloads/makehuman/data`. `sources.json` has its hash.
+
 - **A new worktree on this Mac:** copy them from the main checkout: `cp -Rc /Users/zach/Documents/repos/project-whiskeyjack/.downloads <worktree>/` (`-c` clones, so it takes no space). Don't symlink: `pipeline.py` resolves the path and refuses files outside the repo.
 - **A new machine:** itch.io has no direct link, so ask the user to download the free Standard zip from each page. Save them under the names above, compare `shasum -a 256` with `archive.sha256` in `sources.json`, then `unzip` each one inside its own folder.
 - **If the hash differs,** the pack was updated. Don't build from it: joints may have moved, and Quaternius's newer licence forbids redistribution. Check the licence file inside and ask the user (`docs/trials/shared-base-body.md` → Licence).
