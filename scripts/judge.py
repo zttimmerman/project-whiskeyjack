@@ -296,6 +296,13 @@ def reference_concept(brief, m, args):
     return P.approved_concept(brief, m)[0]
 
 
+def outfit_stretch_assertion(packet, clean, clip, limit):
+    """A shared-body character's soft clothes in one clip, against the same outfit with the artist's own weights."""
+    mine, artist = (clean.get(k, {}).get(clip) for k in ("stretch_p99", "stretch_p99_artist"))
+    assertion(packet, f"clothing stretch in {clip}", bool(mine and artist) and mine <= limit * artist, mine,
+              round(limit * artist, 3) if artist else None, "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights")
+
+
 def mesh_metrics(packet, brief, clean, views, tol):
     """Budget, texture, size, parts and color assertions from the clean stage's report."""
     tri, budget = clean.get("triangle_count"), brief["triangle_budget"]
@@ -327,6 +334,12 @@ def mesh_metrics(packet, brief, clean, views, tol):
                   f"{welded.get('boundary_loops')} loops over {len(parts)} parts after welding at 0.01 mm; "
                   f"parts over the limit: {sum(1 for n in per_part if n is not None and n > limit)}; "
                   "no loop may be visible in the views (judge)")
+    elif P.is_shared_body(brief):
+        # Clothes are open shells laid over each other, so a count of loops says nothing; only a visible gap is a fault
+        packet["metrics"]["mesh"]["holes_note"] = "open edges are cuffs, hems and collars; look for visible gaps or skin"
+        limit = P.outfit_stretch_limit()
+        for clip in brief["animations"]:
+            outfit_stretch_assertion(packet, clean, clip, limit)
     else:
         assertion(packet, "holes (welded boundary loops)", (welded.get("boundary_loops") or 0) <= tol["mesh_max_holes"],
                   welded.get("boundary_loops"), tol["mesh_max_holes"], "open boundary loops after welding at 0.01 mm")
@@ -453,6 +466,9 @@ def packet_motion(packet, pdir, brief, m, args, tol):
                  + ([("stretch_detail", d / f"{args.clip}_stretch.png", 1600)] if (d / f"{args.clip}_stretch.png").exists() else []))
     packet["metrics"]["motion"] = {k: v for k, v in mm.items() if k != "series"}
     motion_assertions(packet, mm, tol)
+    if P.is_shared_body(brief):
+        clean = (m["stages"].get("clean") or {}).get("report") or {}
+        outfit_stretch_assertion(packet, clean, args.clip, P.outfit_stretch_limit())
     game_path_assertions(packet, mm, tol, proposed_tolerances())
 
 
@@ -569,6 +585,8 @@ def cmd_packet(args):
                                        "only where none is visible in the views: check the views for any gap",
                               **{k: brief.get(k) for k in ("pack", "source_url", "author", "license", "source_file")},
                               "orientation": P.orientation(brief), "pivot": brief.get("pivot"), "atlas": brief.get("atlas")}
+    if P.is_shared_body(brief):
+        packet["sourcing"] = {"note": "assembled from CC0 packs, no concept: judge against the brief's text and palette"}
     STAGE_PACKETS[args.stage](packet, pdir, brief, m, args, tol)
     failed = [a for a in packet["assertions"] if not a["passed"]]
     packet["assertions_failed"] = len(failed)
