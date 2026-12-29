@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T18:14:34+00:00",
+      "timestamp": "2026-12-29T18:25:00+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier_detail.yaml",
@@ -105,7 +105,7 @@
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "b6ccc4ded53f16f4d8ca1237578d2e15f32b8075fc8b89623dd3c3c2944ec0da"
+          "sha256": "63500eef45bcd7603b483c0481db117a23c8f008c466c6e72515313ce0c26351"
         },
         {
           "path": "scripts/shared_body/catalog.py",
@@ -121,7 +121,7 @@
         },
         {
           "path": "scripts/shared_body/meshkit.py",
-          "sha256": "6730d9bed6eda7b3e404676a0ec097498797da904290ac0e43c3c84a844c2229"
+          "sha256": "af5fe1e069cd40997aea80f4bbb7cec593c24d8d33a38b7263a7e3036d2304ef"
         },
         {
           "path": "scripts/shared_body/paint.py",
@@ -4349,5 +4349,5 @@
     "sha256": "8413b5758f40fe7913a207a0ceb46d7bf98b461a994178c424cebb29529ba164"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T18:14:40+00:00"
+  "updated_at": "2026-12-29T18:25:00+00:00"
 }

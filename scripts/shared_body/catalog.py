@@ -89,7 +89,7 @@ DYES = {
     "dark_hair": (0.115, 0.108, 0.112),
     # Hessane: Peat Black and Barrow Oak, as worn cloth
     "peat": (0.19, 0.168, 0.152),
-    "oak": (0.222, 0.172, 0.13),
+    "oak": (0.31, 0.24, 0.18),
     "grey_hair": (0.37, 0.36, 0.34),
 }
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")

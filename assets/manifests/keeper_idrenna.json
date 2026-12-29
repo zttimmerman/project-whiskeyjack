@@ -3,11 +3,11 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T18:16:29+00:00",
+      "timestamp": "2026-12-29T18:29:12+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
-          "sha256": "38b09830119f678f856997e2f12bd372adf1d5babe315edc19fd75f9442be89d"
+          "sha256": "6b23932949aae4affbdcf08680afb0ac4d2fbf780e14f6a0f2a48dade6f97cc4"
         },
         {
           "path": "assets/shared_body/female_skeleton.glb",
@@ -43,11 +43,11 @@
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "b6ccc4ded53f16f4d8ca1237578d2e15f32b8075fc8b89623dd3c3c2944ec0da"
+          "sha256": "63500eef45bcd7603b483c0481db117a23c8f008c466c6e72515313ce0c26351"
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "b843ef080744240679e8a15c5742689b811836a64ba9b5b01d6d3cf9c23eec83"
+          "sha256": "46765f6b0523d6afcdd1b5e7f7b1bf72f5ef2522ed480b8c2523cd80bd864772"
         },
         {
           "path": "scripts/shared_body/lock_skeleton.py",
@@ -59,7 +59,7 @@
         },
         {
           "path": "scripts/shared_body/meshkit.py",
-          "sha256": "6730d9bed6eda7b3e404676a0ec097498797da904290ac0e43c3c84a844c2229"
+          "sha256": "af5fe1e069cd40997aea80f4bbb7cec593c24d8d33a38b7263a7e3036d2304ef"
         },
         {
           "path": "scripts/shared_body/paint.py",
@@ -81,7 +81,7 @@
       "outputs": [
         {
           "path": "assets/meshes/keeper_idrenna.glb",
-          "sha256": "ad6993343306b16cd0a6c7a3ab1aea4e23b09fdb1e7d98495815c3a48c842f0a"
+          "sha256": "f5b49334e72052e92721e5e4ac5aa2ab3a460e9ef946aac8cfd8c2b4cbb72925"
         }
       ],
       "tool_versions": {
@@ -90,7 +90,7 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "built assets/meshes/keeper_idrenna.glb, 14767 triangles",
+      "message": "built assets/meshes/keeper_idrenna.glb, 14769 triangles",
       "actual_cost_credits": 0,
       "params": {
         "asset_id": "keeper_idrenna",
@@ -128,7 +128,7 @@
             "part": "f_sleeves",
             "keep": 0.85,
             "cloth": "peat",
-            "leather": "oak"
+            "leather": "peat"
           },
           {
             "part": "f_loose_tunic",
@@ -165,7 +165,7 @@
           "f_eyes": 768,
           "f_hood": 2136,
           "f_sleeves": 3000,
-          "f_loose_tunic": 3856,
+          "f_loose_tunic": 3624,
           "f_loose_trousers": 1112,
           "f_boots": 2588
         },
@@ -199,8 +199,8 @@
             2543
           ],
           "f_loose_tunic": [
-            3856,
-            3593
+            3624,
+            3381
           ],
           "f_loose_trousers": [
             1112,
@@ -213,17 +213,17 @@
         },
         "parts": {
           "f_head": 2110,
-          "f_hands": 1478,
-          "f_hair_long": 788,
-          "f_brows": 130,
-          "f_eyes": 146,
+          "f_hands": 1524,
+          "f_hair_long": 822,
+          "f_brows": 146,
+          "f_eyes": 156,
           "f_hood": 1523,
-          "f_sleeves": 2275,
-          "f_loose_tunic": 3593,
+          "f_sleeves": 2307,
+          "f_loose_tunic": 3381,
           "f_loose_trousers": 1015,
-          "f_boots": 1709
+          "f_boots": 1785
         },
-        "triangle_count": 14767,
+        "triangle_count": 14769,
         "textures": [
           {
             "name": "albedo",
@@ -243,15 +243,15 @@
         "mesh_health": {
           "totals": {
             "as_imported": {
-              "vertices": 8533,
-              "edges": 23340,
-              "faces": 14767,
-              "triangles": 14767,
+              "vertices": 8513,
+              "edges": 23319,
+              "faces": 14769,
+              "triangles": 14769,
               "quads": 0,
               "ngons": 0,
               "non_manifold_edges": 0,
-              "boundary_edges": 2379,
-              "boundary_loops": 125,
+              "boundary_edges": 2331,
+              "boundary_loops": 122,
               "wire_edges": 0,
               "loose_vertices": 0,
               "degenerate_faces": 0,
@@ -260,30 +260,30 @@
               "triangle_ratio": 1.0
             },
             "welded": {
-              "vertices": 8467,
-              "edges": 23276,
-              "faces": 14767,
-              "triangles": 14767,
+              "vertices": 8445,
+              "edges": 23251,
+              "faces": 14769,
+              "triangles": 14769,
               "quads": 0,
               "ngons": 0,
               "non_manifold_edges": 0,
-              "boundary_edges": 2251,
-              "boundary_loops": 111,
+              "boundary_edges": 2195,
+              "boundary_loops": 106,
               "wire_edges": 0,
               "loose_vertices": 0,
               "degenerate_faces": 0,
               "zero_length_edges": 0,
-              "part_count": 147,
+              "part_count": 144,
               "parts": [
                 {
-                  "triangles": 2134,
+                  "triangles": 2135,
                   "vertices": 1142,
                   "size_m": [
                     0.6651,
                     0.3001,
                     0.6199
                   ],
-                  "boundary_loops": 5
+                  "boundary_loops": 7
                 },
                 {
                   "triangles": 2090,
@@ -296,24 +296,24 @@
                   "boundary_loops": 14
                 },
                 {
-                  "triangles": 1705,
-                  "vertices": 867,
+                  "triangles": 1741,
+                  "vertices": 883,
                   "size_m": [
                     0.5653,
                     0.1449,
-                    0.1258
+                    0.1262
                   ],
-                  "boundary_loops": 3
+                  "boundary_loops": 2
                 },
                 {
-                  "triangles": 1704,
-                  "vertices": 865,
+                  "triangles": 1739,
+                  "vertices": 883,
                   "size_m": [
-                    0.5651,
+                    0.5653,
                     0.1449,
-                    0.1258
+                    0.1262
                   ],
-                  "boundary_loops": 3
+                  "boundary_loops": 2
                 },
                 {
                   "triangles": 1502,
@@ -326,14 +326,14 @@
                   "boundary_loops": 3
                 },
                 {
-                  "triangles": 1226,
-                  "vertices": 695,
+                  "triangles": 1234,
+                  "vertices": 697,
                   "size_m": [
                     0.316,
                     0.2459,
                     0.0918
                   ],
-                  "boundary_loops": 6
+                  "boundary_loops": 5
                 },
                 {
                   "triangles": 1001,
@@ -346,8 +346,8 @@
                   "boundary_loops": 4
                 },
                 {
-                  "triangles": 638,
-                  "vertices": 365,
+                  "triangles": 664,
+                  "vertices": 378,
                   "size_m": [
                     0.1633,
                     0.1879,
@@ -356,8 +356,8 @@
                   "boundary_loops": 4
                 },
                 {
-                  "triangles": 621,
-                  "vertices": 356,
+                  "triangles": 643,
+                  "vertices": 367,
                   "size_m": [
                     0.1633,
                     0.1879,
@@ -366,28 +366,28 @@
                   "boundary_loops": 3
                 },
                 {
-                  "triangles": 225,
-                  "vertices": 123,
+                  "triangles": 239,
+                  "vertices": 130,
                   "size_m": [
                     0.1157,
-                    0.3026,
+                    0.3025,
                     0.1791
                   ],
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 224,
-                  "vertices": 123,
+                  "triangles": 238,
+                  "vertices": 130,
                   "size_m": [
                     0.1157,
-                    0.3026,
+                    0.3025,
                     0.1791
                   ],
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 142,
-                  "vertices": 76,
+                  "triangles": 146,
+                  "vertices": 78,
                   "size_m": [
                     0.0922,
                     0.0211,
@@ -396,8 +396,8 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 142,
-                  "vertices": 76,
+                  "triangles": 146,
+                  "vertices": 78,
                   "size_m": [
                     0.0922,
                     0.0211,
@@ -406,18 +406,8 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 101,
-                  "vertices": 56,
-                  "size_m": [
-                    0.1084,
-                    0.0288,
-                    0.106
-                  ],
-                  "boundary_loops": 2
-                },
-                {
-                  "triangles": 97,
-                  "vertices": 66,
+                  "triangles": 104,
+                  "vertices": 70,
                   "size_m": [
                     0.096,
                     0.0653,
@@ -426,8 +416,8 @@
                   "boundary_loops": 2
                 },
                 {
-                  "triangles": 87,
-                  "vertices": 73,
+                  "triangles": 91,
+                  "vertices": 75,
                   "size_m": [
                     0.1572,
                     0.0924,
@@ -436,8 +426,8 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 76,
-                  "vertices": 51,
+                  "triangles": 84,
+                  "vertices": 55,
                   "size_m": [
                     0.086,
                     0.093,
@@ -446,8 +436,8 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 73,
-                  "vertices": 54,
+                  "triangles": 79,
+                  "vertices": 57,
                   "size_m": [
                     0.0318,
                     0.0162,
@@ -456,8 +446,8 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 73,
-                  "vertices": 55,
+                  "triangles": 77,
+                  "vertices": 57,
                   "size_m": [
                     0.0318,
                     0.0162,
@@ -466,8 +456,8 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 66,
-                  "vertices": 48,
+                  "triangles": 74,
+                  "vertices": 52,
                   "size_m": [
                     0.0488,
                     0.0323,
@@ -476,18 +466,8 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 64,
-                  "vertices": 48,
-                  "size_m": [
-                    0.1075,
-                    0.0589,
-                    0.1637
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 64,
-                  "vertices": 46,
+                  "triangles": 72,
+                  "vertices": 50,
                   "size_m": [
                     0.0488,
                     0.0314,
@@ -496,8 +476,18 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 61,
-                  "vertices": 45,
+                  "triangles": 66,
+                  "vertices": 49,
+                  "size_m": [
+                    0.1075,
+                    0.0589,
+                    0.1637
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 65,
+                  "vertices": 47,
                   "size_m": [
                     0.0698,
                     0.0869,
@@ -506,28 +496,8 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 60,
-                  "vertices": 37,
-                  "size_m": [
-                    0.0381,
-                    0.0375,
-                    0.014
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 60,
-                  "vertices": 37,
-                  "size_m": [
-                    0.0381,
-                    0.0375,
-                    0.014
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 51,
-                  "vertices": 43,
+                  "triangles": 55,
+                  "vertices": 45,
                   "size_m": [
                     0.0747,
                     0.0717,
@@ -546,12 +516,22 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 43,
-                  "vertices": 35,
+                  "triangles": 44,
+                  "vertices": 36,
                   "size_m": [
                     0.0538,
                     0.0466,
                     0.0969
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 36,
+                  "vertices": 28,
+                  "size_m": [
+                    0.0319,
+                    0.0497,
+                    0.1374
                   ],
                   "boundary_loops": 1
                 },
@@ -586,16 +566,6 @@
                   "boundary_loops": 1
                 },
                 {
-                  "triangles": 34,
-                  "vertices": 27,
-                  "size_m": [
-                    0.0319,
-                    0.0497,
-                    0.1374
-                  ],
-                  "boundary_loops": 1
-                },
-                {
                   "triangles": 21,
                   "vertices": 20,
                   "size_m": [
@@ -616,6 +586,16 @@
                   "boundary_loops": 1
                 },
                 {
+                  "triangles": 11,
+                  "vertices": 13,
+                  "size_m": [
+                    0.0273,
+                    0.0146,
+                    0.0771
+                  ],
+                  "boundary_loops": 1
+                },
+                {
                   "triangles": 10,
                   "vertices": 12,
                   "size_m": [
@@ -632,16 +612,6 @@
                     0.0438,
                     0.0888,
                     0.0063
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 10,
-                  "vertices": 12,
-                  "size_m": [
-                    0.0273,
-                    0.0234,
-                    0.0637
                   ],
                   "boundary_loops": 1
                 },
@@ -687,6 +657,16 @@
                 },
                 {
                   "triangles": 6,
+                  "vertices": 7,
+                  "size_m": [
+                    0.01,
+                    0.0202,
+                    0.0111
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 6,
                   "vertices": 8,
                   "size_m": [
                     0.048,
@@ -722,16 +702,6 @@
                     0.0057,
                     0.0208,
                     0.0274
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 4,
-                  "vertices": 6,
-                  "size_m": [
-                    0.01,
-                    0.0205,
-                    0.0111
                   ],
                   "boundary_loops": 1
                 },
@@ -782,16 +752,6 @@
                     0.0135,
                     0.0217,
                     0.0331
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 3,
-                  "vertices": 5,
-                  "size_m": [
-                    0.0118,
-                    0.041,
-                    0.0266
                   ],
                   "boundary_loops": 1
                 },
@@ -869,6 +829,16 @@
                   "triangles": 2,
                   "vertices": 4,
                   "size_m": [
+                    0.0267,
+                    0.0476,
+                    0.0215
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 2,
+                  "vertices": 4,
+                  "size_m": [
                     0.0043,
                     0.025,
                     0.0275
@@ -882,16 +852,6 @@
                     0.0191,
                     0.0325,
                     0.0112
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 2,
-                  "vertices": 4,
-                  "size_m": [
-                    0.0223,
-                    0.0101,
-                    0.024
                   ],
                   "boundary_loops": 1
                 },
@@ -1459,6 +1419,16 @@
                   "triangles": 1,
                   "vertices": 3,
                   "size_m": [
+                    0.017,
+                    0.0249,
+                    0.022
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
                     0.0108,
                     0.0164,
                     0.0177
@@ -1479,29 +1449,9 @@
                   "triangles": 1,
                   "vertices": 3,
                   "size_m": [
-                    0.0142,
-                    0.0152,
-                    0.0242
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 1,
-                  "vertices": 3,
-                  "size_m": [
                     0.0057,
                     0.022,
                     0.0188
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 1,
-                  "vertices": 3,
-                  "size_m": [
-                    0.0118,
-                    0.0197,
-                    0.0266
                   ],
                   "boundary_loops": 1
                 },
@@ -1569,16 +1519,6 @@
                   "triangles": 1,
                   "vertices": 3,
                   "size_m": [
-                    0.0174,
-                    0.0157,
-                    0.0096
-                  ],
-                  "boundary_loops": 1
-                },
-                {
-                  "triangles": 1,
-                  "vertices": 3,
-                  "size_m": [
                     0.0211,
                     0.0182,
                     0.0071
@@ -1599,9 +1539,29 @@
                   "triangles": 1,
                   "vertices": 3,
                   "size_m": [
+                    0.0084,
+                    0.0018,
+                    0.0196
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
                     0.0205,
                     0.0324,
                     0.0215
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0107,
+                    0.0092,
+                    0.0204
                   ],
                   "boundary_loops": 1
                 },
@@ -1641,6 +1601,16 @@
                   "size_m": [
                     0.0093,
                     0.0088,
+                    0.0073
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0099,
+                    0.0086,
                     0.0073
                   ],
                   "boundary_loops": 1
@@ -1754,48 +1724,48 @@
             {
               "mesh": "Character",
               "as_imported": {
-                "vertices": 8533,
-                "edges": 23340,
-                "faces": 14767,
-                "triangles": 14767,
+                "vertices": 8513,
+                "edges": 23319,
+                "faces": 14769,
+                "triangles": 14769,
                 "quads": 0,
                 "ngons": 0,
                 "quad_ratio": 0.0,
                 "triangle_ratio": 1.0,
                 "non_manifold_edges": 0,
-                "boundary_edges": 2379,
-                "boundary_loops": 125,
+                "boundary_edges": 2331,
+                "boundary_loops": 122,
                 "wire_edges": 0,
                 "loose_vertices": 0,
                 "degenerate_faces": 0,
                 "zero_length_edges": 0
               },
               "welded": {
-                "vertices": 8467,
-                "edges": 23276,
-                "faces": 14767,
-                "triangles": 14767,
+                "vertices": 8445,
+                "edges": 23251,
+                "faces": 14769,
+                "triangles": 14769,
                 "quads": 0,
                 "ngons": 0,
                 "quad_ratio": 0.0,
                 "triangle_ratio": 1.0,
                 "non_manifold_edges": 0,
-                "boundary_edges": 2251,
-                "boundary_loops": 111,
+                "boundary_edges": 2195,
+                "boundary_loops": 106,
                 "wire_edges": 0,
                 "loose_vertices": 0,
                 "degenerate_faces": 0,
                 "zero_length_edges": 0,
                 "parts": [
                   {
-                    "triangles": 2134,
+                    "triangles": 2135,
                     "vertices": 1142,
                     "size_m": [
                       0.6651,
                       0.3001,
                       0.6199
                     ],
-                    "boundary_loops": 5
+                    "boundary_loops": 7
                   },
                   {
                     "triangles": 2090,
@@ -1808,24 +1778,24 @@
                     "boundary_loops": 14
                   },
                   {
-                    "triangles": 1705,
-                    "vertices": 867,
+                    "triangles": 1741,
+                    "vertices": 883,
                     "size_m": [
                       0.5653,
                       0.1449,
-                      0.1258
+                      0.1262
                     ],
-                    "boundary_loops": 3
+                    "boundary_loops": 2
                   },
                   {
-                    "triangles": 1704,
-                    "vertices": 865,
+                    "triangles": 1739,
+                    "vertices": 883,
                     "size_m": [
-                      0.5651,
+                      0.5653,
                       0.1449,
-                      0.1258
+                      0.1262
                     ],
-                    "boundary_loops": 3
+                    "boundary_loops": 2
                   },
                   {
                     "triangles": 1502,
@@ -1838,14 +1808,14 @@
                     "boundary_loops": 3
                   },
                   {
-                    "triangles": 1226,
-                    "vertices": 695,
+                    "triangles": 1234,
+                    "vertices": 697,
                     "size_m": [
                       0.316,
                       0.2459,
                       0.0918
                     ],
-                    "boundary_loops": 6
+                    "boundary_loops": 5
                   },
                   {
                     "triangles": 1001,
@@ -1858,8 +1828,8 @@
                     "boundary_loops": 4
                   },
                   {
-                    "triangles": 638,
-                    "vertices": 365,
+                    "triangles": 664,
+                    "vertices": 378,
                     "size_m": [
                       0.1633,
                       0.1879,
@@ -1868,8 +1838,8 @@
                     "boundary_loops": 4
                   },
                   {
-                    "triangles": 621,
-                    "vertices": 356,
+                    "triangles": 643,
+                    "vertices": 367,
                     "size_m": [
                       0.1633,
                       0.1879,
@@ -1878,28 +1848,28 @@
                     "boundary_loops": 3
                   },
                   {
-                    "triangles": 225,
-                    "vertices": 123,
+                    "triangles": 239,
+                    "vertices": 130,
                     "size_m": [
                       0.1157,
-                      0.3026,
+                      0.3025,
                       0.1791
                     ],
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 224,
-                    "vertices": 123,
+                    "triangles": 238,
+                    "vertices": 130,
                     "size_m": [
                       0.1157,
-                      0.3026,
+                      0.3025,
                       0.1791
                     ],
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 142,
-                    "vertices": 76,
+                    "triangles": 146,
+                    "vertices": 78,
                     "size_m": [
                       0.0922,
                       0.0211,
@@ -1908,8 +1878,8 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 142,
-                    "vertices": 76,
+                    "triangles": 146,
+                    "vertices": 78,
                     "size_m": [
                       0.0922,
                       0.0211,
@@ -1918,18 +1888,8 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 101,
-                    "vertices": 56,
-                    "size_m": [
-                      0.1084,
-                      0.0288,
-                      0.106
-                    ],
-                    "boundary_loops": 2
-                  },
-                  {
-                    "triangles": 97,
-                    "vertices": 66,
+                    "triangles": 104,
+                    "vertices": 70,
                     "size_m": [
                       0.096,
                       0.0653,
@@ -1938,8 +1898,8 @@
                     "boundary_loops": 2
                   },
                   {
-                    "triangles": 87,
-                    "vertices": 73,
+                    "triangles": 91,
+                    "vertices": 75,
                     "size_m": [
                       0.1572,
                       0.0924,
@@ -1948,8 +1908,8 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 76,
-                    "vertices": 51,
+                    "triangles": 84,
+                    "vertices": 55,
                     "size_m": [
                       0.086,
                       0.093,
@@ -1958,8 +1918,8 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 73,
-                    "vertices": 54,
+                    "triangles": 79,
+                    "vertices": 57,
                     "size_m": [
                       0.0318,
                       0.0162,
@@ -1968,8 +1928,8 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 73,
-                    "vertices": 55,
+                    "triangles": 77,
+                    "vertices": 57,
                     "size_m": [
                       0.0318,
                       0.0162,
@@ -1978,8 +1938,8 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 66,
-                    "vertices": 48,
+                    "triangles": 74,
+                    "vertices": 52,
                     "size_m": [
                       0.0488,
                       0.0323,
@@ -1988,18 +1948,8 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 64,
-                    "vertices": 48,
-                    "size_m": [
-                      0.1075,
-                      0.0589,
-                      0.1637
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 64,
-                    "vertices": 46,
+                    "triangles": 72,
+                    "vertices": 50,
                     "size_m": [
                       0.0488,
                       0.0314,
@@ -2008,8 +1958,18 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 61,
-                    "vertices": 45,
+                    "triangles": 66,
+                    "vertices": 49,
+                    "size_m": [
+                      0.1075,
+                      0.0589,
+                      0.1637
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 65,
+                    "vertices": 47,
                     "size_m": [
                       0.0698,
                       0.0869,
@@ -2018,28 +1978,8 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 60,
-                    "vertices": 37,
-                    "size_m": [
-                      0.0381,
-                      0.0375,
-                      0.014
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 60,
-                    "vertices": 37,
-                    "size_m": [
-                      0.0381,
-                      0.0375,
-                      0.014
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 51,
-                    "vertices": 43,
+                    "triangles": 55,
+                    "vertices": 45,
                     "size_m": [
                       0.0747,
                       0.0717,
@@ -2058,12 +1998,22 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 43,
-                    "vertices": 35,
+                    "triangles": 44,
+                    "vertices": 36,
                     "size_m": [
                       0.0538,
                       0.0466,
                       0.0969
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 36,
+                    "vertices": 28,
+                    "size_m": [
+                      0.0319,
+                      0.0497,
+                      0.1374
                     ],
                     "boundary_loops": 1
                   },
@@ -2098,16 +2048,6 @@
                     "boundary_loops": 1
                   },
                   {
-                    "triangles": 34,
-                    "vertices": 27,
-                    "size_m": [
-                      0.0319,
-                      0.0497,
-                      0.1374
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
                     "triangles": 21,
                     "vertices": 20,
                     "size_m": [
@@ -2128,6 +2068,16 @@
                     "boundary_loops": 1
                   },
                   {
+                    "triangles": 11,
+                    "vertices": 13,
+                    "size_m": [
+                      0.0273,
+                      0.0146,
+                      0.0771
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
                     "triangles": 10,
                     "vertices": 12,
                     "size_m": [
@@ -2144,16 +2094,6 @@
                       0.0438,
                       0.0888,
                       0.0063
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 10,
-                    "vertices": 12,
-                    "size_m": [
-                      0.0273,
-                      0.0234,
-                      0.0637
                     ],
                     "boundary_loops": 1
                   },
@@ -2199,6 +2139,16 @@
                   },
                   {
                     "triangles": 6,
+                    "vertices": 7,
+                    "size_m": [
+                      0.01,
+                      0.0202,
+                      0.0111
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 6,
                     "vertices": 8,
                     "size_m": [
                       0.048,
@@ -2234,16 +2184,6 @@
                       0.0057,
                       0.0208,
                       0.0274
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 4,
-                    "vertices": 6,
-                    "size_m": [
-                      0.01,
-                      0.0205,
-                      0.0111
                     ],
                     "boundary_loops": 1
                   },
@@ -2294,16 +2234,6 @@
                       0.0135,
                       0.0217,
                       0.0331
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 3,
-                    "vertices": 5,
-                    "size_m": [
-                      0.0118,
-                      0.041,
-                      0.0266
                     ],
                     "boundary_loops": 1
                   },
@@ -2381,6 +2311,16 @@
                     "triangles": 2,
                     "vertices": 4,
                     "size_m": [
+                      0.0267,
+                      0.0476,
+                      0.0215
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 2,
+                    "vertices": 4,
+                    "size_m": [
                       0.0043,
                       0.025,
                       0.0275
@@ -2394,16 +2334,6 @@
                       0.0191,
                       0.0325,
                       0.0112
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 2,
-                    "vertices": 4,
-                    "size_m": [
-                      0.0223,
-                      0.0101,
-                      0.024
                     ],
                     "boundary_loops": 1
                   },
@@ -2971,6 +2901,16 @@
                     "triangles": 1,
                     "vertices": 3,
                     "size_m": [
+                      0.017,
+                      0.0249,
+                      0.022
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
                       0.0108,
                       0.0164,
                       0.0177
@@ -2991,29 +2931,9 @@
                     "triangles": 1,
                     "vertices": 3,
                     "size_m": [
-                      0.0142,
-                      0.0152,
-                      0.0242
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 1,
-                    "vertices": 3,
-                    "size_m": [
                       0.0057,
                       0.022,
                       0.0188
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 1,
-                    "vertices": 3,
-                    "size_m": [
-                      0.0118,
-                      0.0197,
-                      0.0266
                     ],
                     "boundary_loops": 1
                   },
@@ -3081,16 +3001,6 @@
                     "triangles": 1,
                     "vertices": 3,
                     "size_m": [
-                      0.0174,
-                      0.0157,
-                      0.0096
-                    ],
-                    "boundary_loops": 1
-                  },
-                  {
-                    "triangles": 1,
-                    "vertices": 3,
-                    "size_m": [
                       0.0211,
                       0.0182,
                       0.0071
@@ -3111,9 +3021,29 @@
                     "triangles": 1,
                     "vertices": 3,
                     "size_m": [
+                      0.0084,
+                      0.0018,
+                      0.0196
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
                       0.0205,
                       0.0324,
                       0.0215
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0107,
+                      0.0092,
+                      0.0204
                     ],
                     "boundary_loops": 1
                   },
@@ -3153,6 +3083,16 @@
                     "size_m": [
                       0.0093,
                       0.0088,
+                      0.0073
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0099,
+                      0.0086,
                       0.0073
                     ],
                     "boundary_loops": 1
@@ -3258,7 +3198,7 @@
                     "boundary_loops": 1
                   }
                 ],
-                "part_count": 147
+                "part_count": 144
               }
             }
           ],
@@ -3293,8 +3233,8 @@
           }
         },
         "stretch_p99": {
-          "idle": 1.655,
-          "walk": 1.563
+          "idle": 1.658,
+          "walk": 1.564
         },
         "stretch_p99_artist": {
           "idle": 1.597,
@@ -3302,33 +3242,33 @@
         },
         "stretch_p99_worst_clip_by_part": {
           "f_hood": 1.095,
-          "f_sleeves": 1.564,
-          "f_loose_tunic": 1.905,
+          "f_sleeves": 1.567,
+          "f_loose_tunic": 1.948,
           "f_loose_trousers": 1.679
         },
         "rigid_stretch_min_max": null,
         "coming_through": {
           "idle": {
             "skin": {
-              "percent": 0.21,
+              "percent": 0.211,
               "frame": 1,
               "mostly": "f_head > f_hood"
             },
             "cloth": {
-              "percent": 0.947,
-              "frame": 4,
+              "percent": 0.919,
+              "frame": 7,
               "mostly": "f_loose_trousers > f_boots"
             }
           },
           "walk": {
             "skin": {
-              "percent": 0.266,
-              "frame": 10,
+              "percent": 0.23,
+              "frame": 7,
               "mostly": "f_head > f_hood"
             },
             "cloth": {
-              "percent": 0.878,
-              "frame": 0,
+              "percent": 0.78,
+              "frame": 5,
               "mostly": "f_loose_trousers > f_boots"
             }
           }
@@ -3380,15 +3320,15 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T18:15:48+00:00",
+      "timestamp": "2026-12-29T18:22:14+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
-          "sha256": "38b09830119f678f856997e2f12bd372adf1d5babe315edc19fd75f9442be89d"
+          "sha256": "89e2bbbd2d98e17fe3a84a269262b844b801121605b7a2f075e4884ea6a26d9e"
         },
         {
           "path": "assets/meshes/keeper_idrenna.glb",
-          "sha256": "ad6993343306b16cd0a6c7a3ab1aea4e23b09fdb1e7d98495815c3a48c842f0a"
+          "sha256": "cfd3588685bebc812d0718e62ea3ce0689b47ab7772d71736c25fcf1bc621a41"
         },
         {
           "path": "scripts/godot_validate.gd",
@@ -3410,27 +3350,27 @@
       "outputs": [
         {
           "path": "assets/manifests/keeper_idrenna/front.png",
-          "sha256": "fa8921afb73e9b9b88fc5d02deac6ce82f3b8e97620258892b04e5f305e0f69b"
+          "sha256": "efab903825c1409184202ce11f6c1abdcde40f25c5df24d8cdf0b823f75f048d"
         },
         {
           "path": "assets/manifests/keeper_idrenna/right.png",
-          "sha256": "edd5f49913495dc1bea1aac90b0ccfd4366b5886f8f450db7422400f89851b9f"
+          "sha256": "ca587f750c8bc4b0d1ca43ee2bfa6ef99a247a4abf87fb1e61b929610c41abe4"
         },
         {
           "path": "assets/manifests/keeper_idrenna/back.png",
-          "sha256": "97c41cbb31e53b5d5f9ffb0d120e0cf94ab3c3e4757728a43775dd334dbd72b4"
+          "sha256": "f6a23a6c8d073b290fb041881add04a70050c104e3ab119ed44fc2ce164080cc"
         },
         {
           "path": "assets/manifests/keeper_idrenna/top.png",
-          "sha256": "7e544790b450ff3f0d9f37ba50135dd74604acfdefdd0c00c4f2b02c1b662fb3"
+          "sha256": "8c94c67223c0907437be1a1cb3e1532320a5b8f450581e2dd1d096eb0c0ac4fa"
         },
         {
           "path": "assets/manifests/keeper_idrenna/clay_front.png",
-          "sha256": "b984598975c5e825adf12f7b7bec5c495714eb3d164930f80c02faf13fcccdce"
+          "sha256": "d06e30343c42af81942f69ffc7c7fa42317d26baf92a027ce51638c70db9b391"
         },
         {
           "path": "assets/manifests/keeper_idrenna/wireframe_front.png",
-          "sha256": "6d2d4670539a07c51610746f8bfb609c0d45af50665f70f2d663b0e439f1582c"
+          "sha256": "bfcc3ff5a1768f69f4ef5571cc6be729bd51340f44e6502bd9fadd5d995f56aa"
         }
       ],
       "tool_versions": {
@@ -3523,7 +3463,7 @@
         "source": "shared_body",
         "source_scale": null,
         "orientation": "principal_axis",
-        "blender_triangle_count": 14767
+        "blender_triangle_count": 14769
       },
       "report": {
         "animations": {
@@ -3729,34 +3669,34 @@
           ]
         },
         "triangles": {
-          "blender_count": 14767.0,
+          "blender_count": 14769.0,
           "budget": 15000,
-          "count": 14767
+          "count": 14769
         },
         "vertex_metrics": {
-          "gpu_count": 11085,
+          "gpu_count": 11002,
           "note": "metrics only; the budget is in triangles"
         },
         "warnings": [
           "bones 'spine_01' and 'spine_02' both look like Spine",
           "bones 'spine_01' and 'spine_03' both look like Spine",
           "animations missing (they'll come from the shared library): [\"idle\", \"walk\"]",
-          "gross check: holes: 111 open boundary loops after welding"
+          "gross check: holes: 106 open boundary loops after welding"
         ],
         "views": {
           "status": "ok",
           "views": {
             "front": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/front.png",
-              "coverage": 0.1594
+              "coverage": 0.1581
             },
             "right": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/right.png",
-              "coverage": 0.0957
+              "coverage": 0.0955
             },
             "back": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/back.png",
-              "coverage": 0.1594
+              "coverage": 0.1581
             },
             "top": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/top.png",
@@ -3764,27 +3704,555 @@
             },
             "clay_front": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/clay_front.png",
-              "coverage": 0.1594
+              "coverage": 0.1581
             },
             "wireframe_front": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/wireframe_front.png",
-              "coverage": 0.1403
+              "coverage": 0.1461
             }
           },
           "errors": [],
-          "triangles": 14767,
-          "pieces_welded": 147
+          "triangles": 14769,
+          "pieces_welded": 144
         },
         "gross_flags": [
-          "holes: 111 open boundary loops after welding"
+          "holes: 106 open boundary loops after welding"
         ]
       }
     }
   },
   "brief": {
     "path": "assets/briefs/keeper_idrenna.yaml",
-    "sha256": "38b09830119f678f856997e2f12bd372adf1d5babe315edc19fd75f9442be89d"
+    "sha256": "6b23932949aae4affbdcf08680afb0ac4d2fbf780e14f6a0f2a48dade6f97cc4"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T18:16:30+00:00"
+  "updated_at": "2026-12-29T18:29:44+00:00",
+  "judgments": [
+    {
+      "kind": "verdict",
+      "stage": "motion:idle",
+      "recorded_at": "2026-12-29T18:18:07+00:00",
+      "packet": "assets/manifests/keeper_idrenna/judge/motion-idle-1/packet.json",
+      "packet_sha256": "4f71fa33b24ea0f61496e7639c27d8a0b565fe4679f079f9ac60be800b4c9529",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "idle",
+        "source": "res://data/animations/keeper_library.tres:idle",
+        "model": "res://assets/meshes/keeper_idrenna.glb",
+        "metrics_file": {
+          "path": ".tripo-out/keeper_idrenna/motion/idle_metrics.json",
+          "sha256": "d524a94e2e67f025ad3f2f7e703745d6d178ea10b6de299f465b0a5b5d95fbd9"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-1/01_frame_strip.png",
+          "sha256": "036161a6a05a10f6af8b64667a8cfc89b7378657374d00da7cc9f6fb4b70bba2",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-1/02_onion_skin.png",
+          "sha256": "938e3c74fe38aef821266c20bb606ff6682705e7897279f54120d2cc00916b7b",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-1/03_plots.png",
+          "sha256": "02b573ec90fc23476a444cfae71c4fb316916f5add93c8cce8c0797873d01571",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png",
+          "sha256": "b8c356d703d3a8affece3e2f2038e6085824770d0f511e507f0bdd130c10eb24",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Small seam opening at the back of the collar: tiny light specks show where the hood meets the tunic. The metrics put the worst seam gap at 2.6 cm, at the back of the neck (t=1.6 s). Not visible in the frame strip.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png (BACK, hood hem); metrics seam_gap.seam_gap_max_m 0.0264, seam_gap_worst_at"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The metrics report 26 of 988 covered vertices poking through the clothing by up to 2.9 cm, at upper-chest/shoulder height (t=2.0 s). I can't pick out a distinct poke-through there in the images; the detail view is at t=0.60 s, not the worst frame.",
+          "evidence": "metrics seam_gap.poke_through_max_m 0.0294, poke_through_vertices 26, poke_through_worst_at; assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png"
+        },
+        {
+          "check": "pose",
+          "severity": "minor",
+          "observation": "Where the front forearm meets the opposite upper arm (image left), it ends in a smooth tunic-brown shape with no readable fingers, and the other hand is hidden by the fold. It reads as a tucked or covered hand at gameplay distance, but this view can't show whether it is a hand or overlapping cloth.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png (FRONT, image left, below the shoulder)"
+        },
+        {
+          "check": "concept_match",
+          "severity": "minor",
+          "observation": "A model matter, not caused by this clip: layered bands and a strap with a raised loop sit on the upper arm at image right, and read close up as buckled gear, which the brief excludes. Worth checking at the mesh stage.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png (FRONT, image right, upper arm); brief.brief"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The crossed-arms idle stays in place, loops cleanly and shows no broken pose or visible tear; every assertion passes and only close-up minor findings remain.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:walk",
+      "recorded_at": "2026-12-29T18:18:07+00:00",
+      "packet": "assets/manifests/keeper_idrenna/judge/motion-walk-1/packet.json",
+      "packet_sha256": "5d52a7d55a35b5680f0ad19b0ad4eea66af7848a0d7ca4d416c4228ca5ee0416",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "walk",
+        "source": "res://data/animations/keeper_library.tres:walk",
+        "model": "res://assets/meshes/keeper_idrenna.glb",
+        "metrics_file": {
+          "path": ".tripo-out/keeper_idrenna/motion/walk_metrics.json",
+          "sha256": "e06ade16e59bda36eaa3e2ff6c0a62f6e61a0a58e5a17d0061c8df6f5c6a2aa0"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-1/01_frame_strip.png",
+          "sha256": "a7b92c459ddefddcd0096b83dbd35fb6e4fec57ef57f797b69033e2c4c3352a7",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-1/02_onion_skin.png",
+          "sha256": "73857bcada69d24b9148e47999f0de28f5501d9eaf6f61a229c4aa4f6e50ecbd",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-1/03_plots.png",
+          "sha256": "812edf35f9f9d21784ae6495b10d618568b6618b0af1c2eab892f3811fe0e704",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-1/04_stretch_detail.png",
+          "sha256": "1f689804b368b21b8181d6a8ed6288f8a4e68aab37499792ac9999277a259336",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Each planted foot slides briefly at the end of its contact, as it rolls to toe-off: the left foot peaks at about 0.7 m/s near t=0.70 s, and the right foot is at about 0.86 m/s at t=0.00 s, falling as it leaves the ground. Through the rest of the stance both feet are near zero.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-1/03_plots.png (ground-relative speed plot); foot_slide_max_mps 0.856, foot_slide_p90_bhps 0.2343 against 0.2778"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The worst stretched edges (up to 3.96x bind length) are two small, symmetric clusters at the front of the armpits on the upper chest. The tunic surface there shows no tear, spike or hole.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-1/04_stretch_detail.png; edge_stretch_max 2.962 (reported only); assertion 'clothing stretch in walk' 1.563 against 1.789"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The metrics report 35 of 988 covered vertices poking through by up to 2.7 cm, worst near the shoulder/upper chest at t=0.73 s. No poke-through is visible in the strip at t=0.72 s, but there is no close-up of that moment.",
+          "evidence": "seam_gap.poke_through_max_m 0.0268, poke_through_vertices 35; assets/manifests/keeper_idrenna/judge/motion-walk-1/01_frame_strip.png"
+        },
+        {
+          "check": "other",
+          "severity": "minor",
+          "observation": "The thin dark straps on the outside of both short sleeves stand off the cloth, with background visible between strap and sleeve. One frame can't show whether the walk causes this or the outfit is built that way.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-1/04_stretch_detail.png (front and back, both upper arms)"
+        },
+        {
+          "check": "concept_match",
+          "severity": "minor",
+          "observation": "Not a motion defect: the tunic is worn with a grey belt that has a large diamond-shaped buckle at the front, while the brief says 'no buckled gear'. No design note covers it. It should be settled at the mesh stage; changing this clip can't fix it.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-1/04_stretch_detail.png (front, waist); brief.brief"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The walk stays in place, both feet step and plant, no pose breaks and all 7 assertions pass; the minor findings include a belt buckle that belongs to the mesh stage, not this clip.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "mesh",
+      "recorded_at": "2026-12-29T18:19:47+00:00",
+      "packet": "assets/manifests/keeper_idrenna/judge/mesh-1/packet.json",
+      "packet_sha256": "87bf527ad86d29e321f8e3cd3b6584eb4daa2c923213abb5948f69be3a29589c",
+      "subject": {
+        "kind": "shipped mesh",
+        "path": "assets/meshes/keeper_idrenna.glb",
+        "sha256": "ad6993343306b16cd0a6c7a3ab1aea4e23b09fdb1e7d98495815c3a48c842f0a",
+        "concept": null
+      },
+      "images": [
+        {
+          "role": "front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-1/01_front.png",
+          "sha256": "3f1cac2ea96f2f1e90cb1b76306935aa9e370c291f6cbacd58943b6dace3d18d",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-1/work/views/front.png"
+        },
+        {
+          "role": "right",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-1/02_right.png",
+          "sha256": "ae0fb2e189bdc8dbeec90ffd09187e1f1fdaf1aaddc745808afc31bf81e24033",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-1/work/views/right.png"
+        },
+        {
+          "role": "back",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-1/03_back.png",
+          "sha256": "bf7a9c9a2f8d41f4d559fc4dfa42c2b4868c0adee090ade90347d39b565adc5d",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-1/work/views/back.png"
+        },
+        {
+          "role": "top",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-1/04_top.png",
+          "sha256": "ce817d2abbe71e5ba6b263ae937ff0e1a2438fab849886250bb8c6722856e020",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-1/work/views/top.png"
+        },
+        {
+          "role": "clay_front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-1/05_clay_front.png",
+          "sha256": "8460fb956c92019637c81d23e784fdd0bf636505b1633ffe85158127d8e01f9f",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-1/work/views/clay_front.png"
+        },
+        {
+          "role": "wireframe_front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-1/06_wireframe_front.png",
+          "sha256": "eab07839f65cabd2c8f11e9833f52043a287f5506aa459d71842b221b3479f65",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-1/work/views/wireframe_front.png"
+        },
+        {
+          "role": "closeup_front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-1/07_closeup_front.png",
+          "sha256": "6d150a03672f68350016a2d7acf2347b8195fece41da2afc1b2d6dd93708e7ba",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-1/work/views/closeup_front.png"
+        },
+        {
+          "role": "closeup_back",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-1/08_closeup_back.png",
+          "sha256": "0edc0b9767bf637ca5a3327382b6a8ae460af2dfa0eaa99a2be6e9432467fea6",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-1/work/views/closeup_back.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "malformed",
+          "severity": "major",
+          "observation": "On top of each sleeve cuff a thin strap with a squared, buckle-like outer end stands off the cloth, with background visible between strap and sleeve. The inner end finishes in a ragged point near the shoulder. It is on both shoulders, breaks the outline in the full-figure front and back views, and reads as a leftover armour fastening.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/07_closeup_front.png and 08_closeup_back.png (both shoulders, at the sleeve cuffs); also 01_front.png, 03_back.png, 05_clay_front.png"
+        },
+        {
+          "check": "concept_match",
+          "severity": "major",
+          "observation": "The brief says 'no buckled gear', but the waist belt has a large raised diamond-shaped buckle at the front centre, and the shoulder straps also look buckled. The belt itself isn't mentioned in the brief.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/05_clay_front.png (waist centre), 07_closeup_front.png (bottom centre), 01_front.png; brief.brief"
+        },
+        {
+          "check": "concept_match",
+          "severity": "minor",
+          "observation": "The brief asks for a loose tunic. This one is a short, belted, jerkin-like garment that follows the torso and flares only below the belt, ending at the hip. Whether it is loose enough is the user's call.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/01_front.png, 02_right.png, 05_clay_front.png"
+        },
+        {
+          "check": "color",
+          "severity": "minor",
+          "observation": "The irises are a saturated orange-brown that reads close to amber, and the brief says 'no amber'. The area is tiny and visible only up close.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/07_closeup_front.png (both eyes)"
+        },
+        {
+          "check": "color",
+          "severity": "minor",
+          "observation": "The tunic renders as a very dark brown, well below the warm mid-brown of Barrow Oak (#8C5933), so it separates only weakly from the peat-dark hood and trousers. The renders are dimly lit and the packet has no color measurement, so the albedo itself can't be confirmed as off-palette.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/01_front.png, 03_back.png, 07_closeup_front.png; no color assertion in assertions"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "A short, hard-edged vertical dark step shows on the back of the tunic beside the image-right armhole, with no equally sharp counterpart on the other side. It looks like a shading or texture seam.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/08_closeup_back.png (image-right shoulder blade, about x 355, y 240-275)"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "The mesh is assembled from CC0 packs with no concept, so refine_concept and reroll don't apply, and library_change is for motion only. The likely fix is in the outfit assembly: remove the two shoulder strap pieces and remove or replace the belt buckle, then rebuild. Questions for the user: (1) does 'no buckled gear' rule out the belt buckle, or is a plain belt acceptable; (2) is this fitted, hip-length tunic loose enough; (3) are the orange-brown irises acceptable under the no-amber rule. The tunic's color against Barrow Oak also needs an albedo measurement, which this packet lacks.",
+      "summary": "All assertions pass and the face, hair, hood, sleeves, trousers and boots match the brief, but both shoulders carry strap-and-buckle pieces standing off the sleeves and the belt has a large buckle, against the brief's 'no buckled gear'; no available revise action fits a concept-less shared-body assembly.",
+      "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "mesh",
+      "recorded_at": "2026-12-29T18:29:44+00:00",
+      "packet": "assets/manifests/keeper_idrenna/judge/mesh-2/packet.json",
+      "packet_sha256": "f06b978331f92dca72455de9b62f4c17b2548250e5e81a8d145994f8675b36b7",
+      "subject": {
+        "kind": "shipped mesh",
+        "path": "assets/meshes/keeper_idrenna.glb",
+        "sha256": "cfd3588685bebc812d0718e62ea3ce0689b47ab7772d71736c25fcf1bc621a41",
+        "concept": null
+      },
+      "images": [
+        {
+          "role": "front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-2/01_front.png",
+          "sha256": "547f95c27bc9f7aab368d6bf3b4cb3f464830f9d0ef78df4db52311e60dca216",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-2/work/views/front.png"
+        },
+        {
+          "role": "right",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-2/02_right.png",
+          "sha256": "b009a9dcb4331e4ecd44bb984b4b3164b182d4ae8f1fc1c6877c0e4672d840a1",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-2/work/views/right.png"
+        },
+        {
+          "role": "back",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-2/03_back.png",
+          "sha256": "a16342fe92fac9fc25ed4ac3e8a3591c6faa6b0db82999f9e41802f4b1df5875",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-2/work/views/back.png"
+        },
+        {
+          "role": "top",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-2/04_top.png",
+          "sha256": "f78e1f201afd00b0dc9fae125fe07823f0b380f6af1fe1cecf12cce5e091593a",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-2/work/views/top.png"
+        },
+        {
+          "role": "clay_front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-2/05_clay_front.png",
+          "sha256": "dd25ba730c2d963efa3e07782fc49e6ff53920229ff2ee81fb5ef29f0cd91c02",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-2/work/views/clay_front.png"
+        },
+        {
+          "role": "wireframe_front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-2/06_wireframe_front.png",
+          "sha256": "11dc737883a9a42644182e46361e0004178010d56fc4d147978e12b877570900",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-2/work/views/wireframe_front.png"
+        },
+        {
+          "role": "closeup_front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-2/07_closeup_front.png",
+          "sha256": "80a7f5372ddab0e11400c7dfd15f17d31af85f6e6ee1f1082eab4706fac45ed5",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-2/work/views/closeup_front.png"
+        },
+        {
+          "role": "closeup_back",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-2/08_closeup_back.png",
+          "sha256": "6eab5a6629a7ca0f0eb96aea9b6d817e225e667a06af02a84e226c7a4e88ff10",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-2/work/views/closeup_back.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "color",
+          "severity": "major",
+          "observation": "The tunic, front and back, reads as a very dark brown, far darker than Barrow Oak (#8C5933, warm mid-brown). It separates from the peat-black hood, belt and trousers only by a slight warm tint, so at full-figure size the outfit reads as almost one dark value. The skin also renders dark, so dim review lighting may be part of the cause; the grey hair still reads as mid-grey under the same light.",
+          "evidence": "01_front.png, 02_right.png, 03_back.png, 07_closeup_front.png, 08_closeup_back.png; brief_palette 'Barrow Oak'; no color assertion or color metric in the packet"
+        },
+        {
+          "check": "concept_match",
+          "severity": "minor",
+          "observation": "The brief asks for a loose tunic. This one follows the chest and waist closely, is belted, and ends in a short flared hem at the hips; only the short sleeves stand away from the arm.",
+          "evidence": "01_front.png, 05_clay_front.png, 07_closeup_front.png"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "A small thin tab sticks out past the top outer edge of each short-sleeve cuff, on both arms, and reads as a loose fragment against the background. The lower cuff edges are also jagged.",
+          "evidence": "07_closeup_front.png and 08_closeup_back.png, top of both cuffs; also visible as small nubs in 01_front.png and 05_clay_front.png"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "On the back of the tunic, at the image-right shoulder, there is a short hard-edged step where the sleeve meets the body. The other shoulder has no matching step.",
+          "evidence": "08_closeup_back.png, image-right shoulder seam; faintly in 03_back.png"
+        },
+        {
+          "check": "other",
+          "severity": "minor",
+          "observation": "Several long straight lines run from the sleeve cuffs and hands to both image edges in the wireframe view only. No solid or clay view shows spikes, and the measured width is 1.664 m, so these are probably a wireframe rendering artifact, perhaps from very thin triangles near the cuffs, and not real spikes.",
+          "evidence": "06_wireframe_front.png compared with 01_front.png and 05_clay_front.png; metrics.mesh.true_dims_m"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "Open question: is the tunic's albedo really this dark, or is the review lighting darkening it? The packet has no color assertion or texture sample against Barrow Oak, so the images can't settle it. Measure the tunic's albedo against #8C5933 (palette_de_after limit 12). If it fails, lighten the tunic in the asset's build; if it passes, the finding is only the render's lighting. None of the allowed revise actions fits, because this is an assembled CC0 asset with no concept to refine and no generation to reroll. The user may also want to decide whether this fitted tunic is acceptable where the brief says loose.",
+      "summary": "All five assertions pass and every named element is there, but the tunic renders near-black brown instead of the palette's warm mid-brown, and the packet has no color measurement to show whether the texture or the dim render lighting causes it.",
+      "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:idle",
+      "recorded_at": "2026-12-29T18:29:44+00:00",
+      "packet": "assets/manifests/keeper_idrenna/judge/motion-idle-2/packet.json",
+      "packet_sha256": "e6cd7ce80af48eb256eb0b10ec504b3d078f5f88be6829b017c3e531f6b38fab",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "idle",
+        "source": "res://data/animations/keeper_library.tres:idle",
+        "model": "res://assets/meshes/keeper_idrenna.glb",
+        "metrics_file": {
+          "path": ".tripo-out/keeper_idrenna/motion/idle_metrics.json",
+          "sha256": "73282241e4631807c1dcc3ab88a329fa839e4979bf3ac5bd805bb10ee6a91bb6"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-2/01_frame_strip.png",
+          "sha256": "46e5cd1fb1add2127ec791b98df4a149c59705672c8f01178961d5e614f8a329",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-2/02_onion_skin.png",
+          "sha256": "bfc2d37e0e31ff4d83eec8fff3e7d82b8f36e5cf0225319142e6ed353487e2b7",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-2/03_plots.png",
+          "sha256": "02b573ec90fc23476a444cfae71c4fb316916f5add93c8cce8c0797873d01571",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-2/04_stretch_detail.png",
+          "sha256": "2ca7317eaa85c9a0c312e492addfe0440bab2abbdc8d1c0628d07651f857ec97",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "pose",
+          "severity": "major",
+          "observation": "Possible hand-through-sleeve clipping, not confirmed. In the front close-up, the upper forearm runs from the viewer-right elbow towards the viewer-left upper arm and stops at a hard diagonal edge against a brown, tunic-coloured patch just below the viewer-left cuff, where the wrist and hand should be. No fingers or skin-coloured hand are visible there. The other hand is also hidden, at the viewer-right cuff. The arms stay crossed in all 14 strip frames, so if this is clipping it lasts the whole loop.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-2/04_stretch_detail.png (FRONT, below the viewer-left cuff); assets/manifests/keeper_idrenna/judge/motion-idle-2/01_frame_strip.png (3/4 row, too small to settle it)"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "A few tiny pale specks show along the seam between the hood's lower edge and the tunic at the back of the neck. This agrees with the measured poke-through of 16 vertices, 0.015 m at most, near height 1.51 m. It is visible only up close.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-2/04_stretch_detail.png (BACK, nape); metric motion.seam_gap"
+        },
+        {
+          "check": "concept_match",
+          "severity": "minor",
+          "observation": "The short-sleeve cuffs are dark straps, and the viewer-right one has what looks like a rectangular buckle. The brief says 'no buckles'. It is dark on dark and does not read in the strip. This is a mesh matter that no clip change would fix.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-2/04_stretch_detail.png (FRONT, viewer-right cuff); brief.brief"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "Question 4 can't be settled from this packet. The only close-up is a single front/back pair at t=0.60 s with red stretch marks near the arms, and it shows a forearm ending at brown cloth with no hand visible. Please check an unmarked close-up of the crossed arms from the front, both front three-quarter sides and slightly above. If the hands are gloved or plausibly tucked, nothing else here blocks a pass. If a hand passes through the sleeve, the clip or its arm pose needs changing. Separately, the user should decide whether the cuff buckle is acceptable given the brief's 'no buckles'.",
+      "summary": "The idle stays in place, loops and passes every assertion, but neither hand can be seen in the crossed-arms pose, and the packet can't show whether they are tucked or sunk through the opposite sleeves.",
+      "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:walk",
+      "recorded_at": "2026-12-29T18:29:44+00:00",
+      "packet": "assets/manifests/keeper_idrenna/judge/motion-walk-2/packet.json",
+      "packet_sha256": "f1fbd8c62f84f53e5840ef7cd30e7023e1598f978f70025e1816b1c8f4a6c5a9",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "walk",
+        "source": "res://data/animations/keeper_library.tres:walk",
+        "model": "res://assets/meshes/keeper_idrenna.glb",
+        "metrics_file": {
+          "path": ".tripo-out/keeper_idrenna/motion/walk_metrics.json",
+          "sha256": "b1d2e233389a98bf27741896a735c6ad6169cc69f442355a1ebb287a27aafa44"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-2/01_frame_strip.png",
+          "sha256": "d36e898b3369b96bf93087d40a66f1c516440265ceee8ff98947c03a7e138b09",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-2/02_onion_skin.png",
+          "sha256": "3d2e30ae2d8ddfd568c9af61f1868b61d1a545883576ee54a2e679e0a804ebe3",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-2/03_plots.png",
+          "sha256": "812edf35f9f9d21784ae6495b10d618568b6618b0af1c2eab892f3811fe0e704",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-2/04_stretch_detail.png",
+          "sha256": "9db7795c60b489c170212a81fe2aad12f46592ec53d86deb6865895dca3004a6",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Each foot slips briefly at the end of its stance, around heel-off: the left peaks at about 0.7 m/s near t=0.70 s, and the right starts the clip at about 0.86 m/s and settles by about t=0.13 s. Through the rest of each stance the speed is near zero.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-2/03_plots.png (ground-relative speed); foot_slide_max_mps 0.856, foot_slide_p90_bhps 0.2343 against 0.2778"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The 12 most stretched edges, 2.4 to 4.0 times bind length, sit in two small clusters at the left and right armpits of the tunic. The cloth there shows no tear, hole or spike from front or back.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-2/04_stretch_detail.png; edge_stretch_max 2.962 (reported only); clothing stretch assertion 1.564 against 1.789"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The metrics report 22 covered vertices poking through by up to 9.3 mm near one shoulder (t=0.70 s) and a seam gap of up to 15.4 mm at the back of the neck (t=0.10 s). Neither is visible in the packet images, though the only close-up is at t=0.33 s.",
+          "evidence": "metrics seam_gap.poke_through_max_m, poke_through_vertices, seam_gap_max_m; assets/manifests/keeper_idrenna/judge/motion-walk-2/01_frame_strip.png and 04_stretch_detail.png"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The walk stays in place, both feet step and plant in alternation, no pose breaks or visible tears appear, and all 7 assertions pass; only minor findings remain.",
+      "next": "proceed to the next stage"
+    }
+  ]
 }

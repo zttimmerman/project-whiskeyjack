@@ -5,8 +5,8 @@ type: character
 source: shared_body
 brief: |
   Keeper Idrenna, the old Hessane barrow-keeper of Oskett (docs/world/07-mvp-slice.md): a lined, hollow-cheeked face
-  and long grey hair under a raised peat-black hood, a loose oak-brown tunic over peat-dark
-  sleeves, trousers and worn boots. No armour, no buckled gear, and no amber: the art bible keeps it for a lamp.
+  and long grey hair under a raised peat-black hood, a loose oak-brown tunic over peat-dark sleeves, trousers and worn
+  boots. A plain belt; no armour, no buckles. Her clothes carry no amber: the art bible keeps it for a lamp.
 triangle_budget: 15000
 texture_size: 1024
 target_size_m: 1.8
@@ -24,7 +24,7 @@ parts:
   - {part: f_brows, keep: 0.3, dye: grey_hair, aged: true}
   - {part: f_eyes, keep: 0.5}
   - {part: f_hood, cloth: peat, leather: oak}
-  - {part: f_sleeves, keep: 0.85, cloth: peat, leather: oak}
+  - {part: f_sleeves, keep: 0.85, cloth: peat, leather: peat}
   - {part: f_loose_tunic, cloth: oak, leather: peat, metal: oak}
   - {part: f_loose_trousers, cloth: peat, leather: peat}
   - {part: f_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}

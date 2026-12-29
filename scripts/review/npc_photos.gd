@@ -24,6 +24,9 @@ const ALONE := [
 	["back", PI, Vector3(0, 1.3, 3.0), 0.92],
 	["face", 0.0, Vector3(0.0, 1.66, 0.85), HEAD],
 	["face_turned", 0.65, Vector3(0.0, 1.66, 0.85), HEAD],
+	["arms", 0.0, Vector3(0.0, 1.45, 0.95), 1.24],
+	["arms_left", 0.7, Vector3(0.0, 1.45, 0.95), 1.24],
+	["arms_right", -0.7, Vector3(0.0, 1.45, 0.95), 1.24],
 	["shoulders_back", PI - 0.5, Vector3(0, 1.75, 1.3), 1.42],
 ]
 

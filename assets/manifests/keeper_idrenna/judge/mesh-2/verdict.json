@@ -1,0 +1,55 @@
+{
+  "verdict": "escalate",
+  "summary": "All five assertions pass and every named element is there, but the tunic renders near-black brown instead of the palette's warm mid-brown, and the packet has no color measurement to show whether the texture or the dim render lighting causes it.",
+  "findings": [
+    {
+      "check": "color",
+      "severity": "major",
+      "observation": "The tunic, front and back, reads as a very dark brown, far darker than Barrow Oak (#8C5933, warm mid-brown). It separates from the peat-black hood, belt and trousers only by a slight warm tint, so at full-figure size the outfit reads as almost one dark value. The skin also renders dark, so dim review lighting may be part of the cause; the grey hair still reads as mid-grey under the same light.",
+      "evidence": "01_front.png, 02_right.png, 03_back.png, 07_closeup_front.png, 08_closeup_back.png; brief_palette 'Barrow Oak'; no color assertion or color metric in the packet"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "The brief asks for a loose tunic. This one follows the chest and waist closely, is belted, and ends in a short flared hem at the hips; only the short sleeves stand away from the arm.",
+      "evidence": "01_front.png, 05_clay_front.png, 07_closeup_front.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "A small thin tab sticks out past the top outer edge of each short-sleeve cuff, on both arms, and reads as a loose fragment against the background. The lower cuff edges are also jagged.",
+      "evidence": "07_closeup_front.png and 08_closeup_back.png, top of both cuffs; also visible as small nubs in 01_front.png and 05_clay_front.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "On the back of the tunic, at the image-right shoulder, there is a short hard-edged step where the sleeve meets the body. The other shoulder has no matching step.",
+      "evidence": "08_closeup_back.png, image-right shoulder seam; faintly in 03_back.png"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "Several long straight lines run from the sleeve cuffs and hands to both image edges in the wireframe view only. No solid or clay view shows spikes, and the measured width is 1.664 m, so these are probably a wireframe rendering artifact, perhaps from very thin triangles near the cuffs, and not real spikes.",
+      "evidence": "06_wireframe_front.png compared with 01_front.png and 05_clay_front.png; metrics.mesh.true_dims_m"
+    }
+  ],
+  "escalation_reason": "Open question: is the tunic's albedo really this dark, or is the review lighting darkening it? The packet has no color assertion or texture sample against Barrow Oak, so the images can't settle it. Measure the tunic's albedo against #8C5933 (palette_de_after limit 12). If it fails, lighten the tunic in the asset's build; if it passes, the finding is only the render's lighting. None of the allowed revise actions fits, because this is an assembled CC0 asset with no concept to refine and no generation to reroll. The user may also want to decide whether this fitted tunic is acceptable where the brief says loose.",
+  "questions_answered": [
+    "No concept or prompt, so judged against the brief text. Present: lined face, hollow cheeks (carried mostly by painted shading; the clay face is smooth), long grey hair, raised peat-black hood, peat-dark sleeves, trousers, boots, plain belt. Changed: the tunic is present but fitted instead of loose, and much darker than oak-brown. No armour or buckles seen; the tunic front has small bar fastenings. No amber on the clothes.",
+    "Nothing is missing, and no limbs are fused; fingers are separate. Minor defects: small tabs at the tops of both sleeve cuffs, jagged cuff edges, and a hard step at one back shoulder seam. The 106 open loops are noted as cuffs, hems and collars, and no gap or skin showing through is visible in these views. The wireframe's long lines have no counterpart in the solid views. No extra props.",
+    "Yes. 14,769 of 15,000 triangles, one 1024 x 1024 albedo texture, and 1.801 m tall against a 1.8 m target.",
+    "The packet contains no color assertions. Peat Black is present on the hood, sleeves, trousers and boots. Barrow Oak is not recognizable as a warm mid-brown: the tunic renders as very dark brown. No large area is in an unrequested hue.",
+    "Yes. The validate report says humanoid_mappable is true with no missing required bones, and hand_l and hand_r both resolve. Its spine-name warnings and the missing idle and walk clips (supplied by the shared library) are not failures.",
+    "Eyes: clearly present. Nose: clearly present. Mouth: clearly present. All are seen in 07_closeup_front.png."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/mesh-2/01_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-2/02_right.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-2/03_back.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-2/04_top.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-2/05_clay_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-2/06_wireframe_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-2/07_closeup_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-2/08_closeup_back.png"
+  ]
+}

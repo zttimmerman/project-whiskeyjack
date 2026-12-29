@@ -173,6 +173,23 @@ def cut(o, planes):
     bm.free()
 
 
+def drop_small_pieces(o, under):
+    """Remove the loose pieces (buckles, buttons) with fewer than `under` triangles."""
+    t, group = triangles(o), list(range(len(o.data.vertices)))
+
+    def root(i):
+        while group[i] != i:
+            i = group[i]
+        return i
+
+    for a, b, c in t:
+        group[root(a)] = root(b)
+        group[root(b)] = root(c)
+    piece = [root(a) for a in t[:, 0]]
+    size = {k: piece.count(k) for k in set(piece)}
+    keep_faces(o, [size[k] >= under for k in piece])
+
+
 def copy(o, name):
     new = o.copy()
     new.data = o.data.copy()

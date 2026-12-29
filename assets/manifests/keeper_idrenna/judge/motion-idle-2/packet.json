@@ -1,0 +1,253 @@
+{
+  "asset_id": "keeper_idrenna",
+  "stage": "motion:idle",
+  "created_at": "2026-12-29T18:25:07+00:00",
+  "replay": null,
+  "packet_dir": "assets/manifests/keeper_idrenna/judge/motion-idle-2",
+  "brief": {
+    "type": "character",
+    "brief": "Keeper Idrenna, the old Hessane barrow-keeper of Oskett (docs/world/07-mvp-slice.md): a lined, hollow-cheeked face\nand long grey hair under a raised peat-black hood, a loose oak-brown tunic over peat-dark sleeves, trousers and worn\nboots. A plain belt; no armour, no buckles. Her clothes carry no amber: the art bible keeps it for a lamp.",
+    "prompt": null,
+    "face_limit": null,
+    "triangle_budget": 15000,
+    "texture_size": 1024,
+    "target_size_m": 1.8,
+    "pivot": null,
+    "tip_end": null,
+    "rigid_parts": null,
+    "skirt_reweight": null,
+    "source": "shared_body",
+    "source_scale": null,
+    "orientation": null
+  },
+  "brief_palette": {
+    "Peat Black": {
+      "hex": "#2E2926",
+      "plain": "very dark brown-black"
+    },
+    "Barrow Oak": {
+      "hex": "#8C5933",
+      "plain": "warm mid-brown"
+    }
+  },
+  "art_bible": {
+    "brief_section": null,
+    "form_block": "Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art.",
+    "concept_lighting_block": "Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights.",
+    "tolerances": "## Judge tolerances\n\nThe numeric assertions the asset judge checks (`scripts/judge.py`, which reads this table; nothing else holds these numbers). \u0394E is CIE76 in Lab. Each value is set on principle and checked against the replays in `assets/manifests/judge_replays/`: the known-bad inputs fail, and where a shipped asset or clip fails too, it's a real finding recorded in `docs/decisions.md`, not a reason to loosen the limit.\n\n| Check | Limit | Applies to | Why |\n|---|---|---|---|\n| `concept_palette_de` | 25 | concept | A brief palette color counts as present when one of the concept's main colors (\u2265 3% of the figure) sits within this distance. Loose on purpose: the player's approved \"deep dark teal\" rendered as navy #14313F. |\n| `color_min_share` | 0.05 | model, mesh | Colors covering less of the concept (or texture) than this are details, not checked. |\n| `color_kept_ratio` | 0.33 | model, mesh | A concept color must keep at least this fraction of its concept share in the texture, or the model lost it. |\n| `color_dab_after` | 5 | model, mesh | Hue/saturation distance (Lab a, b) between a corrected texture cluster and its concept color. |\n| `palette_de_before` | 20 | model, mesh | Concept-less assets (sourced ones measured over their UV footprint): distance before correction for a palette group covering at least `color_min_share`. Correction can repaint a wrong color: blade attempt 1's olive-green blade grouped under Old Bone (27.5 \u0394E) and came out bone-colored. |\n| `palette_de_after` | 12 | model, mesh | Concept-less assets: distance between a corrected palette group's median and its palette color. |\n| `mesh_max_holes` | 10 | model, mesh (generated) | Open boundary loops after welding. Fewer are reported for the judge to weigh (the blade's 4 grip slits are recorded and accepted). |\n| `mesh_kit_max_loops_per_part` | 2 | mesh (**sourced kits**, the rule for them instead of `mesh_max_holes`) | Open boundary loops on any one welded part. Kit pieces are open-backed shells: a KayKit wall is a body plus 22 raised blocks set flush on its face, each open at the back (23 loops), and a barrel hoop is an open band (2). Allowed only where no loop is visible from the judge's views, which is the judge's call. |\n| `motion_root_travel_bh` | 0.0834 | death, in-place clips | Horizontal root (Hips) travel from the first frame, in body heights (see the note below the table): 0.15 m on a humanoid. The pre-fix `Death01` travelled 0.45\u20130.51 m; shipped idles and runs stay under 0.07 m. |\n| `motion_foot_slide_bhps` | 0.2778 | in-place clips | 90th-percentile ground-relative speed of a planted foot (near its lowest point and not moving vertically), at the clip's gameplay speed, in body heights per second: 0.5 m/s on a humanoid, 10% of the player's run. Reported only for action clips (attacks and rolls pivot on planted feet on purpose) and deaths (the feet kick out as the body collapses onto its pinned Hips; `Death01` can't meet both this and the travel limit, since keeping 30% of its travel still slid 0.80 m/s). Per body height the 1 m Tripo boar's walk (0.38) and the 4.6 m Gobkit one (0.53) both fail, as they look; in metres the small one passed. |\n| `motion_bind_deviation_bh` | 1.0 | every clip | Largest vertex displacement from the bind pose in the root's (Hips) frame, in body heights: a character's height (1.8 m on a humanoid), because no attached vertex gets that far from the hips. Normal humanoid clips reach 0.5\u20131.6 m (arms swinging from the T-pose). |\n| `motion_gait_lift_bh` | 0.005 | locomotion clips (a walk, run, jog, trot, gallop or sprint, or `--locomotion`) | Every foot in the limb map lifts at least this far above its contact level (its lowest point in the clip) once per cycle, in body heights: 9 mm on a humanoid. A liveness floor, not a step height: the Gobkit walk's stub legs shuffle at 0.008\u20130.015, humanoid runs lift 0.12\u20130.21. Tripo's quadruped walk froze the boar's front feet (0 lift), and a frozen foot reads as planted with no slide, so no other gate saw it. |\n| `motion_gait_swing_bh` | 0.05 | locomotion clips | Every foot swings at least this far relative to the root once per cycle (the widest horizontal distance between two of its root-relative positions), in body heights: 9 cm on a humanoid. The Gobkit walk reaches 0.09\u20130.25, humanoid runs 0.39\u20130.77; Tripo's frozen front feet 0. |\n| `motion_edge_stretch` | 1.0 | every clip, except shared-body characters' (reported only; `outfit_stretch_p99_ratio` is their gate) | Largest relative length change of any mesh edge of at least 1 cm from the bind pose: an edge has doubled. Rigid-part characters read 0. |\n| `outfit_stretch_p99_ratio` | 1.15 | shared-body characters (clean stage, CI and the judge's mesh and motion stages), instead of `motion_edge_stretch` | In every clip the character plays, the soft clothes' 99th-percentile edge stretch may be at most this many times that of the untouched outfit with the artist's own weights. A percentile, because artist-made trousers peak at 5\u201315\u00d7 on single edges. |\n| `motion_handover_snap_mps` | 5 | every clip's game handovers (motion review game-path pass); adopted by the user 2026-10-01, asserted by the judge | Across a handover played the game's way (`play()` with the scene's blend settings, per physics frame, cut-short one-shots at four phases, enemy windups posed as `BaseEnemy` poses them), how much faster any hand or foot moves, in the character's own frame, than it ever moves in either clip on its own. 5 m/s is a one-frame pop of about 8 cm at 60 fps. Hard cuts (no blend time) read 16\u201369 m/s on most handovers; with the per-transition blend times in the character scenes every handover reads 4.3 or less (worst: Back-file attack to stagger). `tests/unit/test_anim_blends.gd` holds every game handover to this limit. |\n\n**Motion limits per body height** (adopted by the user 2026-10-02, `motion-gates-gait-and-scale`). Root travel, foot slide and bind deviation are measured in body heights: the rig's height in the bind pose (the vertical extent of its skinned mesh, `body_height_m` in the motion metrics), so a creature is held to the same gait whatever its size. Every humanoid character is 1.8 m tall, so its limits are the metre values these replaced, and its results didn't change: `motion_root_travel_m` 0.15, `motion_foot_slide_mps` 0.5, `motion_bind_deviation_m` 1.8 (each relative limit is the metre value over 1.8, rounded up). The motion review's contact thresholds (3 cm above the lowest point, 0.25 m/s vertical) scale the same way. Height rather than length, because a humanoid's length is its height and the two boars' heights keep their lengths' ratio (3.53 / 0.77 m against 4.6 / 1.0 m). `motion_handover_snap_mps` stays in m/s until a creature's handovers are measured."
+  },
+  "design_notes": [],
+  "images": [
+    {
+      "role": "frame_strip",
+      "path": "assets/manifests/keeper_idrenna/judge/motion-idle-2/01_frame_strip.png",
+      "sha256": "46e5cd1fb1add2127ec791b98df4a149c59705672c8f01178961d5e614f8a329",
+      "source": ".tripo-out/keeper_idrenna/motion/idle_strip.png",
+      "source_sha256": "86b5957943118e0957f3d5c98873135818d3386bec798b8ea2f1d20bbd762e4f",
+      "size": [
+        2380,
+        500
+      ]
+    },
+    {
+      "role": "onion_skin",
+      "path": "assets/manifests/keeper_idrenna/judge/motion-idle-2/02_onion_skin.png",
+      "sha256": "bfc2d37e0e31ff4d83eec8fff3e7d82b8f36e5cf0225319142e6ed353487e2b7",
+      "source": ".tripo-out/keeper_idrenna/motion/idle_onion.png",
+      "source_sha256": "b7cc7b729a0e2f4daad923918bd2ab2dc7b7f0a48b98a4c4f12ea9aa55c16bff",
+      "size": [
+        1600,
+        707
+      ]
+    },
+    {
+      "role": "plots",
+      "path": "assets/manifests/keeper_idrenna/judge/motion-idle-2/03_plots.png",
+      "sha256": "02b573ec90fc23476a444cfae71c4fb316916f5add93c8cce8c0797873d01571",
+      "source": ".tripo-out/keeper_idrenna/motion/idle_plots.png",
+      "source_sha256": "66e9a02137e7480a0cdeca9052565344ba7a8f9ff25ee13db79ddec507127756",
+      "size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "role": "stretch_detail",
+      "path": "assets/manifests/keeper_idrenna/judge/motion-idle-2/04_stretch_detail.png",
+      "sha256": "2ca7317eaa85c9a0c312e492addfe0440bab2abbdc8d1c0628d07651f857ec97",
+      "source": ".tripo-out/keeper_idrenna/motion/idle_stretch.png",
+      "source_sha256": "9047618d60438582a8fe44e23ef2056ef3f9410e9ded562eeb41a30fac0e284c",
+      "size": [
+        1600,
+        697
+      ]
+    }
+  ],
+  "metrics": {
+    "motion": {
+      "bind_deviation_max_bh": 0.5462,
+      "bind_deviation_max_m": 0.984,
+      "bind_deviation_p99_m": 0.969,
+      "bind_deviation_worst_bone": "ring_04_leaf_r",
+      "body_height_m": 1.801,
+      "clip": "idle",
+      "contact_frames": 150,
+      "contact_height_m": 0.0300166666666667,
+      "edge_stretch_max": 3.587,
+      "edge_stretch_p99": 0.61,
+      "edge_stretch_worst_bone": "LeftUpperArm",
+      "edges": 25498,
+      "foot_slide_max_mps": 0.099,
+      "foot_slide_p90_bhps": 0.0305,
+      "foot_slide_p90_mps": 0.055,
+      "fps": 30.0,
+      "frames_sampled": 76,
+      "gait": {
+        "left": {
+          "lift_bh": 0.015,
+          "lift_m": 0.027,
+          "swing_bh": 0.0078,
+          "swing_m": 0.014
+        },
+        "right": {
+          "lift_bh": 0.0022,
+          "lift_m": 0.004,
+          "swing_bh": 0.0056,
+          "swing_m": 0.01
+        }
+      },
+      "game_path": {
+        "fps": 60.0,
+        "handover_snap_mps": 0.0,
+        "handover_snap_worst": "",
+        "handovers": [],
+        "scene": "res://scenes/npcs/NPC.tscn",
+        "settle_error_max_m": 0.0,
+        "wrong_clip_frames": 0
+      },
+      "ground_speed_mps": 0.0,
+      "kind": "in_place",
+      "length_s": 2.5,
+      "locomotion": false,
+      "model": "res://assets/meshes/keeper_idrenna.glb",
+      "root_travel_final_m": 0.0,
+      "root_travel_max_bh": 0.0043,
+      "root_travel_max_m": 0.008,
+      "seam_gap": {
+        "cover_m": 0.03,
+        "covered_vertices": 936,
+        "poke_through_max_m": 0.015,
+        "poke_through_vertices": 16,
+        "poke_through_worst_at": [
+          -0.078,
+          1.512,
+          -0.109
+        ],
+        "poke_through_worst_t": 1.6,
+        "seam_gap_max_m": 0.0264,
+        "seam_gap_worst_at": [
+          -0.049,
+          1.523,
+          -0.121
+        ],
+        "seam_gap_worst_t": 1.6,
+        "seam_pairs": 469,
+        "seam_touch_m": 0.005,
+        "shells": 70
+      },
+      "source": "res://data/animations/keeper_library.tres:idle",
+      "strip_times_s": [
+        0.0,
+        0.192,
+        0.385,
+        0.577,
+        0.769,
+        0.962,
+        1.154,
+        1.346,
+        1.538,
+        1.731,
+        1.923,
+        2.115,
+        2.308,
+        2.5
+      ],
+      "vertices": 11002
+    },
+    "edge_stretch_note": "motion.edge_stretch_max is reported, not asserted: artist-made clothes stretch single edges past motion_edge_stretch by design, so outfit_stretch_p99_ratio is the gate; look for a visible tear"
+  },
+  "assertions": [
+    {
+      "name": "root stays in place (horizontal hips travel)",
+      "passed": true,
+      "value": 0.0043,
+      "limit": 0.0834,
+      "detail": "body heights; 0.008 m max, final 0.0 m, body height 1.801 m"
+    },
+    {
+      "name": "planted feet don't slide",
+      "passed": true,
+      "value": 0.0305,
+      "limit": 0.2778,
+      "detail": "body heights per second; 90th percentile ground-relative foot speed 0.055 m/s over 150 contact frames at ground speed 0.0 m/s, body height 1.801 m"
+    },
+    {
+      "name": "vertex deviation from bind pose (Hips frame)",
+      "passed": true,
+      "value": 0.5462,
+      "limit": 1.0,
+      "detail": "body heights; 0.984 m, p99 0.969 m; worst vertex on ring_04_leaf_r"
+    },
+    {
+      "name": "clothing stretch in idle",
+      "passed": true,
+      "value": 1.658,
+      "limit": 1.837,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "the expected clip plays through the game's play path",
+      "passed": true,
+      "value": 0,
+      "limit": 0,
+      "detail": "frames with another clip current or the clip not advancing, over 0 handovers (res://scenes/npcs/NPC.tscn); settle error max 0.0 m"
+    }
+  ],
+  "questions": [
+    "Onion skin: does the body stay where the clip intends (in place for in-place and death clips), or does it drift, fling or slide?",
+    "Plots: do the planted feet hold still relative to the ground (foot speed near zero while the foot is in contact), and does the root follow the gameplay speed?",
+    "Locomotion clips (walk, run, trot...): does every foot step, lifting and moving through the strip and the foot-height plot? Name any foot that stays put; a frozen foot reads as planted with no slide.",
+    "Frame strip: any broken pose: limbs through the body, arms behind the back where the clip doesn't intend it, twisted or collapsed joints, stretched skin?",
+    "Do the numeric assertions pass? Tie each failing one to what you see in the images."
+  ],
+  "escalate_rules": [
+    "Open style or taste questions (is it appealing, is the silhouette strong enough, is this the right design) are not yours: escalate them.",
+    "A deliberate, recorded design change (see design_notes) is not a defect: don't flag it again, but say so if the asset contradicts the note.",
+    "When the evidence can't settle a question (the view that would show it is missing), escalate rather than guess.",
+    "Revise only when one concrete edit would fix every blocker and major finding. Otherwise escalate."
+  ],
+  "refine_budget": {
+    "per_stage": 1,
+    "used": 0
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "blender": "Blender 5.0.1",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "tripo": "0.5.1"
+  },
+  "sourcing": {
+    "note": "assembled from CC0 packs, no concept: judge against the brief's text and palette"
+  },
+  "subject": {
+    "kind": "animation clip",
+    "clip": "idle",
+    "source": "res://data/animations/keeper_library.tres:idle",
+    "model": "res://assets/meshes/keeper_idrenna.glb",
+    "metrics_file": {
+      "path": ".tripo-out/keeper_idrenna/motion/idle_metrics.json",
+      "sha256": "73282241e4631807c1dcc3ab88a329fa839e4979bf3ac5bd805bb10ee6a91bb6"
+    }
+  },
+  "assertions_failed": 0
+}

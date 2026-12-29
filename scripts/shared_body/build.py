@@ -36,6 +36,8 @@ LONG_SLEEVE_FULL, LONG_SLEEVE_NONE = 0.29, 0.33  # the loose tunic has short sle
 COLLAR_CUT = ((0, 0.03, 1.625), (0, -0.35, 1))
 COLLAR_FROM_HEAD = 0.9  # the hood turned with the head; cut down to a collar it rests on the shoulders and neck
 NECK_FULL, NECK_NONE = 1.60, 1.65  # heights: below, the neck keeps inside the collar and moves with it
+BUCKLE_SIZE = 200  # the loose tunic's buckle and buttons have fewer triangles than this, its belt far more
+TAB_TOP = ((0.19, 0.25, 0.33), (1.474, 1.484, 1.490))  # its sleeve tabs stand off the cuff: pressed to this height along x
 FEMALE_DROP = 0.05  # her head and neck sit this much lower than his
 LASHES_BELOW = 1.667  # her brow mesh carries heavy lashes; an old woman's don't show
 SKULL = (0.0, 0.01, 1.66)  # her skull's middle, which hair is pulled in towards to fit under a hood
@@ -102,6 +104,15 @@ def head_on_neck(o, drop=0.0, radius=0.085):
     ])
 
 
+def plain_tunic(o):
+    """The loose tunic without its buckle and buttons, its raised sleeve tabs lying flat on the cuff."""
+    mk.drop_small_pieces(o, BUCKLE_SIZE)
+    v = mk.positions(o)
+    x = np.abs(v[:, 0])
+    v[:, 2] = np.where(x > TAB_TOP[0][0], np.minimum(v[:, 2], np.interp(x, *TAB_TOP)), v[:, 2])
+    mk.set_positions(o, v)
+
+
 def seat_sleeves(parts, names):
     if "ranger_sleeves" in parts and "ranger_vest" in parts:
         mk.tuck(parts["ranger_sleeves"], parts["ranger_vest"], names, lambda p: abs(p[0]), SLEEVE_FULL, SLEEVE_NONE)
@@ -130,6 +141,8 @@ def assemble(src, wanted):
         head_on_neck(parts["head"])
     if "f_head" in parts:
         head_on_neck(parts["f_head"], FEMALE_DROP)
+    if "f_loose_tunic" in parts:
+        plain_tunic(parts["f_loose_tunic"])
     if "f_brows" in parts:
         mk.cut(parts["f_brows"], [((0, 0, LASHES_BELOW), (0, 0, -1))])
     for p in wanted:
