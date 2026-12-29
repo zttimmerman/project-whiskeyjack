@@ -1,13 +1,13 @@
 ---
 id: photo-page
 title: "Make the side-by-side photo page the standard human check for looks"
-status: in-progress
+status: in-review
 kind: chore
 targets: []
 after: []
 phase: C
 branch: chore/photo-page
-pr: null
+pr: 86
 updated: 2026-12-29
 ---
 ## Goal
