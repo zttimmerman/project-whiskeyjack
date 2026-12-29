@@ -23,6 +23,8 @@ Use the first row that fits. Decided by the user on 2026-12-23 and 2026-12-28, a
 | A creature, a carved figure, or anything the rows above can't do | A sourced CC0 mesh first, then **Tripo** (paid, through the tripo skill) | Sourced assets, below |
 
 - **Tripo is the fallback, not the default.** The concept, multiview, model and rig stages below apply only to that route.
+- **When to give up on a free route:** after at most three fix rounds that still don't pass, try a sourced CC0 mesh. If none fits, use Tripo with the reason recorded in the brief: `tripo_reason: "<what was tried, or why each free route can't>"`, one line.
+- **The code enforces it.** `pipeline.py` exits 1 instead of printing any paid `tripo` command while the brief has no `tripo_reason`. Write a true reason, never a filler to get past the gate. It **doesn't replace the user's credit confirmation**: every paid run still needs their yes. Shipped assets don't need the key until they're regenerated; don't add it to their briefs before then, because a brief edit makes the manifest stale.
 - **Why scripts work now:** the agent looks at photos of its own work in the game's lighting and fixes it, up to three rounds, and every piece shares one set of proportions, one atlas and one palette. Never skip the looking.
 - **Blender MCP is for exploring.** What it works out becomes a committed script.
 - **Show the user photos before merging** a new character or level, then a build to play.
@@ -45,7 +47,7 @@ python3 scripts/pipeline.py <asset-id> --approve-concept N
 | Exit code | Meaning | What to do |
 |---|---|---|
 | 0 | ok or up to date | nothing |
-| 1 | error (bad brief, missing tool) | fix the cause |
+| 1 | error (bad brief, missing tool, no `tripo_reason`) | fix the cause; for `tripo_reason`, go back to the route table first |
 | 2 | a stage check failed | read the stage's `message`/`report` in the manifest |
 | 3 | waiting on a Tripo run | run the printed command through the tripo skill, then re-run the stage |
 | 4 | waiting on the user's concept approval | show the user the listed candidates (Read each image), and stop until they approve one, ask for a refine, or ask for more variants |
@@ -208,7 +210,7 @@ Every stage records the SHA-256 of its inputs (brief, source GLB, spend records,
 These steps are the Tripo route. Scripted and shared-body assets have their own sections.
 
 1. Write the brief in `docs/art-bible.md`, including the budget, `face_limit`, scale and pivot, and palette.
-2. Copy it into `assets/briefs/<asset-id>.yaml`. Pick an ID that isn't an existing file name, because stage 3 refuses to overwrite its own input.
+2. Copy it into `assets/briefs/<asset-id>.yaml`, with its `tripo_reason` (Pick the route first). Pick an ID that isn't an existing file name, because stage 3 refuses to overwrite its own input.
 3. Run `python3 scripts/pipeline.py <asset-id> --stage all --dry-run`.
 4. Run `--stage concept`, run the printed command through the tripo skill, and show the user the result. Repeat (`--variants`, `--refine`) until they approve one, then record it with `--approve-concept N`. Then `--stage multiview` and `--stage model` the same way: run each printed command through the tripo skill, then re-run the stage.
 5. Run `--stage all` until it exits 0. Read the manifest's `clean.report` and `validate.report`.

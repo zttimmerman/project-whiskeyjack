@@ -5,7 +5,9 @@ description: Vendor adapter for the Tripo CLI. Owns command construction, spend 
 
 # Tripo CLI adapter
 
-**Fallback route.** Props and level pieces are scripted, and humans use the shared body (asset-pipeline skill → Pick the route first). Tripo is for creatures, carved figures and shapes those can't make.
+**Fallback route.** Props and level pieces are scripted, and humans use the shared body (asset-pipeline skill → Pick the route first). Tripo is for creatures, carved figures and shapes those can't make, after a sourced CC0 mesh and at most three fix rounds on a free route.
+
+**The gate:** `pipeline.py` prints no paid command until the brief's `tripo_reason` says why the free routes don't fit. If it refuses, go back to the route table; never write the command by hand. The reason doesn't replace rule 2: show it to the user with the cost, and wait for their yes.
 
 **Execution:** the `tripo` CLI through Bash, one paid command per call, after the user's confirmation. No Godot or Blender MCP.
 
