@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Tests for telling people apart (scripts/tools/cast.py): heights, and the check that no two shared-body characters read
+as the same person. tests/fixtures/people/ holds the two pairs the user judged alike (2026-12-29), as they were.
+Pure Python: python3 tests/tools/test_cast.py"""
+import copy
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "tools")]
+import cast  # noqa: E402
+import pipeline as P  # noqa: E402
+
+JUDGED = ROOT / "tests" / "fixtures" / "people"
+# As photographed: their heights weren't in the brief
+HEIGHTS = {"test_smith": 1.81, "village_miller": 1.81, "test_shepherd": 1.64, "herb_seller": 1.68}
+
+
+def judged(name):
+    path = JUDGED / f"{name}.yaml"
+    return {**P.parse_brief_yaml(path.read_text(), path), "height": HEIGHTS[name]}
+
+
+class Alike(unittest.TestCase):
+    def test_the_pairs_the_user_judged_alike_fail(self):
+        for one, other in (("test_smith", "village_miller"), ("test_shepherd", "herb_seller")):
+            for new, old in ((one, other), (other, one)):
+                errors = cast.errors(judged(new), [judged(old)])
+                self.assertTrue(errors, f"{new} passed beside {old}")
+                self.assertIn(old, errors[0])
+
+    def test_the_failure_says_what_to_change(self):
+        message = " ".join(cast.errors(judged("test_smith"), [judged("village_miller")]))
+        self.assertIn("jaw", message)
+        self.assertIn("beard", message)
+
+    def test_colours_alone_never_tell_two_people_apart(self):
+        smith = judged("test_smith")
+        other = copy.deepcopy(smith)
+        other["asset_id"] = "other"
+        other["face"].update(skin="dark", eye_color="green", scar="cheek_left")
+        for p in other["parts"]:
+            for key in ("cloth", "leather", "metal", "dye"):
+                if key in p:
+                    p[key] = "grey_hair" if key == "dye" else "olive"
+        self.assertTrue(cast.errors(other, [smith]))
+
+    def test_many_slight_differences_are_not_a_person(self):
+        smith = judged("test_smith")
+        other = copy.deepcopy(smith)
+        other["asset_id"] = "other"
+        other["face"] = {k: v - 0.25 if isinstance(v, float) else v for k, v in smith["face"].items()}
+        self.assertTrue(cast.errors(other, [smith]))
+
+    def test_men_and_women_are_never_confused(self):
+        self.assertEqual(cast.errors(judged("test_smith"), [judged("herb_seller")]), [])
+
+    def test_a_variant_of_the_same_person_is_not_compared(self):
+        smith = judged("test_smith")
+        self.assertEqual(cast.errors({**smith, "asset_id": "smith_detail", "same_person_as": "test_smith"}, [smith]), [])
+        self.assertEqual(cast.errors(smith, [{**smith, "asset_id": "smith_detail", "same_person_as": "test_smith"}]), [])
+
+    def test_nobody_is_compared_with_themselves(self):
+        self.assertEqual(cast.errors(judged("test_smith"), [judged("test_smith")]), [])
+
+    def test_the_committed_cast_tell_apart(self):
+        people = cast.committed()
+        self.assertGreaterEqual(len(people), 2)
+        for person in people:
+            self.assertEqual(cast.errors(person, people), [], person["asset_id"])
+
+
+class Heights(unittest.TestCase):
+    def test_scale_is_the_height_over_the_bodys_own(self):
+        self.assertAlmostEqual(cast.scale({"skeleton": "assets/shared_body/male_skeleton.glb", "height": 1.81}), 1.0, 3)
+        self.assertAlmostEqual(cast.scale({"skeleton": "assets/shared_body/female_skeleton.glb", "height": 1.68}), 0.951, 3)
+
+    def test_every_scene_shows_them_at_their_height(self):
+        for person in cast.committed():
+            self.assertEqual(cast.scene_errors(person), [])
+
+    def test_a_scene_at_another_size_is_named(self):
+        text = """[ext_resource type="PackedScene" path="res://assets/meshes/demo.glb" id="2_m"]
+
+[node name="Model" parent="." instance=ExtResource("2_m")]
+transform = Transform3D(-0.67, 0, 0.67, 0, 0.95, 0, -0.67, 0, -0.67, 0, -1, 0)
+
+[node name="Plain" parent="." instance=ExtResource("2_m")]
+"""
+        self.assertEqual([round(s, 2) for s in cast.sizes_in_scene(text, "demo")], [0.95, 1.0])
+
+
+if __name__ == "__main__":
+    unittest.main()

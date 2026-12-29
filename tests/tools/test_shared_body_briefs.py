@@ -25,6 +25,7 @@ socket_map: data/rigs/player_sockets.tres
 library: data/animations/player_library.tres
 animations: [idle, run]
 palette: [Garrison Teal]
+height: 1.8
 parts:
   - {part: head, keep: 0.9}
   - {part: ranger_vest, keep: 0.9, cloth: teal}
@@ -97,6 +98,11 @@ class SharedBodyBriefs(unittest.TestCase):
     def test_build_is_bounded(self):
         for value in ("1.5", "-1.5", "heavy"):
             self.assert_rejects(GOOD + f"build: {value}\n", "build")
+
+    def test_a_height_is_needed_and_bounded_by_body(self):
+        self.assert_rejects(GOOD.replace("height: 1.8\n", ""), "height")
+        for value in ("1.5", "2.1", "tall"):
+            self.assert_rejects(GOOD.replace("height: 1.8", f"height: {value}"), "height")
 
     def test_a_face_needs_a_head(self):
         self.assert_rejects(GOOD.replace("part: head", "part: hands") + "face: {jaw: 1}\n", "head")

@@ -1,0 +1,32 @@
+# The miller of Oskett, assembled on the shared body (scripts/shared_body/, the asset-pipeline skill -> Shared-body characters).
+# Budget from docs/art-bible.md, its only source.
+asset_id: village_miller
+type: character
+source: shared_body
+brief: |
+  The miller of Oskett, a Hessane man in his late forties: thickset and big-bellied from years of hauling sacks, with a
+  broad, short, heavy-jawed face, a wide nose, cropped sandy hair and a full beard. A belted peat-dark work tunic
+  with its sleeves short and his forearms bare, oak-brown trousers and worn leather boots. No hood, armour or charms.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+skeleton: assets/shared_body/male_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_man_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak, Saddle Leather]
+face: {age: 0.5, length: -0.8, jaw: 0.6, cheeks: 0.8, nose_width: 0.9, brow: -0.2, skin: tan}
+build: 1
+# Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
+parts:
+  - {part: head, keep: 0.85}
+  - {part: bare_arms, keep: 0.7}
+  - {part: hair_buzzed, keep: 0.7, dye: fair_hair}
+  - {part: beard, keep: 0.7, dye: fair_hair}
+  - {part: brows, keep: 0.3, dye: fair_hair}
+  - {part: eyes, keep: 0.5}
+  - {part: peasant_tunic, cloth: peat, leather: leather}
+  - {part: peasant_cuffs, cloth: leather, leather: leather}
+  - {part: peasant_trousers, cloth: oak, leather: oak}
+  - {part: peasant_boots, keep: 0.6, cloth: leather, leather: leather}
