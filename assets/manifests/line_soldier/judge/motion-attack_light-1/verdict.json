@@ -1,0 +1,32 @@
+{
+  "verdict": "escalate",
+  "summary": "The swing is readable with no broken limb; only the single-edge skin stretch check fails, at the elbows.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Skin stretch fails at 3.36 against 1.0. The worst edges are at both elbows on the sleeve hem; the sleeves still look continuous.",
+      "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-attack_light-1/04_stretch_detail.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The mantle edge curls up off the raised arm's shoulder, the shoulder plate's tiers splay away from the other arm, and a sliver of olive trouser shows through the gambeson's lower band.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-attack_light-1/04_stretch_detail.png; metrics seam_gap_max_m 0.0879, poke_through_max_m 0.1003"
+    }
+  ],
+  "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.491, the clothing p99 check passes (1.635 against 1.878) and no tear is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits.",
+  "questions_answered": [
+    "It stays near the origin: hips move 0.147 m into the lunge and finish 0.047 m away. No fling.",
+    "Not fully: the feet skid while stepping into the lunge (p90 3.515 m/s, peak 7.619 m/s) and settle near zero by about 0.37 s. This is reported only for action clips, not limited. Ground speed is 0.",
+    "Not a locomotion clip; both feet slide low into the wide stance.",
+    "No broken pose: crouch, swing and follow-through all read, and no limb passes through the body. Mantle, shoulder plate and hem faults are minor.",
+    "All pass except skin stretch (3.36 against 1.0), which maps to both elbows, with no visible tear."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-attack_light-1/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-attack_light-1/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-attack_light-1/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-attack_light-1/04_stretch_detail.png"
+  ]
+}

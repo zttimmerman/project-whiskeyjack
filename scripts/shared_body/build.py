@@ -1,0 +1,256 @@
+"""Shared body: build one character from the CC0 parts its brief lists, onto the shared skeleton. scripts/pipeline.py runs
+this as the clean stage of a brief with `source: shared_body`.
+
+    blender -b --factory-startup -P scripts/shared_body/build.py -- --params <json> --poses <json> --output <glb> --report <json>
+
+Order: check every part's joints against the shared skeleton (0.1 cm), refit the free body onto it, seat the sleeves and
+the collar, drop faces no pose can show, pack and paint one atlas, reduce the parts to the triangle budget, export,
+measure. Nothing is random and nothing is done by hand.
+"""
+import argparse
+import json
+import sys
+import traceback
+from pathlib import Path
+
+import bpy
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+import bakekit as bk  # noqa: E402
+import blender_cleanup  # noqa: E402
+import catalog  # noqa: E402
+import measure  # noqa: E402
+import meshkit as mk  # noqa: E402
+import paint  # noqa: E402
+
+FILL = 0.985  # aim a little under the budget: the reducer overshoots by a few triangles
+SUPERSAMPLE = 2  # the atlas is baked at this multiple of its size
+VISIBILITY_FRAMES = {"idle": [0], "idle_guard": [0], "run": [2, 8], "attack_heavy": [4, 7], "attack_light": [5], "dodge_roll": [6], "death": [11]}
+# The sleeve goes under the vest up to the armhole and is his own past it (metres from the middle)
+SLEEVE_FULL, SLEEVE_NONE = 0.195, 0.25
+COLLAR_CUT = ((0, 0.03, 1.625), (0, -0.35, 1))
+COLLAR_FROM_HEAD = 0.9  # the hood turned with the head; cut down to a collar it rests on the shoulders and neck
+NECK_FULL, NECK_NONE = 1.60, 1.65  # heights: below, the neck keeps inside the collar and moves with it
+
+
+class Sources:
+    def __init__(self, params):
+        self.params = params
+        self.lock, marks = mk.import_gltf(ROOT / params["skeleton"])
+        for o in marks.values():
+            bpy.data.objects.remove(o)
+        self.names = [b.name for b in self.lock.data.bones]
+        self.files, self.gaps = {}, {}
+
+    def path(self, pack, inside):
+        path = ROOT / catalog.PACKS[pack] / inside
+        if not path.exists():
+            raise SystemExit(f"{path} is missing: download the pack again (assets/sources.json has its page and hash)")
+        return path
+
+    def texture(self, part):
+        return self.path(*catalog.TEXTURES[catalog.PARTS[part]["texture"]])
+
+    def file(self, key):
+        if key not in self.files:
+            pack, model, refit = catalog.FILES[key]
+            arm, meshes = mk.import_gltf(self.path(pack, model))
+            gap, bone = mk.joint_gap_cm(arm, self.lock)
+            self.gaps[key] = {"max_joint_gap_cm": gap, "bone": bone, "refit": refit}
+            if gap > mk.JOINT_TOLERANCE_CM and not refit:
+                raise SystemExit(f"{model}: {bone} is {gap} cm from the shared skeleton")
+            for o in meshes.values():
+                if refit:
+                    mk.refit(o, arm, self.lock)
+                o.hide_render = True  # the untouched originals must not reach the bake
+            bpy.data.objects.remove(arm)
+            self.files[key] = meshes
+        return self.files[key]
+
+    def artist(self, part):
+        """The part's untouched meshes, with the artist's weights."""
+        spec = catalog.PARTS[part]
+        return [self.file(spec["file"])[n] for n in spec["meshes"]]
+
+    def take(self, part):
+        spec = catalog.PARTS[part]
+        copies = [mk.copy(o, f"{part}_{i}") for i, o in enumerate(self.artist(part))]
+        o = mk.join(copies, part) if len(copies) > 1 else copies[0]
+        o.name = part
+        if "material" in spec:
+            index = next(i for i, s in enumerate(o.material_slots) if s.material.name.startswith(spec["material"]))
+            mk.keep_faces(o, [p.material_index == index for p in o.data.polygons])
+        o.hide_render = False
+        return o
+
+
+def head_on_neck(o, radius=0.085):
+    """The free head on its neck. Below the jaw only a neck-sized column stays, so his shoulders can't poke out."""
+    mk.cut(o, [((0, 0, 1.5), (0, 0, -1)), ((0.13, 0, 0), (1, 0, 0)), ((-0.13, 0, 0), (-1, 0, 0))])
+    v = mk.positions(o)
+    mk.keep_faces(o, [
+        all(v[i][2] > 1.55 or (v[i][0] ** 2 + (v[i][1] - 0.03) ** 2) ** 0.5 < radius for i in p.vertices)
+        for p in o.data.polygons
+    ])
+
+
+def seat_sleeves(parts, names):
+    if "ranger_sleeves" in parts and "ranger_vest" in parts:
+        return mk.tuck(parts["ranger_sleeves"], parts["ranger_vest"], names, lambda p: abs(p[0]), SLEEVE_FULL, SLEEVE_NONE)
+    return 0
+
+
+def seat_neck(parts, names):
+    """Inside the vest's standing collar and the hood's, so no skin comes through at the back when he bends."""
+    for garment in ("ranger_vest", "ranger_collar"):
+        if "head" in parts and garment in parts:
+            mk.tuck_neck(parts["head"], parts[garment], names, NECK_FULL, NECK_NONE)
+
+
+def assemble(src, wanted):
+    parts = {p["part"]: src.take(p["part"]) for p in wanted}
+    if "head" in parts:
+        head_on_neck(parts["head"])
+    if "ranger_collar" in parts:
+        mk.cut(parts["ranger_collar"], [COLLAR_CUT])
+        mk.move_weight(parts["ranger_collar"], src.names, "Head", "neck_01", COLLAR_FROM_HEAD / 2)
+        mk.move_weight(parts["ranger_collar"], src.names, "Head", "spine_03", COLLAR_FROM_HEAD / (2 - COLLAR_FROM_HEAD))
+    seat_sleeves(parts, src.names)
+    seat_neck(parts, src.names)
+    return parts
+
+
+def hide_covered(parts, names, poses):
+    """Drop faces nothing can see, in the rest pose or the sampled clip poses."""
+    v, tris, w, owner, start = [], [], [], [], 0
+    for i, o in enumerate(parts):
+        v.append(mk.positions(o))
+        t = mk.triangles(o)
+        tris.append(t + start)
+        owner.append(np.full(len(t), i))
+        w.append(mk.weights(o, names))
+        start += len(v[-1])
+    frames = [poses[c][f] for c, fs in VISIBILITY_FRAMES.items() if c in poses for f in fs]
+    seen = mk.visible_faces(np.vstack(v), np.vstack(tris), np.vstack(w), frames)
+    owner = np.concatenate(owner)
+    counts = {}
+    for i, o in enumerate(parts):
+        keep = seen[owner == i]
+        counts[o.name] = [len(keep), int(keep.sum())]
+        mk.keep_faces(o, keep)
+    return counts
+
+
+def count(parts):
+    return sum(len(mk.triangles(o)) for o in parts)
+
+
+def reduce_to(parts, recipe, budget):
+    """Collapse-reduce by part: `keep` sets what each part may lose first, only as far as the budget asks; then all scale."""
+    target = FILL * budget
+    total = count(parts)
+    if total > target:
+        spare = sum(len(mk.triangles(o)) * (1 - recipe[o.name].get("keep", 1.0)) for o in parts)
+        ease = min((total - target) / max(spare, 1), 1.0)
+        for o in parts:
+            mk.decimate(o, 1 - (1 - recipe[o.name].get("keep", 1.0)) * ease)
+    total = count(parts)
+    if total > target:
+        for o in parts:
+            mk.decimate(o, target / total)
+    return {o.name: len(mk.triangles(o)) for o in parts}
+
+
+def export(parts, src, out, albedo):
+    """Join, bind to the shared skeleton, one albedo-only material, one GLB."""
+    o = mk.join([mk.copy(p, "x_" + p.name) for p in parts], "Character")
+    me = o.data
+    me.uv_layers.remove(me.uv_layers["src"])
+    me.attributes.remove(me.attributes["quilt"])
+    mk.set_weights(o, src.names, mk.weights(o, src.names))
+    mat = bpy.data.materials.new("shared_body")
+    mat.use_nodes = True
+    mat.use_backface_culling = False
+    tree = mat.node_tree
+    bsdf = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Metallic"].default_value = 0
+    bsdf.inputs["Roughness"].default_value = 1
+    tex = tree.nodes.new("ShaderNodeTexImage")
+    tex.image = bk.image(albedo, "sRGB")
+    tree.links.new(tex.outputs[0], bsdf.inputs["Base Color"])
+    me.materials.clear()
+    me.materials.append(mat)
+    me.polygons.foreach_set("material_index", [0] * len(me.polygons))
+    src.lock.name = src.lock.data.name = "Armature"
+    o.parent = src.lock
+    o.modifiers.new("Armature", "ARMATURE").object = src.lock
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    src.lock.select_set(True)
+    bpy.ops.export_scene.gltf(
+        filepath=str(out), export_format="GLB", use_selection=True, export_animations=False, export_yup=True)
+    return o
+
+
+def run(args, report):
+    params = json.loads(args.params.read_text())
+    recipe = {p["part"]: p for p in params["parts"]}
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    src = Sources(params)
+    poses = mk.load_poses(args.poses, ROOT / params["bone_map"], src.names)
+    parts = list(assemble(src, params["parts"]).values())
+    report["source_triangles"] = {o.name: len(mk.triangles(o)) for o in parts}
+    report["after_hiding_covered"] = hide_covered(parts, src.names, poses)
+    parts = [o for o in parts if len(o.data.polygons)]
+    for o in parts:
+        paint.quilt_coordinates(o)
+        mk.shade(o, paint.sharp_angle(o.name))
+    size = params["texture_size"]
+    bk.pack(parts, {o.name: catalog.PARTS[o.name].get("importance", 1.0) for o in parts})
+    px = paint.bake(parts, recipe, src.texture, size * SUPERSAMPLE)
+    albedo = args.report.parent / "albedo.png"
+    bk.save(bk.halve(px, SUPERSAMPLE // 2), albedo)
+    report["parts"] = reduce_to(parts, recipe, params["triangle_budget"])
+    by_name = {o.name: o for o in parts}  # reducing moves the surfaces a little, so seat them again
+    seat_sleeves(by_name, src.names)
+    seat_neck(by_name, src.names)
+    body = export(parts, src, args.output, albedo)
+    v = mk.positions(body)
+    report["triangle_count"] = len(mk.triangles(body))
+    report["textures"] = [{"name": "albedo", "size_after": [size, size]}]
+    report["transform"] = {"true_dims_m": [round(float(d), 3) for d in v.max(axis=0) - v.min(axis=0)]}
+    report["mesh_health"] = blender_cleanup.mesh_health([body])
+    bpy.data.objects.remove(body)
+    report["joint_gaps"] = src.gaps
+    soft = measure.soft(parts)
+    artist = {o.name: o for p in soft if catalog.PARTS[p.name].get("shape") != "collar" for o in src.artist(p.name)}
+    report["stretch_p99"] = measure.stretch(soft, src.names, poses)
+    report["stretch_p99_artist"] = measure.stretch(list(artist.values()), src.names, poses)
+    report["stretch_p99_worst_clip_by_part"] = {o.name: max(measure.stretch([o], src.names, poses).values()) for o in soft}
+    report["rigid_stretch_min_max"] = measure.rigid_range(parts, src.names, poses)
+    report["coming_through"] = measure.coming_through(parts, src.names, poses)
+    if report["triangle_count"] > params["triangle_budget"]:
+        report["errors"].append(f"{report['triangle_count']} triangles, over the budget of {params['triangle_budget']}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for name in ("params", "poses", "output", "report"):
+        ap.add_argument(f"--{name}", type=Path, required=True)
+    args = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.output, args.report = args.output.resolve(), args.report.resolve()
+    report = {"errors": [], "warnings": []}
+    try:
+        run(args, report)
+    except (Exception, SystemExit) as e:
+        traceback.print_exc()
+        report["errors"].append(str(e) or repr(e))
+    report["status"] = "fail" if report["errors"] else "pass"
+    args.report.write_text(json.dumps(report, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

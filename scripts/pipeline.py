@@ -23,6 +23,9 @@ and clean corrects toward the palette (no concept), through a shared atlas when 
 Scripted assets (brief `source: scripted`, hard-surface props and level pieces) skip them too: the clean stage builds
 the mesh from its generator, variant and seed (scripts/scripted_props/), and validate adds their numeric checks.
 
+Shared-body characters (brief `source: shared_body`) skip them as well: the clean stage assembles the brief's `parts`
+from CC0 packs onto the shared skeleton (scripts/shared_body/), and validate adds the stretch limit and staleness check.
+
 This script never runs a paid Tripo command. When a stage's output is missing, it prints the
 exact `tripo` command (only if the brief's `tripo_reason` says why the free routes
 don't fit); the agent runs that command through the tripo skill
@@ -57,6 +60,11 @@ MESHES = ROOT / "assets" / "meshes"
 TRIPO_OUT = ROOT / ".tripo-out"
 ART_BIBLE = ROOT / "docs" / "art-bible.md"
 SCRIPTED = ROOT / "scripts" / "scripted_props"
+SHARED_BODY = ROOT / "scripts" / "shared_body"
+sys.path.insert(0, str(SHARED_BODY))
+import catalog as shared_body_catalog  # noqa: E402  (the parts and dyes a shared-body brief may name)
+import seed_import  # noqa: E402
+sys.path.remove(str(SHARED_BODY))  # its build.py mustn't shadow scripted_props/build.py
 BLENDER_SCRIPT = ROOT / "scripts" / "blender_cleanup.py"
 GODOT_SCRIPT = ROOT / "scripts" / "godot_validate.gd"
 VIEWS_SCRIPT = ROOT / "scripts" / "blender_views.py"
@@ -275,6 +283,88 @@ def scripted_inputs(brief):
     return [brief["_path"], SCRIPTED / "atlas.py", SCRIPTED / "builder.py", SCRIPTED / "build.py", BLENDER_SCRIPT] + own
 
 
+def is_shared_body(brief):
+    """A character assembled from CC0 body and outfit parts on the shared skeleton (scripts/shared_body/)."""
+    return brief.get("source") == "shared_body"
+
+
+def shared_body_brief_errors(b):
+    """A shared-body character's brief: a skeleton, an animation library and a parts list instead of a prompt."""
+    errors = shared_body_catalog.part_errors(b.get("parts"))
+    if b.get("type") != "character":
+        errors.append("shared_body assets are characters")
+    for key in ("skeleton", "bone_map", "socket_map", "library"):
+        if not isinstance(b.get(key), str):
+            errors.append(f"missing '{key}' (a file under res://)")
+    if not b.get("animations"):
+        errors.append("missing 'animations' (the clips its stretch is held to)")
+    errors += [f"'{k}' is for generated or sourced assets" for k in
+               ("prompt", "face_limit", "tripo_model", "source_file", "source_url", "source_glb", "license", "skirt_reweight",
+                "rigid_parts", "smooth_shading", "atlas") if k in b]
+    return errors
+
+
+def shared_body_scripts():
+    return sorted(SHARED_BODY.glob("*.py")) + sorted(SHARED_BODY.glob("*.gd"))
+
+
+def shared_body_packs(brief):
+    """Every pack file the character is built from, as (path on disk, sources.json pack)."""
+    return [(ROOT / shared_body_catalog.PACKS[pack] / inside, pack) for pack, inside in shared_body_catalog.files_used(brief["parts"])]
+
+
+def outfit_stretch_limit():
+    """The art bible's outfit_stretch_p99_ratio (Judge tolerances), its only source."""
+    m = re.search(r"^\| `outfit_stretch_p99_ratio` \| ([0-9.]+) \|", ART_BIBLE.read_text(), re.M)
+    if not m:
+        raise PipelineError("docs/art-bible.md has no outfit_stretch_p99_ratio row under Judge tolerances")
+    return float(m.group(1))
+
+
+def shared_body_stretch_errors(report, clips):
+    """Clips where the soft clothes stretch further than the artist's own weights allow."""
+    mine, artist, limit = report.get("stretch_p99") or {}, report.get("stretch_p99_artist") or {}, outfit_stretch_limit()
+    errs = [f"no stretch measured for clip {c!r}" for c in clips if c not in mine or c not in artist]
+    return errs + [f"stretch in {c}: p99 {mine[c]} is over {limit} x the artist's {artist[c]}"
+                   for c in clips if c in mine and c in artist and mine[c] > limit * artist[c]]
+
+
+def shared_body_source_errors(brief, sources=None, check_files=True):
+    """Its packs must be CC0 and recorded, and each file it's built from must match its recorded hash (when on disk)."""
+    sources = sources if sources is not None else load_sources()
+    aid, errs = brief["asset_id"], []
+    entry = sources["assets"].get(aid)
+    if entry is None:
+        return [f"{aid}: no entry in assets/sources.json"]
+    recorded = {f["file"]: f for f in entry.get("files", [])}
+    used = {rel(p): pack for p, pack in shared_body_packs(brief)}
+    if set(recorded) != set(used):
+        errs.append(f"{aid}: assets/sources.json files differ from the brief's parts: {sorted(set(recorded) ^ set(used))}")
+    for pack in sorted(set(used.values())):
+        lic = (sources["packs"].get(pack) or {}).get("license")
+        if lic not in ALLOWED_LICENSES:
+            errs.append(f"{aid}: pack {pack} licence {lic!r} is not allowed (only {', '.join(ALLOWED_LICENSES)})")
+    for path, f in recorded.items():
+        if check_files and (ROOT / path).exists() and sha256(ROOT / path) != f["sha256"]:
+            errs.append(f"{aid}: {path} doesn't match its recorded SHA-256")
+    return errs
+
+
+def shared_body_errors(brief, manifest):
+    """Why a shared-body character may not ship: never built, over the stretch limit, provenance, or built from an
+    older brief, script or skeleton. (Clips aren't checked here: a clip change re-runs the clean stage locally.)"""
+    built = manifest["stages"].get("clean", {})
+    glb = MESHES / f"{brief['asset_id']}.glb"
+    if not built or not glb.exists():
+        return [f"{brief['asset_id']}: no mesh yet; run --stage clean"]
+    now_at = {rel(p): sha256(p) for p in [brief["_path"], ROOT / brief["skeleton"], glb] + shared_body_scripts()}
+    was = {r["path"]: r["sha256"] for r in built.get("inputs", []) + built.get("outputs", [])}
+    stale = sorted(p for p, h in now_at.items() if was.get(p) != h)
+    errs = [f"stale: {', '.join(stale)} changed since the mesh was built; run --stage all"] if stale else []
+    return (errs + shared_body_stretch_errors(built.get("report") or {}, brief["animations"])
+            + shared_body_source_errors(brief, check_files=False))
+
+
 def source_file_ok(brief):
     """A sourced asset's file is a download under .downloads/, or, for a derived asset (brief
     `derived_from`: a sourced asset a vendor reworked, such as Tripo rigging a CC0 creature), the vendor's
@@ -410,18 +500,22 @@ def load_brief(asset_id):
     is_pos_num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
     sourced = is_sourced(b)
     scripted = is_scripted(b)
-    if "source" in b and b["source"] not in ("download", "scripted"):
-        errors.append(f"'source' must be download or scripted (or absent for generated assets); got {b['source']!r}")
+    shared = is_shared_body(b)
+    if "source" in b and b["source"] not in ("download", "scripted", "shared_body"):
+        errors.append(f"'source' must be download, scripted or shared_body (or absent for generated assets); got {b['source']!r}")
     need("asset_id", lambda v: v == asset_id, f"'{asset_id}' (the file name)")
     need("type", lambda v: v in ("character", "prop"), "character or prop")
     need("brief", lambda v: isinstance(v, str) and v.strip(), "non-empty text")
-    if not scripted:
+    if not (scripted or shared):
         need("prompt", lambda v: isinstance(v, str) and v.strip(), "non-empty text")
     need("triangle_budget", is_pos_int, "a positive integer (from docs/art-bible.md)")
     need("texture_size", lambda v: is_pos_int(v) and v & (v - 1) == 0, "a power of two")
     need("palette", lambda v: isinstance(v, list) and v, "a non-empty list")
     if scripted:
         errors.extend(scripted_brief_errors(b))
+    elif shared:
+        errors.extend(shared_body_brief_errors(b))
+        need("target_size_m", is_pos_num, "a positive number")
     elif sourced:
         # Downloaded kit pieces (the asset-pipeline skill -> Sourced assets): no Tripo fields; provenance
         # instead. The licence itself is checked against assets/sources.json by source_errors().
@@ -470,7 +564,8 @@ def load_brief(asset_id):
             errors.append(f"'{flag}' must be true or false")
         if b.get(flag) and b.get("type") != "character":
             errors.append(f"'{flag}' applies to characters only")
-    errors.extend(parts_errors(b))
+    if not shared:
+        errors.extend(parts_errors(b))
     errors.extend(shading_errors(b))
     for opt in ("animations", "exclude_objects", "texture_overlays"):
         if opt in b and not (isinstance(b[opt], list) and all(isinstance(x, str) for x in b[opt])):
@@ -481,7 +576,7 @@ def load_brief(asset_id):
     # source_file and atlas_source live in the gitignored .downloads/, so CI can't see them: the model and
     # clean stages check them instead. The corrected atlas is built by the clean stage (ensure_atlas), and
     # sources_manifest_errors checks it's committed.
-    for opt in ("source_glb", "socket_map", "bone_map"):
+    for opt in ("source_glb", "socket_map", "bone_map", "skeleton", "library"):
         if b.get(opt) and not (ROOT / b[opt]).exists():
             errors.append(f"'{opt}' points at a missing file: {b[opt]}")
     if errors:
@@ -654,11 +749,11 @@ def sources_manifest_errors(sources=None, briefs=None):
     briefs = briefs if briefs is not None else [load_brief(p.stem) for p in sorted(BRIEFS.glob("*.yaml"))]
     errs = []
     for b in briefs:
-        errs += source_errors(b, sources, check_files=False)
+        errs += (shared_body_source_errors if is_shared_body(b) else source_errors)(b, sources, check_files=False)
     for b in briefs:
         if is_sourced(b) and b.get("atlas") and not (ROOT / b["atlas"]).exists():
             errs.append(f"{b['asset_id']}: shared atlas {b['atlas']} isn't committed (the clean stage builds it)")
-    sourced_ids = {b["asset_id"] for b in briefs if is_sourced(b)}
+    sourced_ids = {b["asset_id"] for b in briefs if is_sourced(b) or is_shared_body(b)}
     errs += [f"{aid}: assets/sources.json entry has no sourced brief" for aid in sorted(set(sources["assets"]) - sourced_ids)]
     for name, pack in sources["packs"].items():
         if pack.get("license") not in ALLOWED_LICENSES:
@@ -833,7 +928,7 @@ def model_on_disk(brief):
 
 def stage_concept(brief, m, args):
     """Stops the pipeline until the user approves a concept: iteration belongs at the image stage."""
-    if is_sourced(brief) or is_scripted(brief):
+    if is_sourced(brief) or is_scripted(brief) or is_shared_body(brief):
         return stage_not_needed(brief, m, args, "concept")
     aid = brief["asset_id"]
     attempts = tripo_attempts(aid, "concept", IMAGE_PATTERNS)
@@ -911,7 +1006,7 @@ def current_sheet(brief, m):
 
 def stage_not_needed(brief, m, args, stage):
     """Sourced and scripted assets skip the generation stages: nothing is generated, so there's nothing to spend on."""
-    msg = ("not needed: scripted asset (source: scripted); the clean stage builds it" if is_scripted(brief) else
+    msg = ("not needed: the clean stage builds it (source: %s)" % brief["source"] if is_scripted(brief) or is_shared_body(brief) else
            "not needed: sourced asset (source: download); no concept, colour correction uses the palette")
     if m["stages"].get(stage, {}).get("message") != msg:
         print(f"{stage}: {msg}")
@@ -923,7 +1018,7 @@ def stage_not_needed(brief, m, args, stage):
 
 
 def stage_multiview(brief, m, args):
-    if is_sourced(brief) or is_scripted(brief):
+    if is_sourced(brief) or is_scripted(brief) or is_shared_body(brief):
         return stage_not_needed(brief, m, args, "multiview")
     aid = brief["asset_id"]
     approved, why = approved_concept(brief, m)
@@ -1002,7 +1097,7 @@ def stage_model_sourced(brief, m, args):
 
 
 def stage_model(brief, m, args):
-    if is_scripted(brief):
+    if is_scripted(brief) or is_shared_body(brief):
         return stage_not_needed(brief, m, args, "model")
     if is_sourced(brief):
         return stage_model_sourced(brief, m, args)
@@ -1087,7 +1182,7 @@ def current_rig(brief, model):
 
 
 def needs_rig(brief):
-    return brief["type"] == "character" and not brief.get("source_glb") and not is_sourced(brief)
+    return brief["type"] == "character" and not (brief.get("source_glb") or is_sourced(brief) or is_shared_body(brief))
 
 
 def clean_input(brief):
@@ -1102,7 +1197,7 @@ def clean_input(brief):
 def stage_rig(brief, m, args):
     aid = brief["asset_id"]
     if not needs_rig(brief):
-        print(f"rig: not needed ({'existing source_glb' if brief.get('source_glb') else 'sourced asset' if is_sourced(brief) else 'props have no skeleton'})")
+        print(f"rig: not needed ({'existing source_glb' if brief.get('source_glb') else 'sourced asset' if is_sourced(brief) else 'built on the shared skeleton' if is_shared_body(brief) else 'props have no skeleton'})")
         return EXIT_OK
     model, _ = resolve_model(brief)
     if model is None:
@@ -1241,9 +1336,54 @@ def stage_build_scripted(brief, m, args):
     return EXIT_CHECK_FAILED if errs else EXIT_OK
 
 
+def stage_build_shared_body(brief, m, args):
+    """Shared-body characters' clean stage: Godot writes what the clips do to every joint, Blender assembles the parts."""
+    aid = brief["asset_id"]
+    out = MESHES / f"{aid}.glb"
+    skeleton, library = ROOT / brief["skeleton"], ROOT / brief["library"]
+    clips = [ROOT / p for p in re.findall(r'path="res://(data/animations/clips/[^"]+)"', library.read_text())]
+    inputs = [brief["_path"], skeleton, library, ROOT / brief["bone_map"], BLENDER_SCRIPT] + clips + shared_body_scripts()
+    if not args.force and up_to_date(m["stages"].get("clean"), inputs, [out]):
+        print("clean: up to date")
+        return EXIT_OK
+    errs = shared_body_source_errors(brief)
+    if errs:
+        print("clean: FAIL: " + "; ".join(errs))
+        return EXIT_CHECK_FAILED
+    wd = work_dir(aid)
+    params_path, report_path, poses = wd / "clean-params.json", wd / "clean-report.json", wd / "poses.json"
+    params = {k: brief[k] for k in ("asset_id", "parts", "skeleton", "bone_map", "texture_size", "triangle_budget")}
+    dump = [GODOT, "--headless", "--path", ROOT, "-s", SHARED_BODY / "dump_poses.gd", "--",
+            f"res://{brief['skeleton']}", f"res://{brief['library']}", poses]
+    print("clean: " + " ".join(str(c) for c in dump))
+    if not args.dry_run:
+        wd.mkdir(parents=True, exist_ok=True)
+        params_path.write_text(json.dumps(params, indent=2))
+        poses.unlink(missing_ok=True)
+        proc = godot_timeout.run(dump, "clean (poses)", "GODOT_TIMEOUT_RUN", 600, capture_output=True, text=True)
+        if not poses.exists():
+            raise PipelineError("dump_poses.gd wrote no poses:\n" + proc.stdout[-1500:] + proc.stderr[-1500:])
+    report = run_tool([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", SHARED_BODY / "build.py", "--",
+                       "--params", params_path, "--poses", poses, "--output", out, "--report", report_path],
+                      report_path, args.dry_run, "clean")
+    if report is None:
+        return EXIT_OK
+    report["errors"] += shared_body_stretch_errors(report, brief["animations"]) if report["status"] == "pass" else []
+    report["status"] = "fail" if report["errors"] else "pass"
+    passed = report["status"] == "pass"
+    msg = "; ".join(report["errors"]) or f"built {rel(out)}, {report['triangle_count']} triangles"
+    print(f"clean: {'PASS' if passed else 'FAIL'}: {msg}")
+    if passed:
+        seed_import.seed(out, brief["bone_map"])
+    record(m, "clean", "ok" if passed else "failed", inputs, [out] if out.exists() else [], msg, params=params, report=report)
+    return EXIT_OK if passed else EXIT_CHECK_FAILED
+
+
 def stage_clean(brief, m, args):
     if is_scripted(brief):
         return stage_build_scripted(brief, m, args)
+    if is_shared_body(brief):
+        return stage_build_shared_body(brief, m, args)
     dry_run, force = args.dry_run, args.force
     aid = brief["asset_id"]
     model = clean_input(brief)
@@ -1336,7 +1476,8 @@ def stage_validate(brief, m, args):
         return EXIT_OK
     report["views"] = views
     # Sourced assets: provenance and licence are part of validity (CC0 only; a missing entry fails too)
-    src_errs = scripted_errors(brief, m) if is_scripted(brief) else source_errors(brief)
+    src_errs = (scripted_errors(brief, m) if is_scripted(brief) else
+                shared_body_errors(brief, m) if is_shared_body(brief) else source_errors(brief))
     if src_errs:
         report["errors"] = report.get("errors", []) + src_errs
         report["status"] = "fail"
@@ -1389,8 +1530,8 @@ def judge_hint(brief, stage, code, args):
     judge_stage = JUDGE_AFTER.get((stage, code))
     if is_scripted(brief):  # no concept to judge against: the photo sheet is looked at instead (scripted_props/shots.gd)
         return
-    shipped_base = brief.get("source_glb") or is_sourced(brief)  # nothing generated to judge before the mesh
-    if judge_stage and not args.dry_run and not (judge_stage in ("multiview", "model") and model_on_disk(brief) and shipped_base):
+    shipped_base = brief.get("source_glb") or is_sourced(brief) or is_shared_body(brief)  # nothing generated to judge before the mesh
+    if judge_stage and not args.dry_run and not (judge_stage in ("multiview", "model") and shipped_base and (is_shared_body(brief) or model_on_disk(brief))):
         print(f"judge: python3 scripts/judge.py packet {brief['asset_id']} --stage {judge_stage}")
 
 

@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Animation" path="res://data/animations/clips/Idle_Shield_Loop_loop_fingers.res" id="1_6lq1s"]
+[ext_resource type="Animation" path="res://data/animations/clips/Idle_Torch_Loop_loop_fingers.res" id="2_0pfyw"]
+
+[resource]
+_data = {
+&"shield_arm": ExtResource("1_6lq1s"),
+&"torch_arm": ExtResource("2_0pfyw")
+}

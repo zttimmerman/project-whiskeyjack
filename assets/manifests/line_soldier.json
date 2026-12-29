@@ -1,0 +1,5058 @@
+{
+  "asset_id": "line_soldier",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:45:22+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: shared_body)",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:45:22+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: shared_body)",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:45:22+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: shared_body)",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-29T03:22:34+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/line_soldier.yaml",
+          "sha256": "46f1ed76542a0861582091b7296262fb59af63134cc15eb682374d3012dc7d06"
+        },
+        {
+          "path": "assets/shared_body/male_skeleton.glb",
+          "sha256": "abd5b0907b7b44d5bd3aee5e377c411113b102791080bd424d722ef7e3c0f46a"
+        },
+        {
+          "path": "data/animations/player_library.tres",
+          "sha256": "d986855f2191e751c52b458fcaabfe0cb7b84be813ca879edf41df29787d9c8a"
+        },
+        {
+          "path": "data/rigs/quaternius_bone_map.tres",
+          "sha256": "47d0d279dba979a071db79c253b063cd9020f7f82af17fa95eb2d92d9ecce14b"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "data/animations/clips/Sword_Regular_C_fingers.res",
+          "sha256": "0105273ba78ecf63ee7d421e094756cb3b9c018c89dd16bb907bd4a41d04b324"
+        },
+        {
+          "path": "data/animations/clips/Sword_Regular_A_fingers.res",
+          "sha256": "c1c80030e62f187d3cafb813a17c0b7da3a8519d46f457c0738afc23d2057b62"
+        },
+        {
+          "path": "data/animations/clips/Death01_inplace_fingers.res",
+          "sha256": "c412ae4d870e9e3393a1effbcf0a6cc82c2934066801b01e2d05db4ef746f454"
+        },
+        {
+          "path": "data/animations/clips/Roll_x1.80_0.12-1.02_fingers.res",
+          "sha256": "f6c8fadea6837b08612d38125b4d1c9ff1473e406267aaaa99348eae1184ff0f"
+        },
+        {
+          "path": "data/animations/clips/Idle_Loop_loop_fingers.res",
+          "sha256": "71c114d0f07b8ea3b90bf4db3f0dd98a316c82013e3e76d7c32df78bace25614"
+        },
+        {
+          "path": "data/animations/clips/Sword_Idle_loop_fingers.res",
+          "sha256": "3d9ac3164b15379efbf17ad9661f2a23888c43aa4719790c9b49d0482518ce76"
+        },
+        {
+          "path": "data/animations/clips/Jog_Fwd_Loop_x0.82_loop_fingers.res",
+          "sha256": "a2dfd518cf4562007139725b991a36a640b706f1a987565a4db84e140d4a9674"
+        },
+        {
+          "path": "scripts/shared_body/bakekit.py",
+          "sha256": "9522b3e7fb0dcdf2bb4001bc60b207ffc80f986cfc59d12b6f01e2384582726b"
+        },
+        {
+          "path": "scripts/shared_body/build.py",
+          "sha256": "0848c5c786d93e5c9cf4e22310baf850bded5f442565a90b90d32f2227d38be7"
+        },
+        {
+          "path": "scripts/shared_body/catalog.py",
+          "sha256": "aeffdbce736da5185da2c77054229ea274307e400f36ed63b9f601fd2f1deeae"
+        },
+        {
+          "path": "scripts/shared_body/lock_skeleton.py",
+          "sha256": "68a5949c5d222170b87ba72a690935e280c9780ae3ebb46bb763cdfae9314a69"
+        },
+        {
+          "path": "scripts/shared_body/measure.py",
+          "sha256": "4f202cde6e0788232de14c8758305fa79eb9f7fed05c038e60ffe99a5bcd5418"
+        },
+        {
+          "path": "scripts/shared_body/meshkit.py",
+          "sha256": "8e46670adb562da68f143034d0c7f97aeb2d591c827e45be0b27c3e3c780ba99"
+        },
+        {
+          "path": "scripts/shared_body/paint.py",
+          "sha256": "09b191f7a724bd9dbff9bcd6448a500fb249efad7959d2a6eac7bfcd3f95a371"
+        },
+        {
+          "path": "scripts/shared_body/record_sources.py",
+          "sha256": "59f2dcfb3fb2869ecc35970513a605ca3fd0e085dc3d6bd1146720bec2952933"
+        },
+        {
+          "path": "scripts/shared_body/seed_import.py",
+          "sha256": "b4de4c0d0534a8782a739276f58f23a51afdd2a25a269f56dbd3116d51583850"
+        },
+        {
+          "path": "scripts/shared_body/dump_poses.gd",
+          "sha256": "d3819add4792f581171729c219eb7b6d1039ce8fc8660f4dcff2a734e95c6a3d"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/line_soldier.glb",
+          "sha256": "2793f04d039dbdb00a255eb70821f12843b3fe7086219f50451f18e870e24183"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/line_soldier.glb, 14758 triangles",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "line_soldier",
+        "parts": [
+          {
+            "part": "head",
+            "keep": 0.85,
+            "stubble": true
+          },
+          {
+            "part": "hands",
+            "keep": 0.6
+          },
+          {
+            "part": "hair_parted",
+            "keep": 0.8,
+            "dye": "dark_hair"
+          },
+          {
+            "part": "brows",
+            "keep": 0.3,
+            "dye": "dark_hair"
+          },
+          {
+            "part": "eyes",
+            "keep": 0.5
+          },
+          {
+            "part": "ranger_sleeves",
+            "keep": 0.85,
+            "cloth": "olive",
+            "leather": "leather",
+            "short_sleeve": "teal"
+          },
+          {
+            "part": "ranger_vest",
+            "keep": 0.85,
+            "cloth": "teal",
+            "leather": "leather",
+            "metal": "iron",
+            "quilt": true,
+            "skirt": "teal",
+            "mantle": "leather"
+          },
+          {
+            "part": "ranger_collar",
+            "keep": 0.8,
+            "cloth": "leather",
+            "leather": "leather"
+          },
+          {
+            "part": "ranger_belts",
+            "keep": 0.35,
+            "cloth": "teal",
+            "leather": "leather",
+            "metal": "iron"
+          },
+          {
+            "part": "ranger_trousers",
+            "cloth": "olive"
+          },
+          {
+            "part": "ranger_boots",
+            "keep": 0.28,
+            "leather": "leather",
+            "metal": "iron"
+          },
+          {
+            "part": "ranger_bracers",
+            "keep": 0.3,
+            "leather": "iron",
+            "metal": "iron"
+          },
+          {
+            "part": "ranger_pauldron",
+            "keep": 0.38,
+            "cloth": "iron",
+            "leather": "leather",
+            "metal": "iron"
+          }
+        ],
+        "skeleton": "assets/shared_body/male_skeleton.glb",
+        "bone_map": "data/rigs/quaternius_bone_map.tres",
+        "texture_size": 1024,
+        "triangle_budget": 15000
+      },
+      "report": {
+        "errors": [],
+        "warnings": [],
+        "source_triangles": {
+          "head": 2916,
+          "hands": 1880,
+          "hair_parted": 1301,
+          "brows": 984,
+          "eyes": 768,
+          "ranger_sleeves": 3048,
+          "ranger_vest": 2998,
+          "ranger_collar": 1030,
+          "ranger_belts": 1608,
+          "ranger_trousers": 1128,
+          "ranger_boots": 9172,
+          "ranger_bracers": 3636,
+          "ranger_pauldron": 1376
+        },
+        "after_hiding_covered": {
+          "head": [
+            2916,
+            2478
+          ],
+          "hands": [
+            1880,
+            1880
+          ],
+          "hair_parted": [
+            1301,
+            1238
+          ],
+          "brows": [
+            984,
+            931
+          ],
+          "eyes": [
+            768,
+            306
+          ],
+          "ranger_sleeves": [
+            3048,
+            2586
+          ],
+          "ranger_vest": [
+            2998,
+            2864
+          ],
+          "ranger_collar": [
+            1030,
+            959
+          ],
+          "ranger_belts": [
+            1608,
+            1394
+          ],
+          "ranger_trousers": [
+            1128,
+            1101
+          ],
+          "ranger_boots": [
+            9172,
+            7399
+          ],
+          "ranger_bracers": [
+            3636,
+            3106
+          ],
+          "ranger_pauldron": [
+            1376,
+            1222
+          ]
+        },
+        "parts": {
+          "head": 2058,
+          "hands": 1102,
+          "hair_parted": 967,
+          "brows": 271,
+          "eyes": 149,
+          "ranger_sleeves": 2148,
+          "ranger_vest": 2378,
+          "ranger_collar": 748,
+          "ranger_belts": 476,
+          "ranger_trousers": 1075,
+          "ranger_boots": 2024,
+          "ranger_bracers": 910,
+          "ranger_pauldron": 452
+        },
+        "triangle_count": 14758,
+        "textures": [
+          {
+            "name": "albedo",
+            "size_after": [
+              1024,
+              1024
+            ]
+          }
+        ],
+        "transform": {
+          "true_dims_m": [
+            1.799,
+            0.373,
+            1.843
+          ]
+        },
+        "mesh_health": {
+          "totals": {
+            "as_imported": {
+              "vertices": 8736,
+              "edges": 23777,
+              "faces": 14758,
+              "triangles": 14758,
+              "quads": 0,
+              "ngons": 0,
+              "non_manifold_edges": 0,
+              "boundary_edges": 3280,
+              "boundary_loops": 253,
+              "wire_edges": 0,
+              "loose_vertices": 0,
+              "degenerate_faces": 0,
+              "zero_length_edges": 0,
+              "quad_ratio": 0.0,
+              "triangle_ratio": 1.0
+            },
+            "welded": {
+              "vertices": 8675,
+              "edges": 23728,
+              "faces": 14758,
+              "triangles": 14758,
+              "quads": 0,
+              "ngons": 0,
+              "non_manifold_edges": 0,
+              "boundary_edges": 3182,
+              "boundary_loops": 243,
+              "wire_edges": 0,
+              "loose_vertices": 0,
+              "degenerate_faces": 0,
+              "zero_length_edges": 0,
+              "part_count": 168,
+              "parts": [
+                {
+                  "triangles": 2167,
+                  "vertices": 1143,
+                  "size_m": [
+                    0.4293,
+                    0.3321,
+                    0.6912
+                  ],
+                  "boundary_loops": 12
+                },
+                {
+                  "triangles": 2034,
+                  "vertices": 1099,
+                  "size_m": [
+                    0.1813,
+                    0.2213,
+                    0.2678
+                  ],
+                  "boundary_loops": 8
+                },
+                {
+                  "triangles": 1244,
+                  "vertices": 648,
+                  "size_m": [
+                    0.2618,
+                    0.1363,
+                    0.1102
+                  ],
+                  "boundary_loops": 6
+                },
+                {
+                  "triangles": 1230,
+                  "vertices": 639,
+                  "size_m": [
+                    0.2429,
+                    0.1363,
+                    0.1102
+                  ],
+                  "boundary_loops": 6
+                },
+                {
+                  "triangles": 1075,
+                  "vertices": 571,
+                  "size_m": [
+                    0.366,
+                    0.2274,
+                    0.6288
+                  ],
+                  "boundary_loops": 7
+                },
+                {
+                  "triangles": 967,
+                  "vertices": 543,
+                  "size_m": [
+                    0.1754,
+                    0.187,
+                    0.1792
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 746,
+                  "vertices": 433,
+                  "size_m": [
+                    0.3033,
+                    0.2499,
+                    0.1511
+                  ],
+                  "boundary_loops": 6
+                },
+                {
+                  "triangles": 382,
+                  "vertices": 212,
+                  "size_m": [
+                    0.3796,
+                    0.1538,
+                    0.1638
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 377,
+                  "vertices": 209,
+                  "size_m": [
+                    0.3718,
+                    0.1501,
+                    0.1638
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 239,
+                  "vertices": 140,
+                  "size_m": [
+                    0.2067,
+                    0.2097,
+                    0.1114
+                  ],
+                  "boundary_loops": 7
+                },
+                {
+                  "triangles": 211,
+                  "vertices": 131,
+                  "size_m": [
+                    0.2064,
+                    0.2097,
+                    0.1115
+                  ],
+                  "boundary_loops": 4
+                },
+                {
+                  "triangles": 200,
+                  "vertices": 130,
+                  "size_m": [
+                    0.1544,
+                    0.1036,
+                    0.35
+                  ],
+                  "boundary_loops": 7
+                },
+                {
+                  "triangles": 192,
+                  "vertices": 136,
+                  "size_m": [
+                    0.1417,
+                    0.3178,
+                    0.451
+                  ],
+                  "boundary_loops": 3
+                },
+                {
+                  "triangles": 190,
+                  "vertices": 125,
+                  "size_m": [
+                    0.1554,
+                    0.1049,
+                    0.3491
+                  ],
+                  "boundary_loops": 8
+                },
+                {
+                  "triangles": 184,
+                  "vertices": 118,
+                  "size_m": [
+                    0.2974,
+                    0.1287,
+                    0.1236
+                  ],
+                  "boundary_loops": 5
+                },
+                {
+                  "triangles": 182,
+                  "vertices": 126,
+                  "size_m": [
+                    0.1417,
+                    0.3178,
+                    0.4511
+                  ],
+                  "boundary_loops": 3
+                },
+                {
+                  "triangles": 131,
+                  "vertices": 81,
+                  "size_m": [
+                    0.2914,
+                    0.2286,
+                    0.0344
+                  ],
+                  "boundary_loops": 5
+                },
+                {
+                  "triangles": 129,
+                  "vertices": 77,
+                  "size_m": [
+                    0.301,
+                    0.2362,
+                    0.0355
+                  ],
+                  "boundary_loops": 5
+                },
+                {
+                  "triangles": 121,
+                  "vertices": 87,
+                  "size_m": [
+                    0.1759,
+                    0.1287,
+                    0.1236
+                  ],
+                  "boundary_loops": 3
+                },
+                {
+                  "triangles": 100,
+                  "vertices": 70,
+                  "size_m": [
+                    0.055,
+                    0.0376,
+                    0.0202
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 97,
+                  "vertices": 68,
+                  "size_m": [
+                    0.0548,
+                    0.0374,
+                    0.0202
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 95,
+                  "vertices": 54,
+                  "size_m": [
+                    0.1692,
+                    0.1393,
+                    0.1457
+                  ],
+                  "boundary_loops": 4
+                },
+                {
+                  "triangles": 91,
+                  "vertices": 52,
+                  "size_m": [
+                    0.1692,
+                    0.1391,
+                    0.1457
+                  ],
+                  "boundary_loops": 3
+                },
+                {
+                  "triangles": 78,
+                  "vertices": 53,
+                  "size_m": [
+                    0.0297,
+                    0.0148,
+                    0.0216
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 74,
+                  "vertices": 53,
+                  "size_m": [
+                    0.0969,
+                    0.1322,
+                    0.0335
+                  ],
+                  "boundary_loops": 4
+                },
+                {
+                  "triangles": 71,
+                  "vertices": 48,
+                  "size_m": [
+                    0.0288,
+                    0.0148,
+                    0.0216
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 71,
+                  "vertices": 52,
+                  "size_m": [
+                    0.1081,
+                    0.0931,
+                    0.1036
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 71,
+                  "vertices": 50,
+                  "size_m": [
+                    0.107,
+                    0.0931,
+                    0.1053
+                  ],
+                  "boundary_loops": 3
+                },
+                {
+                  "triangles": 71,
+                  "vertices": 51,
+                  "size_m": [
+                    0.122,
+                    0.094,
+                    0.0868
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 70,
+                  "vertices": 47,
+                  "size_m": [
+                    0.0263,
+                    0.0163,
+                    0.0282
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 70,
+                  "vertices": 52,
+                  "size_m": [
+                    0.0969,
+                    0.13,
+                    0.0334
+                  ],
+                  "boundary_loops": 3
+                },
+                {
+                  "triangles": 66,
+                  "vertices": 52,
+                  "size_m": [
+                    0.0328,
+                    0.1193,
+                    0.119
+                  ],
+                  "boundary_loops": 3
+                },
+                {
+                  "triangles": 64,
+                  "vertices": 51,
+                  "size_m": [
+                    0.0328,
+                    0.0933,
+                    0.0828
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 62,
+                  "vertices": 49,
+                  "size_m": [
+                    0.0326,
+                    0.1205,
+                    0.1172
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 61,
+                  "vertices": 49,
+                  "size_m": [
+                    0.0328,
+                    0.0933,
+                    0.0828
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 59,
+                  "vertices": 51,
+                  "size_m": [
+                    0.1158,
+                    0.1444,
+                    0.0328
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 58,
+                  "vertices": 41,
+                  "size_m": [
+                    0.1143,
+                    0.0988,
+                    0.049
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 57,
+                  "vertices": 41,
+                  "size_m": [
+                    0.1143,
+                    0.0988,
+                    0.049
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 53,
+                  "vertices": 44,
+                  "size_m": [
+                    0.1158,
+                    0.1294,
+                    0.0329
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 52,
+                  "vertices": 39,
+                  "size_m": [
+                    0.139,
+                    0.1141,
+                    0.0333
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 51,
+                  "vertices": 39,
+                  "size_m": [
+                    0.139,
+                    0.1141,
+                    0.0333
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 45,
+                  "vertices": 26,
+                  "size_m": [
+                    0.0113,
+                    0.0123,
+                    0.0271
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 39,
+                  "vertices": 20,
+                  "size_m": [
+                    0.0478,
+                    0.0193,
+                    0.046
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 37,
+                  "vertices": 22,
+                  "size_m": [
+                    0.0334,
+                    0.0144,
+                    0.0092
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 37,
+                  "vertices": 24,
+                  "size_m": [
+                    0.0334,
+                    0.0144,
+                    0.0092
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 34,
+                  "vertices": 22,
+                  "size_m": [
+                    0.0639,
+                    0.0377,
+                    0.0521
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 32,
+                  "vertices": 20,
+                  "size_m": [
+                    0.0677,
+                    0.0403,
+                    0.0545
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 27,
+                  "vertices": 23,
+                  "size_m": [
+                    0.0172,
+                    0.0179,
+                    0.0406
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 26,
+                  "vertices": 18,
+                  "size_m": [
+                    0.0333,
+                    0.0251,
+                    0.0369
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 26,
+                  "vertices": 15,
+                  "size_m": [
+                    0.0378,
+                    0.0427,
+                    0.032
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 25,
+                  "vertices": 14,
+                  "size_m": [
+                    0.0382,
+                    0.0432,
+                    0.0304
+                  ],
+                  "boundary_loops": 3
+                },
+                {
+                  "triangles": 23,
+                  "vertices": 19,
+                  "size_m": [
+                    0.0166,
+                    0.0172,
+                    0.0393
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 23,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0115,
+                    0.0487,
+                    0.0458
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 23,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0156,
+                    0.0482,
+                    0.0465
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 23,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0115,
+                    0.0487,
+                    0.0458
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 23,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0156,
+                    0.0482,
+                    0.0465
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 23,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0082,
+                    0.0483,
+                    0.046
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 23,
+                  "vertices": 15,
+                  "size_m": [
+                    0.0409,
+                    0.0425,
+                    0.0275
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 22,
+                  "vertices": 19,
+                  "size_m": [
+                    0.0532,
+                    0.008,
+                    0.0234
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 22,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0097,
+                    0.0486,
+                    0.0459
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 22,
+                  "vertices": 14,
+                  "size_m": [
+                    0.0409,
+                    0.0437,
+                    0.0291
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 21,
+                  "vertices": 14,
+                  "size_m": [
+                    0.0344,
+                    0.0272,
+                    0.0388
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 18,
+                  "vertices": 13,
+                  "size_m": [
+                    0.0252,
+                    0.0203,
+                    0.0278
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 17,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0133,
+                    0.0138,
+                    0.0273
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 16,
+                  "vertices": 14,
+                  "size_m": [
+                    0.0323,
+                    0.0161,
+                    0.0234
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 16,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0258,
+                    0.0203,
+                    0.0256
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 16,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0249,
+                    0.0193,
+                    0.0281
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 16,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0258,
+                    0.0203,
+                    0.0256
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 16,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0249,
+                    0.0193,
+                    0.0281
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 16,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0252,
+                    0.0203,
+                    0.0258
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 15,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0149,
+                    0.0125,
+                    0.0276
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 15,
+                  "vertices": 12,
+                  "size_m": [
+                    0.0144,
+                    0.0125,
+                    0.0276
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 14,
+                  "vertices": 15,
+                  "size_m": [
+                    0.0903,
+                    0.0786,
+                    0.0375
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 14,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0204,
+                    0.0189,
+                    0.0082
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 14,
+                  "vertices": 10,
+                  "size_m": [
+                    0.0159,
+                    0.0128,
+                    0.0274
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 14,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0259,
+                    0.0256,
+                    0.0192
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 14,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0263,
+                    0.0279,
+                    0.0119
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 14,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0259,
+                    0.0256,
+                    0.0192
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 14,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0246,
+                    0.0279,
+                    0.0109
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 13,
+                  "vertices": 10,
+                  "size_m": [
+                    0.0159,
+                    0.0128,
+                    0.0274
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 13,
+                  "vertices": 9,
+                  "size_m": [
+                    0.0135,
+                    0.013,
+                    0.0273
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 13,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0258,
+                    0.0541,
+                    0.0255
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 13,
+                  "vertices": 10,
+                  "size_m": [
+                    0.0258,
+                    0.0543,
+                    0.0322
+                  ],
+                  "boundary_loops": 3
+                },
+                {
+                  "triangles": 12,
+                  "vertices": 10,
+                  "size_m": [
+                    0.0258,
+                    0.0541,
+                    0.0255
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 11,
+                  "vertices": 13,
+                  "size_m": [
+                    0.0917,
+                    0.0203,
+                    0.0319
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 11,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0424,
+                    0.0284,
+                    0.0319
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 11,
+                  "vertices": 13,
+                  "size_m": [
+                    0.0948,
+                    0.021,
+                    0.033
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 11,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0438,
+                    0.0294,
+                    0.0329
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 11,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0121,
+                    0.0538,
+                    0.025
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 11,
+                  "vertices": 10,
+                  "size_m": [
+                    0.0411,
+                    0.0166,
+                    0.0213
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 11,
+                  "vertices": 9,
+                  "size_m": [
+                    0.0254,
+                    0.0551,
+                    0.0293
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 10,
+                  "vertices": 10,
+                  "size_m": [
+                    0.011,
+                    0.0539,
+                    0.0246
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 10,
+                  "vertices": 10,
+                  "size_m": [
+                    0.0121,
+                    0.0538,
+                    0.0243
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 10,
+                  "vertices": 10,
+                  "size_m": [
+                    0.0107,
+                    0.0546,
+                    0.0246
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 9,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0121,
+                    0.0539,
+                    0.0246
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 9,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0121,
+                    0.0539,
+                    0.0246
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 9,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0283,
+                    0.0179,
+                    0.0181
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 9,
+                  "vertices": 11,
+                  "size_m": [
+                    0.0283,
+                    0.0179,
+                    0.0181
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 9,
+                  "vertices": 8,
+                  "size_m": [
+                    0.041,
+                    0.0158,
+                    0.0213
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0283,
+                    0.0268,
+                    0.0257
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0288,
+                    0.0255,
+                    0.0266
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0261,
+                    0.0276,
+                    0.025
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0283,
+                    0.0268,
+                    0.0257
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0288,
+                    0.0255,
+                    0.0266
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0261,
+                    0.0276,
+                    0.025
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0247,
+                    0.0321,
+                    0.022
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0265,
+                    0.0356,
+                    0.0113
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0247,
+                    0.0321,
+                    0.022
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 6,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0265,
+                    0.0356,
+                    0.0113
+                  ],
+                  "boundary_loops": 2
+                },
+                {
+                  "triangles": 5,
+                  "vertices": 7,
+                  "size_m": [
+                    0.0424,
+                    0.028,
+                    0.0845
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 4,
+                  "vertices": 6,
+                  "size_m": [
+                    0.0576,
+                    0.0463,
+                    0.0201
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 5,
+                  "size_m": [
+                    0.0477,
+                    0.0546,
+                    0.0146
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 5,
+                  "size_m": [
+                    0.0183,
+                    0.0565,
+                    0.0305
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 5,
+                  "size_m": [
+                    0.0012,
+                    0.0907,
+                    0.0294
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 5,
+                  "size_m": [
+                    0.0219,
+                    0.0164,
+                    0.009
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 5,
+                  "size_m": [
+                    0.0227,
+                    0.0169,
+                    0.0093
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.016,
+                    0.023,
+                    0.0058
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0172,
+                    0.0223,
+                    0.0058
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.016,
+                    0.0229,
+                    0.0058
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.016,
+                    0.023,
+                    0.0058
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0172,
+                    0.0223,
+                    0.0058
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.016,
+                    0.0229,
+                    0.0058
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0049,
+                    0.0185,
+                    0.006
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0045,
+                    0.0187,
+                    0.0067
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0049,
+                    0.0185,
+                    0.006
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 3,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0045,
+                    0.0187,
+                    0.0067
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 2,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0218,
+                    0.0151,
+                    0.0154
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 2,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0074,
+                    0.0032,
+                    0.0198
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 2,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0157,
+                    0.0348,
+                    0.0535
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 2,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0064,
+                    0.0591,
+                    0.0036
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 2,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0155,
+                    0.0251,
+                    0.0247
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 2,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0033,
+                    0.0069,
+                    0.0296
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 2,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0073,
+                    0.0144,
+                    0.0669
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 2,
+                  "vertices": 4,
+                  "size_m": [
+                    0.0318,
+                    0.0151,
+                    0.0088
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0667,
+                    0.0448,
+                    0.0101
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0111,
+                    0.0048,
+                    0.0103
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0103,
+                    0.0027,
+                    0.0207
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0059,
+                    0.0107,
+                    0.0065
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0099,
+                    0.0327,
+                    0.0281
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0215,
+                    0.0206,
+                    0.0286
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0059,
+                    0.0107,
+                    0.0065
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0127,
+                    0.0154,
+                    0.0459
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.001,
+                    0.0328,
+                    0.0022
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0064,
+                    0.0281,
+                    0.0036
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0146,
+                    0.0327,
+                    0.0287
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0002,
+                    0.0043,
+                    0.0357
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0,
+                    0.0118,
+                    0.0565
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0198,
+                    0.0308,
+                    0.0015
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0202,
+                    0.0364,
+                    0.0027
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0028,
+                    0.0069,
+                    0.002
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0214,
+                    0.019,
+                    0.0126
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.032,
+                    0.0077,
+                    0.0277
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0273,
+                    0.0045,
+                    0.0627
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0128,
+                    0.0307,
+                    0.02
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0128,
+                    0.0307,
+                    0.02
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0096,
+                    0.0149,
+                    0.0012
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0038,
+                    0.0119,
+                    0.0316
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0132,
+                    0.0073,
+                    0.0011
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0073,
+                    0.0089,
+                    0.0243
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0208,
+                    0.0096,
+                    0.0082
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0196,
+                    0.0103,
+                    0.0037
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0181,
+                    0.0103,
+                    0.0092
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0245,
+                    0.0099,
+                    0.0134
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0006,
+                    0.0108,
+                    0.0136
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0006,
+                    0.0151,
+                    0.0081
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0006,
+                    0.0108,
+                    0.0136
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0205,
+                    0.0159,
+                    0.0053
+                  ],
+                  "boundary_loops": 1
+                },
+                {
+                  "triangles": 1,
+                  "vertices": 3,
+                  "size_m": [
+                    0.0174,
+                    0.0178,
+                    0.0139
+                  ],
+                  "boundary_loops": 1
+                }
+              ],
+              "quad_ratio": 0.0,
+              "triangle_ratio": 1.0
+            }
+          },
+          "per_mesh": [
+            {
+              "mesh": "Character",
+              "as_imported": {
+                "vertices": 8736,
+                "edges": 23777,
+                "faces": 14758,
+                "triangles": 14758,
+                "quads": 0,
+                "ngons": 0,
+                "quad_ratio": 0.0,
+                "triangle_ratio": 1.0,
+                "non_manifold_edges": 0,
+                "boundary_edges": 3280,
+                "boundary_loops": 253,
+                "wire_edges": 0,
+                "loose_vertices": 0,
+                "degenerate_faces": 0,
+                "zero_length_edges": 0
+              },
+              "welded": {
+                "vertices": 8675,
+                "edges": 23728,
+                "faces": 14758,
+                "triangles": 14758,
+                "quads": 0,
+                "ngons": 0,
+                "quad_ratio": 0.0,
+                "triangle_ratio": 1.0,
+                "non_manifold_edges": 0,
+                "boundary_edges": 3182,
+                "boundary_loops": 243,
+                "wire_edges": 0,
+                "loose_vertices": 0,
+                "degenerate_faces": 0,
+                "zero_length_edges": 0,
+                "parts": [
+                  {
+                    "triangles": 2167,
+                    "vertices": 1143,
+                    "size_m": [
+                      0.4293,
+                      0.3321,
+                      0.6912
+                    ],
+                    "boundary_loops": 12
+                  },
+                  {
+                    "triangles": 2034,
+                    "vertices": 1099,
+                    "size_m": [
+                      0.1813,
+                      0.2213,
+                      0.2678
+                    ],
+                    "boundary_loops": 8
+                  },
+                  {
+                    "triangles": 1244,
+                    "vertices": 648,
+                    "size_m": [
+                      0.2618,
+                      0.1363,
+                      0.1102
+                    ],
+                    "boundary_loops": 6
+                  },
+                  {
+                    "triangles": 1230,
+                    "vertices": 639,
+                    "size_m": [
+                      0.2429,
+                      0.1363,
+                      0.1102
+                    ],
+                    "boundary_loops": 6
+                  },
+                  {
+                    "triangles": 1075,
+                    "vertices": 571,
+                    "size_m": [
+                      0.366,
+                      0.2274,
+                      0.6288
+                    ],
+                    "boundary_loops": 7
+                  },
+                  {
+                    "triangles": 967,
+                    "vertices": 543,
+                    "size_m": [
+                      0.1754,
+                      0.187,
+                      0.1792
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 746,
+                    "vertices": 433,
+                    "size_m": [
+                      0.3033,
+                      0.2499,
+                      0.1511
+                    ],
+                    "boundary_loops": 6
+                  },
+                  {
+                    "triangles": 382,
+                    "vertices": 212,
+                    "size_m": [
+                      0.3796,
+                      0.1538,
+                      0.1638
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 377,
+                    "vertices": 209,
+                    "size_m": [
+                      0.3718,
+                      0.1501,
+                      0.1638
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 239,
+                    "vertices": 140,
+                    "size_m": [
+                      0.2067,
+                      0.2097,
+                      0.1114
+                    ],
+                    "boundary_loops": 7
+                  },
+                  {
+                    "triangles": 211,
+                    "vertices": 131,
+                    "size_m": [
+                      0.2064,
+                      0.2097,
+                      0.1115
+                    ],
+                    "boundary_loops": 4
+                  },
+                  {
+                    "triangles": 200,
+                    "vertices": 130,
+                    "size_m": [
+                      0.1544,
+                      0.1036,
+                      0.35
+                    ],
+                    "boundary_loops": 7
+                  },
+                  {
+                    "triangles": 192,
+                    "vertices": 136,
+                    "size_m": [
+                      0.1417,
+                      0.3178,
+                      0.451
+                    ],
+                    "boundary_loops": 3
+                  },
+                  {
+                    "triangles": 190,
+                    "vertices": 125,
+                    "size_m": [
+                      0.1554,
+                      0.1049,
+                      0.3491
+                    ],
+                    "boundary_loops": 8
+                  },
+                  {
+                    "triangles": 184,
+                    "vertices": 118,
+                    "size_m": [
+                      0.2974,
+                      0.1287,
+                      0.1236
+                    ],
+                    "boundary_loops": 5
+                  },
+                  {
+                    "triangles": 182,
+                    "vertices": 126,
+                    "size_m": [
+                      0.1417,
+                      0.3178,
+                      0.4511
+                    ],
+                    "boundary_loops": 3
+                  },
+                  {
+                    "triangles": 131,
+                    "vertices": 81,
+                    "size_m": [
+                      0.2914,
+                      0.2286,
+                      0.0344
+                    ],
+                    "boundary_loops": 5
+                  },
+                  {
+                    "triangles": 129,
+                    "vertices": 77,
+                    "size_m": [
+                      0.301,
+                      0.2362,
+                      0.0355
+                    ],
+                    "boundary_loops": 5
+                  },
+                  {
+                    "triangles": 121,
+                    "vertices": 87,
+                    "size_m": [
+                      0.1759,
+                      0.1287,
+                      0.1236
+                    ],
+                    "boundary_loops": 3
+                  },
+                  {
+                    "triangles": 100,
+                    "vertices": 70,
+                    "size_m": [
+                      0.055,
+                      0.0376,
+                      0.0202
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 97,
+                    "vertices": 68,
+                    "size_m": [
+                      0.0548,
+                      0.0374,
+                      0.0202
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 95,
+                    "vertices": 54,
+                    "size_m": [
+                      0.1692,
+                      0.1393,
+                      0.1457
+                    ],
+                    "boundary_loops": 4
+                  },
+                  {
+                    "triangles": 91,
+                    "vertices": 52,
+                    "size_m": [
+                      0.1692,
+                      0.1391,
+                      0.1457
+                    ],
+                    "boundary_loops": 3
+                  },
+                  {
+                    "triangles": 78,
+                    "vertices": 53,
+                    "size_m": [
+                      0.0297,
+                      0.0148,
+                      0.0216
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 74,
+                    "vertices": 53,
+                    "size_m": [
+                      0.0969,
+                      0.1322,
+                      0.0335
+                    ],
+                    "boundary_loops": 4
+                  },
+                  {
+                    "triangles": 71,
+                    "vertices": 48,
+                    "size_m": [
+                      0.0288,
+                      0.0148,
+                      0.0216
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 71,
+                    "vertices": 52,
+                    "size_m": [
+                      0.1081,
+                      0.0931,
+                      0.1036
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 71,
+                    "vertices": 50,
+                    "size_m": [
+                      0.107,
+                      0.0931,
+                      0.1053
+                    ],
+                    "boundary_loops": 3
+                  },
+                  {
+                    "triangles": 71,
+                    "vertices": 51,
+                    "size_m": [
+                      0.122,
+                      0.094,
+                      0.0868
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 70,
+                    "vertices": 47,
+                    "size_m": [
+                      0.0263,
+                      0.0163,
+                      0.0282
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 70,
+                    "vertices": 52,
+                    "size_m": [
+                      0.0969,
+                      0.13,
+                      0.0334
+                    ],
+                    "boundary_loops": 3
+                  },
+                  {
+                    "triangles": 66,
+                    "vertices": 52,
+                    "size_m": [
+                      0.0328,
+                      0.1193,
+                      0.119
+                    ],
+                    "boundary_loops": 3
+                  },
+                  {
+                    "triangles": 64,
+                    "vertices": 51,
+                    "size_m": [
+                      0.0328,
+                      0.0933,
+                      0.0828
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 62,
+                    "vertices": 49,
+                    "size_m": [
+                      0.0326,
+                      0.1205,
+                      0.1172
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 61,
+                    "vertices": 49,
+                    "size_m": [
+                      0.0328,
+                      0.0933,
+                      0.0828
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 59,
+                    "vertices": 51,
+                    "size_m": [
+                      0.1158,
+                      0.1444,
+                      0.0328
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 58,
+                    "vertices": 41,
+                    "size_m": [
+                      0.1143,
+                      0.0988,
+                      0.049
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 57,
+                    "vertices": 41,
+                    "size_m": [
+                      0.1143,
+                      0.0988,
+                      0.049
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 53,
+                    "vertices": 44,
+                    "size_m": [
+                      0.1158,
+                      0.1294,
+                      0.0329
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 52,
+                    "vertices": 39,
+                    "size_m": [
+                      0.139,
+                      0.1141,
+                      0.0333
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 51,
+                    "vertices": 39,
+                    "size_m": [
+                      0.139,
+                      0.1141,
+                      0.0333
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 45,
+                    "vertices": 26,
+                    "size_m": [
+                      0.0113,
+                      0.0123,
+                      0.0271
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 39,
+                    "vertices": 20,
+                    "size_m": [
+                      0.0478,
+                      0.0193,
+                      0.046
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 37,
+                    "vertices": 22,
+                    "size_m": [
+                      0.0334,
+                      0.0144,
+                      0.0092
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 37,
+                    "vertices": 24,
+                    "size_m": [
+                      0.0334,
+                      0.0144,
+                      0.0092
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 34,
+                    "vertices": 22,
+                    "size_m": [
+                      0.0639,
+                      0.0377,
+                      0.0521
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 32,
+                    "vertices": 20,
+                    "size_m": [
+                      0.0677,
+                      0.0403,
+                      0.0545
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 27,
+                    "vertices": 23,
+                    "size_m": [
+                      0.0172,
+                      0.0179,
+                      0.0406
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 26,
+                    "vertices": 18,
+                    "size_m": [
+                      0.0333,
+                      0.0251,
+                      0.0369
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 26,
+                    "vertices": 15,
+                    "size_m": [
+                      0.0378,
+                      0.0427,
+                      0.032
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 25,
+                    "vertices": 14,
+                    "size_m": [
+                      0.0382,
+                      0.0432,
+                      0.0304
+                    ],
+                    "boundary_loops": 3
+                  },
+                  {
+                    "triangles": 23,
+                    "vertices": 19,
+                    "size_m": [
+                      0.0166,
+                      0.0172,
+                      0.0393
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 23,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0115,
+                      0.0487,
+                      0.0458
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 23,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0156,
+                      0.0482,
+                      0.0465
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 23,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0115,
+                      0.0487,
+                      0.0458
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 23,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0156,
+                      0.0482,
+                      0.0465
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 23,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0082,
+                      0.0483,
+                      0.046
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 23,
+                    "vertices": 15,
+                    "size_m": [
+                      0.0409,
+                      0.0425,
+                      0.0275
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 22,
+                    "vertices": 19,
+                    "size_m": [
+                      0.0532,
+                      0.008,
+                      0.0234
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 22,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0097,
+                      0.0486,
+                      0.0459
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 22,
+                    "vertices": 14,
+                    "size_m": [
+                      0.0409,
+                      0.0437,
+                      0.0291
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 21,
+                    "vertices": 14,
+                    "size_m": [
+                      0.0344,
+                      0.0272,
+                      0.0388
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 18,
+                    "vertices": 13,
+                    "size_m": [
+                      0.0252,
+                      0.0203,
+                      0.0278
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 17,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0133,
+                      0.0138,
+                      0.0273
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 16,
+                    "vertices": 14,
+                    "size_m": [
+                      0.0323,
+                      0.0161,
+                      0.0234
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 16,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0258,
+                      0.0203,
+                      0.0256
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 16,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0249,
+                      0.0193,
+                      0.0281
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 16,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0258,
+                      0.0203,
+                      0.0256
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 16,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0249,
+                      0.0193,
+                      0.0281
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 16,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0252,
+                      0.0203,
+                      0.0258
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 15,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0149,
+                      0.0125,
+                      0.0276
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 15,
+                    "vertices": 12,
+                    "size_m": [
+                      0.0144,
+                      0.0125,
+                      0.0276
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 14,
+                    "vertices": 15,
+                    "size_m": [
+                      0.0903,
+                      0.0786,
+                      0.0375
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 14,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0204,
+                      0.0189,
+                      0.0082
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 14,
+                    "vertices": 10,
+                    "size_m": [
+                      0.0159,
+                      0.0128,
+                      0.0274
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 14,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0259,
+                      0.0256,
+                      0.0192
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 14,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0263,
+                      0.0279,
+                      0.0119
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 14,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0259,
+                      0.0256,
+                      0.0192
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 14,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0246,
+                      0.0279,
+                      0.0109
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 13,
+                    "vertices": 10,
+                    "size_m": [
+                      0.0159,
+                      0.0128,
+                      0.0274
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 13,
+                    "vertices": 9,
+                    "size_m": [
+                      0.0135,
+                      0.013,
+                      0.0273
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 13,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0258,
+                      0.0541,
+                      0.0255
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 13,
+                    "vertices": 10,
+                    "size_m": [
+                      0.0258,
+                      0.0543,
+                      0.0322
+                    ],
+                    "boundary_loops": 3
+                  },
+                  {
+                    "triangles": 12,
+                    "vertices": 10,
+                    "size_m": [
+                      0.0258,
+                      0.0541,
+                      0.0255
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 11,
+                    "vertices": 13,
+                    "size_m": [
+                      0.0917,
+                      0.0203,
+                      0.0319
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 11,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0424,
+                      0.0284,
+                      0.0319
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 11,
+                    "vertices": 13,
+                    "size_m": [
+                      0.0948,
+                      0.021,
+                      0.033
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 11,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0438,
+                      0.0294,
+                      0.0329
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 11,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0121,
+                      0.0538,
+                      0.025
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 11,
+                    "vertices": 10,
+                    "size_m": [
+                      0.0411,
+                      0.0166,
+                      0.0213
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 11,
+                    "vertices": 9,
+                    "size_m": [
+                      0.0254,
+                      0.0551,
+                      0.0293
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 10,
+                    "vertices": 10,
+                    "size_m": [
+                      0.011,
+                      0.0539,
+                      0.0246
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 10,
+                    "vertices": 10,
+                    "size_m": [
+                      0.0121,
+                      0.0538,
+                      0.0243
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 10,
+                    "vertices": 10,
+                    "size_m": [
+                      0.0107,
+                      0.0546,
+                      0.0246
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 9,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0121,
+                      0.0539,
+                      0.0246
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 9,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0121,
+                      0.0539,
+                      0.0246
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 9,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0283,
+                      0.0179,
+                      0.0181
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 9,
+                    "vertices": 11,
+                    "size_m": [
+                      0.0283,
+                      0.0179,
+                      0.0181
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 9,
+                    "vertices": 8,
+                    "size_m": [
+                      0.041,
+                      0.0158,
+                      0.0213
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0283,
+                      0.0268,
+                      0.0257
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0288,
+                      0.0255,
+                      0.0266
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0261,
+                      0.0276,
+                      0.025
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0283,
+                      0.0268,
+                      0.0257
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0288,
+                      0.0255,
+                      0.0266
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0261,
+                      0.0276,
+                      0.025
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0247,
+                      0.0321,
+                      0.022
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0265,
+                      0.0356,
+                      0.0113
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0247,
+                      0.0321,
+                      0.022
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 6,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0265,
+                      0.0356,
+                      0.0113
+                    ],
+                    "boundary_loops": 2
+                  },
+                  {
+                    "triangles": 5,
+                    "vertices": 7,
+                    "size_m": [
+                      0.0424,
+                      0.028,
+                      0.0845
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 4,
+                    "vertices": 6,
+                    "size_m": [
+                      0.0576,
+                      0.0463,
+                      0.0201
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 5,
+                    "size_m": [
+                      0.0477,
+                      0.0546,
+                      0.0146
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 5,
+                    "size_m": [
+                      0.0183,
+                      0.0565,
+                      0.0305
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 5,
+                    "size_m": [
+                      0.0012,
+                      0.0907,
+                      0.0294
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 5,
+                    "size_m": [
+                      0.0219,
+                      0.0164,
+                      0.009
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 5,
+                    "size_m": [
+                      0.0227,
+                      0.0169,
+                      0.0093
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.016,
+                      0.023,
+                      0.0058
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0172,
+                      0.0223,
+                      0.0058
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.016,
+                      0.0229,
+                      0.0058
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.016,
+                      0.023,
+                      0.0058
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0172,
+                      0.0223,
+                      0.0058
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.016,
+                      0.0229,
+                      0.0058
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0049,
+                      0.0185,
+                      0.006
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0045,
+                      0.0187,
+                      0.0067
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0049,
+                      0.0185,
+                      0.006
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 3,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0045,
+                      0.0187,
+                      0.0067
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 2,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0218,
+                      0.0151,
+                      0.0154
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 2,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0074,
+                      0.0032,
+                      0.0198
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 2,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0157,
+                      0.0348,
+                      0.0535
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 2,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0064,
+                      0.0591,
+                      0.0036
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 2,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0155,
+                      0.0251,
+                      0.0247
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 2,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0033,
+                      0.0069,
+                      0.0296
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 2,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0073,
+                      0.0144,
+                      0.0669
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 2,
+                    "vertices": 4,
+                    "size_m": [
+                      0.0318,
+                      0.0151,
+                      0.0088
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0667,
+                      0.0448,
+                      0.0101
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0111,
+                      0.0048,
+                      0.0103
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0103,
+                      0.0027,
+                      0.0207
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0059,
+                      0.0107,
+                      0.0065
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0099,
+                      0.0327,
+                      0.0281
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0215,
+                      0.0206,
+                      0.0286
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0059,
+                      0.0107,
+                      0.0065
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0127,
+                      0.0154,
+                      0.0459
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.001,
+                      0.0328,
+                      0.0022
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0064,
+                      0.0281,
+                      0.0036
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0146,
+                      0.0327,
+                      0.0287
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0002,
+                      0.0043,
+                      0.0357
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0,
+                      0.0118,
+                      0.0565
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0198,
+                      0.0308,
+                      0.0015
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0202,
+                      0.0364,
+                      0.0027
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0028,
+                      0.0069,
+                      0.002
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0214,
+                      0.019,
+                      0.0126
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.032,
+                      0.0077,
+                      0.0277
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0273,
+                      0.0045,
+                      0.0627
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0128,
+                      0.0307,
+                      0.02
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0128,
+                      0.0307,
+                      0.02
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0096,
+                      0.0149,
+                      0.0012
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0038,
+                      0.0119,
+                      0.0316
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0132,
+                      0.0073,
+                      0.0011
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0073,
+                      0.0089,
+                      0.0243
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0208,
+                      0.0096,
+                      0.0082
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0196,
+                      0.0103,
+                      0.0037
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0181,
+                      0.0103,
+                      0.0092
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0245,
+                      0.0099,
+                      0.0134
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0006,
+                      0.0108,
+                      0.0136
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0006,
+                      0.0151,
+                      0.0081
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0006,
+                      0.0108,
+                      0.0136
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0205,
+                      0.0159,
+                      0.0053
+                    ],
+                    "boundary_loops": 1
+                  },
+                  {
+                    "triangles": 1,
+                    "vertices": 3,
+                    "size_m": [
+                      0.0174,
+                      0.0178,
+                      0.0139
+                    ],
+                    "boundary_loops": 1
+                  }
+                ],
+                "part_count": 168
+              }
+            }
+          ],
+          "weld_distance_m": 1e-05,
+          "note": "baseline only; nothing fails on these yet"
+        },
+        "joint_gaps": {
+          "body": {
+            "max_joint_gap_cm": 3.409,
+            "bone": "thumb_02_r",
+            "refit": true
+          },
+          "ranger": {
+            "max_joint_gap_cm": 0.0,
+            "bone": "ring_04_leaf_r",
+            "refit": false
+          },
+          "hair_parted": {
+            "max_joint_gap_cm": 0.0,
+            "bone": "ring_04_leaf_r",
+            "refit": false
+          }
+        },
+        "stretch_p99": {
+          "attack_heavy": 1.634,
+          "attack_light": 1.635,
+          "death": 1.525,
+          "dodge_roll": 1.639,
+          "idle": 1.552,
+          "idle_guard": 1.523,
+          "run": 1.658
+        },
+        "stretch_p99_artist": {
+          "attack_heavy": 1.628,
+          "attack_light": 1.633,
+          "death": 1.488,
+          "dodge_roll": 1.622,
+          "idle": 1.612,
+          "idle_guard": 1.545,
+          "run": 1.729
+        },
+        "stretch_p99_worst_clip_by_part": {
+          "ranger_sleeves": 2.034,
+          "ranger_vest": 1.485,
+          "ranger_collar": 1.631,
+          "ranger_trousers": 1.931
+        },
+        "rigid_stretch_min_max": [
+          1.0,
+          1.0
+        ],
+        "coming_through": {
+          "attack_heavy": {
+            "skin": {
+              "percent": 0.153,
+              "frame": 0,
+              "mostly": "head > ranger_vest"
+            },
+            "cloth": {
+              "percent": 1.513,
+              "frame": 4,
+              "mostly": "ranger_vest > ranger_collar"
+            }
+          },
+          "attack_light": {
+            "skin": {
+              "percent": 0.135,
+              "frame": 4,
+              "mostly": "head > ranger_vest"
+            },
+            "cloth": {
+              "percent": 2.151,
+              "frame": 5,
+              "mostly": "ranger_vest > ranger_collar"
+            }
+          },
+          "death": {
+            "skin": {
+              "percent": 0.054,
+              "frame": 4,
+              "mostly": "head > ranger_collar"
+            },
+            "cloth": {
+              "percent": 1.967,
+              "frame": 11,
+              "mostly": "ranger_vest > ranger_belts"
+            }
+          },
+          "dodge_roll": {
+            "skin": {
+              "percent": 0.462,
+              "frame": 2,
+              "mostly": "head > ranger_vest"
+            },
+            "cloth": {
+              "percent": 2.222,
+              "frame": 9,
+              "mostly": "ranger_vest > ranger_collar"
+            }
+          },
+          "idle": {
+            "skin": {
+              "percent": 0.023,
+              "frame": 6,
+              "mostly": "head > ranger_collar"
+            },
+            "cloth": {
+              "percent": 0.621,
+              "frame": 3,
+              "mostly": "ranger_sleeves > ranger_vest"
+            }
+          },
+          "idle_guard": {
+            "skin": {
+              "percent": 0.023,
+              "frame": 7,
+              "mostly": "head > ranger_collar"
+            },
+            "cloth": {
+              "percent": 1.622,
+              "frame": 4,
+              "mostly": "ranger_vest > ranger_belts"
+            }
+          },
+          "run": {
+            "skin": {
+              "percent": 0.053,
+              "frame": 10,
+              "mostly": "head > ranger_vest"
+            },
+            "cloth": {
+              "percent": 1.969,
+              "frame": 3,
+              "mostly": "ranger_vest > ranger_collar"
+            }
+          }
+        },
+        "status": "pass"
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-29T03:24:37+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/line_soldier.yaml",
+          "sha256": "46f1ed76542a0861582091b7296262fb59af63134cc15eb682374d3012dc7d06"
+        },
+        {
+          "path": "assets/meshes/line_soldier.glb",
+          "sha256": "2793f04d039dbdb00a255eb70821f12843b3fe7086219f50451f18e870e24183"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        },
+        {
+          "path": "data/rigs/player_sockets.tres",
+          "sha256": "3742443fb65a33287c720419a9aefb70e0a95dd2c7e85d19388089074ec6bd3a"
+        },
+        {
+          "path": "data/rigs/quaternius_bone_map.tres",
+          "sha256": "47d0d279dba979a071db79c253b063cd9020f7f82af17fa95eb2d92d9ecce14b"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/line_soldier/front.png",
+          "sha256": "58eb379d37ec8e02cf8c5bd8c757c1beb69ebc14a6089d5f03f4c2f857f31e8c"
+        },
+        {
+          "path": "assets/manifests/line_soldier/right.png",
+          "sha256": "b8ad2e3d442204075bb267d6ee67ef2e8075226d6063a85a2bd3afce2049030a"
+        },
+        {
+          "path": "assets/manifests/line_soldier/back.png",
+          "sha256": "ff41c71755301344b62b143653c66abde2c59cf407c6ececb7a94b7ced338c95"
+        },
+        {
+          "path": "assets/manifests/line_soldier/top.png",
+          "sha256": "27e47bf0fe4ea2f566f17a9e8a590a6a3f26eb1bea39321e9be7f699ae0c4b3d"
+        },
+        {
+          "path": "assets/manifests/line_soldier/clay_front.png",
+          "sha256": "8c232ccfdae196bf27b843bbc884d574ca5bde8d2ab57b4711eb53370e179c18"
+        },
+        {
+          "path": "assets/manifests/line_soldier/wireframe_front.png",
+          "sha256": "6006c36a16dd21965fefbaaff499d1bb26d264aded846576ac43330d39e359c0"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "line_soldier",
+        "type": "character",
+        "face_limit": null,
+        "triangle_budget": 15000,
+        "texture_size": 1024,
+        "target_size_m": 1.8,
+        "pivot": null,
+        "palette": [
+          "Garrison Teal",
+          "Saddle Leather",
+          "Blackened Iron"
+        ],
+        "socket_map": "data/rigs/player_sockets.tres",
+        "bone_map": "data/rigs/quaternius_bone_map.tres",
+        "animations": [
+          "idle",
+          "idle_guard",
+          "run",
+          "dodge_roll",
+          "attack_light",
+          "attack_heavy",
+          "death"
+        ],
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": [
+          {
+            "part": "head",
+            "keep": 0.85,
+            "stubble": true
+          },
+          {
+            "part": "hands",
+            "keep": 0.6
+          },
+          {
+            "part": "hair_parted",
+            "keep": 0.8,
+            "dye": "dark_hair"
+          },
+          {
+            "part": "brows",
+            "keep": 0.3,
+            "dye": "dark_hair"
+          },
+          {
+            "part": "eyes",
+            "keep": 0.5
+          },
+          {
+            "part": "ranger_sleeves",
+            "keep": 0.85,
+            "cloth": "olive",
+            "leather": "leather",
+            "short_sleeve": "teal"
+          },
+          {
+            "part": "ranger_vest",
+            "keep": 0.85,
+            "cloth": "teal",
+            "leather": "leather",
+            "metal": "iron",
+            "quilt": true,
+            "skirt": "teal",
+            "mantle": "leather"
+          },
+          {
+            "part": "ranger_collar",
+            "keep": 0.8,
+            "cloth": "leather",
+            "leather": "leather"
+          },
+          {
+            "part": "ranger_belts",
+            "keep": 0.35,
+            "cloth": "teal",
+            "leather": "leather",
+            "metal": "iron"
+          },
+          {
+            "part": "ranger_trousers",
+            "cloth": "olive"
+          },
+          {
+            "part": "ranger_boots",
+            "keep": 0.28,
+            "leather": "leather",
+            "metal": "iron"
+          },
+          {
+            "part": "ranger_bracers",
+            "keep": 0.3,
+            "leather": "iron",
+            "metal": "iron"
+          },
+          {
+            "part": "ranger_pauldron",
+            "keep": 0.38,
+            "cloth": "iron",
+            "leather": "leather",
+            "metal": "iron"
+          }
+        ],
+        "parts_transfer": null,
+        "source": "shared_body",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 14758
+      },
+      "report": {
+        "animations": {
+          "expected": [
+            "idle",
+            "idle_guard",
+            "run",
+            "dodge_roll",
+            "attack_light",
+            "attack_heavy",
+            "death"
+          ],
+          "missing": [
+            "idle",
+            "idle_guard",
+            "run",
+            "dodge_roll",
+            "attack_light",
+            "attack_heavy",
+            "death"
+          ],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "Character",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "bone_count": 65,
+          "bones": [
+            "root",
+            "pelvis",
+            "spine_01",
+            "spine_02",
+            "spine_03",
+            "neck_01",
+            "Head",
+            "clavicle_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "index_01_l",
+            "index_02_l",
+            "index_03_l",
+            "index_04_leaf_l",
+            "middle_01_l",
+            "middle_02_l",
+            "middle_03_l",
+            "middle_04_leaf_l",
+            "pinky_01_l",
+            "pinky_02_l",
+            "pinky_03_l",
+            "pinky_04_leaf_l",
+            "ring_01_l",
+            "ring_02_l",
+            "ring_03_l",
+            "ring_04_leaf_l",
+            "thumb_01_l",
+            "thumb_02_l",
+            "thumb_03_l",
+            "thumb_04_leaf_l",
+            "clavicle_r",
+            "upperarm_r",
+            "lowerarm_r",
+            "hand_r",
+            "index_01_r",
+            "index_02_r",
+            "index_03_r",
+            "index_04_leaf_r",
+            "middle_01_r",
+            "middle_02_r",
+            "middle_03_r",
+            "middle_04_leaf_r",
+            "pinky_01_r",
+            "pinky_02_r",
+            "pinky_03_r",
+            "pinky_04_leaf_r",
+            "ring_01_r",
+            "ring_02_r",
+            "ring_03_r",
+            "ring_04_leaf_r",
+            "thumb_01_r",
+            "thumb_02_r",
+            "thumb_03_r",
+            "thumb_04_leaf_r",
+            "thigh_l",
+            "calf_l",
+            "foot_l",
+            "ball_l",
+            "ball_leaf_l",
+            "thigh_r",
+            "calf_r",
+            "foot_r",
+            "ball_r",
+            "ball_leaf_r"
+          ],
+          "exact_profile_name_matches": [
+            "Head"
+          ],
+          "humanoid_mappable": true,
+          "mapping_method": "name heuristic; confirm in the editor's BoneMap before retargeting",
+          "missing_required": [],
+          "profile": "SkeletonProfileHumanoid (56 bones, 17 required)",
+          "proposed_bone_map": {
+            "Head": "Head",
+            "Hips": "pelvis",
+            "LeftFoot": "foot_l",
+            "LeftHand": "hand_l",
+            "LeftLowerArm": "lowerarm_l",
+            "LeftLowerLeg": "calf_l",
+            "LeftShoulder": "clavicle_l",
+            "LeftUpperArm": "upperarm_l",
+            "LeftUpperLeg": "thigh_l",
+            "Neck": "neck_01",
+            "RightFoot": "foot_r",
+            "RightHand": "hand_r",
+            "RightLowerArm": "lowerarm_r",
+            "RightLowerLeg": "calf_r",
+            "RightShoulder": "clavicle_r",
+            "RightUpperArm": "upperarm_r",
+            "RightUpperLeg": "thigh_r",
+            "Spine": "spine_01"
+          },
+          "skeleton": true,
+          "skeleton_path": "Armature/Skeleton3D",
+          "sockets": {
+            "hand_l": {
+              "bone": "LeftHand",
+              "found": true,
+              "skeleton_bone": "hand_l"
+            },
+            "hand_r": {
+              "bone": "RightHand",
+              "found": true,
+              "skeleton_bone": "hand_r"
+            }
+          },
+          "unmapped_bones": [
+            "root",
+            "spine_02",
+            "spine_03",
+            "index_01_l",
+            "index_02_l",
+            "index_03_l",
+            "index_04_leaf_l",
+            "middle_01_l",
+            "middle_02_l",
+            "middle_03_l",
+            "middle_04_leaf_l",
+            "pinky_01_l",
+            "pinky_02_l",
+            "pinky_03_l",
+            "pinky_04_leaf_l",
+            "ring_01_l",
+            "ring_02_l",
+            "ring_03_l",
+            "ring_04_leaf_l",
+            "thumb_01_l",
+            "thumb_02_l",
+            "thumb_03_l",
+            "thumb_04_leaf_l",
+            "index_01_r",
+            "index_02_r",
+            "index_03_r",
+            "index_04_leaf_r",
+            "middle_01_r",
+            "middle_02_r",
+            "middle_03_r",
+            "middle_04_leaf_r",
+            "pinky_01_r",
+            "pinky_02_r",
+            "pinky_03_r",
+            "pinky_04_leaf_r",
+            "ring_01_r",
+            "ring_02_r",
+            "ring_03_r",
+            "ring_04_leaf_r",
+            "thumb_01_r",
+            "thumb_02_r",
+            "thumb_03_r",
+            "thumb_04_leaf_r",
+            "ball_l",
+            "ball_leaf_l",
+            "ball_r",
+            "ball_leaf_r"
+          ]
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 1024,
+          "sizes": [
+            [
+              1024,
+              1024
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 14758.0,
+          "budget": 15000,
+          "count": 14758
+        },
+        "vertex_metrics": {
+          "gpu_count": 13433,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [
+          "bones 'spine_01' and 'spine_02' both look like Spine",
+          "bones 'spine_01' and 'spine_03' both look like Spine",
+          "animations missing (they'll come from the shared library): [\"idle\", \"idle_guard\", \"run\", \"dodge_roll\", \"attack_light\", \"attack_heavy\", \"death\"]",
+          "gross check: holes: 243 open boundary loops after welding"
+        ],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/front.png",
+              "coverage": 0.1606
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/right.png",
+              "coverage": 0.0949
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/back.png",
+              "coverage": 0.1606
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/top.png",
+              "coverage": 0.0694
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/clay_front.png",
+              "coverage": 0.1606
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/wireframe_front.png",
+              "coverage": 0.1445
+            }
+          },
+          "errors": [],
+          "triangles": 14758,
+          "pieces_welded": 168
+        },
+        "gross_flags": [
+          "holes: 243 open boundary loops after welding"
+        ]
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/line_soldier.yaml",
+    "sha256": "46f1ed76542a0861582091b7296262fb59af63134cc15eb682374d3012dc7d06"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-29T03:24:37+00:00",
+  "judgments": [
+    {
+      "kind": "verdict",
+      "stage": "mesh",
+      "recorded_at": "2026-12-29T03:02:06+00:00",
+      "packet": "assets/manifests/line_soldier/judge/mesh-1/packet.json",
+      "packet_sha256": "a9d76593b4d2a9758fed822f4990e9e952e0e041ee091f29e86e3449ebe14471",
+      "subject": {
+        "kind": "shipped mesh",
+        "path": "assets/meshes/line_soldier.glb",
+        "sha256": "dd61f1f38146a3833db2430099aa1e5d597f8b286501b7a9e97407e58d0e0226",
+        "concept": null
+      },
+      "images": [
+        {
+          "role": "front",
+          "path": "assets/manifests/line_soldier/judge/mesh-1/01_front.png",
+          "sha256": "ace47f17ac8dfb13f1748b69022ab070debe06acbd32383917cf07dcba0817c3",
+          "source": "assets/manifests/line_soldier/judge/mesh-1/work/views/front.png"
+        },
+        {
+          "role": "right",
+          "path": "assets/manifests/line_soldier/judge/mesh-1/02_right.png",
+          "sha256": "91b669ccc6290d13d43034b056489db9c589471e8b01bb7609a38fdca8d23d52",
+          "source": "assets/manifests/line_soldier/judge/mesh-1/work/views/right.png"
+        },
+        {
+          "role": "back",
+          "path": "assets/manifests/line_soldier/judge/mesh-1/03_back.png",
+          "sha256": "4f137718a283970428c135a8269ce097cbde670d6150ff8ca41fb7baab18e4cf",
+          "source": "assets/manifests/line_soldier/judge/mesh-1/work/views/back.png"
+        },
+        {
+          "role": "top",
+          "path": "assets/manifests/line_soldier/judge/mesh-1/04_top.png",
+          "sha256": "b6412a91d9990a40df708db957fa65085751eb6a964c33e079d6a5a8b0289c85",
+          "source": "assets/manifests/line_soldier/judge/mesh-1/work/views/top.png"
+        },
+        {
+          "role": "clay_front",
+          "path": "assets/manifests/line_soldier/judge/mesh-1/05_clay_front.png",
+          "sha256": "b1057c32c9b454d7924d20d1f2e8377b48a683ab12464769523b3b78343efd79",
+          "source": "assets/manifests/line_soldier/judge/mesh-1/work/views/clay_front.png"
+        },
+        {
+          "role": "wireframe_front",
+          "path": "assets/manifests/line_soldier/judge/mesh-1/06_wireframe_front.png",
+          "sha256": "10c70a7a37fe2a456aade412b0fbfe2ccdc0f699bbc66b20b291edb065e8b7cb",
+          "source": "assets/manifests/line_soldier/judge/mesh-1/work/views/wireframe_front.png"
+        },
+        {
+          "role": "closeup_front",
+          "path": "assets/manifests/line_soldier/judge/mesh-1/07_closeup_front.png",
+          "sha256": "aeda6ed12fbe78d59b5664e3e641457139b01415db594ec6d70a3f129e91a07f",
+          "source": "assets/manifests/line_soldier/judge/mesh-1/work/views/closeup_front.png"
+        },
+        {
+          "role": "closeup_back",
+          "path": "assets/manifests/line_soldier/judge/mesh-1/08_closeup_back.png",
+          "sha256": "f09774e6bb45a492598d65cac7bb84815c3824924ecc565fc2786926d0636dd4",
+          "source": "assets/manifests/line_soldier/judge/mesh-1/work/views/closeup_back.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "The leather mantle's outer corner on the shoulder without the iron plate ends in a sharp point that sticks up and out from the sleeve instead of lying on it.",
+          "evidence": "assets/manifests/line_soldier/judge/mesh-1/07_closeup_front.png (image left), assets/manifests/line_soldier/judge/mesh-1/08_closeup_back.png (image right), assets/manifests/line_soldier/judge/mesh-1/05_clay_front.png"
+        },
+        {
+          "check": "other",
+          "severity": "minor",
+          "observation": "The wireframe shows two long thin lines running from beside the head past the hands to the frame edges, plus short spikes at the boots. They extend beyond the measured 1.799 m width and appear in no solid render, so they look like a wireframe-render artifact, possibly from sliver triangles, and not real spikes. The packet does not confirm the cause.",
+          "evidence": "assets/manifests/line_soldier/judge/mesh-1/06_wireframe_front.png against 01_front.png and 05_clay_front.png; metrics.mesh.true_dims_m"
+        },
+        {
+          "check": "other",
+          "severity": "minor",
+          "observation": "The mesh is 1.843 m tall against the 1.8 m target (about 2.4% over). The packet has no size assertion, so this is a recorded difference and not a failed check.",
+          "evidence": "metrics.mesh.true_dims_m, metrics.mesh.target_size_m"
+        },
+        {
+          "check": "lighting",
+          "severity": "minor",
+          "observation": "The textured renders are very dark, especially the right and back views, so colors can be identified by hue but not checked closely for value. The packet has no color assertions or color metrics.",
+          "evidence": "assets/manifests/line_soldier/judge/mesh-1/01_front.png, 02_right.png, 03_back.png; assertions"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "Every element named in the brief is present, no gaps, missing parts or broken limbs are visible, and all 10 assertions pass; only minor findings remain.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "mesh",
+      "recorded_at": "2026-12-29T03:21:22+00:00",
+      "packet": "assets/manifests/line_soldier/judge/mesh-2/packet.json",
+      "packet_sha256": "7e5490e3871f25161145dcf6cab22be98299dc959ccd890b33324f15e304f8f0",
+      "subject": {
+        "kind": "shipped mesh",
+        "path": "assets/meshes/line_soldier.glb",
+        "sha256": "ca2c7deb6079af8ffbd67adf5e1673617d025adf2044bc87429cd9a6050b58eb",
+        "concept": null
+      },
+      "images": [
+        {
+          "role": "front",
+          "path": "assets/manifests/line_soldier/judge/mesh-2/01_front.png",
+          "sha256": "d990605bedb186ca1fdb22e726cdebbf75820b692924374e7132a8993d29fefc",
+          "source": "assets/manifests/line_soldier/judge/mesh-2/work/views/front.png"
+        },
+        {
+          "role": "right",
+          "path": "assets/manifests/line_soldier/judge/mesh-2/02_right.png",
+          "sha256": "84f879a8eac3daa126c0679061b1ac8c4868c7cdfc91f70adcbc73192d98a7bf",
+          "source": "assets/manifests/line_soldier/judge/mesh-2/work/views/right.png"
+        },
+        {
+          "role": "back",
+          "path": "assets/manifests/line_soldier/judge/mesh-2/03_back.png",
+          "sha256": "1dea65846659e66a050abaee5aed89053e77d455becafcf04eef84bc8e436492",
+          "source": "assets/manifests/line_soldier/judge/mesh-2/work/views/back.png"
+        },
+        {
+          "role": "top",
+          "path": "assets/manifests/line_soldier/judge/mesh-2/04_top.png",
+          "sha256": "40a2bca00b5b40d79bc42258a327890180e70009797211900051abae43fcb9f8",
+          "source": "assets/manifests/line_soldier/judge/mesh-2/work/views/top.png"
+        },
+        {
+          "role": "clay_front",
+          "path": "assets/manifests/line_soldier/judge/mesh-2/05_clay_front.png",
+          "sha256": "1de0affbd94ea19ac583cc97bd02d732121335b7af10e19b3596468a8bde1baf",
+          "source": "assets/manifests/line_soldier/judge/mesh-2/work/views/clay_front.png"
+        },
+        {
+          "role": "wireframe_front",
+          "path": "assets/manifests/line_soldier/judge/mesh-2/06_wireframe_front.png",
+          "sha256": "4e015d1f1fc4e5230cb77bb1e1d86d35b5a8031d0dfe05fce795bff55f61ca0f",
+          "source": "assets/manifests/line_soldier/judge/mesh-2/work/views/wireframe_front.png"
+        },
+        {
+          "role": "closeup_front",
+          "path": "assets/manifests/line_soldier/judge/mesh-2/07_closeup_front.png",
+          "sha256": "d732f225f94863e5851c76d779d8469bd8f17ee8983deb497241893f01a6ec05",
+          "source": "assets/manifests/line_soldier/judge/mesh-2/work/views/closeup_front.png"
+        },
+        {
+          "role": "closeup_back",
+          "path": "assets/manifests/line_soldier/judge/mesh-2/08_closeup_back.png",
+          "sha256": "625cd072da61cdac48bbec6fa7e0d995cc05ddac3c93a5c88851766c9bd4fb0f",
+          "source": "assets/manifests/line_soldier/judge/mesh-2/work/views/closeup_back.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "The mantle's edge on the character's right shoulder ends in a sharp upturned point that stands clear of the sleeve instead of lying on it.",
+          "evidence": "assets/manifests/line_soldier/judge/mesh-2/07_closeup_front.png, assets/manifests/line_soldier/judge/mesh-2/08_closeup_back.png"
+        },
+        {
+          "check": "other",
+          "severity": "minor",
+          "observation": "The wireframe view shows long stray lines running from the head past both hands, plus vertical lines at the head and one wrist. Nothing matching shows in the textured or clay views, so this is probably a wireframe render artifact, perhaps from sliver triangles. The packet does not confirm the cause.",
+          "evidence": "assets/manifests/line_soldier/judge/mesh-2/06_wireframe_front.png against 01_front.png and 05_clay_front.png"
+        },
+        {
+          "check": "other",
+          "severity": "minor",
+          "observation": "Height measures 1.843 m against the 1.8 m target, about 2.4% tall. No assertion covers it.",
+          "evidence": "metrics.mesh.true_dims_m, target_size_m"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "mesh-2: every element named in the brief is present, all 10 assertions pass and no gap or skin shows in the review views; only minor points remain.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:attack_heavy",
+      "recorded_at": "2026-12-29T03:21:22+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-attack_heavy-1/packet.json",
+      "packet_sha256": "49ef66e46c0040d42319f06eeb6827b7f0a8bae24a875acec68d482fc137c1af",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "attack_heavy",
+        "source": "res://data/animations/player_library.tres:attack_heavy",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/attack_heavy_metrics.json",
+          "sha256": "d53c708b60943efd1d7ca2801c2fcd73fdb4c8e26539d7cd5f17c61f41b08359"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_heavy-1/01_frame_strip.png",
+          "sha256": "8a65a4c633cb0f6d9c9a743426d7d4e2541a76ef8fd265c10d7ef948305f2b5f",
+          "source": ".tripo-out/line_soldier/motion/attack_heavy_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_heavy-1/02_onion_skin.png",
+          "sha256": "e82ce3e57d7c00ecc825e516f358fb6f38aae0cf12316f2564dd4f5e47ade3f2",
+          "source": ".tripo-out/line_soldier/motion/attack_heavy_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_heavy-1/03_plots.png",
+          "sha256": "402d434d5d387c37a4e361f3452fb04ba9135b0c7dd586c01d7faf8975ede50d",
+          "source": ".tripo-out/line_soldier/motion/attack_heavy_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_heavy-1/04_stretch_detail.png",
+          "sha256": "d592d914a53ab36a34b66396195ba8aa9843b382b27f3ae8fc4232c4009fab88",
+          "source": ".tripo-out/line_soldier/motion/attack_heavy_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [
+        "skin stretch (edge length vs bind pose)"
+      ],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Skin stretch fails at 3.477 against 1.0, peaking at 0.60 s. The worst edges fan across the right elbow of the raised arm, with a few at the left elbow; no open tear is visible.",
+          "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-attack_heavy-1/04_stretch_detail.png"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "In the held lunge, about 0.75 to 1.2 s, the front (left) foot's contact point sits near 0.08 m against about 0.01 m once he stands, so the foot appears to float a few centimetres.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-1/03_plots.png heights plot; 01_frame_strip.png frames 6 to 8"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "With the head turned at 0.60 s, the chin and lower jaw sink into the front of the mantle's collar.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-1/04_stretch_detail.png, FRONT panel"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.468, the clothing p99 check passes (1.634 against 1.872) and no tear is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits.",
+      "summary": "The spinning heavy attack reads with no broken limb; only the single-edge skin stretch check fails, and the front foot appears to float slightly in the held lunge.",
+      "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:attack_light",
+      "recorded_at": "2026-12-29T03:21:22+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-attack_light-1/packet.json",
+      "packet_sha256": "7bc0fe0514952fddb2e1d1cfd45b8f0ca62c80efc927138656df744571e42eaf",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "attack_light",
+        "source": "res://data/animations/player_library.tres:attack_light",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/attack_light_metrics.json",
+          "sha256": "ffa8df64beca5070d27e7fc22295b36a83bff6184f78e3544d35a7b209fbc7b7"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_light-1/01_frame_strip.png",
+          "sha256": "7e5276a3692a1c1e2eae3dea55123e50243cd1af5f475580fb433abccf5e6f9d",
+          "source": ".tripo-out/line_soldier/motion/attack_light_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_light-1/02_onion_skin.png",
+          "sha256": "e66fb57efc40c309ddc602a8fbb4bf3d8a71a6bc2b5ffcb0d720d8cb09d4cb49",
+          "source": ".tripo-out/line_soldier/motion/attack_light_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_light-1/03_plots.png",
+          "sha256": "1312ea1c948cfe928c5d1b68216fcf1288e16a0558231d9a038c10c7da60804f",
+          "source": ".tripo-out/line_soldier/motion/attack_light_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_light-1/04_stretch_detail.png",
+          "sha256": "89eb548861cca85a153111ee7fcce10e0902ed539081259cda95b1409d864574",
+          "source": ".tripo-out/line_soldier/motion/attack_light_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [
+        "skin stretch (edge length vs bind pose)"
+      ],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Skin stretch fails at 3.36 against 1.0. The worst edges are at both elbows on the sleeve hem; the sleeves still look continuous.",
+          "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-attack_light-1/04_stretch_detail.png"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "The mantle edge curls up off the raised arm's shoulder, the shoulder plate's tiers splay away from the other arm, and a sliver of olive trouser shows through the gambeson's lower band.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-attack_light-1/04_stretch_detail.png; metrics seam_gap_max_m 0.0879, poke_through_max_m 0.1003"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.491, the clothing p99 check passes (1.635 against 1.878) and no tear is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits.",
+      "summary": "The swing is readable with no broken limb; only the single-edge skin stretch check fails, at the elbows.",
+      "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:death",
+      "recorded_at": "2026-12-29T03:21:22+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-death-1/packet.json",
+      "packet_sha256": "a5bc8a1d4d9f1845dfeb5d3e81a547271dfc1ec6edfce7176be5c355e2f3d47f",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "death",
+        "source": "res://data/animations/player_library.tres:death",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/death_metrics.json",
+          "sha256": "6faaf09c9adbc8dd59f99e8535f34163dfcc4f10fa078a4e913f38952856dc8a"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-death-1/01_frame_strip.png",
+          "sha256": "0b36e4147dd24bc5a3fd2ee9fdad0aa8bc5b1d749fbd56199756e1b2803aa3df",
+          "source": ".tripo-out/line_soldier/motion/death_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-death-1/02_onion_skin.png",
+          "sha256": "d0131d3968a6254b88b72e3fea147f2db9528adcf88e673f420ab7659c953f5c",
+          "source": ".tripo-out/line_soldier/motion/death_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-death-1/03_plots.png",
+          "sha256": "bf9ff0cf966a083020f341577bb0526bbc5ebd46f190b8675c961d31d4c90cde",
+          "source": ".tripo-out/line_soldier/motion/death_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-death-1/04_stretch_detail.png",
+          "sha256": "60c990b844e5f4117d96b9054f8241ee74fad0897aba78c250fa9fefdaea59c1",
+          "source": ".tripo-out/line_soldier/motion/death_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [
+        "skin stretch (edge length vs bind pose)"
+      ],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Skin stretch fails at 3.857 against 1.0 and stays near that value through the final lying pose. The worst edges are at the bent left elbow; no torn faces show, but the closeup looks along the body, so the elbow is seen only end-on.",
+          "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-death-1/04_stretch_detail.png, 03_plots.png"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Lying down, the seat and gambeson hem dip below the floor line, by roughly 0.1 m at the lowest point, so part of the hem would be hidden in the ground.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-death-1/02_onion_skin.png, SIDE panel"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.462, the clothing p99 check passes (1.525 against 1.711) and no tear is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits. A side or top closeup of the left elbow in the final pose would settle this clip, because that pose is held.",
+      "summary": "The collapse stays in place and ends in a readable pose on his back; only the single-edge skin stretch check fails, at the left elbow.",
+      "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:dodge_roll",
+      "recorded_at": "2026-12-29T03:21:22+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-dodge_roll-1/packet.json",
+      "packet_sha256": "c8cd84c31f017b246390bdcbdc855a50ec89295c8a35902a012163d72edb6133",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "dodge_roll",
+        "source": "res://data/animations/player_library.tres:dodge_roll",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/dodge_roll_metrics.json",
+          "sha256": "ac3bf326ff9a57066c940ee8e0b3a8732e6967a35d4860c7a49e9847f29cc13a"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-dodge_roll-1/01_frame_strip.png",
+          "sha256": "5ac595d3d1cd048026e08d4357956fab89ce326a98ecc2be5149423f81468daf",
+          "source": ".tripo-out/line_soldier/motion/dodge_roll_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-dodge_roll-1/02_onion_skin.png",
+          "sha256": "09ed2bf974846c672ad8125fc5171f07dbeae9802788e7a58330b93e32440544",
+          "source": ".tripo-out/line_soldier/motion/dodge_roll_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-dodge_roll-1/03_plots.png",
+          "sha256": "a820f959286364b84725fc956fd806248b1d2e926f625023a0b477e4b6b2ee21",
+          "source": ".tripo-out/line_soldier/motion/dodge_roll_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-dodge_roll-1/04_stretch_detail.png",
+          "sha256": "aec9855ebd3ca25ae844e9c0d612cec5306c72d8ced4773c26748189806d06a3",
+          "source": ".tripo-out/line_soldier/motion/dodge_roll_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [
+        "skin stretch (edge length vs bind pose)"
+      ],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Skin stretch fails at 3.799 against 1.0. The worst edges are on the outside of both bent elbows at the sleeve hem; no torn faces are visible.",
+          "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-dodge_roll-1/04_stretch_detail.png"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "With the head tucked, a ragged skin-colored patch breaks through the dark hair at the back of the head just above the neck. It looks like a mesh or hair-layer fault rather than a clip fault. Rated minor because the roll lasts 0.5 s, but the camera sits behind the player.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-dodge_roll-1/04_stretch_detail.png, FRONT panel, back of the head"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "The left shoulder plate swings away from the shoulder and hangs as a separate sheet, and the left sleeve cuff gapes at the elbow, showing its dark inside.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-dodge_roll-1/04_stretch_detail.png; metrics seam_gap_max_m 0.0826, poke_through_max_m 0.0918"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "Two points for the user. The failing stretch check looks misleading: it takes the single worst edge, while p99 is 0.546, the clothing p99 check passes (1.639 against 1.865) and no tear is visible. Separately, the skin patch at the nape needs a mesh or hair fix, which a change to this clip cannot supply; the user should decide whether to fix it now.",
+      "summary": "The roll reads correctly and ends near the origin; the single-edge skin stretch check fails, and a jagged skin-colored patch shows through the hair at the nape.",
+      "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:idle_guard",
+      "recorded_at": "2026-12-29T03:21:22+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-idle_guard-1/packet.json",
+      "packet_sha256": "44f406ada7ca9b04c3d0cde4be08d746cf40c6e11ef6c372c2526cc7b7f7e1b6",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "idle_guard",
+        "source": "res://data/animations/player_library.tres:idle_guard",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/idle_guard_metrics.json",
+          "sha256": "f8167542352d7fc0ccdeddd3e0461c37e2a0e13ff80ebd73b328ba116bcb7e2f"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-idle_guard-1/01_frame_strip.png",
+          "sha256": "49e157f8c4d5cb7c5e40462355e4384ed42507c52c77cabe8ec7b7a336481a4e",
+          "source": ".tripo-out/line_soldier/motion/idle_guard_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-idle_guard-1/02_onion_skin.png",
+          "sha256": "3768aecbf3577f45e0df7302100192989c4a5e4176104b0fa70e5f0fa4322147",
+          "source": ".tripo-out/line_soldier/motion/idle_guard_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-idle_guard-1/03_plots.png",
+          "sha256": "b167c045488f63d5bade31ba01623b00b3cc3f7fc5336f0f990fceb2ad0597d2",
+          "source": ".tripo-out/line_soldier/motion/idle_guard_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-idle_guard-1/04_stretch_detail.png",
+          "sha256": "dc89601891e23eddebf45677496e4f9fe247a59559453f6b7268747dc3fcbc5e",
+          "source": ".tripo-out/line_soldier/motion/idle_guard_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [
+        "skin stretch (edge length vs bind pose)"
+      ],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Skin stretch fails at 1.718 against 1.0. The worst edges cluster at the sleeve hems by both elbows; the cloth there looks intact.",
+          "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-idle_guard-1/04_stretch_detail.png"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "The lowest front belt sinks into the gambeson beside its buckle, so the strap looks broken, and the left bracer creases with its strap ends sticking out.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-idle_guard-1/04_stretch_detail.png, FRONT panel"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.447, the clothing p99 check passes (1.523 against 1.777) and no tearing is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits.",
+      "summary": "The guard stance is stable with planted feet; only the single-edge skin stretch check fails, with no visible tear.",
+      "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:idle",
+      "recorded_at": "2026-12-29T03:21:22+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-idle-1/packet.json",
+      "packet_sha256": "9b1c8faa6d48b0b90cb286f91f5d37144dd38b2a564a2a8e66ba1c55ebbb4eeb",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "idle",
+        "source": "res://data/animations/player_library.tres:idle",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/idle_metrics.json",
+          "sha256": "c1d1e076e010ffddd9d7ec3e4b360c7871fd10b7de3ee79e3ee9eefe010df168"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-idle-1/01_frame_strip.png",
+          "sha256": "9824ec9fc0065bdddda18a98292f2cabb24b31cbecd0d74903f4ab1574fc0144",
+          "source": ".tripo-out/line_soldier/motion/idle_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-idle-1/02_onion_skin.png",
+          "sha256": "ede819983f11f2074909e413e47f292047fdc6505bb199dc0e2892330adfbb1d",
+          "source": ".tripo-out/line_soldier/motion/idle_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-idle-1/03_plots.png",
+          "sha256": "10bd727a9088486d3cba7ec07b90c1dbe15c708099d2595d905f33bfc6726692",
+          "source": ".tripo-out/line_soldier/motion/idle_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-idle-1/04_stretch_detail.png",
+          "sha256": "790f1bd03af6f10d9a255a38b740fad027086bde3c73f9624f066e323c7149b5",
+          "source": ".tripo-out/line_soldier/motion/idle_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [
+        "skin stretch (edge length vs bind pose)"
+      ],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Skin stretch fails at 1.563 against 1.0. The worst edges sit at the sleeve hems by both elbows, under the left shoulder plate and at the hands; the cloth there looks intact.",
+          "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-idle-1/04_stretch_detail.png"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "With the arm down, the left shoulder plate tips outward and its top corner points up, leaving a strip of teal sleeve between it and the mantle.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-idle-1/04_stretch_detail.png; metrics seam_gap_max_m 0.069, poke_through_max_m 0.1005"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.366, the clothing p99 check passes (1.552 against 1.854) and no damage is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits or whether the clothing p99 check replaces it.",
+      "summary": "The motion is clean and in place; only the single-edge skin stretch check fails, and the images show no visible tear or smear there.",
+      "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:run",
+      "recorded_at": "2026-12-29T03:21:22+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-run-1/packet.json",
+      "packet_sha256": "1ad2353afa61d03de0214be20f389a70dcddbddc7b3f10c07e8ca16f2ddf21bb",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "run",
+        "source": "res://data/animations/player_library.tres:run",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/run_metrics.json",
+          "sha256": "c823180167e38e9d5ed8b05c8b4474bf66ae78808d63528034e326bdd368a73e"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-run-1/01_frame_strip.png",
+          "sha256": "a3ddb20f7609506b60a26e6a4426a3eadeae2ff700a5d3402ada78b69d3d775c",
+          "source": ".tripo-out/line_soldier/motion/run_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-run-1/02_onion_skin.png",
+          "sha256": "e6e4a1e0e658278f7649daa939234876d3186eddf3691845775f381d46ec0cf6",
+          "source": ".tripo-out/line_soldier/motion/run_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-run-1/03_plots.png",
+          "sha256": "4e1f89c19bf4b4d27affa1fd910fd521fba6e489d532a51bab5aec890f68bb45",
+          "source": ".tripo-out/line_soldier/motion/run_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-run-1/04_stretch_detail.png",
+          "sha256": "10b8860d36abeace93fe9a4e51f62f569d1b55a07f5a7b4574108d2ad4a45031",
+          "source": ".tripo-out/line_soldier/motion/run_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [
+        "skin stretch (edge length vs bind pose)"
+      ],
+      "judge_verdict": "escalate",
+      "verdict": "escalate",
+      "override": null,
+      "action": "escalate",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Skin stretch fails at 3.251 against 1.0. The worst edges are on the outside of both bent elbows where the sleeve hem meets the undersleeve; the sleeve is pulled long over the right elbow but does not open.",
+          "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-run-1/04_stretch_detail.png"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "The right iron bracer crumples into folds at the bent elbow instead of staying rigid.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-run-1/04_stretch_detail.png, FRONT panel"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.504, the clothing p99 check passes (1.658 against 1.988) and no tear is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits.",
+      "summary": "The run cycle is sound, with both feet stepping and no slide; only the single-edge skin stretch check fails, at the bent elbows.",
+      "next": "surface to the user: the escalation reason and findings"
+    }
+  ]
+}

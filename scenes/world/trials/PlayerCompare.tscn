@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene"  path="res://scenes/world/crypt/CryptRoom.tscn" id="1_room"]
+[ext_resource type="Script" path="res://scenes/world/trials/PlayerCompare.gd" id="2_compare"]
+
+[node name="PlayerCompare" instance=ExtResource("1_room")]
+
+[node name="ModelSwitch" type="Node" parent="."]
+script = ExtResource("2_compare")
+
+[node name="Overlay" type="CanvasLayer" parent="ModelSwitch"]
+layer = 5
+
+[node name="ModelName" type="Label" parent="ModelSwitch/Overlay"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 12.0
+offset_right = 400.0
+offset_bottom = 64.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1

@@ -7,8 +7,8 @@ script = ExtResource("1_rig")
 
 [node name="FillLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 2.5)
-light_color = Color(1, 0.8, 0.5, 1)
-light_energy = 3.5
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 2.6
 light_cull_mask = 2
 omni_range = 5.0
 

@@ -1,0 +1,32 @@
+{
+  "verdict": "escalate",
+  "summary": "The motion is clean and in place; only the single-edge skin stretch check fails, and the images show no visible tear or smear there.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Skin stretch fails at 1.563 against 1.0. The worst edges sit at the sleeve hems by both elbows, under the left shoulder plate and at the hands; the cloth there looks intact.",
+      "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-idle-1/04_stretch_detail.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "With the arm down, the left shoulder plate tips outward and its top corner points up, leaving a strip of teal sleeve between it and the mantle.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-idle-1/04_stretch_detail.png; metrics seam_gap_max_m 0.069, poke_through_max_m 0.1005"
+    }
+  ],
+  "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.366, the clothing p99 check passes (1.552 against 1.854) and no damage is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits or whether the clothing p99 check replaces it.",
+  "questions_answered": [
+    "It stays in place: hips travel 0.008 m at most and return to 0; the onion skin frames overlap almost exactly.",
+    "Yes: both feet stay planted throughout, with p90 speed 0.023 m/s. Ground speed is 0 and the root stays put.",
+    "Not a locomotion clip; both feet are meant to stay planted.",
+    "No broken pose: no limb through the body and no twisted or collapsed joint. The left shoulder plate stands off the shoulder (minor).",
+    "All pass except skin stretch (1.563 against 1.0), which maps to the sleeve hems, the left upper arm and the hands, with no visible tearing."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-idle-1/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-idle-1/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-idle-1/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-idle-1/04_stretch_detail.png"
+  ]
+}

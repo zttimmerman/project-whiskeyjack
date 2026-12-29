@@ -12,7 +12,8 @@ const FPS := 60.0
 const SETTLE_MAX_M := 0.01  # after the blend and three more frames, the clip's own pose (the pass's check)
 # Each game scene with the character model its AnimationPlayer drives and the library it plays
 const CHARACTERS := {
-	"res://scenes/player/Player.tscn": ["res://assets/meshes/player.glb", "res://data/animations/player_library.tres"],
+	"res://scenes/player/Player.tscn":
+	["res://assets/meshes/line_soldier.glb", "res://data/animations/player_library.tres"],
 	"res://scenes/enemies/BaseEnemy.tscn":
 	["res://assets/meshes/barrow_levy.glb", "res://data/animations/levy_frontfile_library.tres"],
 	"res://scenes/enemies/ArcherEnemy.tscn":

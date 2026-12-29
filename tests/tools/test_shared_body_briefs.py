@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Tests for characters assembled from the shared body (brief `source: shared_body`): the brief's rules, and that every
+committed one keeps the limits its build measured and was built from the committed scripts.
+Pure Python: python3 tests/tools/test_shared_body_briefs.py"""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import pipeline as P  # noqa: E402
+
+GOOD = """asset_id: demo
+type: character
+source: shared_body
+brief: "A soldier."
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+skeleton: assets/shared_body/male_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/player_library.tres
+animations: [idle, run]
+palette: [Garrison Teal]
+parts:
+  - {part: head, keep: 0.9}
+  - {part: ranger_vest, keep: 0.9, cloth: teal}
+"""
+
+
+class SharedBodyBriefs(unittest.TestCase):
+    def load(self, text):
+        with tempfile.TemporaryDirectory(dir=ROOT / "assets" / "briefs") as d:
+            (Path(d) / "demo.yaml").write_text(text)
+            keep, P.BRIEFS = P.BRIEFS, Path(d)
+            try:
+                return P.load_brief("demo")
+            finally:
+                P.BRIEFS = keep
+
+    def assert_rejects(self, text, why):
+        with self.assertRaises(P.PipelineError) as e:
+            self.load(text)
+        self.assertIn(why, str(e.exception))
+
+    def test_complete_brief_loads(self):
+        self.assertTrue(P.is_shared_body(self.load(GOOD)))
+
+    def test_parts_come_from_the_catalog(self):
+        self.assert_rejects(GOOD.replace("part: ranger_vest", "part: mystery_vest"), "mystery_vest")
+
+    def test_dyes_are_known(self):
+        self.assert_rejects(GOOD.replace("cloth: teal", "cloth: magenta"), "magenta")
+
+    def test_a_part_appears_once(self):
+        self.assert_rejects(GOOD + "  - {part: head}\n", "twice")
+
+    def test_keep_is_a_share(self):
+        self.assert_rejects(GOOD.replace("keep: 0.9, cloth", "keep: 3, cloth"), "keep")
+
+    def test_characters_only(self):
+        self.assert_rejects(GOOD.replace("type: character", "type: prop"), "characters")
+
+    def test_generation_fields_are_rejected(self):
+        self.assert_rejects(GOOD + "face_limit: 5000\n", "face_limit")
+
+    def test_every_committed_character_is_current_and_within_its_limits(self):
+        found = [b for b in (P.load_brief(p.stem) for p in sorted(P.BRIEFS.glob("*.yaml"))) if P.is_shared_body(b)]
+        self.assertTrue(found, "no shared-body character committed")
+        for brief in found:
+            with self.subTest(brief["asset_id"]):
+                self.assertEqual(P.shared_body_errors(brief, P.load_manifest(brief["asset_id"])), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

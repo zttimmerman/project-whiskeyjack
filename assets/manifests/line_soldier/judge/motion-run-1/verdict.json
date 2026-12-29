@@ -1,0 +1,32 @@
+{
+  "verdict": "escalate",
+  "summary": "The run cycle is sound, with both feet stepping and no slide; only the single-edge skin stretch check fails, at the bent elbows.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Skin stretch fails at 3.251 against 1.0. The worst edges are on the outside of both bent elbows where the sleeve hem meets the undersleeve; the sleeve is pulled long over the right elbow but does not open.",
+      "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-run-1/04_stretch_detail.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The right iron bracer crumples into folds at the bent elbow instead of staying rigid.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-run-1/04_stretch_detail.png, FRONT panel"
+    }
+  ],
+  "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.504, the clothing p99 check passes (1.658 against 1.988) and no tear is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits.",
+  "questions_answered": [
+    "It stays in place: hips travel 0.037 m at most and return to 0; only the limbs swing.",
+    "Yes: planted-foot p90 speed is 0.184 m/s, under the limit, though over only 6 contact frames. The root follows the 5.0 m/s gameplay speed.",
+    "Both feet step: left lifts 0.391 m and swings 1.449 m, right lifts 0.397 m and swings 1.444 m. No frozen foot.",
+    "No broken pose: arms and legs alternate correctly and nothing passes through the body. The right bracer crumples at the elbow (minor).",
+    "All pass except skin stretch (3.251 against 1.0), which maps to the outside of both bent elbows, with no visible tear."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-run-1/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-run-1/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-run-1/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-run-1/04_stretch_detail.png"
+  ]
+}

@@ -62,6 +62,17 @@ const HANDOVERS := [
 	["attack_heavy", "attack_light"],
 	["attack_light", "death"],
 	["attack_heavy", "death"],
+	["idle", "idle_guard"],
+	["idle_guard", "idle"],
+	["idle_guard", "run"],
+	["run", "idle_guard"],
+	["idle_guard", "attack_light"],
+	["idle_guard", "attack_heavy"],
+	["idle_guard", "dodge_roll"],
+	["idle_guard", "death"],
+	["attack_light", "idle_guard"],
+	["attack_heavy", "idle_guard"],
+	["dodge_roll", "idle_guard"],
 ]
 # One-shot handovers the game makes before the clip ends (measured at LOOP_PHASES, not at the finish)
 const CUTS := [

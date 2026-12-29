@@ -49,7 +49,10 @@ def validate(asset_id, tmp):
     report = json.loads(report_path.read_text())
     # Same rule as the pipeline's validate stage: a sourced asset needs a CC0 sources.json entry
     # A scripted one must pass its numeric checks and be built from the committed generator
-    src_errs = pipeline.scripted_errors(brief, m) if pipeline.is_scripted(brief) else pipeline.source_errors(brief, check_files=False)
+    # A shared-body character must keep the stretch limit, its provenance and the scripts it was built from
+    src_errs = (pipeline.scripted_errors(brief, m) if pipeline.is_scripted(brief) else
+                pipeline.shared_body_errors(brief, m) if pipeline.is_shared_body(brief) else
+                pipeline.source_errors(brief, check_files=False))
     report.setdefault("errors", []).extend(src_errs)
     passed = report.get("status") == "pass" and not src_errs
     for w in report.get("warnings", []):

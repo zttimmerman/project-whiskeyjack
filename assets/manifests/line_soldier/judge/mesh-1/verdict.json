@@ -1,0 +1,48 @@
+{
+  "verdict": "pass",
+  "summary": "Every element named in the brief is present, no gaps, missing parts or broken limbs are visible, and all 10 assertions pass; only minor findings remain.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The leather mantle's outer corner on the shoulder without the iron plate ends in a sharp point that sticks up and out from the sleeve instead of lying on it.",
+      "evidence": "assets/manifests/line_soldier/judge/mesh-1/07_closeup_front.png (image left), assets/manifests/line_soldier/judge/mesh-1/08_closeup_back.png (image right), assets/manifests/line_soldier/judge/mesh-1/05_clay_front.png"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "The wireframe shows two long thin lines running from beside the head past the hands to the frame edges, plus short spikes at the boots. They extend beyond the measured 1.799 m width and appear in no solid render, so they look like a wireframe-render artifact, possibly from sliver triangles, and not real spikes. The packet does not confirm the cause.",
+      "evidence": "assets/manifests/line_soldier/judge/mesh-1/06_wireframe_front.png against 01_front.png and 05_clay_front.png; metrics.mesh.true_dims_m"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "The mesh is 1.843 m tall against the 1.8 m target (about 2.4% over). The packet has no size assertion, so this is a recorded difference and not a failed check.",
+      "evidence": "metrics.mesh.true_dims_m, metrics.mesh.target_size_m"
+    },
+    {
+      "check": "lighting",
+      "severity": "minor",
+      "observation": "The textured renders are very dark, especially the right and back views, so colors can be identified by hue but not checked closely for value. The packet has no color assertions or color metrics.",
+      "evidence": "assets/manifests/line_soldier/judge/mesh-1/01_front.png, 02_right.png, 03_back.png; assertions"
+    }
+  ],
+  "questions_answered": [
+    "Judged against the brief's text, as there is no concept or prompt. Quilted teal gambeson: present. Short sleeves: present, ending just above the bracers. Leather mantle: present, with a high standing collar. Iron bracers: present on both forearms. Iron shoulder plate: present on one shoulder. Olive undersleeves: present, but only a narrow band shows between sleeve and bracer (image 04). Olive trousers: present. Tall leather boots: present, with knee caps and buckled straps. Short dark hair: present. Stubble: present as soft jaw shading (image 07). Additions the brief does not name: waist and chest belts, and fingerless gloves; both fit the outfit.",
+    "Nothing is missing, and no limbs are fused. No visible holes, exposed skin gaps or floating fragments in any view. The 238 open boundary loops are consistent with the packet's note about cuffs, hems and collars on layered garments, and the mesh_max_holes limit applies to generated meshes, not this sourced one. The mantle has one pointed corner (minor). The long lines in the wireframe appear in no solid view.",
+    "Triangles pass (14,763 of 15,000) and the texture passes (one at 1024 x 1024). There is no size assertion; measured height is 1.843 m against the 1.8 m target.",
+    "The packet has no color assertions. By eye, all three palette colors are present: deep teal on the gambeson, dark reddish-brown on the leather, and near-black charcoal on the bracers and shoulder plate. The olive cloth is asked for in the brief. No large area is in an unrequested color, though the dark renders limit how closely value can be judged.",
+    "Yes. humanoid_mappable is true, missing_required is empty, and hand_l and hand_r both resolve. Validate warns that spine_01 looks like Spine alongside spine_02 and spine_03, which did not block the mapping. The missing animations are expected from the shared library.",
+    "Eyes: clearly present, with irises and brows. Nose: clearly present. Mouth: clearly present, though low in contrast in the dark render (image 07)."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/mesh-1/01_front.png",
+    "assets/manifests/line_soldier/judge/mesh-1/02_right.png",
+    "assets/manifests/line_soldier/judge/mesh-1/03_back.png",
+    "assets/manifests/line_soldier/judge/mesh-1/04_top.png",
+    "assets/manifests/line_soldier/judge/mesh-1/05_clay_front.png",
+    "assets/manifests/line_soldier/judge/mesh-1/06_wireframe_front.png",
+    "assets/manifests/line_soldier/judge/mesh-1/07_closeup_front.png",
+    "assets/manifests/line_soldier/judge/mesh-1/08_closeup_back.png"
+  ]
+}
