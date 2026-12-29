@@ -1,13 +1,13 @@
 ---
 id: asset-route-gate
 title: "Refuse to print a paid Tripo command unless the brief records why the free routes don't fit"
-status: in-progress
+status: in-review
 kind: chore
 targets: []
 after: []
 phase: C
 branch: chore/asset-route-gate
-pr: null
+pr: 84
 updated: 2026-12-29
 ---
 ## Goal
