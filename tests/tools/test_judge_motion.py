@@ -14,8 +14,14 @@ locomotion clip the gait check (every foot lifts and swings).
 
 A shared-body character's clothes are gated on outfit_stretch_p99_ratio, not the single worst edge
 (decide-outfit-edge-stretch, 2026-12-29); every other character is gated on motion_edge_stretch.
+
+Evidence from an earlier run is refused when it isn't about the files on disk (motion-review-mesh-hash): the
+motion review records the SHA-256 of the model, library and clips it read, and the clean and validate reports
+the GLB's.
 """
 import argparse
+import contextlib
+import io
 import json
 import os
 import sys
@@ -190,10 +196,12 @@ class OutfitStretchGate(unittest.TestCase):
         packet = {"assertions": [], "metrics": {}, "images": []}
         with tempfile.TemporaryDirectory() as d, mock.patch.object(judge, "add_images"), \
                 mock.patch.object(judge.P, "file_record", return_value={}), \
+                mock.patch.object(judge, "check_motion_review", return_value=[]), \
+                mock.patch.object(judge, "check_stage_glb"), \
                 mock.patch.object(judge.P, "outfit_stretch_limit", return_value=1.15):
             (Path(d) / "run_metrics.json").write_text(json.dumps(mm))
             judge.packet_motion(packet, Path(d), {"asset_id": "anyone", "source": source},
-                                {"stages": {"clean": {"report": clean}}}, argparse.Namespace(clip="run", motion_dir=d), REL)
+                                {"stages": {"clean": {"report": clean}}}, argparse.Namespace(clip="run", motion_dir=d, replay=None), REL)
         return packet, {a["name"]: a for a in packet["assertions"]}
 
     def test_shared_body_worst_edge_is_reported_not_asserted(self):
@@ -220,6 +228,130 @@ class OutfitStretchGate(unittest.TestCase):
             self.assertEqual(a[EDGE]["limit"], REL["motion_edge_stretch"])
             self.assertNotIn(OUTFIT, a)
             self.assertNotIn("edge_stretch_note", packet["metrics"])
+
+
+class StaleEvidence(unittest.TestCase):
+    """A small project on disk: one mesh, a library, the clip it references, and a review of them."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.mesh = self.write("assets/meshes/hero.glb", "mesh 1")
+        self.library = self.write("data/animations/hero_library.tres", "library 1")
+        self.clip = self.write("data/animations/clips/Jog.res", "clip 1")
+        for obj, name, value in ((judge.P, "ROOT", self.root), (judge.P, "MESHES", self.root / "assets/meshes"),
+                                 (judge.P, "MANIFESTS", self.root / "assets/manifests")):
+            patch = mock.patch.object(obj, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.review = {
+            "clip": "run", "model": "res://assets/meshes/hero.glb", "source": "res://data/animations/hero_library.tres:run",
+            "made_from": {"args": ["--model", "res://assets/meshes/hero.glb", "--ground-speed", "run=5.0"],
+                          "files": [self.record("model", self.mesh), self.record("library", self.library),
+                                    self.record("clip", self.clip)]}}
+
+    def write(self, path, text):
+        p = self.root / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+        return p
+
+    def record(self, role, path):
+        return {"role": role, "path": path.relative_to(self.root).as_posix(), "sha256": judge.P.sha256(path)}
+
+    def refused(self, *parts, asset="hero"):
+        with self.assertRaises(judge.JudgeError) as e:
+            judge.check_motion_review(self.review, asset)
+        for part in parts + ("motion_review.tscn",):
+            self.assertIn(part, str(e.exception))
+
+    def test_a_review_of_the_files_on_disk_is_accepted(self):
+        self.assertEqual(judge.check_motion_review(self.review, "hero"), self.review["made_from"]["files"])
+
+    def test_a_rebuilt_mesh_library_or_clip_makes_the_review_unusable(self):
+        for path in (self.mesh, self.library, self.clip):
+            before = path.read_text()
+            path.write_text("rebuilt")
+            self.refused(path.name, "changed", "--ground-speed run=5.0")
+            path.write_text(before)
+        self.clip.unlink()
+        self.refused("Jog.res")
+
+    def test_a_review_without_hashes_is_refused(self):
+        del self.review["made_from"]
+        self.refused("no hashes", "--model res://assets/meshes/hero.glb", "--library res://data/animations/hero_library.tres")
+
+    def test_a_review_missing_its_model_or_library_hash_is_refused(self):
+        files = self.review["made_from"]["files"]
+        self.review["made_from"]["files"] = files[1:]
+        self.refused("model")
+        self.review["made_from"]["files"] = files[:1]
+        self.refused("library")
+
+    def test_a_models_own_clips_need_no_library(self):
+        self.review["source"] = "res://assets/meshes/hero.glb (the model's own clip)"
+        self.review["made_from"]["files"] = self.review["made_from"]["files"][:1]
+        judge.check_motion_review(self.review, "hero")
+
+    def test_a_review_of_another_mesh_is_refused(self):
+        self.refused("hero.glb", "villain.glb", asset="villain")
+
+    def test_the_motion_packet_is_refused_before_any_image_is_copied(self):
+        out = self.root / "motion"
+        out.mkdir()
+        (out / "run_metrics.json").write_text(json.dumps(self.review))
+        self.mesh.write_text("rebuilt")
+        args = argparse.Namespace(clip="run", motion_dir=str(out), replay=None)
+        with mock.patch.object(judge, "add_images") as images, self.assertRaises(judge.JudgeError):
+            judge.packet_motion({}, out, {"asset_id": "hero"}, {"stages": {}}, args, REL)
+        images.assert_not_called()
+
+    def manifest(self):
+        rec = [{k: v for k, v in self.record("", self.mesh).items() if k != "role"}]
+        return {"asset_id": "hero", "stages": {"clean": {"report": {"status": "pass"}, "outputs": rec},
+                                               "validate": {"report": {"status": "pass"}, "inputs": rec}}}
+
+    def test_the_mesh_packet_needs_reports_about_the_shipped_mesh(self):
+        m = self.manifest()
+        for stage in ("clean", "validate"):
+            judge.check_stage_glb(m, stage, self.mesh)
+        self.mesh.write_text("rebuilt")
+        for stage in ("clean", "validate"):
+            with self.assertRaisesRegex(judge.JudgeError, f"{stage}.*hero.glb"):
+                judge.check_stage_glb(m, stage, self.mesh)
+        with mock.patch.object(judge, "render_views") as views, self.assertRaises(judge.JudgeError):
+            judge.packet_mesh({}, self.root, {"asset_id": "hero"}, m, argparse.Namespace(concept="none"), {})
+        views.assert_not_called()
+
+    def packet_dir(self, subject, replay=None):
+        d = self.root / "packet"
+        d.mkdir(exist_ok=True)
+        (d / "packet.json").write_text(json.dumps({"asset_id": "hero", "replay": replay, "stage": "motion:run",
+                                                   "subject": subject, "images": [], "assertions": []}))
+        (d / "verdict.json").write_text(json.dumps({"verdict": "pass", "findings": [], "images_seen": []}))
+        return argparse.Namespace(packet_dir=str(d), verdict=str(d / "verdict.json"))
+
+    def cmd(self, fn, args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            fn(args)
+        return out.getvalue()
+
+    def test_a_verdict_isnt_recorded_once_its_subject_changed(self):
+        self.write("assets/manifests/.keep", "")
+        args = self.packet_dir({"kind": "animation clip", "files": self.review["made_from"]["files"]})
+        self.cmd(judge.cmd_record, args)
+        log = argparse.Namespace(asset_id="hero", replay=None)
+        self.assertNotIn("STALE", self.cmd(judge.cmd_log, log))
+        self.mesh.write_text("rebuilt")
+        with self.assertRaisesRegex(judge.JudgeError, "hero.glb"):
+            judge.cmd_record(args)
+        self.assertIn("STALE", self.cmd(judge.cmd_log, log))
+
+    def test_a_packet_from_before_the_hashes_can_still_be_recorded(self):
+        self.write("assets/manifests/.keep", "")
+        self.assertIn("pass", self.cmd(judge.cmd_record, self.packet_dir({"kind": "animation clip"})))
 
 
 if __name__ == "__main__":

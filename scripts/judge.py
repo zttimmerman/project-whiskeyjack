@@ -25,6 +25,11 @@ stage, then escalate regardless) and appends it to the verdict log: the asset ma
 Replays (--replay NAME) judge historical inputs without touching the asset's manifest or mesh:
 packets and the log go to assets/manifests/judge_replays/NAME/.
 
+Evidence from an earlier run must be about the files on disk: `packet` refuses a motion review whose recorded
+model, library or clip hashes don't match (or that has none), and a mesh whose clean or validate report is about
+another build; `record` refuses a verdict whose mesh or clips changed after its packet; `log` marks such verdicts
+STALE. Replays are exempt.
+
 Exit codes: 0 ok, 1 error; `record` exits 0 on pass, 5 on revise (auto-refine), 6 on escalate.
 """
 
@@ -230,6 +235,70 @@ def add_images(packet, pdir, entries, measure=()):
 
 def assertion(packet, name, passed, value, limit, detail):
     packet["assertions"].append({"name": name, "passed": bool(passed), "value": value, "limit": limit, "detail": detail})
+
+
+# ── Evidence from an earlier run ──────────────────────────────────────────────
+
+REVIEW_SCENE = "res://scripts/review/motion_review.tscn"
+
+
+def changed_files(files):
+    """The recorded files ({path, sha256}) that are missing or hold something else now."""
+    return [f["path"] for f in files if not (P.ROOT / f["path"]).is_file() or P.sha256(P.ROOT / f["path"]) != f["sha256"]]
+
+
+def rerun_review(mm):
+    """How to make this review again: the same arguments, or for metrics that don't record them, the model and library."""
+    args = (mm.get("made_from") or {}).get("args")
+    if not args:
+        library = re.match(r"(res://.+\.tres):", mm.get("source") or "")
+        args = ["--model", mm.get("model") or "<res:// glb>"] + (["--library", library.group(1)] if library else [])
+        args += ["--clips", mm.get("clip") or "<clip>", "--out", "<dir>"]
+    return ("Re-import, then re-run the review:\n"
+            f"  {shlex.quote(str(P.GODOT))} --headless --path . --import\n"
+            f"  scripts/tools/quiet_godot.sh {shlex.quote(str(P.GODOT))} --path . {REVIEW_SCENE} -- {shlex.join(args)}\n"
+            "(a run clip needs its --ground-speed; see the asset-pipeline skill)")
+
+
+def check_motion_review(mm, asset_id):
+    """The files a motion review was made from; an error unless they are this asset's mesh and the library as they
+    are on disk. The review hashes them (scripts/review/review_sources.gd)."""
+    files = (mm.get("made_from") or {}).get("files") or []
+    if not files:
+        raise JudgeError("this motion review has no hashes of the model and library it was made from "
+                         "(it's older than that check). " + rerun_review(mm))
+    # A model's own clips come with the model; any other clip comes from a library or a raw pack
+    needed = {"model"} | (set() if (mm.get("source") or "").endswith("(the model's own clip)") else {"library"})
+    missing = sorted(needed - {f["role"] for f in files})
+    if missing:
+        raise JudgeError(f"this motion review has no hash for its {' and '.join(missing)}. " + rerun_review(mm))
+    shipped = P.rel(P.MESHES / f"{asset_id}.glb")
+    reviewed = next(f["path"] for f in files if f["role"] == "model")
+    if reviewed != shipped:
+        raise JudgeError(f"this motion review is of {reviewed}, not {shipped}. Review that mesh with {REVIEW_SCENE}, "
+                         "or judge this one as a --replay")
+    changed = changed_files(files)
+    if changed:
+        raise JudgeError(f"this motion review is out of date: {', '.join(changed)} changed since it ran. " + rerun_review(mm))
+    return files
+
+
+def check_stage_glb(m, stage, glb):
+    """The clean and validate reports a packet quotes must be about the GLB on disk."""
+    entry = m["stages"].get(stage) or {}
+    recorded = entry.get("outputs" if stage == "clean" else "inputs") or []
+    if {"path": P.rel(glb), "sha256": P.sha256(glb)} not in recorded:
+        raise JudgeError(f"the {stage} report isn't about {P.rel(glb)} as it is on disk; run: "
+                         f"python3 scripts/pipeline.py {m['asset_id']} --stage {stage}")
+
+
+def stale_subject(entry):
+    """Files a motion or mesh packet or verdict is about that have changed since. Older motion entries name no
+    files, and the other stages' subjects are local downloads, so both count as unchanged."""
+    subject = entry.get("subject") or {}
+    if entry["stage"].startswith("motion:"):
+        return changed_files(subject.get("files") or [])
+    return changed_files([subject]) if entry["stage"] == "mesh" and subject.get("sha256") else []
 
 
 # ── Stage packets ─────────────────────────────────────────────────────────────
@@ -438,6 +507,8 @@ def packet_mesh(packet, pdir, brief, m, args, tol):
     val = (m["stages"].get("validate") or {}).get("report")
     if not (glb.exists() and clean and val):
         raise JudgeError("run the clean and validate stages first")
+    for stage in ("clean", "validate"):
+        check_stage_glb(m, stage, glb)
     concept = reference_concept(brief, m, args)
     packet["subject"] = {"kind": "shipped mesh", **P.file_record(glb), "concept": P.file_record(concept) if concept else None}
     # Rendered afresh (the same deterministic views as the validate stage, plus character closeups)
@@ -459,18 +530,25 @@ def packet_motion(packet, pdir, brief, m, args, tol):
     if not metrics_path.exists():
         raise JudgeError(f"no {P.rel(metrics_path)}; run the motion review first")
     mm = json.loads(metrics_path.read_text())
-    packet["subject"] = {"kind": "animation clip", "clip": args.clip, "source": mm.get("source"), "model": mm.get("model"),
+    # A replay judges historical inputs, whose mesh and library may be gone
+    files = [] if args.replay else check_motion_review(mm, brief["asset_id"])
+    packet["subject"] = {"kind": "animation clip", "clip": args.clip, "source": mm.get("source"), "model": mm.get("model"), "files": files,
                          "metrics_file": P.file_record(metrics_path)}
-    add_images(packet, pdir, [("frame_strip", d / f"{args.clip}_strip.png", 2400), ("onion_skin", d / f"{args.clip}_onion.png", 1600),
-                              ("plots", d / f"{args.clip}_plots.png", 1600)]
-                 + ([("stretch_detail", d / f"{args.clip}_stretch.png", 1600)] if (d / f"{args.clip}_stretch.png").exists() else []))
-    packet["metrics"]["motion"] = {k: v for k, v in mm.items() if k != "series"}
+    entries = [("frame_strip", d / f"{args.clip}_strip.png", 2400), ("onion_skin", d / f"{args.clip}_onion.png", 1600),
+               ("plots", d / f"{args.clip}_plots.png", 1600)]
+    # Written only when something stretches; otherwise a file by this name is an earlier run's
+    if mm.get("edge_stretch_max") and (d / f"{args.clip}_stretch.png").exists():
+        entries.append(("stretch_detail", d / f"{args.clip}_stretch.png", 1600))
+    add_images(packet, pdir, entries)
+    packet["metrics"]["motion"] = {k: v for k, v in mm.items() if k not in ("series", "made_from")}
     shared = P.is_shared_body(brief)
     motion_assertions(packet, mm, tol, single_edge_gate=not shared)
     if shared:
         packet["metrics"]["edge_stretch_note"] = (
             "motion.edge_stretch_max is reported, not asserted: artist-made clothes stretch single edges past "
             "motion_edge_stretch by design, so outfit_stretch_p99_ratio is the gate; look for a visible tear")
+        if not args.replay:
+            check_stage_glb(m, "clean", P.MESHES / f"{brief['asset_id']}.glb")
         clean = (m["stages"].get("clean") or {}).get("report") or {}
         outfit_stretch_assertion(packet, clean, args.clip, P.outfit_stretch_limit())
     game_path_assertions(packet, mm, tol, proposed_tolerances())
@@ -594,7 +672,12 @@ def cmd_packet(args):
                               "orientation": P.orientation(brief), "pivot": brief.get("pivot"), "atlas": brief.get("atlas")}
     if P.is_shared_body(brief):
         packet["sourcing"] = {"note": "assembled from CC0 packs, no concept: judge against the brief's text and palette"}
-    STAGE_PACKETS[args.stage](packet, pdir, brief, m, args, tol)
+    try:
+        STAGE_PACKETS[args.stage](packet, pdir, brief, m, args, tol)
+    except JudgeError:
+        if not any(pdir.iterdir()):
+            pdir.rmdir()  # refused before anything was packaged: don't use up a packet number
+        raise
     failed = [a for a in packet["assertions"] if not a["passed"]]
     packet["assertions_failed"] = len(failed)
     (pdir / "packet.json").write_text(json.dumps(packet, indent=2) + "\n")
@@ -671,6 +754,10 @@ def cmd_record(args):
     packet = json.loads((pdir / "packet.json").read_text())
     text = Path(args.verdict).read_text() if args.verdict != "-" else sys.stdin.read()
     v = parse_verdict(text)
+    changed = [] if packet.get("replay") else stale_subject(packet)
+    if changed:
+        raise JudgeError(f"{', '.join(changed)} changed since this packet was built, so the verdict isn't about what "
+                         "ships; build a new packet and judge that")
     (pdir / "verdict.json").write_text(json.dumps(v, indent=2) + "\n")
     aid, replay, stage = packet["asset_id"], packet.get("replay"), packet["stage"]
     log = load_log(aid, replay)
@@ -715,7 +802,9 @@ def cmd_log(args):
         if j["kind"] == "resolution":
             print(f"{j['recorded_at']} {j['stage']:<14} RESOLVED: {j['decision']}")
         else:
-            print(f"{j['recorded_at']} {j['stage']:<14} {j['verdict'].upper():<9} {len(j['findings'])} findings  {j['packet']}")
+            stale = [] if args.replay else stale_subject(j)
+            print(f"{j['recorded_at']} {j['stage']:<14} {j['verdict'].upper():<9} {len(j['findings'])} findings  {j['packet']}"
+                  + (f"  STALE: {', '.join(stale)} changed since" if stale else ""))
     return 0
 
 

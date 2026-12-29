@@ -10,7 +10,8 @@ extends Node
 #                       with foot contact shaded; per-frame bind-pose deviation and skin stretch
 #   <clip>_stretch.png  the frame with the most skin stretch, close up front and back, worst edges in red
 #                       (only when anything stretches)
-#   <clip>_metrics.json the numbers scripts/judge.py asserts on (tolerances live in docs/art-bible.md)
+#   <clip>_metrics.json the numbers scripts/judge.py asserts on (tolerances live in docs/art-bible.md), and
+#                       made_from: the hashes of the model, library and clips, which the judge checks
 # Windowed run (the headless renderer draws nothing):
 #   godot --path . res://scripts/review/motion_review.tscn -- --model <res:// glb> --out <dir>
 #       [--library <res:// tres>] [--clips a,b]            clips from a character library (default: all)
@@ -52,6 +53,7 @@ extends Node
 const FootSlide := preload("res://scripts/review/foot_slide.gd")
 const GamePath := preload("res://scripts/review/game_path.gd")
 const SeamGap := preload("res://scripts/review/seam_gap.gd")
+const ReviewSources := preload("res://scripts/review/review_sources.gd")
 const FPS := 30.0
 # Words in a clip's name that make it locomotion (the gait check), split on "_": walk, run_fwd, preset_quadruped_walk
 const LOCOMOTION_WORDS := ["walk", "run", "jog", "trot", "gallop", "sprint"]
@@ -79,6 +81,7 @@ var model_scene: PackedScene
 var out_dir := ""
 var game_path := {}  # {"scene", "settings", "fps", "handovers": [...]}, empty when not run
 var limbs := LimbMap.new()
+var made_from := {}  # {"args", "files"}: what this run read, hashed before anything is measured
 
 
 func _ready() -> void:
@@ -89,6 +92,13 @@ func _ready() -> void:
 	for i in range(0, argv.size() - 1, 2):
 		args[argv[i].trim_prefix("--")] = argv[i + 1]
 	get_window().size = Vector2i(320, 240)
+	var packs := ReviewSources.packs(args.get("raw", ""), PACKS)
+	for path: String in [args["model"]] + packs:
+		if not ReviewSources.import_is_current(path):
+			printerr("motion_review: %s changed since Godot imported it; run --headless --import first" % path)
+			get_tree().quit(1)
+			return
+	made_from = {"args": Array(argv), "files": ReviewSources.files(args["model"], args.get("library", ""), packs)}
 	model_scene = load(args["model"])
 	out_dir = (
 		ProjectSettings.globalize_path(args["out"])
@@ -927,6 +937,7 @@ func _review(clip: String, lib: AnimationLibrary, source: String) -> void:
 		"clip": clip,
 		"source": source,
 		"model": args["model"],
+		"made_from": made_from,
 		"kind": kind,
 		"length_s": snappedf(m["length"], 0.001),
 		"fps": FPS,

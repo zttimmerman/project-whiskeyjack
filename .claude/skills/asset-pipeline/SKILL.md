@@ -130,6 +130,7 @@ python3 scripts/judge.py log <asset-id>
    - **pass:** go on. A `pass` with failing assertions is recorded as `escalate`.
    - **revise:** one auto-refine per stage (`AUTO_REFINES_PER_STAGE`). `refine_concept` prints the `--refine N --edit` command and `reroll` a re-run: **both are paid, so they go through the tripo skill's confirmation like any other spend.** `library_change` (motion) is free: apply it, rebuild the library, re-run the motion review and judge again. A second `revise` for the same stage is recorded as `escalate`, regardless of what the judge said.
    - **escalate:** show the user the reason and findings. After they decide, `resolve` records the decision and resets the stage's refine budget.
+   - **Old evidence is refused:** `packet` stops when the motion review's model, library or clips (or the mesh's clean and validate reports) don't match the files on disk, and prints the re-run command. `judge.py log` marks a verdict STALE once its files change.
 5. **Replays** (`--replay NAME`, plus `--input`, `--concept`, `--no-design-notes`) judge historical inputs into `assets/manifests/judge_replays/NAME/` without touching the asset's manifest or mesh. Use `--no-design-notes` for an input judged before a recorded decision existed; otherwise the judge reads the decision.
 
 **Motion review** (the motion stage's evidence), a windowed Godot run:
