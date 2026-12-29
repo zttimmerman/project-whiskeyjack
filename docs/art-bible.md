@@ -132,7 +132,7 @@ Each group owns one **primary** color that no other group uses as a primary, so 
 | Group | Primary | Secondaries | Accent | Notes |
 |---|---|---|---|---|
 | **Frontier Line** (player, soldiers, deserters) | Garrison Teal | Saddle Leather, Blackened Iron | Tarnished Gold (rank marks, buckles) | Deserters use the same colors, faded and muddied, with the Notch cut off |
-| **Hessane** (Keepers, villagers) | Peat Black | Barrow Oak, Old Bone | Torch Amber (lamps, ward-fire) | Old Bone only as small charms, so they never read as undead |
+| **Hessane** (Keepers, villagers) | Peat Black | Barrow Oak, Old Bone | Torch Amber (lamps, ward-fire) | Old Bone only as small charms, so they never read as undead. Keepers stay in peat and oak. Living villagers may also wear dark olive, and undyed linen as the main cloth of a shirt or tunic, never on the old or the hooded: in a dark level a pale shape under a hood reads as a skeleton |
 | **Lantern Charter** | Rain Stone | Tarnished Gold | Overcast Blue (lamp light) | Tall lamp-pole silhouette carries the read |
 | **The dead** (Barrow-levies, Stillreach creatures) | Old Bone | Saddle Leather (rot), Blackened Iron | Signal Red (**Back-file only**) | Front-file carry no accent |
 | **Environment** | Wet Slate, Rain Stone, Peat Black | Barrow Oak | Torch Amber at inhabited spots | Stays desaturated so characters pop |

@@ -104,6 +104,14 @@ class SharedBodyBriefs(unittest.TestCase):
         for value in ("1.5", "2.1", "tall"):
             self.assert_rejects(GOOD.replace("height: 1.8", f"height: {value}"), "height")
 
+    def test_linen_is_for_the_living(self):
+        """Decided 2026-12-29: a pale shape under a hood, or on the old, reads as a skeleton from a distance."""
+        tunic = GOOD.replace("part: ranger_vest, keep: 0.9, cloth: teal", "part: peasant_tunic, cloth: linen")
+        self.load(tunic + "face: {age: 0.5}\n")
+        self.assert_rejects(tunic + "face: {age: 0.7}\n", "skeleton")
+        self.assert_rejects(tunic + "  - {part: ranger_hood, cloth: peat, leather: peat}\n", "skeleton")
+        self.assert_rejects(GOOD + "  - {part: ranger_hood, cloth: linen, leather: peat}\n", "skeleton")
+
     def test_a_face_needs_a_head(self):
         self.assert_rejects(GOOD.replace("part: head", "part: hands") + "face: {jaw: 1}\n", "head")
 

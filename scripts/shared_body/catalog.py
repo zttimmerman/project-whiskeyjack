@@ -48,6 +48,11 @@ _SKIN = "Base Characters/Textures"
 # The locked rest skeletons: same bone names, different joints, so a part fits only the one its file is listed for
 SKELETONS = {"male": "assets/shared_body/male_skeleton.glb", "female": "assets/shared_body/female_skeleton.glb"}
 
+# How tall each body stands as built, to the crown, and how tall a person on it may be (metres). Their height is the scale
+# their model is shown at (scripts/tools/cast.py), so the mesh and its clips stay as they are
+STANDS = {"male": 1.81, "female": 1.767}
+HEIGHTS = {"male": (1.62, 1.98), "female": (1.48, 1.84)}
+
 # file id -> (pack, model, refit, skeleton): refit moves a model whose rest skeleton differs onto the locked one. That
 # also puts one body's clothes on the other (the men's loose tunic on her).
 FILES = {
@@ -136,6 +141,7 @@ DYES = {
     "red_hair": (0.185, 0.118, 0.092),
     "fair_hair": (0.32, 0.265, 0.20),
 }
+LINEN_UNTIL = 0.7  # the age from which nobody wears it
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")
 FLAGS = ("quilt", "stubble")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
@@ -187,6 +193,22 @@ def person_errors(face, build, parts):
         else:
             errors.append(f"face setting {name!r} isn't one of {[*FACE_SHAPES, 'age', 'skin', 'eye_color', 'scar']}")
     return errors
+
+
+def linen_errors(face, parts):
+    """Linen is for the living (art bible -> Faction color groupings): never on the old or the hooded."""
+    parts = [p for p in parts or [] if isinstance(p, dict)]
+    age = face.get("age", 0) if isinstance(face, dict) else 0
+    old = in_range(age, LINEN_UNTIL, 1)
+    if not (old or any("hood" in str(p.get("part")) for p in parts)):
+        return []
+    return [f"{p.get('part')}: no linen on the old or the hooded: a pale shape reads as a skeleton from a distance (use peat, oak or olive)"
+            for p in parts if "linen" in [p.get(k) for k in DYE_KEYS]]
+
+
+def height_errors(height, skeleton):
+    low, high = HEIGHTS.get(body_of(skeleton), (1.48, 1.98))
+    return [] if in_range(height, low, high) else [f"height must be from {low} to {high}, in metres (got {height!r})"]
 
 
 def part_errors(parts, skeleton):

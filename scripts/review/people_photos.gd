@@ -2,17 +2,21 @@ extends Node
 
 # Shared-body characters side by side, at the same cameras, before any of them has a scene in the game. Windowed:
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 1280x720 res://scripts/review/people_photos.tscn \
-#       -- <out dir> <mesh id>:<animation library>[:<height scale>] ...
-# such as line_soldier:player keeper_idrenna:keeper:0.95. In the crypt room, under its own lights, each playing `idle`.
+#       -- <out dir> <mesh id>:<animation library> ...
+# such as line_soldier:player keeper_idrenna:keeper. In the crypt room, under its own lights, each playing
+# `idle`, at the height in their brief.
 # Refuses (exit 1) when a mesh is older than its brief or Godot hasn't imported it.
 # Writes one sheet per shot, everyone in the order given: face, face_turned, face_side, body, body_side, body_back, and
-# play and talk (the game's own camera: across the room, and at the distance they're spoken to).
+# play and talk (the game's own camera: across the room, and at the distance they're spoken to). Also line_up.png,
+# everyone together in one row, eight to a photo.
 
 const ROOM := "res://scenes/world/crypt/CryptRoom.tscn"
 const SPOT := Vector3(0, 0, 1.5)  # on the floor
 const ACROSS := 4.0
 const TALK_DISTANCE := 1.7
 const SETTLE := 30
+const IN_A_ROW := 8  # the line-up
+const APART := 0.72
 const TILE := Vector2i(480, 640)
 # [name, their turn away from the camera, the camera's distance]; the face shots look at the head, wherever it's carried
 const SHOTS := [
@@ -52,9 +56,16 @@ func _ready() -> void:
 		enemy.queue_free()
 	for person in args.slice(1):
 		await _photograph(person.split(":"), room, player)
+	await _line_up(args.slice(1), room, player)
 	for shot: String in _tiles:
 		_sheet(shot)
 	get_tree().quit()
+
+
+# How big they're shown: their brief's height over their body's own
+func _size(id: String) -> float:
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/manifests/%s.json" % id))
+	return manifest["stages"]["clean"]["params"]["shown_at_scale"]
 
 
 # Why photos of this mesh would show something older than its brief ("" when they wouldn't)
@@ -78,16 +89,39 @@ func _stale(id: String) -> String:
 	return ""
 
 
-func _photograph(person: PackedStringArray, room: Node, player: CharacterBody3D) -> void:
+func _stand(person: PackedStringArray, room: Node, spot: Vector3) -> Node3D:
 	var model := (load("res://assets/meshes/%s.glb" % person[0]) as PackedScene).instantiate() as Node3D
 	var animator := AnimationPlayer.new()
 	model.add_child(animator)
 	animator.root_node = NodePath("..")
 	animator.add_animation_library("", load("res://data/animations/%s_library.tres" % person[1]))
 	room.add_child(model)
-	model.scale = Vector3.ONE * (float(person[2]) if person.size() > 2 else 1.0)
-	model.global_position = SPOT
+	model.scale = Vector3.ONE * _size(person[0])
+	model.global_position = spot
 	animator.play("idle")
+	return model
+
+
+func _line_up(people: PackedStringArray, room: Node, player: CharacterBody3D) -> void:
+	player.visible = false
+	for first in range(0, people.size(), IN_A_ROW):
+		var row := people.slice(first, first + IN_A_ROW)
+		var models: Array[Node3D] = []
+		for i in row.size():
+			models.append(_stand(row[i].split(":"), room, SPOT + Vector3((i - (row.size() - 1) / 2.0) * APART, 0, 0)))
+		var target := SPOT + Vector3(0, 0.95, 0)
+		_camera.look_at_from_position(target + Vector3(0, 0, 4.4), target, Vector3.UP)
+		_camera.current = true
+		await _settle()
+		get_viewport().get_texture().get_image().save_png(
+			_out.path_join("line_up%s.png" % ("" if first == 0 else "_%d" % (first / IN_A_ROW + 1)))
+		)
+		for model in models:
+			model.free()
+
+
+func _photograph(person: PackedStringArray, room: Node, player: CharacterBody3D) -> void:
+	var model := _stand(person, room, SPOT)
 	var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var head := skeleton.find_bone("Head")
 	var height := 1.8 * model.scale.y
@@ -113,11 +147,15 @@ func _photograph(person: PackedStringArray, room: Node, player: CharacterBody3D)
 	model.free()
 
 
-func _take(shot: String, camera: Camera3D) -> void:
-	camera.current = true
+func _settle() -> void:
 	for i in SETTLE:
 		await get_tree().physics_frame
 	await RenderingServer.frame_post_draw
+
+
+func _take(shot: String, camera: Camera3D) -> void:
+	camera.current = true
+	await _settle()
 	var image := get_viewport().get_texture().get_image()
 	var width := mini(image.get_width(), roundi(image.get_height() * float(TILE.x) / TILE.y))
 	image = image.get_region(Rect2i(roundi((image.get_width() - width) / 2.0), 0, width, image.get_height()))

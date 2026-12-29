@@ -32,7 +32,7 @@ class Alike(unittest.TestCase):
 
     def test_the_failure_says_what_to_change(self):
         message = " ".join(cast.errors(judged("test_smith"), [judged("village_miller")]))
-        self.assertIn("jaw", message)
+        self.assertIn("face length", message)
         self.assertIn("beard", message)
 
     def test_colours_alone_never_tell_two_people_apart(self):

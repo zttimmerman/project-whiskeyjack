@@ -392,7 +392,7 @@ build: 0.9
 | `red_hair`, `fair_hair`, `grey_hair` | dull auburn, straw, pale grey | |
 
 - **How sure this is:** every dye was seen on a swatch in the crypt's torchlight. On sleeves, only `leather` on `pale` and `olive` on `fair` were photographed for this table; the rest of that column is judged from the swatches, so look at your photos.
-- **Factions own colours** (`docs/art-bible.md` → Faction color groupings): check the row before dyeing. `olive` and `linen` aren't in the Hessane row; whether villagers may wear them is open (`decide-hessane-commoner-dyes`).
+- **Factions own colours** (`docs/art-bible.md` → Faction color groupings): check the row before dyeing. Living Hessane villagers may wear `olive`, and `linen` as the main cloth of a shirt or tunic. The brief check refuses `linen` with a hood or an `age` from 0.7: in a dark level that reads as a skeleton. Keepers stay in `peat` and `oak`.
 
 #### What went wrong before
 

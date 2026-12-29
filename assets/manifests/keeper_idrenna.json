@@ -3,11 +3,11 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T20:46:25+00:00",
+      "timestamp": "2026-12-29T21:11:27+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
-          "sha256": "8e98f45e7eaef403cbbaaa4e7cd55ff392759e93da81891bb1897b3d5b38cd14"
+          "sha256": "f0ca5a8104ab6185ed57112e30e4d1b65ce6e12bfd70d0210b21ee916e21de40"
         },
         {
           "path": "assets/shared_body/female_skeleton.glb",
@@ -47,7 +47,7 @@
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "f8c2b2ce19fa79a5841487755d868f04e8d1efc7ab3f0e6750a2488dc876225a"
+          "sha256": "6c2d7fd7e4c31a039959c68ff1b8bbe256a992b508e9b59f0652e78500dd757b"
         },
         {
           "path": "scripts/shared_body/faces.py",
@@ -156,7 +156,8 @@
         "triangle_budget": 15000,
         "face": {
           "age": 1
-        }
+        },
+        "shown_at_scale": 0.9508
       },
       "report": {
         "errors": [],
@@ -3444,10 +3445,10 @@
   },
   "brief": {
     "path": "assets/briefs/keeper_idrenna.yaml",
-    "sha256": "8e98f45e7eaef403cbbaaa4e7cd55ff392759e93da81891bb1897b3d5b38cd14"
+    "sha256": "f0ca5a8104ab6185ed57112e30e4d1b65ce6e12bfd70d0210b21ee916e21de40"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T20:46:26+00:00",
+  "updated_at": "2026-12-29T21:11:28+00:00",
   "judgments": [
     {
       "kind": "verdict",

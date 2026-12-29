@@ -45,11 +45,11 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T20:45:41+00:00",
+      "timestamp": "2026-12-29T21:10:45+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier.yaml",
-          "sha256": "46f1ed76542a0861582091b7296262fb59af63134cc15eb682374d3012dc7d06"
+          "sha256": "58c8a812433434d5fe697c51c50cd111c51c50312ed29cd9d25f92ab2d2966cd"
         },
         {
           "path": "assets/shared_body/male_skeleton.glb",
@@ -109,7 +109,7 @@
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "f8c2b2ce19fa79a5841487755d868f04e8d1efc7ab3f0e6750a2488dc876225a"
+          "sha256": "6c2d7fd7e4c31a039959c68ff1b8bbe256a992b508e9b59f0652e78500dd757b"
         },
         {
           "path": "scripts/shared_body/faces.py",
@@ -241,7 +241,8 @@
         "skeleton": "assets/shared_body/male_skeleton.glb",
         "bone_map": "data/rigs/quaternius_bone_map.tres",
         "texture_size": 1024,
-        "triangle_budget": 15000
+        "triangle_budget": 15000,
+        "shown_at_scale": 1.0
       },
       "report": {
         "errors": [],
@@ -4370,10 +4371,10 @@
   },
   "brief": {
     "path": "assets/briefs/line_soldier.yaml",
-    "sha256": "46f1ed76542a0861582091b7296262fb59af63134cc15eb682374d3012dc7d06"
+    "sha256": "58c8a812433434d5fe697c51c50cd111c51c50312ed29cd9d25f92ab2d2966cd"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T20:45:41+00:00",
+  "updated_at": "2026-12-29T21:10:45+00:00",
   "judgments": [
     {
       "kind": "verdict",
