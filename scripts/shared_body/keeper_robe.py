@@ -79,7 +79,8 @@ def chest(body, a0):
         return (0.0, float(np.interp(z, np.r_[0.55, hs], np.r_[0.03, mid])))
 
     side = np.abs(np.sin(a0))
-    top = 1.375 - 0.075 * smooth(side, 0.55, 0.95) - 0.055 * smooth(-np.cos(a0), 0.0, 0.5)
+    # Lower under the arms and at the back, but the shoulder layer's edge has to cover it everywhere
+    top = 1.375 - np.maximum(0.065 * smooth(side, 0.55, 0.95), 0.050 * smooth(-np.cos(a0), 0.0, 0.5))
     fine = np.arange(1.40, 0.88, -0.01)
     trunk_r = cloth.bridge(cloth.radii(trunk, centre, a0, fine), 1.6, 1.0)
     s = np.linspace(0, 1, CHEST_ROWS + 1)[:, None]
@@ -336,7 +337,7 @@ def paint(spec, noise, coords, dyes):
     oak = np.array(dyes["oak"])
     main, mantle = np.array(dyes[spec.get("cloth", "oak")]), np.array(dyes[spec.get("mantle", "peat")])
     out = np.zeros((len(u), 3))
-    out[on_robe] = cloth.wool(main * 1.0, noise[on_robe], 0.12) * (0.58 + 0.95 * lift[on_robe])[:, None]
+    out[on_robe] = cloth.wool(main, noise[on_robe], 0.12) * (0.58 + 0.95 * lift[on_robe])[:, None]
     # Its own cloth, between the hood's and the robe's, so the hood's edge still shows across a room
     out[on_cape] = cloth.wool(mantle * 0.6 + main * 0.45, noise[on_cape]) * (0.70 + 0.70 * lift[on_cape])[:, None]
     out[on_rope] = cloth.wool(oak * 1.5, noise[on_rope]) * cloth.twist(u, v, CORD)[on_rope][:, None]
