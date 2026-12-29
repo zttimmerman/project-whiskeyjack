@@ -117,6 +117,8 @@ def _parse_scalar(text):
 def _parse_mapping(text, path, line_no):
     """One `{key: value, ...}`: a list item (the brief's `parts`) or a key's value (`face`). Values split from keys at the first
     colon-space, so a value may hold a colon (`bind: rigid:Head`); values may not hold commas."""
+    if re.search(r"\}\s*#", text):
+        raise PipelineError(f"{path}:{line_no}: a comment can't follow an inline mapping; put it on its own line")
     if not text.endswith("}"):
         raise PipelineError(f"{path}:{line_no}: inline mapping must close on the same line")
     out = {}
