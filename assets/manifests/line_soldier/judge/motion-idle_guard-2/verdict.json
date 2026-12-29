@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "summary": "idle_guard is a stable in-place guard sway with planted feet, an intact pose, no visible tear and every assertion passing; only minor cloth overlaps remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "On the back of the character's right shoulder, the teal sleeve sits over the leather mantle, with a thin rim of mantle visible outside it. It looks like the sleeve is pushing through the mantle with the arm drawn back, though the mantle's cut could also explain it. There is no hole or bare gap. The metrics separately report 42 poke-through vertices, 0.0655 m at worst; that worst point is at x = +0.212, which appears to be the other (left) shoulder, where the images show no obvious break.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-idle_guard-2/04_stretch_detail.png (BACK, upper right); metric seam_gap.poke_through_max_m"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "At the front of the gambeson skirt, a narrow olive wedge the color of the trousers rises to a point over the lower edge of the waist belt. It reads mostly as the skirt's front slit, with the tip overlapping the belt. It is only noticeable close up.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-idle_guard-2/04_stretch_detail.png (FRONT, bottom center)"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The worst edges stretch to 2.0-2.7x bind length, clustered at the sleeve ends and elbows of both arms, worst on the left. The cloth there shows no visible tear, spike or hole. This value is reported only; the clothing p99 gate passes.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-idle_guard-2/04_stretch_detail.png; metric edge_stretch_max 1.718; assertion 'clothing stretch in idle_guard' 1.523 against 1.777"
+    }
+  ],
+  "questions_answered": [
+    "The body stays in place: the onion-skin silhouettes nearly coincide in side and top views. The Hips sway at most 0.059 m sideways and return to 0.00 m, with no drift, fling or slide.",
+    "Yes. Both feet are planted for the whole clip, with slide p90 0.005 m/s and max 0.021 m/s (a tiny right-foot blip near 0.83 s). Gameplay speed is 0, and the root only sways, peaking near 0.1 m/s, and closes its loop.",
+    "Not applicable: this is a standing guard idle, not locomotion. Both feet stay put, as intended.",
+    "No broken pose in any of the 14 frames in either view. The staggered crouch holds, with the left arm forward and the right arm drawn back beside the body as the guard stance. No limb passes through the body, no joint is twisted or collapsed, and no skin is visibly torn. Only the minor cloth overlaps listed in the findings show up close.",
+    "Yes, all 4 pass: bind deviation 0.4779 against 1.0, clothing stretch 1.523 against 1.777, 0 wrong-clip frames, and handover snap 3.37 against 5.0 m/s (worst run>idle_guard). None fail."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-idle_guard-2/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-idle_guard-2/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-idle_guard-2/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-idle_guard-2/04_stretch_detail.png"
+  ]
+}

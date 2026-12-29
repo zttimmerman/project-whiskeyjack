@@ -4365,7 +4365,7 @@
     "sha256": "46f1ed76542a0861582091b7296262fb59af63134cc15eb682374d3012dc7d06"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T03:24:37+00:00",
+  "updated_at": "2026-12-29T18:07:23+00:00",
   "judgments": [
     {
       "kind": "verdict",
@@ -5053,6 +5053,517 @@
       "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.504, the clothing p99 check passes (1.658 against 1.988) and no tear is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits.",
       "summary": "The run cycle is sound, with both feet stepping and no slide; only the single-edge skin stretch check fails, at the bent elbows.",
       "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:idle",
+      "recorded_at": "2026-12-29T18:07:23+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-idle-2/packet.json",
+      "packet_sha256": "26f7fe67169caa082d95978e7cc3d965627dfd122dff0a13a74724a469fa9347",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "idle",
+        "source": "res://data/animations/player_library.tres:idle",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/idle_metrics.json",
+          "sha256": "c1d1e076e010ffddd9d7ec3e4b360c7871fd10b7de3ee79e3ee9eefe010df168"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-idle-2/01_frame_strip.png",
+          "sha256": "4ddbc586d7d9a7285f242f1477db030a7c3099314662364cf1fa72455a17194c",
+          "source": ".tripo-out/line_soldier/motion/idle_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-idle-2/02_onion_skin.png",
+          "sha256": "ede819983f11f2074909e413e47f292047fdc6505bb199dc0e2892330adfbb1d",
+          "source": ".tripo-out/line_soldier/motion/idle_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-idle-2/03_plots.png",
+          "sha256": "10bd727a9088486d3cba7ec07b90c1dbe15c708099d2595d905f33bfc6726692",
+          "source": ".tripo-out/line_soldier/motion/idle_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-idle-2/04_stretch_detail.png",
+          "sha256": "fa54cf95152eda7f6cfcccbe170e2157827c80df2ea8aa3629ab11f25222314e",
+          "source": ".tripo-out/line_soldier/motion/idle_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Single clothing edges stretch to 2.0-2.6x their bind length at both short-sleeve hems above the elbows (worst on the right arm), at the top of the left sleeve under the shoulder plate, and at one spot on each glove. The cloth stays closed in both views, with no tear, spike or hole.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-idle-2/04_stretch_detail.png; metric edge_stretch_max 1.563 (reported only); assertion 'clothing stretch in idle' passes at 1.552 against 1.854"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The metrics report 28 of 1809 covered vertices poking through by up to 0.10 m, and a seam gap of up to 0.069 m, both at the left shoulder where the mantle, sleeve and shoulder plate meet. In the front and back close-ups the mantle corner and teal sleeve top sit against the inner edge of the plate, with no open hole or exposed skin. The close-up is at t=0.07 s, not the metrics' worst times (0.3 s and 0.6 s), but the pose barely changes across the strip and nothing breaks there at strip scale.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-idle-2/04_stretch_detail.png; assets/manifests/line_soldier/judge/motion-idle-2/01_frame_strip.png; metrics seam_gap.poke_through_max_m 0.1005, seam_gap.seam_gap_max_m 0.069"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The idle holds in place with both feet planted, no broken pose or visible tear, and all six assertions pass; only small, close-up clothing stretch and a shoulder overlap remain.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:idle_guard",
+      "recorded_at": "2026-12-29T18:07:23+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-idle_guard-2/packet.json",
+      "packet_sha256": "65c0be32d3bb4a1d3b3faf0dbc976b0616b66d752b674b5b1b107c3fb5a6b708",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "idle_guard",
+        "source": "res://data/animations/player_library.tres:idle_guard",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/idle_guard_metrics.json",
+          "sha256": "f8167542352d7fc0ccdeddd3e0461c37e2a0e13ff80ebd73b328ba116bcb7e2f"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-idle_guard-2/01_frame_strip.png",
+          "sha256": "beb313535f7a133031e2d5d3b9a331186c352b3e97afa13f7e483904ac88780f",
+          "source": ".tripo-out/line_soldier/motion/idle_guard_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-idle_guard-2/02_onion_skin.png",
+          "sha256": "3768aecbf3577f45e0df7302100192989c4a5e4176104b0fa70e5f0fa4322147",
+          "source": ".tripo-out/line_soldier/motion/idle_guard_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-idle_guard-2/03_plots.png",
+          "sha256": "b167c045488f63d5bade31ba01623b00b3cc3f7fc5336f0f990fceb2ad0597d2",
+          "source": ".tripo-out/line_soldier/motion/idle_guard_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-idle_guard-2/04_stretch_detail.png",
+          "sha256": "9d09f06fbcaa473b782d84cbffde8ec71d447b26f64124312ac0b43f87f6aafc",
+          "source": ".tripo-out/line_soldier/motion/idle_guard_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "On the back of the character's right shoulder, the teal sleeve sits over the leather mantle, with a thin rim of mantle visible outside it. It looks like the sleeve is pushing through the mantle with the arm drawn back, though the mantle's cut could also explain it. There is no hole or bare gap. The metrics separately report 42 poke-through vertices, 0.0655 m at worst; that worst point is at x = +0.212, which appears to be the other (left) shoulder, where the images show no obvious break.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-idle_guard-2/04_stretch_detail.png (BACK, upper right); metric seam_gap.poke_through_max_m"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "At the front of the gambeson skirt, a narrow olive wedge the color of the trousers rises to a point over the lower edge of the waist belt. It reads mostly as the skirt's front slit, with the tip overlapping the belt. It is only noticeable close up.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-idle_guard-2/04_stretch_detail.png (FRONT, bottom center)"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The worst edges stretch to 2.0-2.7x bind length, clustered at the sleeve ends and elbows of both arms, worst on the left. The cloth there shows no visible tear, spike or hole. This value is reported only; the clothing p99 gate passes.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-idle_guard-2/04_stretch_detail.png; metric edge_stretch_max 1.718; assertion 'clothing stretch in idle_guard' 1.523 against 1.777"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "idle_guard is a stable in-place guard sway with planted feet, an intact pose, no visible tear and every assertion passing; only minor cloth overlaps remain.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:run",
+      "recorded_at": "2026-12-29T18:07:23+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-run-2/packet.json",
+      "packet_sha256": "838798c0911f9a4a6e035f633388151c452426aa242ffa64f56036b46c526da6",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "run",
+        "source": "res://data/animations/player_library.tres:run",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/run_metrics.json",
+          "sha256": "c823180167e38e9d5ed8b05c8b4474bf66ae78808d63528034e326bdd368a73e"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-run-2/01_frame_strip.png",
+          "sha256": "58a8b4faca90b0327aaff66d97a6fe803ef947c5349c93e9d50ae184b93e2716",
+          "source": ".tripo-out/line_soldier/motion/run_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-run-2/02_onion_skin.png",
+          "sha256": "e6e4a1e0e658278f7649daa939234876d3186eddf3691845775f381d46ec0cf6",
+          "source": ".tripo-out/line_soldier/motion/run_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-run-2/03_plots.png",
+          "sha256": "4e1f89c19bf4b4d27affa1fd910fd521fba6e489d532a51bab5aec890f68bb45",
+          "source": ".tripo-out/line_soldier/motion/run_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-run-2/04_stretch_detail.png",
+          "sha256": "a337b96b1c11a263ee0da95ef86b5a79332737006eb7f2e40a0f8af478c136fc",
+          "source": ".tripo-out/line_soldier/motion/run_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The 12 worst-stretched edges (2.5x to 4.3x bind length at t=0.00 s) sit in two small clusters: the outside of the bent right elbow, where the teal sleeve meets the bracer, and the back of the left armpit, where the olive undersleeve meets the teal short sleeve. The cloth still reads as continuous in both places, with no visible tear or hole. This is outside the skirt area covered by the accepted stretch note, so it is listed here, but it is under 5x and the clothing gate passes (p99 1.658 against 1.988).",
+          "evidence": "assets/manifests/line_soldier/judge/motion-run-2/04_stretch_detail.png; metric motion.edge_stretch_max 3.251 (RightUpperArm); assertion 'clothing stretch in run'"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The metrics report 56 of 1809 covered vertices poking through by up to 0.082 m, and a seam gap of up to 0.060 m, both worst around the left shoulder. No breakthrough or open gap is identifiable there in the frame strip or in the close-up. The close-up is at t=0.00 s, not at the worst times (0.23 s and 0.43 s), so this rests on the small strip frames for those moments.",
+          "evidence": "metrics motion.seam_gap.poke_through_max_m 0.0823 and seam_gap_max_m 0.0603; assets/manifests/line_soldier/judge/motion-run-2/01_frame_strip.png frames 4 and 6; assets/manifests/line_soldier/judge/motion-run-2/04_stretch_detail.png"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The run clip stays in place, both feet step and plant cleanly, no pose is broken, and all 8 assertions pass; only minor single-edge clothing stretch at the right elbow and left rear armpit remains.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:dodge_roll",
+      "recorded_at": "2026-12-29T18:07:23+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-dodge_roll-2/packet.json",
+      "packet_sha256": "ba7112a9b360fea495a365fe3ecd0b367afa6cd576fcac42a7a303acad711273",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "dodge_roll",
+        "source": "res://data/animations/player_library.tres:dodge_roll",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/dodge_roll_metrics.json",
+          "sha256": "ac3bf326ff9a57066c940ee8e0b3a8732e6967a35d4860c7a49e9847f29cc13a"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-dodge_roll-2/01_frame_strip.png",
+          "sha256": "78c3aecac2992ade36e12e8ad7dff45f56b9df7c39dc3f139018b7da6d5930c2",
+          "source": ".tripo-out/line_soldier/motion/dodge_roll_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-dodge_roll-2/02_onion_skin.png",
+          "sha256": "09ed2bf974846c672ad8125fc5171f07dbeae9802788e7a58330b93e32440544",
+          "source": ".tripo-out/line_soldier/motion/dodge_roll_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-dodge_roll-2/03_plots.png",
+          "sha256": "a820f959286364b84725fc956fd806248b1d2e926f625023a0b477e4b6b2ee21",
+          "source": ".tripo-out/line_soldier/motion/dodge_roll_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-dodge_roll-2/04_stretch_detail.png",
+          "sha256": "1ae3acd84eb8e59c0067676a7b80114975b9fd96bb1c37b09c0a73032cd5844b",
+          "source": ".tripo-out/line_soldier/motion/dodge_roll_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Sleeve edges at both elbows stretch up to 4.8x their bind length at t=0.17 s (the 12 worst edges run 2.9-4.8x). The marked areas are small patches at the elbow points, and the sleeves show no visible tear or hole around them, though the red lines cover the worst edges themselves. This is outside the accepted skirt stretch, but under 5x and within the clothing stretch gate.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-dodge_roll-2/04_stretch_detail.png; edge_stretch_max 3.799 (LeftUpperArm); assertion 'clothing stretch in dodge_roll' 1.639 against 1.865"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The body appears to dip a few centimetres below the floor line in the tucked part of the roll: the hips joint drops to about 0.06 m at t=0.33 s, and a mid-clip silhouette shows slightly below the origin marker in the side view. The depth is an estimate from the image, not a measurement.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-dodge_roll-2/02_onion_skin.png (side view); assets/manifests/line_soldier/judge/motion-dodge_roll-2/03_plots.png (heights plot)"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The metrics report 107 covered vertices poking through by up to 9.2 cm at t=0.5 s, with the worst point near one shoulder. No poke-through is distinguishable in the last strip frame at its resolution, and the stretch close-up shows a different moment (t=0.17 s), so this is reported from the metric only. It has no assertion or limit in the packet.",
+          "evidence": "metrics seam_gap.poke_through_max_m 0.0918, poke_through_vertices 107, poke_through_worst_t 0.5; assets/manifests/line_soldier/judge/motion-dodge_roll-2/01_frame_strip.png (frame 14)"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The dodge roll reads as a clean dive, tuck and rise that stays around the origin; all four assertions pass and only minor, close-up issues remain.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:attack_light",
+      "recorded_at": "2026-12-29T18:07:23+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-attack_light-2/packet.json",
+      "packet_sha256": "b34b57fc7ac0918f982108348619379950a80730d90a704d6f6c118e940b69a6",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "attack_light",
+        "source": "res://data/animations/player_library.tres:attack_light",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/attack_light_metrics.json",
+          "sha256": "ffa8df64beca5070d27e7fc22295b36a83bff6184f78e3544d35a7b209fbc7b7"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_light-2/01_frame_strip.png",
+          "sha256": "c186371174f98c2989d7ef1c6f7d8d9568b486e47dee48e75ebf309712160c81",
+          "source": ".tripo-out/line_soldier/motion/attack_light_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_light-2/02_onion_skin.png",
+          "sha256": "e66fb57efc40c309ddc602a8fbb4bf3d8a71a6bc2b5ffcb0d720d8cb09d4cb49",
+          "source": ".tripo-out/line_soldier/motion/attack_light_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_light-2/03_plots.png",
+          "sha256": "1312ea1c948cfe928c5d1b68216fcf1288e16a0558231d9a038c10c7da60804f",
+          "source": ".tripo-out/line_soldier/motion/attack_light_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_light-2/04_stretch_detail.png",
+          "sha256": "f920f18cf5c37b306fc08c2c5ad7284d6bcd372beffaa6c6142272e5b5f2392c",
+          "source": ".tripo-out/line_soldier/motion/attack_light_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The gambeson sleeve ends stretch at both elbows, up to 4.36x bind length on the left upper arm at t=0.30 s. The marked edges sit where the teal sleeve meets the olive undersleeve; the cloth there looks continuous, with no visible gap, tear or spike.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-attack_light-2/04_stretch_detail.png; motion.edge_stretch_max 3.36 (reported only); assertion 'clothing stretch in attack_light' 1.635 against 1.878"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "At the raised left shoulder the leather mantle's edge lifts into a small dark pointed flap over the sleeve, with a tiny dark speck just below it on the mantle's edge. It is visible in the close-up but not in the full-figure strip.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-attack_light-2/04_stretch_detail.png (FRONT); motion.seam_gap.seam_gap_max_m 0.0879 and poke_through_max_m 0.1003 are reported near shoulder height, but at other times in the clip (0.167 s and 0.0 s)"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The feet slide while flagged as planted as the stance widens into the lunge: the right foot starts at about 7.6 m/s, and both feet are still at roughly 1 to 1.6 m/s around 0.27-0.30 s, settling near zero from about 0.37 s. Foot slide is reported only for action clips, so this fails no limit.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-attack_light-2/03_plots.png (ground-relative speed plot); motion.foot_slide_p90_mps 3.515"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The light attack stays in place, holds a coherent lunge-and-swing pose in every frame and passes all four assertions; the elbow stretch shows no visible tear, leaving only minor findings.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:attack_heavy",
+      "recorded_at": "2026-12-29T18:07:23+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/packet.json",
+      "packet_sha256": "eb5de1aec165f7eaadd1ddb3431de9f49728dc90d5a0d61442c02b051da504ac",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "attack_heavy",
+        "source": "res://data/animations/player_library.tres:attack_heavy",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/attack_heavy_metrics.json",
+          "sha256": "d53c708b60943efd1d7ca2801c2fcd73fdb4c8e26539d7cd5f17c61f41b08359"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/01_frame_strip.png",
+          "sha256": "1d2b732ec2bfe8031135379e54ffc932ae8237243fd854ff6ee40739725cd11d",
+          "source": ".tripo-out/line_soldier/motion/attack_heavy_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/02_onion_skin.png",
+          "sha256": "e82ce3e57d7c00ecc825e516f358fb6f38aae0cf12316f2564dd4f5e47ade3f2",
+          "source": ".tripo-out/line_soldier/motion/attack_heavy_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/03_plots.png",
+          "sha256": "402d434d5d387c37a4e361f3452fb04ba9135b0c7dd586c01d7faf8975ede50d",
+          "source": ".tripo-out/line_soldier/motion/attack_heavy_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/04_stretch_detail.png",
+          "sha256": "c88cb702cbb2d66201bdc689defb203bca926b8b22a072b7fc7ee1827c6a4fd3",
+          "source": ".tripo-out/line_soldier/motion/attack_heavy_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Local skin stretch at the sleeve ends when the right arm is raised overhead (t=0.60 s): the worst edge reaches 4.48x its bind length at the right upper arm near the elbow, with a second, smaller cluster at the left elbow. The cloth stays closed in both views, with no visible tear or spike. This is outside the skirt area covered by the design note, so it is listed, but it is below 5x and the clothing gate passes (1.634 against 1.872).",
+          "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/04_stretch_detail.png; edge_stretch_max 3.477 (relative change); assertion 'clothing stretch in attack_heavy'"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The right foot moves at up to about 3.5 m/s during its brief planted window around t=0.23-0.30 s, as the body turns into the windup. This is a short pivot in an action clip, where foot slide is reported and not gated.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/03_plots.png (speed plot); foot_slide_max_mps 3.512, foot_slide_p90_mps 0.742"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "In the held lunge (about t=0.75-1.1 s) the front (left) foot's contact point sits roughly 0.08 m above its height in the final stance, and its boot sole is drawn slightly higher than in the last frames, so the lunge appears to float a few centimetres. No tolerance covers this.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/03_plots.png (heights plot); assets/manifests/line_soldier/judge/motion-attack_heavy-2/01_frame_strip.png frames 6-8 against 12-14"
+        },
+        {
+          "check": "other",
+          "severity": "minor",
+          "observation": "The metrics report 79 normally covered vertices poking through by up to 0.10 m, worst at t=2.0 s near shoulder height (x 0.212, y 1.563, z -0.069). No poke-through is discernible in the final strip frames, but they are small and the only close-up is at t=0.60 s, so this is a reported number and not a confirmed visual defect. It has no assertion.",
+          "evidence": "metrics.motion.seam_gap (poke_through_max_m 0.1003, poke_through_vertices 79); assets/manifests/line_soldier/judge/motion-attack_heavy-2/01_frame_strip.png frame 14"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "All four assertions pass and the images show an in-place overhead heavy attack with no broken pose, fling or visible tear; only minor findings remain.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:death",
+      "recorded_at": "2026-12-29T18:07:23+00:00",
+      "packet": "assets/manifests/line_soldier/judge/motion-death-2/packet.json",
+      "packet_sha256": "25057a4c79183b4acd2d402835cf511f1bee7eaa7eb8de6bced76ef07d9668fd",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "death",
+        "source": "res://data/animations/player_library.tres:death",
+        "model": "res://assets/meshes/line_soldier.glb",
+        "metrics_file": {
+          "path": ".tripo-out/line_soldier/motion/death_metrics.json",
+          "sha256": "6faaf09c9adbc8dd59f99e8535f34163dfcc4f10fa078a4e913f38952856dc8a"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/line_soldier/judge/motion-death-2/01_frame_strip.png",
+          "sha256": "9fc0e57febd70c850236b742bf40b11d5733a58c65e98f81cadda690b92336f6",
+          "source": ".tripo-out/line_soldier/motion/death_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/line_soldier/judge/motion-death-2/02_onion_skin.png",
+          "sha256": "d0131d3968a6254b88b72e3fea147f2db9528adcf88e673f420ab7659c953f5c",
+          "source": ".tripo-out/line_soldier/motion/death_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/line_soldier/judge/motion-death-2/03_plots.png",
+          "sha256": "bf9ff0cf966a083020f341577bb0526bbc5ebd46f190b8675c961d31d4c90cde",
+          "source": ".tripo-out/line_soldier/motion/death_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/line_soldier/judge/motion-death-2/04_stretch_detail.png",
+          "sha256": "dbca188f586424bdb5dbebb2190adae91b6fd8e75e2b86ef9501c749443f6923",
+          "source": ".tripo-out/line_soldier/motion/death_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Lying on his back, the hip and coat-hem area dips below the floor line, by roughly 0.1 m at the lowest point (estimated from the figure's height in the side view). It starts around the landing at t=1.11 s and persists to the last frame. In game the floor would hide the sunken part.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-death-2/02_onion_skin.png (SIDE, just right of the origin post); assets/manifests/line_soldier/judge/motion-death-2/01_frame_strip.png (side row, frames 7-14)"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Both feet slide while counted as planted: about 1.1 m/s in the first 0.1 s, then rising to about 2.5-3.2 m/s at roughly 0.75-0.95 s as the legs kick out and the body drops onto its pinned hips. The art bible reports foot slide but does not gate it for deaths, for this reason.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-death-2/03_plots.png (ground-relative speed); motion.foot_slide_p90_mps 1.06, foot_slide_max_mps 3.246"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "A small cluster of edges on the left upper arm stretches to 4.86x bind length at t=1.37 s and stays near that to the end. The marked edges are drawn through the mesh and sit behind the bracer, hand and boot in both views, so the stretched surface itself is not directly visible. No tear, spike or stretched sheet shows around it, and the arm outline is intact in the strip and onion skin. Single-edge stretch is reported only for shared-body characters, and the p99 clothing gate passes.",
+          "evidence": "assets/manifests/line_soldier/judge/motion-death-2/04_stretch_detail.png; assets/manifests/line_soldier/judge/motion-death-2/02_onion_skin.png (TOP); motion.edge_stretch_max 3.857; assertion 'clothing stretch in death'"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The metrics report a seam gap of up to 8.6 cm near the shoulder at t=0.9 s, and 99 vertices poking through a covering shell by up to 10.2 cm near the shoulder at t=0. Neither has a limit in the packet, and no gap or poke-through can be made out at the strip's resolution.",
+          "evidence": "motion.seam_gap (seam_gap_max_m 0.0857, poke_through_max_m 0.1018); assets/manifests/line_soldier/judge/motion-death-2/01_frame_strip.png (frames 1 and 6)"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The death clip collapses backward in place onto its back with no drift, fling, broken limb or visible tear, and all five assertions pass; only minor findings remain.",
+      "next": "proceed to the next stage"
     }
   ]
 }
