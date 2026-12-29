@@ -42,6 +42,7 @@ const CORRIDOR_CEILING_M := [3.5, 4.5]
 const HALL_CEILING_M := [5.0, 8.0]
 # Along a hall's walls the ceiling steps down onto them, this far into the room
 const CORBEL_M := 1.75
+const CORBEL_FOOT_M := 3.9
 const BARE_WALL_RUN_MAX_M := 8.0
 # A prop this close to a wall's line stands against it; a torch or niche sits on it
 const WALL_REACH_M := 1.8
@@ -136,26 +137,27 @@ func test_level1_pieces_unscaled() -> void:
 
 
 # lvl_interior_ceiling: over every half metre of floor there is a ceiling piece, and the lowest one there hangs
-# at the design bible's height. A hall may step down to 3.9 m on its walls, over the last CORBEL_M.
+# at the design bible's height. A hall may step down to CORBEL_FOOT_M on its walls, over the last CORBEL_M.
 func test_lvl_interior_ceiling() -> void:
 	var roofs := _ceiling_bounds()
 	assert_int(roofs.size()).is_greater(0)
 	if roofs.is_empty():
 		return
 	for space: String in CORRIDORS:
-		for at in _grid(CORRIDORS[space]):
-			_assert_ceiling(space, at, roofs, CORRIDOR_CEILING_M)
+		_assert_ceiling(space, _grid(CORRIDORS[space]), roofs, CORRIDOR_CEILING_M)
 	for space: String in ROOMS:
 		var middle: Rect2 = (ROOMS[space] as Rect2).grow(-CORBEL_M)
-		for at in _grid(ROOMS[space]):
-			_assert_ceiling(space, at, roofs, HALL_CEILING_M if middle.has_point(at) else [3.9, 8.0])
+		var points := _grid(ROOMS[space])
+		var inner := points.filter(func(at: Vector2) -> bool: return middle.has_point(at))
+		_assert_ceiling(space, inner, roofs, HALL_CEILING_M)
+		_assert_ceiling(space, points, roofs, [CORBEL_FOOT_M, HALL_CEILING_M[1]])
 
 
 # lvl_bare_wall_run_max: along each wall, the longest stretch between breaks. Breaks are its ends (a corner or an
 # opening) and every niche, pier, pillar, torch and prop on or against it.
 func test_lvl_bare_wall_run_max() -> void:
 	var breaks: Array[Vector2] = []
-	for group in [REGION + "/Pillars", REGION + "/CorridorPillars", REGION + "/Dressing", "Torches"]:
+	for group in [REGION + "/Pillars", REGION + "/CorridorPillars", REGION + "/Piers", REGION + "/Dressing", "Torches"]:
 		for child in _level.get_node(group).get_children():
 			if child is Node3D and not child is Light3D:
 				var at := _level_xform(child).origin
@@ -228,7 +230,7 @@ func test_neighbouring_pieces_differ() -> void:
 # BaseEnemy looks the player up in its _ready, so an enemy placed before him in the scene never fights
 func test_enemies_come_after_the_player() -> void:
 	var player := _level.get_node("Player")
-	var enemies := _level.get_children().filter(func(n: Node) -> bool: return n.is_in_group("enemy"))
+	var enemies := _level.get_children().filter(func(n: Node) -> bool: return n.scene_file_path.contains("/enemies/"))
 	assert_int(enemies.size()).is_equal(7)
 	for enemy: Node in enemies:
 		assert_int(enemy.get_index()).override_failure_message(enemy.name).is_greater(player.get_index())
@@ -342,6 +344,24 @@ func test_level1_side_room_payoff_in_sight() -> void:
 	)
 
 
+# The occluders hide what the walls hide and no more: none reaches past the wall it stands in, into a room, a corridor
+# or an opening, where it would make visible things vanish
+func test_level1_occluders_stay_inside_the_walls() -> void:
+	var walls := _pieces("Walls").map(_visible_bounds)
+	walls.append_array(_pieces("Piers").map(_visible_bounds))
+	walls.append_array(_level.get_node("Ceilings").get_children().map(_visible_bounds))
+	var occluders := _level.get_node("Occluders").get_children()
+	assert_int(occluders.size()).is_greater(20)
+	for occluder: OccluderInstance3D in occluders:
+		var size := (occluder.occluder as BoxOccluder3D).size
+		var along := Vector3.RIGHT if size.x > size.z else Vector3.BACK
+		for i in range(-10, 11):
+			for y: float in [-0.4, 0.0, 0.4]:
+				var at := occluder.position + along * size.dot(along) * 0.049 * i + Vector3.UP * size.y * y
+				var covered := walls.any(func(box: AABB) -> bool: return box.grow(0.05).has_point(at))
+				assert_bool(covered).override_failure_message("%s: nothing solid at %s" % [occluder.name, at]).is_true()
+
+
 # The level's local lights: all but the player's fill light
 func _level_lights() -> Array[Node3D]:
 	var lights: Array[Node3D] = []
@@ -376,16 +396,20 @@ func _grid(rect: Rect2) -> Array[Vector2]:
 	return out
 
 
-func _assert_ceiling(space: String, at: Vector2, roofs: Array[AABB], band: Array) -> void:
-	var low := INF
-	for roof in roofs:
-		if roof.position.x <= at.x and at.x <= roof.end.x and roof.position.z <= at.y and at.y <= roof.end.z:
-			low = minf(low, roof.position.y)
-	(
-		assert_float(low)
-		. override_failure_message("%s at %s: ceiling at %.2f m, not %s" % [space, at, low, band])
-		. is_between(band[0], band[1])
-	)
+# The lowest ceiling over each point is within the band; reports the first point that isn't
+func _assert_ceiling(space: String, points: Array[Vector2], roofs: Array[AABB], band: Array) -> void:
+	for at in points:
+		var low := INF
+		for roof in roofs:
+			if roof.position.x <= at.x and at.x <= roof.end.x and roof.position.z <= at.y and at.y <= roof.end.z:
+				low = minf(low, roof.position.y)
+		(
+			assert_float(low)
+			. override_failure_message("%s at %s: ceiling at %.2f m, not %s" % [space, at, low, band])
+			. is_between(band[0], band[1])
+		)
+		if low < band[0] or low > band[1]:
+			return
 
 
 func _in_fire(node: Node) -> bool:
