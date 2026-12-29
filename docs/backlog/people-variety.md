@@ -38,3 +38,13 @@ No two villagers read as the same person with different hair. The user, 2026-12-
 ## Serves
 
 Every NPC and human enemy.
+
+## Outcome
+
+Built 2026-12-29, waiting on the blind matching test and the user's look.
+
+- **Heads:** MakeHuman's shape data won over larger shapes of our own, on three men side by side. It's CC0 by its licence file and by a line in every shape file. The same three ideas in our own shapes read as caricatures (squashed or ballooned faces, a lump of a nose); its shapes keep a real jaw, cheek and skull, and our mesh, paint and style stay. Six kinds of head besides the pack's, and eight new settings: eye spacing, forehead, chin, ears, hooked nose, mouth, broken nose, uneven. `assets/shared_body/heads.npz` (145 KB) carries them, so a build doesn't need the download.
+- **Height:** needed in every brief, 1.62 to 1.98 m for men and 1.48 to 1.84 m for women. It's the scale of the model, so meshes and clips don't change. A test fails a scene that shows someone at another height.
+- **The sameness check** (`scripts/tools/cast.py`) scores two people up close (1.2 or more passes) and across a room (0.9). The smith and miller scored 0.44 and 0.31 as they were, the shepherd and herb seller 0.80 and 0.73. With new briefs they score 1.82 and 1.08, and 1.50 and 1.15. Colours can never add more than 0.35.
+- **The women's eyeshadow** is gone unless the brief says `eyeshadow: true`.
+- **Still alike:** eyes and brows (one shape for each sex, only narrowed or moved), the way villagers stand and move, and the clothes. The packs have three hair styles for each sex.

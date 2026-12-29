@@ -321,10 +321,11 @@ A character assembled from CC0 body and outfit parts on a locked skeleton. No co
 
 #### The recipe: a new man or woman
 
-1. **Read who they are:** `docs/world/`, and the people who already exist (`grep -l shared_body assets/briefs/*.yaml`). Decide what makes this one different at play distance first (hair, beard, build, clothes' colour, height), then up close (face).
-   Trades can't be shown yet: there are no aprons, baskets or tools to wear. Say the trade in the brief, and let build, hair and dyes carry the person.
+1. **Look at the cast first:** `python3 scripts/tools/cast.py` lists everyone, their height and who each is nearest to. Open the briefs of the nearest two or three. Then read who this one is in `docs/world/`.
+   Choose in this order, because that's the order a player notices: **height and build, hair and beard, the kind of head, then the face settings.** Take a height, a build and a head nobody of their sex and role has. Colours come last: the same man with other hair is the same man (the user, 2026-12-29).
+   Trades can't be shown yet: there are no aprons, baskets or tools to wear. Say the trade in the brief, and let build, height and hair carry the person.
 2. **Get the packs** (next section). In a fresh worktree, import once: `scripts/tools/godot_timeout.sh GODOT_TIMEOUT_IMPORT 900 import /Applications/Godot.app/Contents/MacOS/Godot --headless --path <worktree> --import`.
-3. **Copy a brief** to `assets/briefs/<id>.yaml`: `line_soldier.yaml` for a man, `keeper_idrenna.yaml` for a woman. Keep the budget lines. Set `skeleton`, `library` and `animations` from the table, then `palette`, `face`, `build` and `parts`.
+3. **Copy a brief** to `assets/briefs/<id>.yaml`: `line_soldier.yaml` for a man, `keeper_idrenna.yaml` for a woman. Keep the budget lines. Set `skeleton`, `library` and `animations` from the table, then `palette`, `height`, `face`, `build` and `parts`.
 
    | | Man | Woman |
    |---|---|---|
@@ -336,44 +337,76 @@ A character assembled from CC0 body and outfit parts on a locked skeleton. No co
    | Always | `brows`, `eyes` | `f_brows`, `f_eyes` |
    | Village clothes | `peasant_tunic`, `peasant_cuffs`, `peasant_trousers`, `peasant_boots`; `ranger_hood` | `f_loose_tunic`, `f_sleeves`, `f_loose_trousers`, `f_boots`; `f_hood` |
 
-4. **Give them a face and a build** (settings below). Pick two or three settings near their limits and keep the rest mild: that reads as a person, where everything at once reads as a caricature.
-5. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all` (about a minute). It imports the result into Godot too. It fails on a wrong name or value and says which are allowed. A comment in the brief needs its own line.
+4. **Give them a height, a head, a face and a build** (settings below). Start from a `head`, push two or three settings near their limits and keep the rest mild: that reads as a person, where everything at once reads as a caricature. Then run `cast.py <id>` until it passes. It names the nearest person and what would tell them apart soonest.
+5. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all` (about a minute). It imports the result into Godot too. It fails on a wrong name or value and says which are allowed, and when they read as someone who exists. A comment in the brief needs its own line.
 6. **Look,** beside the player and Idrenna, before anyone else does. It refuses a mesh that's older than its brief:
    ```
    scripts/tools/quiet_godot.sh /Applications/Godot.app/Contents/MacOS/Godot --path <worktree> --resolution 1280x720 \
-       res://scripts/review/people_photos.tscn -- <out dir> line_soldier:player keeper_idrenna:keeper:0.95 <id>:<library, without _library>[:<height>]
+       res://scripts/review/people_photos.tscn -- <out dir> line_soldier:player keeper_idrenna:keeper <id>:<library, without _library>
    ```
-   Open every sheet it writes. At most three fix rounds. Ask of each: could they be a relative of anyone else in the row? Are the sleeves cloth, not bare arm? Is any of the pack's own colour or a stray buckle left? Does hair or skin come through cloth?
+   Open every sheet it writes; `line_up` shows them side by side at their heights. At most three fix rounds. Ask of each: could they be a relative of anyone else in the row? Are the sleeves cloth, not bare arm? Is any of the pack's own colour or a stray buckle left? Does hair or skin come through cloth?
 7. **Judge:** run the printed `judge:` command. There's no concept, so the judge compares the mesh with the brief's text. On `escalate`, sort each finding: the brief's text promises something the parts can't do (an apron, a flowing robe), so correct the text; a plain mistake, so fix it within your rounds; a matter of taste or a limit of the packs, so put it on the photo page for the user and `resolve` it with their answer. Never resolve it yourself.
-8. **Show and place:** a photo page (The human check), then a scene like `scenes/npcs/NPC.tscn`. Their height is the scale of its `Model` node (0.92 to 1.04), the only place it's recorded. Until there's a scene, give the number to `people_photos` and write it in the brief's text.
+8. **Show and place:** a photo page (The human check), then a scene like `scenes/npcs/NPC.tscn`. Their `height` in the brief is the scale of its `Model` node: `cast.py` prints the number, and `tests/tools/test_cast.py` fails a scene that shows them at another. The collision and talking range stay the NPC's own.
 
-#### Face and build
+#### Height, face and build
 
-Top-level lines in the brief. Leave out what you don't need.
+Top-level lines in the brief. `height` is needed; leave out what you don't need of the rest.
 
 ```
-face: {age: 0.5, length: -0.8, jaw: 0.8, nose_width: 0.9, skin: fair, eye_color: grey, scar: brow_right}
-build: 0.9
+height: <metres to the crown>
+face: {head: <kind>, age: <0 to 1>, <setting>: <-1 to 1>, skin: <tone>, eye_color: <colour>, scar: <where>}
+build: <-1 to 1>
 ```
 
-| Setting | -1 | 1 | At play distance |
+**`height`:** men 1.62 to 1.98, women 1.48 to 1.84. Most are within 6 cm of 1.78 and 1.66; keep the ends for one or two people in a village. The player is 1.81 and Idrenna 1.68. 10 cm shows at once side by side, and little when they stand apart.
+
+**`head`,** the whole shape of the skull and face, and the strongest setting up close. No two people who share a scene and a sex should have the same one while others are free:
+
+| Kind | Looks like | Suits |
+|---|---|---|
+| `plain` (the default) | even and oval, the pack's own | the player; few others |
+| `round` | wide, full, short chin | the young, the well fed |
+| `square` | straight sides, broad flat chin | the strong, the stern |
+| `long` | tall, narrow, long nose | the lanky, the gloomy |
+| `wedge` | broad brow, small pointed chin | the slight, the sharp |
+| `pear` | narrow top, heavy jowls, short chin | the heavy, the idle |
+| `craggy` | wide cheekbones over hollows, humped nose | the old, the weathered |
+
+| Setting | -1 | 1 | Reads |
 |---|---|---|---|
-| `build` (its own line) | lean: narrow waist, thin limbs and neck | heavy: a belly, thick limbs and neck | the strongest, with hair and dyes |
-| `length` | short, broad face | long, narrow face | reads |
-| `jaw` | narrow, small chin | wide, strong chin | reads |
-| `cheeks` | hollow, high bones | full | a little |
-| `brow` | high and soft | low and heavy (stern) | a little |
-| `nose` | short, turned up | long, high bridge | side on |
-| `nose_width` | narrow | broad | up close |
-| `eyes` | narrow | large | up close |
-| `lips` | thin | full | up close |
+| `build` (its own line) | lean: narrow waist, thin limbs and neck | heavy: a belly, thick limbs and neck | across a room, with height and hair |
+| `length` | short, broad face | long, narrow face | across a room |
+| `jaw` | narrow, small | wide, strong | across a room |
+| `ears` | small, flat | large, sticking out | across a room on cropped or pinned hair; long hair hides them |
+| `chin` | weak, set back | long, jutting | talking, best from the side |
+| `forehead` | low, sloping back | high, upright | talking; hair hides it |
+| `nose_hook` | dished, tip up | humped, tip down | talking, turned |
+| `nose` | short, turned up | long, high bridge | talking, turned |
+| `nose_width` | narrow | broad | talking |
+| `cheeks` | hollow, high bones | full | talking |
+| `brow` | high and soft | low and heavy (stern) | talking |
+| `mouth` | small | wide | talking |
+| `eye_spacing` | close together | far apart | talking |
+| `broken_nose` | bent to their right | to their left | talking |
+| `uneven` | their left brow higher, jaw askew | their right | talking, faintly |
+| `eyes` | narrow | large | close up |
+| `lips` | thin | full | close up |
 
 - **`age`** runs 0 to 1: about 0.3 for the forties, 0.5 the fifties, 0.7 the sixties, 1 is Idrenna. It lines and hollows the face and spots the skin. Give the hair `grey_hair` yourself.
 - **`skin`:** `pale`, `fair`, `tan` (the default, and the player's), `brown`, `dark`, on the head and hands together. Torchlight makes every tone look lighter.
 - **`eye_color`:** `brown`, `grey`, `green` or `blue`. Up close only.
 - **`scar`:** `brow_`, `cheek_` or `lip_`, then `left` or `right`, their own side. One each. Hair can hide it.
 - **`stubble: true`** on a man's `head`.
+- **`eyeshadow: true`** keeps the dark violet painted round her eyes. Only for someone who would paint her face.
 - **A young woman:** the pack's head frowns, so use a `brow` below 0. Large `eyes` with a short `nose` and `length` read as a child: keep `eyes` under 0.4.
+
+#### Planning a village
+
+The packs have three hair styles for each sex, bald and one beard, so hair can't carry a village alone. Before the first brief, write one line for each person (height, build, hair, beard, head, main garment and its dye) and check three things:
+
+- Everyone of one sex has their own pair of hair and beard while there are free ones: a man has eight (parted, cropped, long or bald, each with a beard or without). After that, people who share hair differ in height by 8 cm or more, or in build by a full step.
+- A hood is a hair style too, but not with `linen`.
+- Give the strongest looks (bald and heavy, very tall, long and grey) to the people the player talks to.
 
 #### Dyes
 
@@ -398,6 +431,7 @@ build: 0.9
 
 - **Sleeves that look like bare arms.** `f_sleeves` and `ranger_sleeves` are skin-tight. A dye near the skin's own tone reads as an arm in torchlight (Dyes, above).
 - **The pack's own colours or shapes showing.** Give each clothing part `cloth` and `leather` dyes (ranger parts `metal` too). An area without its own dye takes the next one. The loose tunics lose their buckles and buttons in the build.
+- **Two people who are the same person.** Two agents copied the recipe's example numbers and picked the same beard, so the smith and the miller were one man in two hair colours. `cast.py` now fails that; don't get past it with colours or by moving many settings a little.
 - **Hair through the hood.** Hair is pulled inside `f_hood` and `ranger_hood` by itself. A new hood needs a line in `HOODS` (`build.py`).
 - **Boots from the wrong body** sink into the floor: take them from an outfit of the same body.
 - **A tunic darker than its palette colour:** compare dyes in the photos, not as numbers.
@@ -406,7 +440,7 @@ build: 0.9
 #### How it works
 
 - **Two bodies:** same bone names, joints up to 8 cm apart (`lock_skeleton.py -- male|female`), so each pack file in `catalog.py` is tied to one body and a brief can't mix them. To put one body's garment or hair on the other, add its file again with refit `True` and the other body (`f_loose`, `hair_long`).
-- **Faces:** `faces.py` and `aging.py` hold one set of tables, placed on the female head. A man's head is read through its landmarks (`LANDMARKS`), so a change there shows on both: look at both, at -1 and 1. Eyes, brows, beard and hair move with the skin, and paint stays where the unshaped face had it.
+- **Faces:** `faces.py` and `aging.py` hold one set of tables, placed on the female head. A man's head is read through its landmarks (`LANDMARKS`), so a change there shows on both: look at both, at -1 and 1. The kinds of head and eight of the settings come from MakeHuman's CC0 shapes instead: `make_heads.py` holds their mixes and writes `assets/shared_body/heads.npz`, which is what the build reads. Its data goes in `.downloads/makehuman/` (`sources.json` has the commit); only `make_heads.py` needs it. Eyes, brows, beard and hair move with the skin, and paint stays where the unshaped face had it.
 - **`keep`** is the share of its triangles a part holds before the final fit to budget.
 - **Clean:** Godot dumps what every clip does to each joint (`dump_poses.gd`), then Blender (`build.py`) refits, shapes, removes hidden faces, reduces, seats sleeves and neck, paints one albedo and measures. It fails when soft clothes stretch past `outfit_stretch_p99_ratio`. Rebuilds are byte-identical. A changed clip needs a rebuild.
 - **Provenance:** `record_sources.py <id>` after changing parts. Changing any script in `scripts/shared_body/` makes every shared-body character stale: re-run them all and check that the ones you didn't mean to change are byte-identical.
