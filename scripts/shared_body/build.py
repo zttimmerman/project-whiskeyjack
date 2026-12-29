@@ -18,18 +18,19 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(HERE.parent)]
+sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "tools/trials/garment_a")]
 import bakekit as bk  # noqa: E402
 import aging  # noqa: E402
 import blender_cleanup  # noqa: E402
 import catalog  # noqa: E402
+import garment_a  # noqa: E402
 import measure  # noqa: E402
 import meshkit as mk  # noqa: E402
 import paint  # noqa: E402
 
 FILL = 0.985  # aim a little under the budget: the reducer overshoots by a few triangles
 SUPERSAMPLE = 2  # the atlas is baked at this multiple of its size
-VISIBILITY_FRAMES = {"idle": [0], "idle_guard": [0], "run": [2, 8], "attack_heavy": [4, 7], "attack_light": [5], "dodge_roll": [6], "death": [11]}
+VISIBILITY_FRAMES = {"idle": [0], "idle_guard": [0], "run": [2, 8], "attack_heavy": [4, 7], "attack_light": [5], "dodge_roll": [6], "death": [11], "walk": [0, 2, 4, 6, 8, 10]}
 # The sleeve goes under the vest up to the armhole and is his own past it (metres from the middle)
 SLEEVE_FULL, SLEEVE_NONE = 0.195, 0.25
 LONG_SLEEVE_FULL, LONG_SLEEVE_NONE = 0.29, 0.33  # the loose tunic has short sleeves, over these to the elbow
@@ -135,8 +136,8 @@ def seat_hair(parts):
         mk.pull_inside(parts["f_hair_long"], parts["f_hood"], SKULL)
 
 
-def assemble(src, wanted):
-    parts = {p["part"]: src.take(p["part"]) for p in wanted}
+def assemble(src, wanted, poses):
+    parts = {p["part"]: src.take(p["part"]) for p in wanted if p["part"] not in garment_a.PARTS}
     if "head" in parts:
         head_on_neck(parts["head"])
     if "f_head" in parts:
@@ -155,6 +156,8 @@ def assemble(src, wanted):
     seat_sleeves(parts, src.names)
     seat_neck(parts, src.names)
     seat_hair(parts)
+    if any(p["part"] in garment_a.PARTS for p in wanted):
+        parts.update(garment_a.dress(parts, src.names, poses))
     return parts
 
 
@@ -236,12 +239,13 @@ def run(args, report):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     src = Sources(params)
     poses = mk.load_poses(args.poses, ROOT / params["bone_map"], src.names)
-    parts = list(assemble(src, params["parts"]).values())
+    parts = list(assemble(src, params["parts"], poses).values())
     report["source_triangles"] = {o.name: len(mk.triangles(o)) for o in parts}
     report["after_hiding_covered"] = hide_covered(parts, src.names, poses)
     parts = [o for o in parts if len(o.data.polygons)]
     for o in parts:
-        paint.quilt_coordinates(o)
+        if o.name not in garment_a.PARTS:  # those carry their own coordinates for the painter
+            paint.quilt_coordinates(o)
         mk.shade(o, paint.sharp_angle(o.name))
     size = params["texture_size"]
     bk.pack(parts, {o.name: catalog.PARTS[o.name].get("importance", 1.0) for o in parts})

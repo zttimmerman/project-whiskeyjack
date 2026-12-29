@@ -24,7 +24,7 @@ LAYERS = {
     "ranger_vest": OUTER, "peasant_tunic": OUTER, "ranger_collar": TOP, "ranger_belts": TOP, "ranger_boots": TOP,
     "ranger_bracers": TOP, "ranger_pauldron": TOP, "peasant_boots": TOP,
     "f_head": SKIN, "f_hands": SKIN, "f_hair_long": SKIN, "f_sleeves": INNER, "f_loose_trousers": INNER, "f_loose_tunic": OUTER,
-    "f_hood": TOP, "f_boots": TOP,
+    "f_hood": TOP, "f_boots": TOP, "f_robe": TOP,
 }
 
 

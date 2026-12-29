@@ -28,3 +28,4 @@ parts:
   - {part: f_loose_tunic, cloth: oak, leather: peat, metal: oak}
   - {part: f_loose_trousers, cloth: peat, leather: peat}
   - {part: f_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}
+  - {part: f_robe, cloth: oak, mantle: peat}

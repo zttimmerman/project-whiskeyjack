@@ -3,6 +3,7 @@ the brief's dyes, and adds quilting, a mantle, stubble and wear by position. Aim
 import aging
 import bakekit as bk
 import catalog
+import garment_a
 import numpy as np
 
 SLEEVE_HEM = 0.40  # metres from the middle: the short quilted sleeve ends here
@@ -12,6 +13,8 @@ MUD = np.array([0.16, 0.135, 0.11])
 
 
 def sharp_angle(name):
+    if name in garment_a.PARTS:
+        return 100
     return 180 if catalog.PARTS[name]["kind"] in ("skin", "hair") else 50
 
 
@@ -90,6 +93,8 @@ def smooth(x, low, high):
 
 def paint(name, spec, px, noise, where, quilt):
     kind = catalog.PARTS[name]["kind"]
+    if name in garment_a.PARTS:
+        return garment_a.paint(spec, noise, quilt, catalog.DYES)
     if kind == "eyes":
         return px * 0.8
     if kind == "skin":
@@ -105,6 +110,7 @@ def paint(name, spec, px, noise, where, quilt):
         px = px * (1.5 if name == "brows" else 1)
     else:
         px = garment(spec, px, where, quilt, LEATHER_RED.get(catalog.PARTS[name]["texture"], 1.12))
+        px = garment_a.paint_sleeves(px, where) if name == "f_sleeves" else px
     px = px * wear(noise, 0.5 if kind == "hard" else 0.35)[:, None]
     mud = np.clip((0.42 - where[:, 2]) / 0.42, 0, 1) * np.clip(noise[:, 0] * 2.2 - 0.6, 0, 1) * 0.45
     return px * (1 - mud[:, None]) + MUD * mud[:, None]
