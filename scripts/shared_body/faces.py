@@ -76,11 +76,12 @@ LEGS = {
 UPPER_ARM, FOREARM, THIGH, CALF, NECK_GROWS = 0.30, 0.20, 0.20, 0.12, 0.20
 INNER_THIGH = 0.4  # legs grow this much of it towards each other, so they don't meet
 
-# The packs' eyes are a cartoon's: they show 1.7 times as much as MakeHuman's average head's, on both bodies. A grounded
+# The packs' eyes are a cartoon's: they show 1.7 times as much as MakeHuman's average man's, and 1.5 times her size for size. A grounded
 # person's are this much smaller, lids and all, and their brows are thinner
 SMALLER_EYES = {"male": 0.11, "female": 0.16}
 EYE_MIDDLE, EYE_ROUND, EYE_FADE = (0.0345, -0.064, EYE), (0.018, 0.035, 0.015), (0.7, 1.5)  # nothing past the socket moves
-BROWS_THINNER, BROWS_SUNK = 0.62, 0.0012  # and metres closer to the skin, or they stand out as a shelf
+BROWS_THINNER = 0.62
+BROWS_SUNK = {"male": 0.0012, "female": 0.0}  # metres closer to the skin, or his stand out as a shelf; hers would go under it
 
 
 def smooth(x, low, high):
@@ -147,14 +148,14 @@ def apply(v, face, body, ages):
     return out + shift if shapes(face) else out, shift
 
 
-def thin_brows(v):
+def thin_brows(v, body):
     """The brow mesh drawn in towards its own middle line, which takes most of its ragged edge with it."""
     out = np.array(v, dtype=float)
     for side in (v[:, 0] > 0, v[:, 0] < 0):
         x, z = v[side, 0], v[side, 2]
         middle = np.polyval(np.polyfit(x, z, 2), x)
         out[side, 2] = middle + (z - middle) * BROWS_THINNER
-    out[:, 1] += BROWS_SUNK
+    out[:, 1] += BROWS_SUNK[body]
     return out
 
 

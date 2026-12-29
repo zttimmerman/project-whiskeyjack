@@ -155,7 +155,7 @@ def shape_person(parts, face, build, body):
         kind, v = catalog.PARTS[name]["kind"], mk.positions(o)
         if kind in ("skin", "hair", "eyes"):
             if face.get("grounded") and "brows" in name:
-                v = faces.thin_brows(v)
+                v = faces.thin_brows(v, body)
             ages = name in catalog.HEADS or "brows" in name or name == "beard"
             out, shift = faces.apply(v, face, body, ages)
             if build and kind == "skin":

@@ -98,7 +98,7 @@ class Faces(unittest.TestCase):
     def test_thinner_brows_keep_their_line(self):
         x = np.linspace(0.01, 0.06, 40)
         brow = np.concatenate([np.stack([side * x, 0 * x - 0.08, 1.70 - 3 * (x - 0.035) ** 2 + up], axis=1) for side in (1, -1) for up in (-0.005, 0.005)])
-        thin = faces.thin_brows(brow)
+        thin = faces.thin_brows(brow, "female")
         self.assertAlmostEqual(np.ptp(thin[[0, 40], 2]), 0.010 * faces.BROWS_THINNER, places=4)
         self.assertAlmostEqual(thin[:, 2].mean(), brow[:, 2].mean(), places=6)
 
