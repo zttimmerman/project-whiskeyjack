@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "summary": "The folded-arms idle stays in place, loops back to its start and shows no broken pose or visible tear, and all five assertions pass; three minor findings remain, one of them a mesh-stage brief mismatch (sleeve buckles).",
+  "findings": [
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "Both upper sleeves carry a dark strap with what looks like a small rectangular buckle (front view, just above each folded forearm), while the brief says 'no buckles'. This comes from the outfit mesh or texture, not from the idle clip, and can't be made out at strip scale. Check it against the mesh-stage verdict; changing the clip won't fix it.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-3/04_stretch_detail.png (FRONT); brief.brief"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Up to 15 mm of covered geometry pokes through at the neck and hood base (16 vertices, worst at t=1.6 s, height about 1.51 m), with a seam gap of up to 26 mm close by. The back view shows only small notches along the hood's lower edge, at t=0.60 s. No close-up at t=1.6 s is supplied, and nothing shows at strip scale.",
+      "evidence": "metrics.motion.seam_gap (poke_through_max_m 0.015, seam_gap_max_m 0.0264); assets/manifests/keeper_idrenna/judge/motion-idle-3/04_stretch_detail.png (BACK); assets/manifests/keeper_idrenna/judge/motion-idle-3/01_frame_strip.png"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Single tunic edges at both shoulders and by one armpit stretch to 3.3-4.6x their bind length with the arms folded. The cloth there looks continuous, with no visible tear or spike, and the p99 clothing-stretch gate passes.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-3/04_stretch_detail.png; metrics.motion.edge_stretch_max 3.587 (reported only); assertion 'clothing stretch in idle' 1.658 against 1.837"
+    }
+  ],
+  "questions_answered": [
+    "It stays in place. The first and last silhouettes overlap almost completely in the side and top views, with only a thin fringe at the head, arms and front foot; Hips travel is 0.008 m at most and 0.000 m at the end.",
+    "Yes. The right foot stays under about 0.035 m/s. The left foot peaks at 0.099 m/s during three small lifts of up to 27 mm between about 0.7 and 1.8 s, which read as a toe tap with the heel down, not a slide. The p90 is 0.055 m/s, and the root stays near zero, matching the 0 m/s ground speed.",
+    "Not applicable: this is an idle, not a locomotion clip. Both feet stay planted throughout, apart from the left foot's small taps.",
+    "No broken pose. The arms stay folded in front of the chest in all 14 frames, the legs hold a staggered stance, and no joint looks twisted or collapsed. No limb visibly passes through the torso, though the tucked hand is hidden in the views supplied. The stretched shoulder edges show no visible tear.",
+    "All five pass: root travel 0.0043 against 0.0834, foot slide 0.0305 against 0.2778, bind deviation 0.5462 against 1.0, clothing stretch 1.658 against 1.837, and 0 wrong-clip frames. The game-path check covered 0 handovers, so it says nothing about blends into or out of this clip."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-idle-3/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-3/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-3/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-3/04_stretch_detail.png"
+  ]
+}

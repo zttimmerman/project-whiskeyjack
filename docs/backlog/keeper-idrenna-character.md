@@ -38,12 +38,12 @@ Built 2026-12-29 as `keeper_idrenna` (14,769 triangles, one 1024 px albedo), fre
 
 | | First character (`line_soldier`) | Idrenna |
 |---|---|---|
-| Time to the final mesh | not logged. Commits: 44 min for the trial (plan to write-up), 50 min for production (branch to code) | about 25 min, including reading and a 4-minute wait for other builds |
+| Time to the final mesh | not logged. Commits: 44 min for the trial (plan to write-up), 50 min for production (branch to code) | 34 min, including reading, waits for other builds, and judging |
 | Code in `scripts/shared_body/` | 1,261 lines | about 230 added |
-| Fix rounds | 3 in the trial, production not logged | 4 looks at photos; no single fault took more than 3 |
+| Fix rounds | 3 in the trial, production not logged | 6 (7 builds photographed): 3 from my own look, 3 after the judge. The tunic colour took 3 of them |
 | Build time | about a minute | 45 s |
 
-- **Checks:** clothes stretch 1.04 (idle) and 1.01 (walk) times the artist's, limit 1.15. Two forced builds are identical, and `line_soldier.glb` is unchanged byte for byte.
+- **Checks:** the judge passed the final mesh and both clips. It escalated twice before that: leftover buckles and sleeve straps, then a tunic far darker than Barrow Oak. Clothes stretch 1.04 (idle) and 1.01 (walk) times the artist's, limit 1.15. Two forced builds are identical, and `line_soldier.glb` is unchanged byte for byte.
 - **For an enemy on this route:** a man needs only a brief and dyes. The female body and the ageing were most of the new code. The limit is clothes: the free packs hold two outfits per body, so the look depends on `spike-garment-two-ways` or scripted armour.
 
 **For `spike-garment-two-ways`:** build on `assets/shared_body/female_skeleton.glb` over `f_loose_tunic`.

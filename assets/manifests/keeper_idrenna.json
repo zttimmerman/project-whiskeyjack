@@ -3,7 +3,7 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T18:29:12+00:00",
+      "timestamp": "2026-12-29T18:30:38+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
@@ -3320,15 +3320,15 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T18:22:14+00:00",
+      "timestamp": "2026-12-29T18:29:57+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
-          "sha256": "89e2bbbd2d98e17fe3a84a269262b844b801121605b7a2f075e4884ea6a26d9e"
+          "sha256": "6b23932949aae4affbdcf08680afb0ac4d2fbf780e14f6a0f2a48dade6f97cc4"
         },
         {
           "path": "assets/meshes/keeper_idrenna.glb",
-          "sha256": "cfd3588685bebc812d0718e62ea3ce0689b47ab7772d71736c25fcf1bc621a41"
+          "sha256": "f5b49334e72052e92721e5e4ac5aa2ab3a460e9ef946aac8cfd8c2b4cbb72925"
         },
         {
           "path": "scripts/godot_validate.gd",
@@ -3350,27 +3350,27 @@
       "outputs": [
         {
           "path": "assets/manifests/keeper_idrenna/front.png",
-          "sha256": "efab903825c1409184202ce11f6c1abdcde40f25c5df24d8cdf0b823f75f048d"
+          "sha256": "214b524e24950c29b326dca1db52e66b2991bb6e1e250c97d381eb56e85eb596"
         },
         {
           "path": "assets/manifests/keeper_idrenna/right.png",
-          "sha256": "ca587f750c8bc4b0d1ca43ee2bfa6ef99a247a4abf87fb1e61b929610c41abe4"
+          "sha256": "8d2ec00179f0fe629f9c2da2ddb99c0a6e21d0669dbc3b092aece493f3affac0"
         },
         {
           "path": "assets/manifests/keeper_idrenna/back.png",
-          "sha256": "f6a23a6c8d073b290fb041881add04a70050c104e3ab119ed44fc2ce164080cc"
+          "sha256": "26cabed16646cb7c4c199d5ad9664b29d429ffa3bb328e4408553275f7b51132"
         },
         {
           "path": "assets/manifests/keeper_idrenna/top.png",
-          "sha256": "8c94c67223c0907437be1a1cb3e1532320a5b8f450581e2dd1d096eb0c0ac4fa"
+          "sha256": "21a718acb98ea7fb606c2510ee0a00ac272da678125a1b73f8ae94ca0f69ff64"
         },
         {
           "path": "assets/manifests/keeper_idrenna/clay_front.png",
-          "sha256": "d06e30343c42af81942f69ffc7c7fa42317d26baf92a027ce51638c70db9b391"
+          "sha256": "75859b799af22570f3af5fd82083bdf882b56e91acd5ab329b643a29615aa392"
         },
         {
           "path": "assets/manifests/keeper_idrenna/wireframe_front.png",
-          "sha256": "bfcc3ff5a1768f69f4ef5571cc6be729bd51340f44e6502bd9fadd5d995f56aa"
+          "sha256": "63916a01abee169dabad14b855f3a2dfccc5606b1c922b6bd33aa02ed8399b76"
         }
       ],
       "tool_versions": {
@@ -3438,7 +3438,7 @@
             "part": "f_sleeves",
             "keep": 0.85,
             "cloth": "peat",
-            "leather": "oak"
+            "leather": "peat"
           },
           {
             "part": "f_loose_tunic",
@@ -3726,7 +3726,7 @@
     "sha256": "6b23932949aae4affbdcf08680afb0ac4d2fbf780e14f6a0f2a48dade6f97cc4"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T18:29:44+00:00",
+  "updated_at": "2026-12-29T18:34:34+00:00",
   "judgments": [
     {
       "kind": "verdict",
@@ -4252,6 +4252,295 @@
       "revise": null,
       "escalation_reason": null,
       "summary": "The walk stays in place, both feet step and plant in alternation, no pose breaks or visible tears appear, and all 7 assertions pass; only minor findings remain.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "mesh",
+      "recorded_at": "2026-12-29T18:34:34+00:00",
+      "packet": "assets/manifests/keeper_idrenna/judge/mesh-3/packet.json",
+      "packet_sha256": "0fac633c138853984a5cc5abf81632d5dca34ae43f7b2ac39ebf354d8a6a13b7",
+      "subject": {
+        "kind": "shipped mesh",
+        "path": "assets/meshes/keeper_idrenna.glb",
+        "sha256": "f5b49334e72052e92721e5e4ac5aa2ab3a460e9ef946aac8cfd8c2b4cbb72925",
+        "concept": null
+      },
+      "images": [
+        {
+          "role": "front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-3/01_front.png",
+          "sha256": "24f030f4270edb3d2ebe15ceee55eb37bb44cc5f686d4df7145fa659a649e8d0",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-3/work/views/front.png"
+        },
+        {
+          "role": "right",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-3/02_right.png",
+          "sha256": "2522a6fda90a237acdd8c36682ddbb95005367257401f834bfcb5f2d93f4fa48",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-3/work/views/right.png"
+        },
+        {
+          "role": "back",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-3/03_back.png",
+          "sha256": "1867aaf0faec05b1f58a31a9a686447a4883c1822a1ae3d441bdcea8410e0ec3",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-3/work/views/back.png"
+        },
+        {
+          "role": "top",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-3/04_top.png",
+          "sha256": "4eb8daaa7509d60d26cccc95330716d838ef7caeda5914d74a1f4c72682ec761",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-3/work/views/top.png"
+        },
+        {
+          "role": "clay_front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-3/05_clay_front.png",
+          "sha256": "6b1bafac62b8a00c9ac1bd07916dc61000385937b30723efa0fb35bc13cbbcaa",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-3/work/views/clay_front.png"
+        },
+        {
+          "role": "wireframe_front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-3/06_wireframe_front.png",
+          "sha256": "f29960b0d4734d9ca2c993166fcf7be4dfd9a9d1a99c6c74405f533c2b5fdbff",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-3/work/views/wireframe_front.png"
+        },
+        {
+          "role": "closeup_front",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-3/07_closeup_front.png",
+          "sha256": "70624fa1617cc9d829b853c24c1bf7e23916c62170644a163672f6f99f51eac9",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-3/work/views/closeup_front.png"
+        },
+        {
+          "role": "closeup_back",
+          "path": "assets/manifests/keeper_idrenna/judge/mesh-3/08_closeup_back.png",
+          "sha256": "5e0bac07d5aa8483748ffbe03e9246f327123be494f579fc891d17d403377370",
+          "source": "assets/manifests/keeper_idrenna/judge/mesh-3/work/views/closeup_back.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "A small hooked sliver sticks up at the top outer edge of both short-sleeve cuffs and looks almost detached from the cuff. The lower cuff edges are also jagged, with small points. At full-body distance these are only tiny nubs.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-3/07_closeup_front.png, assets/manifests/keeper_idrenna/judge/mesh-3/08_closeup_back.png, assets/manifests/keeper_idrenna/judge/mesh-3/01_front.png"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "The wireframe view shows long straight lines running from the cuff and arm area on both sides to the frame edge. The shaded and clay views don't show them, and the measured width is 1.664 m, so they aren't real geometry of that length. The likely cause is the wireframe render exaggerating very thin or degenerate triangles near the cuffs; I inferred this and the packet doesn't measure it.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-3/06_wireframe_front.png, compared with assets/manifests/keeper_idrenna/judge/mesh-3/01_front.png and assets/manifests/keeper_idrenna/judge/mesh-3/05_clay_front.png; metric mesh.true_dims_m"
+        },
+        {
+          "check": "malformed",
+          "severity": "minor",
+          "observation": "On the back of the tunic, the shoulder seam on the image's right side has a hard, notched step where the sleeve meets the body. The other shoulder blends smoothly. No gap or skin shows through.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-3/08_closeup_back.png"
+        },
+        {
+          "check": "color",
+          "severity": "minor",
+          "observation": "The tunic is the right brown hue but renders as a dark brown, well below the 'warm mid-brown' of Barrow Oak (#8C5933). The skin and grey hair are dim in the same views, so at least part of this may be the review lighting. The packet has no color assertion to separate the two.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/mesh-3/07_closeup_front.png, assets/manifests/keeper_idrenna/judge/mesh-3/03_back.png; brief_palette Barrow Oak; no color entry in assertions"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "Every element the brief names is present, the face reads clearly, and all five assertions pass; the remaining defects are small ones at the sleeve cuffs and one shoulder seam, plus a tunic colour the packet doesn't measure.",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:idle",
+      "recorded_at": "2026-12-29T18:34:34+00:00",
+      "packet": "assets/manifests/keeper_idrenna/judge/motion-idle-3/packet.json",
+      "packet_sha256": "59591e32ef8b5b5aee2ea208ff8c8dd42dd2eef2f0790af1d12194cc1191a39e",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "idle",
+        "source": "res://data/animations/keeper_library.tres:idle",
+        "model": "res://assets/meshes/keeper_idrenna.glb",
+        "files": [
+          {
+            "path": "assets/meshes/keeper_idrenna.glb",
+            "role": "model",
+            "sha256": "f5b49334e72052e92721e5e4ac5aa2ab3a460e9ef946aac8cfd8c2b4cbb72925"
+          },
+          {
+            "path": "data/animations/keeper_library.tres",
+            "role": "library",
+            "sha256": "b904b391dcda0828c7597ead98a52e7b806c61f4a625f896daa73eef5107c129"
+          },
+          {
+            "path": "data/animations/clips/Idle_FoldArms_Loop_loop_fingers.res",
+            "role": "clip",
+            "sha256": "26c9405b9d3e8274ebb7396b67d76a0efa7a9b3ad85561992baf96741386f600"
+          },
+          {
+            "path": "data/animations/clips/Walk_Loop_loop_fingers.res",
+            "role": "clip",
+            "sha256": "e3e460db011c9eb61db6dd087410f5b3e319117827996645a57746c36362845c"
+          }
+        ],
+        "metrics_file": {
+          "path": ".tripo-out/keeper_idrenna/motion/idle_metrics.json",
+          "sha256": "78d8bc8b412c83a90a2e4e3409e79f21418d142b2cb7da1327b52ef39680a062"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-3/01_frame_strip.png",
+          "sha256": "ffb4a98ef2122d4ec3fca93faf4023f6ebab590f5a2c0aedc57af9c610007705",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-3/02_onion_skin.png",
+          "sha256": "bfc2d37e0e31ff4d83eec8fff3e7d82b8f36e5cf0225319142e6ed353487e2b7",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-3/03_plots.png",
+          "sha256": "02b573ec90fc23476a444cfae71c4fb316916f5add93c8cce8c0797873d01571",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-idle-3/04_stretch_detail.png",
+          "sha256": "2c9777afeb96fb9e59c15c418060094f842e2e41b8e6f017ac87865f82be7466",
+          "source": ".tripo-out/keeper_idrenna/motion/idle_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "other",
+          "severity": "minor",
+          "observation": "Both upper sleeves carry a dark strap with what looks like a small rectangular buckle (front view, just above each folded forearm), while the brief says 'no buckles'. This comes from the outfit mesh or texture, not from the idle clip, and can't be made out at strip scale. Check it against the mesh-stage verdict; changing the clip won't fix it.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-3/04_stretch_detail.png (FRONT); brief.brief"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Up to 15 mm of covered geometry pokes through at the neck and hood base (16 vertices, worst at t=1.6 s, height about 1.51 m), with a seam gap of up to 26 mm close by. The back view shows only small notches along the hood's lower edge, at t=0.60 s. No close-up at t=1.6 s is supplied, and nothing shows at strip scale.",
+          "evidence": "metrics.motion.seam_gap (poke_through_max_m 0.015, seam_gap_max_m 0.0264); assets/manifests/keeper_idrenna/judge/motion-idle-3/04_stretch_detail.png (BACK); assets/manifests/keeper_idrenna/judge/motion-idle-3/01_frame_strip.png"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Single tunic edges at both shoulders and by one armpit stretch to 3.3-4.6x their bind length with the arms folded. The cloth there looks continuous, with no visible tear or spike, and the p99 clothing-stretch gate passes.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-3/04_stretch_detail.png; metrics.motion.edge_stretch_max 3.587 (reported only); assertion 'clothing stretch in idle' 1.658 against 1.837"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The folded-arms idle stays in place, loops back to its start and shows no broken pose or visible tear, and all five assertions pass; three minor findings remain, one of them a mesh-stage brief mismatch (sleeve buckles).",
+      "next": "proceed to the next stage"
+    },
+    {
+      "kind": "verdict",
+      "stage": "motion:walk",
+      "recorded_at": "2026-12-29T18:34:34+00:00",
+      "packet": "assets/manifests/keeper_idrenna/judge/motion-walk-3/packet.json",
+      "packet_sha256": "46a3f3678af0463250f8aaf2a7cd5546f2326decc4d094bbb6621cf2b372d57b",
+      "subject": {
+        "kind": "animation clip",
+        "clip": "walk",
+        "source": "res://data/animations/keeper_library.tres:walk",
+        "model": "res://assets/meshes/keeper_idrenna.glb",
+        "files": [
+          {
+            "path": "assets/meshes/keeper_idrenna.glb",
+            "role": "model",
+            "sha256": "f5b49334e72052e92721e5e4ac5aa2ab3a460e9ef946aac8cfd8c2b4cbb72925"
+          },
+          {
+            "path": "data/animations/keeper_library.tres",
+            "role": "library",
+            "sha256": "b904b391dcda0828c7597ead98a52e7b806c61f4a625f896daa73eef5107c129"
+          },
+          {
+            "path": "data/animations/clips/Idle_FoldArms_Loop_loop_fingers.res",
+            "role": "clip",
+            "sha256": "26c9405b9d3e8274ebb7396b67d76a0efa7a9b3ad85561992baf96741386f600"
+          },
+          {
+            "path": "data/animations/clips/Walk_Loop_loop_fingers.res",
+            "role": "clip",
+            "sha256": "e3e460db011c9eb61db6dd087410f5b3e319117827996645a57746c36362845c"
+          }
+        ],
+        "metrics_file": {
+          "path": ".tripo-out/keeper_idrenna/motion/walk_metrics.json",
+          "sha256": "79272b2ca804049428b6f66308cb6fe62343b62a1e49483f9966468b630faf58"
+        }
+      },
+      "images": [
+        {
+          "role": "frame_strip",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-3/01_frame_strip.png",
+          "sha256": "64880d9273a01c68bba7d24f53555c6b4fd736e36b345c550f8f1e008deb1c27",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_strip.png"
+        },
+        {
+          "role": "onion_skin",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-3/02_onion_skin.png",
+          "sha256": "3d2e30ae2d8ddfd568c9af61f1868b61d1a545883576ee54a2e679e0a804ebe3",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_onion.png"
+        },
+        {
+          "role": "plots",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-3/03_plots.png",
+          "sha256": "812edf35f9f9d21784ae6495b10d618568b6618b0af1c2eab892f3811fe0e704",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_plots.png"
+        },
+        {
+          "role": "stretch_detail",
+          "path": "assets/manifests/keeper_idrenna/judge/motion-walk-3/04_stretch_detail.png",
+          "sha256": "cd31ef70af7b0f9c5e69375d39e3a218ff0150eddc09c2ec9dfb71f9fdea1e46",
+          "source": ".tripo-out/keeper_idrenna/motion/walk_stretch.png"
+        }
+      ],
+      "images_unseen": [],
+      "assertions_failed": [],
+      "judge_verdict": "pass",
+      "verdict": "pass",
+      "override": null,
+      "action": "proceed",
+      "findings": [
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "Each planted foot slips briefly at the end of its contact, around toe-off: the left foot peaks at about 0.7 m/s near t=0.70 s, and the right foot reads about 0.86 m/s at t=0.00 s, falling over the next frames. Both feet are near zero for the rest of their contact. The 90th percentile is within the limit.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-3/03_plots.png (ground-relative speed plot); foot_slide_max_mps 0.856, foot_slide_p90_bhps 0.2343 against 0.2778"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The most stretched edges are two small clusters at the left and right armpits, up to 3.96x their bind length. The tunic surface there shows no tear, hole or spike in the front or back view.",
+          "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-3/04_stretch_detail.png; edge_stretch_max 2.962 (reported only); clothing stretch in walk 1.564 against 1.789"
+        },
+        {
+          "check": "motion",
+          "severity": "minor",
+          "observation": "The metrics report 22 covered vertices poking through by up to 9.3 mm, worst near one shoulder at t=0.70 s, and a seam gap of up to 15.4 mm at the back of the neck at t=0.10 s. Neither is visible in the frame strip at its resolution. The stretch close-up shows no gap or poke-through, but it is at t=0.33 s, not at the worst moments.",
+          "evidence": "seam_gap metrics (poke_through_max_m 0.0093, seam_gap_max_m 0.0154); assets/manifests/keeper_idrenna/judge/motion-walk-3/01_frame_strip.png; assets/manifests/keeper_idrenna/judge/motion-walk-3/04_stretch_detail.png"
+        }
+      ],
+      "revise": null,
+      "escalation_reason": null,
+      "summary": "The walk stays in place, both feet step and plant in alternation, no pose breaks, and all 7 assertions pass; only three minor findings remain.",
       "next": "proceed to the next stage"
     }
   ]
