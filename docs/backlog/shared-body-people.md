@@ -49,5 +49,8 @@ A brief can now hold `face: {...}` and `build:`, and the recipe is in the asset-
 - **Added from the packs:** `hair_long` for men, `f_hair_up` and `f_hair_buzzed` for women, the men's hood, cuffs and bare arms, three hair dyes and `linen`. Hair fits under either hood.
 - **Standing:** `villager_man` and `villager_woman` libraries, with feet together. An old man still needs his own stoop (the recipe says how).
 - **Proved on two unshipped people** (a heavy smith in his fifties, a young shepherd), in 3 look rounds. They, and the fresh agents' two, are compared with `scripts/review/people_photos.tscn`.
-- **Still visible:** the women's sleeves are skin-tight and everyone wears the same loose tunic (`spike-garment-two-ways`); the female head has eyeshadow painted in; everyone's eyes are brown; a tiny ragged edge of skin at the bottom of her open collar, up close.
-- **Not done yet:** the two fresh-agent builds and the user's photo page.
+- **Still visible:** the women's sleeves are skin-tight and everyone wears the same loose tunic (`spike-garment-two-ways`); the female head has eyeshadow painted in; a tiny ragged edge of skin at the bottom of her open collar, up close.
+- **The fresh-agent test:** both agents worked from the skill and one sentence, a miller in 2 fix rounds and a herb seller in 1, with no code added to `scripts/shared_body/`.
+- **Fixed from what they found** (2 look rounds): muted hair dyes; no hard edge on a bald or cropped head; `build` now thickens or thins the arms, legs and neck too; `cloth` is the main colour of every garment; `eye_color`; a clear error for a comment after an inline part; `people_photos` refuses a mesh older than its brief. The recipe says how each dye looks in torchlight, what `escalate` means without a concept, and where height goes.
+- **Open:** may Hessane villagers wear olive and linen (`decide-hessane-commoner-dyes`); trades can't be shown until there are aprons and things to carry.
+- **Not done yet:** the user's photo page.
