@@ -1,13 +1,13 @@
 ---
 id: outfit-stretch-judge
 title: "Judge shared-body clothes by the artist-relative stretch, not the single worst edge"
-status: in-progress
+status: in-review
 kind: chore
 targets: []
 after: [decide-outfit-edge-stretch]
 phase: C
 branch: chore/outfit-stretch-judge
-pr: null
+pr: 89
 updated: 2026-12-29
 ---
 ## Goal
