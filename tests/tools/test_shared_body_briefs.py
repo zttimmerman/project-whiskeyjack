@@ -104,6 +104,20 @@ class SharedBodyBriefs(unittest.TestCase):
     def test_a_face_is_a_mapping(self):
         self.assert_rejects(GOOD + "face: old\n", "face")
 
+    def test_eye_colour_is_known(self):
+        self.load(GOOD + "face: {eye_color: grey}\n")
+        self.assert_rejects(GOOD + "face: {eye_color: violet}\n", "violet")
+
+    def test_cloth_dyes_the_main_colour_of_every_garment(self):
+        main = {"peasant_tunic": "metal", "peasant_cuffs": "leather", "peasant_trousers": "leather",
+                "f_loose_tunic": "metal", "f_loose_trousers": "leather"}  # how the pack paints them, by area
+        for name, part in shared_body_catalog.PARTS.items():
+            if part["kind"] == "soft":
+                self.assertEqual(shared_body_catalog.dye_order(name, main.get(name, "cloth"))[0], "cloth", name)
+
+    def test_a_comment_after_an_inline_part_says_what_to_do(self):
+        self.assert_rejects(GOOD.replace("keep: 0.9}\n", "keep: 0.9}  # his face\n", 1), "own line")
+
     def test_every_committed_character_is_current_and_within_its_limits(self):
         found = [b for b in (P.load_brief(p.stem) for p in sorted(P.BRIEFS.glob("*.yaml"))) if P.is_shared_body(b)]
         self.assertTrue(found, "no shared-body character committed")

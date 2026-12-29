@@ -64,14 +64,31 @@ class Faces(unittest.TestCase):
     def test_age_leaves_the_eyes(self):
         self.assertLess(np.abs(aging.reshape(EYES) - EYES).max(), 0.001)
 
-    def test_a_build_leaves_the_head_and_hands(self):
+    def test_a_build_leaves_the_face_and_hands(self):
         for body in catalog.SKELETONS:
-            still = np.concatenate([head(body), [[0.7, 0.05, 1.45], [-0.7, 0.05, 1.45]]])
-            waist = np.array([[0.0, -0.11, 1.08]])
+            chin = faces.LANDMARKS[body]["chin"][1]
+            v = head(body)
+            hands = [[0.72, 0.05, 1.45], [-0.72, 0.05, 1.45]]
+            still = np.concatenate([v[(v[:, 2] > chin + 0.02) & (v[:, 1] < 0)], hands])
             for value in (-1, 1):
                 self.assertEqual(np.abs(faces.build(still, value, body)).max(), 0)
-            self.assertLess(faces.build(waist, 1, body)[0, 1], -0.03)
-            self.assertGreater(faces.build(waist, -1, body)[0, 1], 0.005)
+
+    def test_a_build_shows_all_over_the_body(self):
+        for body in catalog.SKELETONS:
+            shoulder, _, _ = faces.ARMS[body]
+            hip, knee, _ = faces.LEGS[body]
+            neck = faces.LANDMARKS[body]["chin"][1] - 0.05
+            thigh = (hip + knee) / 2
+            places = {  # a point on the surface, and the way out of the body there
+                "waist": ([0, -0.11, 1.08], [0, -1, 0]), "side": ([0.15, 0.03, 1.10], [1, 0, 0]),
+                "arm": ([shoulder[0] + 0.12, shoulder[1], shoulder[2] + 0.05], [0, 0, 1]),
+                "thigh": ([thigh[0] + 0.08, thigh[1], thigh[2]], [1, 0, 0]),
+                "neck": ([0.055, 0.03, neck], [1, 0, 0]),
+            }
+            for place, (point, out) in places.items():
+                with self.subTest(body=body, place=place):
+                    self.assertGreater(faces.build(np.array([point]), 1, body)[0] @ out, 0.007)
+                    self.assertLess(faces.build(np.array([point]), -1, body)[0] @ out, -0.004)
 
 
 if __name__ == "__main__":
