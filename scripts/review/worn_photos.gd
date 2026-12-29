@@ -7,6 +7,7 @@ extends Node
 # The GLB is modelled in the bind pose, in the model's axes, with its origin at the bone.
 
 const FOV := 34.0
+const LAMP_ENERGY := 1.2
 # name: [degrees around him from the front, distance (m), camera height above the piece (m)]
 const VIEWS := {
 	"front": [0.0, 1.1, 0.05],
@@ -50,6 +51,13 @@ func _ready() -> void:
 	var forward := -player.global_basis.z
 	for view: String in VIEWS:
 		await _shoot(cam, hook, forward, VIEWS[view], view)
+	var lamp := OmniLight3D.new()  # an even light from the camera, to judge the work and not the mood
+	lamp.light_energy = LAMP_ENERGY
+	lamp.omni_range = 3.0
+	cam.add_child(lamp)
+	for view: String in ["front", "side", "rear_quarter"]:
+		await _shoot(cam, hook, forward, VIEWS[view], "lit_" + view)
+	lamp.queue_free()
 	for clip: String in POSES:
 		_pose(anim, skel, clip, POSES[clip])
 		await _shoot(cam, hook, forward, VIEWS["rear_quarter"], "pose_" + clip)
