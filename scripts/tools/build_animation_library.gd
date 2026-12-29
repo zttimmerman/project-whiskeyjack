@@ -77,6 +77,17 @@ const LIBRARIES := {
 		"idle": ["UAL2", "Idle_FoldArms_Loop", {"loop": true, "fingers": true, "posture": "old_idle"}],
 		"walk": ["UAL1", "Walk_Loop", {"loop": true, "fingers": true, "posture": "old_walk"}],
 	},
+	# Anyone in the village who isn't old: shared-body characters pick the one for their skeleton
+	"villager_man":
+	{
+		"idle": ["UAL1", "Idle_Loop", {"loop": true, "fingers": true, "posture": "easy_man"}],
+		"walk": ["UAL1", "Walk_Loop", {"loop": true, "fingers": true}],
+	},
+	"villager_woman":
+	{
+		"idle": ["UAL1", "Idle_Loop", {"loop": true, "fingers": true, "posture": "easy_woman"}],
+		"walk": ["UAL1", "Walk_Loop", {"loop": true, "fingers": true}],
+	},
 	"levy_frontfile":
 	{
 		"idle": ["UAL1", "Sword_Idle", {"loop": true}],
@@ -100,11 +111,12 @@ const LIBRARIES := {
 
 # Postures (the keys are explained in clip_posture.gd). Every standing idle in both packs has the same wide fighting
 # stance and straight back, except Zombie_Idle and Idle_Rail, which bend from the hips.
-const OLD_WOMAN_RIG := "res://assets/shared_body/female_skeleton.glb"
+const WOMAN_RIG := "res://assets/shared_body/female_skeleton.glb"
+const MAN_RIG := "res://assets/shared_body/male_skeleton.glb"
 const POSTURES := {
 	"old_idle":
 	{
-		"rig": OLD_WOMAN_RIG,
+		"rig": WOMAN_RIG,
 		"hips": Vector3(0.0, 0.012, 0.02),
 		"spine": {"Spine": 1.0, "Chest": 8.0, "UpperChest": 12.0, "Neck": 8.0, "Head": -28.0},
 		"arms": -6.0,
@@ -112,11 +124,26 @@ const POSTURES := {
 	},
 	"old_walk":
 	{
-		"rig": OLD_WOMAN_RIG,
+		"rig": WOMAN_RIG,
 		"hips": Vector3(0.0, 0.012, 0.0),
 		"spine": {"Spine": 0.0, "Chest": 8.0, "UpperChest": 11.0, "Neck": 6.0, "Head": -29.0},
 		"arms": -16.0,
 		"step": [0.02, 0.8],
+	},
+	# Nobody's fighter: feet together, shoulders let go
+	"easy_man":
+	{
+		"rig": MAN_RIG,
+		"hips": Vector3(0.0, 0.03, 0.0),
+		"spine": {"Chest": 3.0, "UpperChest": 5.0, "Neck": 2.0, "Head": -16.0},
+		"feet": {"Left": [0.11, 0.0, 16.0], "Right": [-0.11, -0.05, 20.0]},
+	},
+	"easy_woman":
+	{
+		"rig": WOMAN_RIG,
+		"hips": Vector3(0.0, 0.03, 0.0),
+		"spine": {"UpperChest": 3.0, "Neck": 2.0, "Head": -13.0},
+		"feet": {"Left": [0.075, 0.03, 8.0], "Right": [-0.08, -0.03, 16.0]},
 	},
 }
 
