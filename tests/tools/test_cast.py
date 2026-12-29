@@ -78,6 +78,11 @@ class Alike(unittest.TestCase):
     def test_men_and_women_are_never_confused(self):
         self.assertEqual(cast.errors(judged("test_smith"), [judged("herb_seller")]), [])
 
+    def test_a_robe_hides_the_tunic_under_it(self):
+        brief = judged("test_shepherd")
+        brief["parts"].append({"part": "f_robe", "cloth": "oak", "mantle": "peat"})
+        self.assertEqual(cast.person(brief)["colours"]["top"], "oak")
+
     def test_a_variant_of_the_same_person_is_not_compared(self):
         smith = judged("test_smith")
         self.assertEqual(cast.errors({**smith, "asset_id": "smith_detail", "same_person_as": "test_smith"}, [smith]), [])

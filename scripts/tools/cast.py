@@ -62,7 +62,7 @@ def person(brief):
         "hair": hair, "outline": hood or hair, "build": brief.get("build", 0), "height": brief["height"],
         "stance": brief.get("library"),
         "garments": {n.removeprefix("f_") for n in names if any(w in n for w in CLOTHES)},
-        "colours": {"hair": dye("hair_", "brows"), "top": dye("tunic", "vest", "robe"), "legs": dye("trousers")},
+        "colours": {"hair": dye("hair_", "brows"), "top": dye("robe") or dye("tunic", "vest"), "legs": dye("trousers")},
     }
 
 
