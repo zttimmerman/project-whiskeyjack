@@ -29,7 +29,7 @@ Use the first row that fits. Decided by the user on 2026-12-23, 2026-12-28 and 2
 - **Between two rows?** Plain or repeated goes to a script (a chest, a sarcophagus with a flat lid); a carved figure, or a surface that is sculpture, is a hero piece (a sarcophagus with an effigy).
 - **Before making a person or place,** check whether it's already being made: `python3 scripts/tools/backlog.py status`, `gh pr list` and `git worktree list`. An item can still say `ready` while its branch is being worked on.
 - **Anything worn and rigid** is bound 100% to one bone. Photograph it with `scripts/review/worn_photos.tscn`, and check it against the collar in every clip: both trial helmets cut into the player's. **No worn piece ships yet:** there's no brief type, no budget in the art bible and no home for the script, so settle those first, with `docs/backlog/helmets-to-ship.md`. Start from the trial's scripts on branch `spike/helmet-b`, in `scripts/tools/trials/helmet_b/`: `build_helmet.py`, and `dump_head_poses.gd` with `check_clearance.py` for the collar. `worn_photos.tscn` only photographs the player, so another wearer needs a change there.
-- **Soft clothes on a character** come from the artist-made outfits. A new garment, live or scripted, is untested until `spike-garment-two-ways` is done.
+- **Soft clothes on a character** come from the artist-made outfits. **A new garment design starts live** in Blender (the user, 2026-12-29), and ships as a script. A variation of one that exists is a script from the start. Simulate cloth only where it hangs free; lay anything over the shoulders geometrically. The steps: Clothes made by script (below). Results: `docs/backlog/spike-garment-two-ways.md`; the kit for variations is `clothing-kit`, not built yet.
 - **Tripo is the fallback, not the default.** The concept, multiview, model and rig stages below apply only to that route.
 - **When to give up on a free route:** after at most three fix rounds that still don't pass, try a sourced CC0 mesh. If none fits, use Tripo with the reason recorded in the brief: `tripo_reason: "<what was tried, or why each free route can't>"`, one line.
 - **The code enforces it.** `pipeline.py` exits 1 instead of printing any paid `tripo` command while the brief has no `tripo_reason`. Write a true reason, never a filler to get past the gate. It **doesn't replace the user's credit confirmation**: every paid run still needs their yes. Shipped assets don't need the key until they're regenerated; don't add it to their briefs before then, because a brief edit makes the manifest stale.
@@ -336,6 +336,7 @@ A character assembled from CC0 body and outfit parts on a locked skeleton. No co
    | Hair, dyed the same as the brows | `hair_parted`, `hair_buzzed`, `hair_long`, `beard`; none for a bald man | `f_hair_long`, `f_hair_up`, `f_hair_buzzed` |
    | Always | `brows`, `eyes` | `f_brows`, `f_eyes` |
    | Village clothes | `peasant_tunic`, `peasant_cuffs`, `peasant_trousers`, `peasant_boots`; `ranger_hood` | `f_loose_tunic`, `f_sleeves`, `f_loose_trousers`, `f_boots`; `f_hood` |
+   | Made by script, listed last, after what they cover | | `f_wool_sleeves` (loose sleeves over the tight ones), `f_robe` (Idrenna's over-robe) |
 
 4. **Give them a height, a head, a face and a build** (settings below). Start from a `head`, push two or three settings near their limits and keep the rest mild: that reads as a person, where everything at once reads as a caricature. Then run `cast.py <id>` until it passes. It names the nearest person and what would tell them apart soonest.
 5. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all` (about a minute). It imports the result into Godot too. It fails on a wrong name or value and says which are allowed, and when they read as someone who exists. A comment in the brief needs its own line.
@@ -445,6 +446,17 @@ The packs have three hair styles for each sex, bald and one beard, so hair can't
 - **Clean:** Godot dumps what every clip does to each joint (`dump_poses.gd`), then Blender (`build.py`) refits, shapes, removes hidden faces, reduces, seats sleeves and neck, paints one albedo and measures. It fails when soft clothes stretch past `outfit_stretch_p99_ratio`. Rebuilds are byte-identical. A changed clip needs a rebuild.
 - **Provenance:** `record_sources.py <id>` after changing parts. Changing any script in `scripts/shared_body/` makes every shared-body character stale: re-run them all and check that the ones you didn't mean to change are byte-identical.
 - **Other views:** the player in play, `scripts/review/player_photos.tscn` and `scenes/world/trials/PlayerCompare.tscn` (M swaps the model, N the stance). The NPC scene in Level 1, `scripts/review/npc_photos.tscn`.
+
+#### Clothes made by script
+
+`f_wool_sleeves` and `f_robe` are generated over the finished person: `scripts/shared_body/cloth.py` has the general steps, and each garment is a short module with its own numbers (`keeper_robe.py`, `wool_sleeves.py`) that returns a `cloth.Sheet`. Its catalog entry names the module (`made`), what must be listed before it (`needs`) and whose stretch it's held to (`instead_of`). The build measures each into the manifest (`report.garments`), and tests hold the robe to it.
+
+- **After a clip or pose change, only rebuild.** The folds are simulated from plain numbers, with no clip or body in them, so they stay. The room for the legs and the weights are worked out again, smoothly. Then look at the walk and check `leg_through_cm` and `back_hem_rises_cm`.
+- **The simulation is repeatable** on one machine and Blender version. Another version may settle the folds a little differently: rebuild and look.
+- **Fit cloth in the pose they hold all day,** and carry that pose's normals into the file (`Sheet` does). In the rest pose the cloth is crumpled, and normals taken there show as hard dark patches that look like shadows or holes.
+- **Weights:** try every split over the few bones that matter (`closest`). Smoothing them too little makes a cape break into plates; check `stretch` and look, both.
+- **A cape over folded arms can't also wrap hanging arms.** Cut it shorter at the sides (`CAPE_SIDES`); about 3 cm of her right sleeve still shows through its edge in the walk.
+- **Poke-through in the motion review** can be a false alarm: it compares with the nearest point in the rest pose, so a forearm folded in front of a cape counts. Look before fixing.
 
 ### Getting the outfit packs
 

@@ -8,6 +8,7 @@ the brief's `face` and `build` (faces.py), seat the sleeves and the collar, drop
 measure. Nothing is random and nothing is done by hand.
 """
 import argparse
+import importlib
 import json
 import sys
 import traceback
@@ -23,6 +24,7 @@ import bakekit as bk  # noqa: E402
 import aging  # noqa: E402
 import blender_cleanup  # noqa: E402
 import catalog  # noqa: E402
+import cloth  # noqa: E402
 import faces  # noqa: E402
 import measure  # noqa: E402
 import meshkit as mk  # noqa: E402
@@ -30,7 +32,8 @@ import paint  # noqa: E402
 
 FILL = 0.985  # aim a little under the budget: the reducer overshoots by a few triangles
 SUPERSAMPLE = 2  # the atlas is baked at this multiple of its size
-VISIBILITY_FRAMES = {"idle": [0], "idle_guard": [0], "run": [2, 8], "attack_heavy": [4, 7], "attack_light": [5], "dodge_roll": [6], "death": [11]}
+VISIBILITY_FRAMES = {"idle": [0], "idle_guard": [0], "run": [2, 8], "attack_heavy": [4, 7], "attack_light": [5], "dodge_roll": [6], "death": [11],
+                     "walk": [0, 2, 4, 6, 8, 10]}
 # The sleeve goes under the vest up to the armhole and is his own past it (metres from the middle)
 SLEEVE_FULL, SLEEVE_NONE = 0.195, 0.25
 LONG_SLEEVE_FULL, LONG_SLEEVE_NONE = 0.29, 0.33  # the loose tunic has short sleeves, over these to the elbow
@@ -83,7 +86,7 @@ class Sources:
 
     def artist(self, part):
         """The part's untouched meshes, with the artist's weights."""
-        spec = catalog.PARTS[part]
+        spec = catalog.PARTS[catalog.PARTS[part].get("instead_of", part)]
         return [self.file(spec["file"])[n] for n in spec["meshes"]]
 
     def take(self, part):
@@ -163,9 +166,14 @@ def shape_person(parts, face, build, body):
             mk.set_positions(o, v + faces.build(v, build, body))
 
 
-def assemble(src, wanted):
+def made(name):
+    return "made" in catalog.PARTS[name]
+
+
+def assemble(src, wanted, poses):
+    """({name: object}, {generated part: its own measurements})"""
     face, body = src.params.get("face") or {}, catalog.body_of(src.params["skeleton"])
-    parts = {p["part"]: src.take(p["part"]) for p in wanted}
+    parts = {p["part"]: src.take(p["part"]) for p in wanted if not made(p["part"])}
     # A bare neck shows down to the top of the chest in an open collar; a hood or raised collar covers all of that
     bare = {} if any(n in parts for n in (*HOODS, "ranger_collar", "ranger_vest")) else {"radius": BARE_CHEST, "low": BARE_LOW}
     if "head" in parts:
@@ -190,7 +198,12 @@ def assemble(src, wanted):
     seat_sleeves(parts, src.names)
     seat_neck(parts, src.names)
     seat_hair(parts, body)
-    return parts
+    measured = {}
+    for name in (p["part"] for p in wanted if made(p["part"])):  # generated clothes are fitted over the finished person
+        garment = importlib.import_module(catalog.PARTS[name]["made"])
+        sheet = garment.dress(parts, src.names, poses, body)
+        parts[name], measured[name] = sheet.build(name, src.names), sheet.measured
+    return parts, measured
 
 
 def hide_covered(parts, names, poses):
@@ -219,8 +232,10 @@ def count(parts):
 
 
 def reduce_to(parts, recipe, budget):
-    """Collapse-reduce by part: `keep` sets what each part may lose first, only as far as the budget asks; then all scale."""
-    target = FILL * budget
+    """Collapse-reduce by part: `keep` sets what each part may lose first, only as far as the budget asks; then all scale.
+    Generated clothes keep every triangle: they're made at their final size, and a collapsed fold is a dent."""
+    ready = [o for o in parts if made(o.name)]
+    parts, target = [o for o in parts if not made(o.name)], FILL * budget - count(ready)
     total = count(parts)
     if total > target:
         spare = sum(len(mk.triangles(o)) * (1 - recipe[o.name].get("keep", 1.0)) for o in parts)
@@ -231,7 +246,7 @@ def reduce_to(parts, recipe, budget):
     if total > target:
         for o in parts:
             mk.decimate(o, target / total)
-    return {o.name: len(mk.triangles(o)) for o in parts}
+    return {o.name: len(mk.triangles(o)) for o in parts + ready}
 
 
 def export(parts, src, out, albedo):
@@ -242,6 +257,13 @@ def export(parts, src, out, albedo):
     for name in [n for n in ("quilt", "shift") if n in me.attributes]:
         me.attributes.remove(me.attributes[name])
     mk.set_weights(o, src.names, mk.weights(o, src.names))
+    if cloth.NORMAL in me.attributes:  # only generated clothes have it; a zero leaves the others' own normals
+        point = np.empty(len(me.vertices) * 3)
+        me.attributes[cloth.NORMAL].data.foreach_get("vector", point)
+        me.attributes.remove(me.attributes[cloth.NORMAL])
+        corner = np.empty(len(me.loops), dtype=np.int64)
+        me.loops.foreach_get("vertex_index", corner)
+        me.normals_split_custom_set(point.reshape(-1, 3)[corner])
     mat = bpy.data.materials.new("shared_body")
     mat.use_nodes = True
     mat.use_backface_culling = False
@@ -272,12 +294,16 @@ def run(args, report):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     src = Sources(params)
     poses = mk.load_poses(args.poses, ROOT / params["bone_map"], src.names)
-    parts = list(assemble(src, params["parts"]).values())
+    parts, measured = assemble(src, params["parts"], poses)
+    parts = list(parts.values())
+    if measured:
+        report["garments"] = measured
     report["source_triangles"] = {o.name: len(mk.triangles(o)) for o in parts}
     report["after_hiding_covered"] = hide_covered(parts, src.names, poses)
     parts = [o for o in parts if len(o.data.polygons)]
     for o in parts:
-        paint.quilt_coordinates(o)
+        if not made(o.name):  # those carry their own
+            paint.quilt_coordinates(o)
         mk.shade(o, paint.sharp_angle(o.name))
     size = params["texture_size"]
     bk.pack(parts, {o.name: catalog.PARTS[o.name].get("importance", 1.0) for o in parts})

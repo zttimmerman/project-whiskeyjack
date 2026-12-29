@@ -5,8 +5,10 @@ type: character
 source: shared_body
 brief: |
   Keeper Idrenna, the old Hessane barrow-keeper of Oskett (docs/world/07-mvp-slice.md): a lined, hollow-cheeked face
-  and long grey hair under a raised peat-black hood, a loose oak-brown tunic over peat-dark sleeves, trousers and worn
-  boots. A plain belt; no armour, no buckles. Her clothes carry no amber: the art bible keeps it for a lamp.
+  and long grey hair under a raised peat-black hood. A long, heavy oak-brown wool over-robe hangs in folds to mid-shin,
+  wrapped at the front and tied with a knotted cord, with a frayed, mud-dark hem and two stitched patches. A short
+  shoulder layer with a stitched edge lies over it, a little lighter than the hood. Peat-dark wool sleeves, fingerless
+  gloves and worn boots. No armour, no buckles. Her clothes carry no amber: the art bible keeps it for a lamp.
 triangle_budget: 15000
 texture_size: 1024
 target_size_m: 1.8
@@ -21,12 +23,14 @@ face: {age: 1}
 # Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
 parts:
   - {part: f_head}
-  - {part: f_hands, keep: 0.7}
-  - {part: f_hair_long, keep: 0.6, dye: grey_hair}
-  - {part: f_brows, keep: 0.3, dye: grey_hair}
-  - {part: f_eyes, keep: 0.5}
+  - {part: f_hands, keep: 0.6}
+  - {part: f_hair_long, keep: 0.7, dye: grey_hair}
+  - {part: f_brows, keep: 0.54, dye: grey_hair}
+  - {part: f_eyes, keep: 0.66}
   - {part: f_hood, cloth: peat, leather: oak}
-  - {part: f_sleeves, keep: 0.85, cloth: peat, leather: peat}
+  - {part: f_sleeves, keep: 0.45, cloth: peat, leather: peat}
   - {part: f_loose_tunic, cloth: oak, leather: peat, metal: oak}
-  - {part: f_loose_trousers, cloth: peat, leather: peat}
-  - {part: f_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}
+  - {part: f_loose_trousers, keep: 0.4, cloth: peat, leather: peat}
+  - {part: f_boots, keep: 0.4, cloth: peat, leather: peat, metal: peat}
+  - {part: f_wool_sleeves, cloth: peat}
+  - {part: f_robe, cloth: oak, mantle: peat}
