@@ -5,7 +5,9 @@ description: Start here for any 3D asset in this project (props, level pieces, c
 
 # Asset pipeline (orchestrator)
 
-**Execution:** fully scripted and headless (`pipeline.py`, headless Blender and Godot, `judge.py`, the motion review). Never the Godot MCP: every stage must reproduce exactly without an open editor.
+**Execution:** fully scripted and headless (`pipeline.py`, headless Blender and Godot, `judge.py`, the motion review). Never the Godot MCP: every stage must reproduce exactly without an open editor. One step may be live, shaping a hero piece in Blender (the **live-blender** skill), and it ends in a script too.
+
+**Building or changing a level or room?** Use the **level-building** skill; come back here for any piece it needs.
 
 **Layering:** this skill orchestrates; the **tripo** skill (`.claude/skills/tripo/`) is the vendor adapter. Any paid `tripo` call, including concept images and models, follows the tripo skill: its confirmation flow, credit cap, balance checks and URL-expiry rules. None of those are repeated here. `pipeline.py` never runs a paid `tripo` command; it prints the command, and the agent runs it through the tripo skill.
 
@@ -13,20 +15,26 @@ description: Start here for any 3D asset in this project (props, level pieces, c
 
 ## Pick the route first
 
-Use the first row that fits. Decided by the user on 2026-12-23 and 2026-12-28, after the scripted crypt and the shared-body player beat everything we had generated.
+Use the first row that fits. Decided by the user on 2026-12-23, 2026-12-28 and 2026-12-29, after the scripted crypt and the shared-body player beat everything we had generated.
 
 | Making | Route | Worked example |
 |---|---|---|
-| Walls, floors, ceilings, doors, furniture, clutter, racks, simple weapons | **Scripted:** a seeded Blender generator (Scripted assets, below). Free | `docs/trials/scripted-crypt-set.md` |
+| Anything repeated, sized to the grid or needed in variants: walls, floors, ceilings, doors, furniture, clutter, racks, simple weapons | **Scripted:** a seeded Blender generator (Scripted assets, below). Free | `docs/trials/scripted-crypt-set.md` |
 | A human: the player, an NPC, a human enemy | **Shared body:** one body and locked skeleton, artist-made outfits and hair, chosen and dyed in the brief (`source: shared_body`). Free | `docs/trials/shared-base-body.md` |
-| Rigid armour on a human (helmet, plate, bracer) | A script-made or sourced piece, bound 100% to one bone. Photograph it with `scripts/review/worn_photos.tscn`, and check it against the collar in every clip | `docs/backlog/spike-helmet-two-ways.md` |
-| A creature, a carved figure, or anything the rows above can't do | A sourced CC0 mesh first, then **Tripo** (paid, through the tripo skill) | Sourced assets, below |
+| A one-off sculpted hero piece: an ornate helmet, a statue, a carved altar, the shape of a garment | **Live first** in the user's open Blender (live-blender skill), if it's open and they've been told; otherwise a script. It ships as a committed script either way. Free | `docs/backlog/spike-helmet-two-ways.md` |
+| Other rigid armour on a human (plain plate, a bracer) | A script-made or sourced piece | the same item |
+| A creature, or anything the rows above can't do | A sourced CC0 mesh first, then **Tripo** (paid, through the tripo skill) | None shipped yet; `gobkit_Boar` is a stand-in |
 
+- **Creatures aren't fully supported yet.** `pipeline.py` only knows `character` (humanoid) and `prop`, and its rig stage always prints `--rig-type biped --spec mixamo`, even with the creature rig model. So do `docs/backlog/sourced-creature-brief.md` first, **and spend nothing on a Tripo creature before it**. A creature keeps its own rig and clips, judged against its limb map (Limb maps, below), not the humanoid library.
+- **Between two rows?** Plain or repeated goes to a script (a chest, a sarcophagus with a flat lid); a carved figure, or a surface that is sculpture, is a hero piece (a sarcophagus with an effigy).
+- **Before making a person or place,** check whether it's already being made: `python3 scripts/tools/backlog.py status`, `gh pr list` and `git worktree list`. An item can still say `ready` while its branch is being worked on.
+- **Anything worn and rigid** is bound 100% to one bone. Photograph it with `scripts/review/worn_photos.tscn`, and check it against the collar in every clip: both trial helmets cut into the player's. **No worn piece ships yet:** there's no brief type, no budget in the art bible and no home for the script, so settle those first, with `docs/backlog/helmets-to-ship.md`. Start from the trial's scripts on branch `spike/helmet-b`, in `scripts/tools/trials/helmet_b/`: `build_helmet.py`, and `dump_head_poses.gd` with `check_clearance.py` for the collar. `worn_photos.tscn` only photographs the player, so another wearer needs a change there.
+- **Soft clothes on a character** come from the artist-made outfits. A new garment, live or scripted, is untested until `spike-garment-two-ways` is done.
 - **Tripo is the fallback, not the default.** The concept, multiview, model and rig stages below apply only to that route.
 - **When to give up on a free route:** after at most three fix rounds that still don't pass, try a sourced CC0 mesh. If none fits, use Tripo with the reason recorded in the brief: `tripo_reason: "<what was tried, or why each free route can't>"`, one line.
 - **The code enforces it.** `pipeline.py` exits 1 instead of printing any paid `tripo` command while the brief has no `tripo_reason`. Write a true reason, never a filler to get past the gate. It **doesn't replace the user's credit confirmation**: every paid run still needs their yes. Shipped assets don't need the key until they're regenerated; don't add it to their briefs before then, because a brief edit makes the manifest stale.
 - **Why scripts work now:** the agent looks at photos of its own work in the game's lighting and fixes it, up to three rounds, and every piece shares one set of proportions, one atlas and one palette. Never skip the looking.
-- **Blender MCP is for exploring.** What it works out becomes a committed script. In a blind test (one helmet each, 2026-12-29) it came out about level with a script and took longer, so start with a script and go live only when a shape is stuck.
+- **Script or live?** The committed script is the deliverable on both routes and must rebuild byte for byte. Live only changes how the first shape is found. The evidence is one narrow blind pick (live-blender skill), so record minutes and rounds each time.
 - **Keep emblems symmetrical** unless the lopsidedness is obvious from play distance: a notched badge read as a mistake.
 - **Show the user photos before merging** a new character or level, on a photo page (The human check, below), then a build to play.
 
@@ -113,6 +121,8 @@ The Tripo chain is **text-to-image → (optional refine) → image-to-multiview 
    Once validate passes, it runs a headless editor import (Godot extracts the GLB's texture to `assets/meshes/<id>_<image>.png`) and gives that texture's `.import` what the editor's 3D detection would (VRAM compressed, mipmaps, detection off; `scripts/tools/texture_imports.py`), so opening the editor doesn't rewrite it. Commit the GLB's and the texture's `.import` files with the GLB. CI's `texture_imports.py --check` fails a committed 3D texture still awaiting detection.
 
 ## Judge (after every stage)
+
+Scripted assets have no judge step: `pipeline.py` prints no `judge:` line for them, and the numeric checks and your own look at the photos take its place.
 
 A fresh-context subagent rules on each stage's output from an evidence packet: `pass`, `revise` (with a concrete edit), or `escalate` (to the user). **Checkable questions only:** does it match the concept (or, with no concept, the brief's prompt), are the colors within tolerance, is anything missing or malformed, is it in budget, does the motion drift, slide, stretch or break. Style and taste always escalate.
 
@@ -216,7 +226,23 @@ Rules:
 - **Don't trade one defect for another.** A fix that moves the problem elsewhere hasn't worked (`in_place` on `Death01` moved the hip travel into the feet).
 - **Loosening a tolerance is not a step.** It's the user's decision, recorded with its reason in the art bible and `docs/decisions.md`.
 - **Auto-refines cover steps 2 and 3 only,** within the judge's one-refine budget. Step 4 changes gameplay, and steps 5 to 7 need the user.
-- **Never hand-key clips in Blender** (CLAUDE.md → Rigging & Animation).
+- **Never hand-key clips in Blender** (Rigging rules, below).
+
+## Rigging rules
+
+Never build armatures, paint weights or keyframe by hand or through an MCP. The four exceptions are deterministic algorithms or committed scripts, never unreproducible hand-tuning:
+
+1. **Rigid rebinding** (brief `rigid_parts: true`, e.g. the Barrow-levy): characters built from rigid, disconnected parts get each part bound at weight 1.0 to its nearest weighted bone. Never on continuous-skin characters.
+2. **Skirt reweighting** (brief `skirt_reweight: true`, e.g. the old Tripo player's tunic): the skirt is the region between knee and waist further than a trouser radius from both thigh bones. It's graded from Hips at the waist to the thighs at the hem, with no shin weight, because auto-riggers bind skirts to the legs and they stretch when walking. No separate skirt bones: the Quaternius clips wouldn't drive them.
+3. **Scripted keyframe clips,** for motions the library can't supply (non-humanoid body plans first): a committed script, `scripts/tools/keyframe_clips/<asset>_<clip>.py`, that headless Blender re-runs. The manifest carries the reference's provenance (video hash, prompt, model), and the clip passes the same motion gates as library clips. Weights still come from the rigger or a deterministic clean step.
+4. **Weight transfer onto clothing shells** (brief `parts` on a generated character): the clean stage copies weights from one continuous body, or a body proxy, onto each garment shell (nearest-face interpolation or weight inpainting), and hides body faces a garment fully covers. Rigid pieces keep rule 1.
+
+- **Rig model follows the body plan:** Tripo rig `v1.0-20240301` for humanoids, `v2.5-20260210` for creatures (`--rig-model`).
+- **Measure a bone as its joint span** (head to its child's head), never head to tail: Blender's glTF importer invents display tails, and they differ between files.
+- **Sockets:** every new character needs `hand_r`, `hand_l` and so on mapped in a `SocketMap` at `data/rigs/<rig>_sockets.tres`, assigned to the scene's `socket_map` export. It uses SkeletonProfileHumanoid names, as retargeted bones do, and it's the single place to update when a rig changes. Characters hold props through `held_props` (socket → PackedScene) and `scripts/combat/HeldProps.gd`, aligned in a generated `scenes/props/Held*.tscn` wrapper.
+- **Edit geometry before a mesh is skinned,** never after.
+
+**Blender to Godot:** models face −Y in Blender, which exports (`export_yup=True`) as +Z in Godot, backward against its −Z forward. So the model node is turned 180° about Y, and a character's also sits at Y −0.9 to put its feet on the bottom of the 1.8 m capsule: `Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.9, 0)`. Blender (X, Y, Z) is roughly Godot (X, −Z, Y); the exporter converts bones and mesh alike.
 
 ## Resuming and idempotency
 
@@ -235,9 +261,9 @@ These steps are the Tripo route. Scripted and shared-body assets have their own 
 
 ### Sourced assets (downloaded CC0 kits)
 
-**Generate what carries identity; download the rest** (art bible → Sourcing). Kit pieces (KayKit, Quaternius, Kenney) go through the same clean and validate stages as generated assets. There's no spend and no concept.
+Kit pieces (KayKit, Quaternius, Kenney) go through the same clean and validate stages as generated assets. There's no spend and no concept.
 
-1. **Download** the pack with `curl` from its official URL (the author's own site or GitHub organisation) into `.downloads/<pack>/`, keep the zip, and extract it beside the zip. Never use the Blender MCP download tools. If a download needs a browser login, stop and ask the user.
+1. **Download** the pack with `curl` from its official URL (the author's own site or GitHub organisation) into `.downloads/<pack>/`, keep the zip, and extract it beside the zip. Never use the Blender MCP's library tools (`search_assets`, `import_asset`), Sketchfab included: they skip the provenance. If a download needs a browser login, stop and ask the user.
 2. **Import** the pieces with the pack helper. The first import of a pack records its provenance and settings in `assets/sources.json`; later runs read them back:
    ```
    python3 scripts/tools/import_pack.py .downloads/<pack>/<extracted> --pack <pack> --pieces wall floor_tile_large box_large:obj ...
@@ -273,10 +299,11 @@ These steps are the Tripo route. Scripted and shared-body assets have their own 
 Built by a committed, seeded Blender generator in `scripts/scripted_props/`. No spend and no concept. First set: `docs/trials/scripted-crypt-set.md`.
 
 1. **Generator:** one module per family in `generators/`, with `build(b, variant)`, on the shared `builder.py`. Pictures come from the shared 256 px atlases painted by `atlas.py` (`stone`, `clutter`, and `wares` for small carried things).
-2. **Brief:** `source: scripted` plus `generator`, `variant`, `seed`, `atlas`, `size_m`, `size_tolerance_m`, `pivot` (`base`, `edge`, `surface`, or `soffit` for pieces that hang overhead: the underside sits at y 0) and `palette`; optionally `joins_x_m` and `join_family` (pieces of a family must interlock at the 4 m joins), `upright` and `tip_end`. A new look is usually a new seed: copy a brief.
-3. **Look first:** `build.py [ids]` writes to `.replay-out/scripted/`, `check.py --dir .replay-out/scripted` checks it, and `shots.tscn` photographs it in the level lighting (command in `shots.gd`, always through `quiet_godot.sh`). Look at every sheet, then at the piece in a room from the gameplay camera. At most three fix rounds.
+2. **Brief:** `source: scripted` plus `generator`, `variant`, `seed`, `atlas`, `size_m`, `size_tolerance_m`, `pivot` (`base`, `edge`, `surface`, or `soffit` for pieces that hang overhead: the underside sits at y 0) and `palette`; budget and texture size as in the other `crypt_*` briefs; optionally `joins_x_m` and `join_family` (pieces of a family must interlock at the 4 m joins), `upright` and `tip_end`. A new look is usually a new seed: copy a brief.
+3. **Look first:** `build.py [ids]` writes to `.replay-out/scripted/`, `check.py --dir .replay-out/scripted` checks it, and `shots.tscn` photographs it in the level lighting (command in `shots.gd`, always through `quiet_godot.sh`; add a new piece to a sheet in `SHEETS` first). Look at every sheet, then at the piece in a room from the gameplay camera. At most three fix rounds.
 4. **Ship:** `pipeline.py <id> --stage all`. The clean stage builds the mesh, validate adds the numeric checks, and the manifest records the hashes of the brief, generator and helper. Changing `atlas.py` or `builder.py` makes every scripted asset stale, so re-run them all.
 5. **Determinism:** `check.py --rebuild` rebuilds every piece and compares it byte for byte. CI has no Blender, so it only runs the checks and the hashes.
+6. **Put it in the game:** a level piece gets a wrapper scene in `scenes/world/crypt/` (a StaticBody3D with the mesh and box or cylinder collision that spans it, like `CryptChest.tscn`), and is placed by the level-building skill. A held prop gets a `Held*.tscn` from `make_held_props.gd`.
 
 ### Shared-body characters (`source: shared_body`)
 
@@ -284,8 +311,23 @@ A character assembled from CC0 body and outfit parts on one locked skeleton (`as
 
 - **Brief:** `parts`, a list of `{part, keep, dyes, paint flags}`; the names are in `scripts/shared_body/catalog.py`. `keep` is the share of its triangles a part holds before the final fit to budget. Example: `assets/briefs/line_soldier.yaml`.
 - **Clean:** Godot dumps what every clip does to each joint (`dump_poses.gd`), then Blender (`build.py`) refits, removes hidden faces, reduces, seats sleeves and neck, paints one albedo and measures. It fails when soft clothes stretch past `outfit_stretch_p99_ratio`. Rebuilds are byte-identical. A changed clip needs a rebuild.
-- **Provenance:** `python3 scripts/shared_body/record_sources.py <id>` after changing parts.
+- **Provenance:** `python3 scripts/shared_body/record_sources.py <id>` after changing parts, before `pipeline.py <id> --stage all`. Changing any script in `scripts/shared_body/` makes every shared-body character stale: re-run them all and check that the ones you didn't mean to change are byte-identical.
+- **Women:** `female_skeleton.glb` and its parts arrive with `keeper-idrenna-character`. If they aren't there yet, finish that first; don't lock a second one.
+- **The packs** are two free CC0 downloads that a fresh machine or worktree doesn't have: Getting the outfit packs, below.
 - **Looking at him:** `scripts/review/player_photos.tscn` (photos, frame time) and `scenes/world/trials/PlayerCompare.tscn` (play; M swaps the model, N the stance).
+
+### Getting the outfit packs
+
+Rebuilding a shared-body character needs the original packs on disk. Playing, testing and CI don't. Their versions and hashes are in `assets/sources.json` → `packs`, recorded by hand; `record_sources.py` only adds a character's own files.
+
+| Pack (Quaternius, CC0, Standard tier) | Page | Zip goes to | Zip's SHA-256 starts |
+|---|---|---|---|
+| Universal Base Characters: bodies, hair | https://quaternius.itch.io/universal-base-characters | `.downloads/ubc/u.zip` | `fdbf1804` |
+| Modular Character Outfits - Fantasy: Ranger, Peasant | https://quaternius.itch.io/modular-character-outfits-fantasy | `.downloads/mco/m.zip` | `d7d11966` |
+
+- **A new worktree on this Mac:** copy them from the main checkout: `cp -Rc /Users/zach/Documents/repos/project-whiskeyjack/.downloads <worktree>/` (`-c` clones, so it takes no space). Don't symlink: `pipeline.py` resolves the path and refuses files outside the repo.
+- **A new machine:** itch.io has no direct link, so ask the user to download the free Standard zip from each page. Save them under the names above, compare `shasum -a 256` with `archive.sha256` in `sources.json`, then `unzip` each one inside its own folder.
+- **If the hash differs,** the pack was updated. Don't build from it: joints may have moved, and Quaternius's newer licence forbids redistribution. Check the licence file inside and ask the user (`docs/trials/shared-base-body.md` → Licence).
 
 ## Tools
 

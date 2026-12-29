@@ -23,6 +23,8 @@ The human's checkout, editor, uncommitted work and `.godot` cache are never touc
 
    The first import takes about a minute. The script picks the installed Godot matching the branch's `project.godot` (`config/features`), and prints the ref, commit and Godot version. Relay that banner.
 
+   **To show a scene other than Level 1** (a trial room, a comparison), prepare the copy with `--no-launch`, then run `/Applications/Godot.app/Contents/MacOS/Godot --path ../project-whiskeyjack-review res://<scene>.tscn`.
+
    **If the user says nothing changed,** first check which Godot is running the game (`ps -axo pid,command | grep Godot.app`) before debugging the branch.
 5. **The user can also run it themselves:** `/playtest-branch <branch>` in Claude Code, or the script directly. Mention this when you open a copy for them.
 6. **Tell the user** in a few lines:

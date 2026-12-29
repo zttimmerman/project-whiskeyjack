@@ -118,7 +118,7 @@ Units are metres; the player is 1.8 m tall.
   - halls 5–8 m;
   - a 2.5 m ceiling only in crawl-tight flavour spots, never in combat.
 
-  **Current:** no ceilings anywhere; the flat grey background fills about 40% of every frame.
+  **Current:** Level 1 is roofed throughout; Level 2 has no ceilings.
 - **Clearances:**
   - combat corridors at least 3 m wide (`lvl_corridor_width_min`), which the camera needs;
   - doorways 2.2–3 m;
@@ -126,7 +126,7 @@ Units are metres; the player is 1.8 m tall.
 - **Visual rhythm:**
   - no bare wall run longer than 8 m without a break: a niche, pillar, prop, light or opening (`lvl_bare_wall_run_max`);
   - 1–3 dressing props per 10 m² of floor in lived-in or tomb spaces (`lvl_dressing_density`).
-- **Props never snag the critical path:** it keeps at least 1.0 m of clear navmesh width (`lvl_path_clearance_min`), and small clutter has rounded or no collision. **Current:** every Level 1 segment passes at 3.0 m; the old crate snag was off-path player movement.
+- **Props never snag the critical path:** it keeps at least 1.0 m of clear navmesh width (`lvl_path_clearance_min`), and small clutter has rounded or no collision. **Current:** every Level 1 segment passes at 2.5 m; the old crate snag was off-path player movement.
 
 **Outdoors (the road, terraces, the village):**
 - **Terraces are the verticality** (world bible → geography): at least one elevation change of 1 m or more per 20 m of path on a spoke (`lvl_verticality`). Steps, ramps, drops and barrow mounds all count. **Current:** every floor in both levels is at y = 0, apart from one 0.5 m platform in Level 2.
@@ -203,12 +203,12 @@ Units are metres; the player is 1.8 m tall.
 | `ttk_levy_player` | 10–14 hits | levy hits to kill the player, equal level, starting gear equipped | 12 (9 damage per hit) |
 | `enc_first_fight_hp_cost` | 10–15% | HP lost in the scripted sensible-player 1-on-1 | 0% for the scripted perfect dodger (the skilled ceiling); no "reasonable player" scenario yet |
 | `enc_group_max_first_area` | ≤ 3 | enemies engaged in any one fight, first area | 3 |
-| `enc_spacing_s` | 20–60 s | walking time between fights on a spoke | about 5–10 s |
+| `enc_spacing_s` | 20–60 s | walking time between fights on a spoke | 22.8 s (Level 1) |
 | `lvl_interior_ceiling` | present | every interior space has a ceiling | Level 1: all (corridors 4.05 m, halls 5.45 m under ribs at 5.03 m); Level 2: none |
 | `lvl_corridor_width_min` | ≥ 3 m | narrowest combat corridor | 4 m |
 | `lvl_bare_wall_run_max` | ≤ 8 m | longest unbroken wall run | Level 1: 8 m or less; Level 2 not measured |
 | `lvl_dressing_density` | 1–3 per 10 m² | props per floor area, lived-in or tomb spaces | 1.05–1.18 (Level 1) |
-| `lvl_path_clearance_min` | ≥ 1.0 m | narrowest navmesh width on the critical path | 3.0 m (Level 1); 1.5 m (Level 2 vault → corridor C) |
+| `lvl_path_clearance_min` | ≥ 1.0 m | narrowest navmesh width on the critical path | 2.5 m (Level 1); 3.5 m or more (Level 2) |
 | `lvl_verticality` | ≥ 1 per 20 m | elevation changes of 1 m or more per 20 m of spoke path | 0 |
 | `lvl_poi_interval_s` | 30–45 s | walking time between points of interest outdoors | not applicable (no outdoor space yet) |
 | `lvl_landmark_visible` | yes | a landmark visible from each area's entrance | no |
