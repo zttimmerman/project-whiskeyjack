@@ -1,7 +1,7 @@
 ---
 id: people-variety
 title: "Make every person tell apart: heights, more kinds of face, and a sameness check"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: [shared-body-people]

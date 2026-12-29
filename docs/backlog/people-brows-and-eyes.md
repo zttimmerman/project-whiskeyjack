@@ -23,3 +23,7 @@ After `people-variety`, eyes and brows are what the people of one sex still shar
 
 - Two people who differ only in brows and lids are told apart in the talking photo
 - `line_soldier` and `keeper_idrenna` rebuild byte for byte
+
+## Serves
+
+Every NPC and human enemy.

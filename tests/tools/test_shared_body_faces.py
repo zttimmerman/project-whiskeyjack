@@ -19,7 +19,7 @@ import make_heads  # noqa: E402
 
 FURTHEST = 0.016  # metres: past this a face stops looking like one
 KIND_FURTHEST = 0.030  # a whole other head may go further
-KINDS_APART = 0.002  # and any two of them differ by this much, averaged over the face (the wedge is mostly jaw and skull)
+KINDS_APART = 0.0018  # and any two differ by this much, averaged over the face. Her wedge is the nearest to plain, and reads in the photos
 EYES = np.array([[0.0345, -0.075, 1.656], [-0.0345, -0.075, 1.656]])
 
 

@@ -10,7 +10,7 @@ branch: null
 pr: null
 updated: 2026-12-29
 ---
-## Question
+## Goal
 
 The art bible dresses Hessane people in dark peat and oak brown, with pale bone only as small charms so nobody looks undead. May ordinary villagers also wear dark olive and undyed linen?
 
