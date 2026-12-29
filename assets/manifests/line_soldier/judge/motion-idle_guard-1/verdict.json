@@ -1,0 +1,32 @@
+{
+  "verdict": "escalate",
+  "summary": "The guard stance is stable with planted feet; only the single-edge skin stretch check fails, with no visible tear.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Skin stretch fails at 1.718 against 1.0. The worst edges cluster at the sleeve hems by both elbows; the cloth there looks intact.",
+      "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-idle_guard-1/04_stretch_detail.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The lowest front belt sinks into the gambeson beside its buckle, so the strap looks broken, and the left bracer creases with its strap ends sticking out.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-idle_guard-1/04_stretch_detail.png, FRONT panel"
+    }
+  ],
+  "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.447, the clothing p99 check passes (1.523 against 1.777) and no tearing is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits.",
+  "questions_answered": [
+    "It stays in place: a 0.059 m sideways sway that returns to 0, with no drift or fling.",
+    "Yes: both feet stay planted throughout, p90 speed 0.005 m/s. Ground speed is 0; the hips only sway.",
+    "Not a locomotion clip; both feet are meant to stay planted.",
+    "No broken pose: a crouched guard with the left hand forward and the right fist back. The belt and left bracer deform slightly (minor).",
+    "All pass except skin stretch (1.718 against 1.0), which maps to the sleeve hems at the elbows, with no visible tearing."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-idle_guard-1/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-idle_guard-1/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-idle_guard-1/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-idle_guard-1/04_stretch_detail.png"
+  ]
+}

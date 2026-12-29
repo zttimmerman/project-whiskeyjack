@@ -586,8 +586,14 @@ func _update_locomotion_anim() -> void:
 		if _anim_player.current_animation != "run":
 			_play_anim("run")
 	else:
-		if _anim_player.current_animation != "idle":
-			_play_anim("idle")
+		var stance := _standing_clip()
+		if _anim_player.current_animation != stance:
+			_play_anim(stance)
+
+
+# Upright at rest; a guard while he's locked on, when the library has one
+func _standing_clip() -> String:
+	return "idle_guard" if _lock_on_target and _anim_player.has_animation("idle_guard") else "idle"
 
 
 # ── Death ─────────────────────────────────────────────────────────────────────

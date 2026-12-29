@@ -8,7 +8,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx_swing.ogg" id="6_swing"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx_footstep.ogg" id="7_step"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx_impact.ogg" id="8_impact"]
-[ext_resource type="PackedScene" path="res://assets/meshes/player.glb" id="9_model"]
+[ext_resource type="PackedScene" path="res://assets/meshes/line_soldier.glb" id="9_model"]
 
 [ext_resource type="AnimationLibrary" path="res://data/animations/player_library.tres" id="30_anims"]
 [ext_resource type="Resource" path="res://data/rigs/player_sockets.tres" id="32_sockets"]
@@ -88,4 +88,4 @@ bus = "SFX"
 root_node = NodePath("..")
 libraries = {&"": ExtResource("30_anims")}
 playback_default_blend_time = 0.2
-blend_times = [&"idle", &"dodge_roll", 0.18, &"run", &"dodge_roll", 0.18, &"attack_light", &"dodge_roll", 0.18, &"attack_heavy", &"dodge_roll", 0.18, &"idle", &"attack_light", 0.15, &"run", &"attack_light", 0.15, &"dodge_roll", &"attack_light", 0.15, &"attack_heavy", &"attack_light", 0.15, &"idle", &"attack_heavy", 0.15, &"run", &"attack_heavy", 0.15, &"dodge_roll", &"attack_heavy", 0.15, &"attack_light", &"attack_heavy", 0.15, &"idle", &"death", 0.18, &"run", &"death", 0.18, &"attack_light", &"death", 0.18, &"attack_heavy", &"death", 0.18]
+blend_times = [&"idle", &"dodge_roll", 0.21, &"run", &"dodge_roll", 0.21, &"attack_light", &"dodge_roll", 0.21, &"attack_heavy", &"dodge_roll", 0.21, &"idle", &"attack_light", 0.15, &"run", &"attack_light", 0.15, &"dodge_roll", &"attack_light", 0.15, &"attack_heavy", &"attack_light", 0.15, &"idle", &"attack_heavy", 0.15, &"run", &"attack_heavy", 0.18, &"dodge_roll", &"attack_heavy", 0.15, &"attack_light", &"attack_heavy", 0.15, &"idle", &"death", 0.18, &"run", &"death", 0.18, &"attack_light", &"death", 0.18, &"attack_heavy", &"death", 0.18, &"idle_guard", &"dodge_roll", 0.21, &"idle_guard", &"attack_light", 0.15, &"idle_guard", &"attack_heavy", 0.15, &"idle_guard", &"death", 0.18]

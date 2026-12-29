@@ -1,0 +1,42 @@
+{
+  "verdict": "pass",
+  "summary": "mesh-2: every element named in the brief is present, all 10 assertions pass and no gap or skin shows in the review views; only minor points remain.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The mantle's edge on the character's right shoulder ends in a sharp upturned point that stands clear of the sleeve instead of lying on it.",
+      "evidence": "assets/manifests/line_soldier/judge/mesh-2/07_closeup_front.png, assets/manifests/line_soldier/judge/mesh-2/08_closeup_back.png"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "The wireframe view shows long stray lines running from the head past both hands, plus vertical lines at the head and one wrist. Nothing matching shows in the textured or clay views, so this is probably a wireframe render artifact, perhaps from sliver triangles. The packet does not confirm the cause.",
+      "evidence": "assets/manifests/line_soldier/judge/mesh-2/06_wireframe_front.png against 01_front.png and 05_clay_front.png"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "Height measures 1.843 m against the 1.8 m target, about 2.4% tall. No assertion covers it.",
+      "evidence": "metrics.mesh.true_dims_m, target_size_m"
+    }
+  ],
+  "questions_answered": [
+    "Quilted teal gambeson: present. Short sleeves: present, ending near the elbow. Leather mantle: present, with a high cowl collar. Iron bracers: present, both arms. Iron shoulder plate: present, left shoulder only. Olive undersleeves: present, a narrow band above the bracers. Olive trousers: present. Tall leather boots: present. Short dark hair: present. Stubble: present, soft. Leather belts, straps and fingerless gloves are extras that fit the outfit.",
+    "Nothing is missing or fused and no floating fragment shows in the shaded views. The 168 parts and 243 open loops are layered garment shells; no gap or skin shows at a hem, cuff or collar. The mantle's right shoulder corner is a sharp upturned point (minor).",
+    "Yes: 14758 of 15000 triangles and one 1024 x 1024 texture. Size has no assertion; it measures 1.843 m against 1.8 m.",
+    "The packet has no color assertions. By eye, teal, reddish-brown leather and near-black iron are all present, and the olive is asked for in the brief. No large off-brief color. The review renders are dark, so this is a visual reading only.",
+    "Yes: humanoid_mappable is true, missing_required is empty, and hand_l and hand_r both resolve. Validate warns that spine_01, spine_02 and spine_03 all look like Spine.",
+    "Eyes: clearly present. Nose: clearly present. Mouth: clearly present, low contrast in this dark render."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/mesh-2/01_front.png",
+    "assets/manifests/line_soldier/judge/mesh-2/02_right.png",
+    "assets/manifests/line_soldier/judge/mesh-2/03_back.png",
+    "assets/manifests/line_soldier/judge/mesh-2/04_top.png",
+    "assets/manifests/line_soldier/judge/mesh-2/05_clay_front.png",
+    "assets/manifests/line_soldier/judge/mesh-2/06_wireframe_front.png",
+    "assets/manifests/line_soldier/judge/mesh-2/07_closeup_front.png",
+    "assets/manifests/line_soldier/judge/mesh-2/08_closeup_back.png"
+  ]
+}

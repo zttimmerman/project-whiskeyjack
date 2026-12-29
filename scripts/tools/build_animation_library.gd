@@ -6,8 +6,9 @@ extends SceneTree
 #   godot --headless --path . -s scripts/tools/build_animation_library.gd
 #
 # Each clip is resampled at SAMPLE_FPS, so speed and trim are baked into the resource instead of
-# distorting playback at runtime, and only tracks for bones the characters have are kept (the
-# library's finger tracks are dropped). Identical clip specs are saved once and shared.
+# distorting playback at runtime, and only tracks for bones the characters have are kept (finger
+# rotations only with the `fingers` option: the shared-body player has finger bones, the levies don't).
+# Identical clip specs are saved once and shared.
 # The mapping mirrors the table in .claude/skills/asset-pipeline/SKILL.md → Animation library.
 
 const SAMPLE_FPS := 30.0
@@ -41,19 +42,30 @@ const CHARACTER_BONES := [
 	"RightFoot",
 	"RightToes"
 ]
+const FINGERS := ["Thumb", "Index", "Middle", "Ring", "Little"]
 
 # code name -> [pack, clip, options]. Options: loop (bool), speed (playback multiplier baked in),
 # trim ([start, end] seconds of the source), in_place (bool: hold Hips/Root horizontal position at
-# the first frame, so a clip with travel baked in (Death01 falls backward) plays on the spot).
+# the first frame, so a clip with travel baked in (Death01 falls backward) plays on the spot),
+# fingers (bool: keep the finger rotations, for characters with finger bones).
 const LIBRARIES := {
 	"player":
 	{
-		"idle": ["UAL1", "Sword_Idle", {"loop": true}],
-		"run": ["UAL1", "Jog_Fwd_Loop", {"loop": true, "speed": 0.93}],  # 5.36 m/s native, player moves at 5.0
-		"dodge_roll": ["UAL1", "Roll", {"trim": [0.20, 1.10], "speed": 1.8}],  # roll core fitted into the 0.5 s dodge
-		"attack_light": ["UAL2", "Sword_Regular_A", {}],
-		"attack_heavy": ["UAL2", "Sword_Regular_C", {}],
-		"death": ["UAL1", "Death01", {"in_place": true}],
+		"idle": ["UAL1", "Idle_Loop", {"loop": true, "fingers": true}],  # upright, the sword low
+		"idle_guard": ["UAL1", "Sword_Idle", {"loop": true, "fingers": true}],  # a crouched guard, only while locked on
+		# his feet plant at 5.0 m/s, the player's speed (he's taller than the pack's mannequin, so slower than native)
+		"run": ["UAL1", "Jog_Fwd_Loop", {"loop": true, "speed": 0.82, "fingers": true}],
+		# roll core fitted into the 0.5 s dodge
+		"dodge_roll": ["UAL1", "Roll", {"trim": [0.12, 1.02], "speed": 1.8, "fingers": true}],
+		"attack_light": ["UAL2", "Sword_Regular_A", {"fingers": true}],
+		"attack_heavy": ["UAL2", "Sword_Regular_C", {"fingers": true}],
+		"death": ["UAL1", "Death01", {"in_place": true, "fingers": true}],
+	},
+	# Standing poses to choose from (scenes/world/trials/PlayerCompare.tscn, N key); no character plays these
+	"player_idle_candidates":
+	{
+		"torch_arm": ["UAL1", "Idle_Torch_Loop", {"loop": true, "fingers": true}],
+		"shield_arm": ["UAL2", "Idle_Shield_Loop", {"loop": true, "fingers": true}],
 	},
 	"levy_frontfile":
 	{
@@ -162,6 +174,8 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 	)
 	if opts.get("in_place", false):
 		key += "_inplace"
+	if opts.get("fingers", false):
+		key += "_fingers"
 	if _built.has(key):
 		return _built[key]
 	# Godot's glTF importer strips a "_Loop" suffix from clip names (and marks the clip looping)
@@ -181,7 +195,9 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 	for i in src.get_track_count():
 		var type := src.track_get_type(i)
 		var path := src.track_get_path(i)
-		if path.get_subname_count() == 0 or not String(path.get_concatenated_subnames()) in CHARACTER_BONES:
+		var bone := String(path.get_concatenated_subnames())
+		var finger: bool = opts.get("fingers", false) and type == Animation.TYPE_ROTATION_3D and _is_finger(bone)
+		if not (bone in CHARACTER_BONES or finger):
 			continue
 		if type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
 			continue
@@ -230,3 +246,7 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 	out.take_over_path(file)
 	_built[key] = out
 	return out
+
+
+func _is_finger(bone: String) -> bool:
+	return FINGERS.any(func(part: String) -> bool: return bone.contains(part))

@@ -1,0 +1,38 @@
+{
+  "verdict": "escalate",
+  "summary": "The roll reads correctly and ends near the origin; the single-edge skin stretch check fails, and a jagged skin-colored patch shows through the hair at the nape.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Skin stretch fails at 3.799 against 1.0. The worst edges are on the outside of both bent elbows at the sleeve hem; no torn faces are visible.",
+      "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-dodge_roll-1/04_stretch_detail.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "With the head tucked, a ragged skin-colored patch breaks through the dark hair at the back of the head just above the neck. It looks like a mesh or hair-layer fault rather than a clip fault. Rated minor because the roll lasts 0.5 s, but the camera sits behind the player.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-dodge_roll-1/04_stretch_detail.png, FRONT panel, back of the head"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The left shoulder plate swings away from the shoulder and hangs as a separate sheet, and the left sleeve cuff gapes at the elbow, showing its dark inside.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-dodge_roll-1/04_stretch_detail.png; metrics seam_gap_max_m 0.0826, poke_through_max_m 0.0918"
+    }
+  ],
+  "escalation_reason": "Two points for the user. The failing stretch check looks misleading: it takes the single worst edge, while p99 is 0.546, the clothing p99 check passes (1.639 against 1.865) and no tear is visible. Separately, the skin patch at the nape needs a mesh or hair fix, which a change to this clip cannot supply; the user should decide whether to fix it now.",
+  "questions_answered": [
+    "It stays near the origin as an in-place roll should: hips travel 0.193 m at most and finish 0.030 m away. No fling.",
+    "The feet are planted only in the last 0.1 s and skid while landing (p90 2.547 m/s), then settle near zero. This is reported only for action clips, not limited. Ground speed is 0.",
+    "Not a locomotion clip; both feet leave the ground and land together.",
+    "No broken pose: dive, tuck, roll and crouch are all readable. The nape patch, shoulder plate and sleeve cuff are the visible faults (minor).",
+    "All pass except skin stretch (3.799 against 1.0), which maps to the outside of both bent elbows, with no visible tear."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-dodge_roll-1/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-dodge_roll-1/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-dodge_roll-1/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-dodge_roll-1/04_stretch_detail.png"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "verdict": "escalate",
+  "summary": "The collapse stays in place and ends in a readable pose on his back; only the single-edge skin stretch check fails, at the left elbow.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Skin stretch fails at 3.857 against 1.0 and stays near that value through the final lying pose. The worst edges are at the bent left elbow; no torn faces show, but the closeup looks along the body, so the elbow is seen only end-on.",
+      "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-death-1/04_stretch_detail.png, 03_plots.png"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Lying down, the seat and gambeson hem dip below the floor line, by roughly 0.1 m at the lowest point, so part of the hem would be hidden in the ground.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-death-1/02_onion_skin.png, SIDE panel"
+    }
+  ],
+  "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.462, the clothing p99 check passes (1.525 against 1.711) and no tear is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits. A side or top closeup of the left elbow in the final pose would settle this clip, because that pose is held.",
+  "questions_answered": [
+    "It stays in place: hips travel is 0.0 m; he sits down and falls onto his back around the origin.",
+    "Not throughout: the feet kick out during the fall (p90 1.060 m/s, max 3.246 m/s), which is reported only for deaths, not limited. They are still from about 1.6 s. Ground speed is 0.",
+    "Not a locomotion clip; both feet lift during the fall and come to rest.",
+    "No broken pose: the arms land beside and above the head and no limb passes through the body. The hem dips under the floor (minor).",
+    "All pass except skin stretch (3.857 against 1.0), which maps to the bent left elbow, with no visible tear from the view given."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-death-1/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-death-1/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-death-1/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-death-1/04_stretch_detail.png"
+  ]
+}

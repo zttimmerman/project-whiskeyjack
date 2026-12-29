@@ -1,0 +1,38 @@
+{
+  "verdict": "escalate",
+  "summary": "The spinning heavy attack reads with no broken limb; only the single-edge skin stretch check fails, and the front foot appears to float slightly in the held lunge.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Skin stretch fails at 3.477 against 1.0, peaking at 0.60 s. The worst edges fan across the right elbow of the raised arm, with a few at the left elbow; no open tear is visible.",
+      "evidence": "assertion 'skin stretch (edge length vs bind pose)'; assets/manifests/line_soldier/judge/motion-attack_heavy-1/04_stretch_detail.png"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "In the held lunge, about 0.75 to 1.2 s, the front (left) foot's contact point sits near 0.08 m against about 0.01 m once he stands, so the foot appears to float a few centimetres.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-1/03_plots.png heights plot; 01_frame_strip.png frames 6 to 8"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "With the head turned at 0.60 s, the chin and lower jaw sink into the front of the mantle's collar.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-1/04_stretch_detail.png, FRONT panel"
+    }
+  ],
+  "escalation_reason": "The failing check looks misleading here: it takes the single worst edge, while p99 stretch is 0.468, the clothing p99 check passes (1.634 against 1.872) and no tear is visible. The user should decide whether the 1.0 single-edge limit applies to shared-body outfits.",
+  "questions_answered": [
+    "It stays near the origin: hips travel 0.194 m at most and finish 0.052 m away. No fling.",
+    "Mostly: the feet settle near zero from about 1.6 s, with some skid earlier (p90 0.742 m/s, max 3.512 m/s). This is reported only for action clips, not limited. Ground speed is 0.",
+    "Not a locomotion clip; both feet lift during the spin and step.",
+    "No broken pose: the body turns away at 0.31 to 0.46 s as part of the spin, then lunges and recovers. The chin enters the collar and the front foot floats slightly (minor).",
+    "All pass except skin stretch (3.477 against 1.0), which maps mainly to the raised right elbow, with no visible tear."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-attack_heavy-1/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-attack_heavy-1/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-attack_heavy-1/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-attack_heavy-1/04_stretch_detail.png"
+  ]
+}

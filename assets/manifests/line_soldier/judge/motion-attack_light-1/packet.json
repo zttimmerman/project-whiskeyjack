@@ -1,0 +1,433 @@
+{
+  "asset_id": "line_soldier",
+  "stage": "motion:attack_light",
+  "created_at": "2026-12-29T03:17:57+00:00",
+  "replay": null,
+  "packet_dir": "assets/manifests/line_soldier/judge/motion-attack_light-1",
+  "brief": {
+    "type": "character",
+    "brief": "The player, a Frontier Line soldier in the target look (concept A, docs/trials/target-look.md): a quilted teal\ngambeson with short sleeves and a leather mantle, iron bracers and shoulder plate, olive undersleeves and trousers,\ntall leather boots, short dark hair, stubble. The camera sits behind him, so the back and shoulders read most.",
+    "prompt": null,
+    "face_limit": null,
+    "triangle_budget": 15000,
+    "texture_size": 1024,
+    "target_size_m": 1.8,
+    "pivot": null,
+    "tip_end": null,
+    "rigid_parts": null,
+    "skirt_reweight": null,
+    "source": "shared_body",
+    "source_scale": null,
+    "orientation": null
+  },
+  "brief_palette": {
+    "Garrison Teal": {
+      "hex": "#0C5454",
+      "plain": "deep dark teal"
+    },
+    "Saddle Leather": {
+      "hex": "#4A2A10",
+      "plain": "dark reddish-brown"
+    },
+    "Blackened Iron": {
+      "hex": "#242424",
+      "plain": "near-black charcoal"
+    }
+  },
+  "art_bible": {
+    "brief_section": null,
+    "form_block": "Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art.",
+    "concept_lighting_block": "Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights.",
+    "tolerances": "## Judge tolerances\n\nThe numeric assertions the asset judge checks (`scripts/judge.py`, which reads this table; nothing else holds these numbers). \u0394E is CIE76 in Lab. Each value is set on principle and checked against the replays in `assets/manifests/judge_replays/`: the known-bad inputs fail, and where a shipped asset or clip fails too, it's a real finding recorded in `docs/decisions.md`, not a reason to loosen the limit.\n\n| Check | Limit | Applies to | Why |\n|---|---|---|---|\n| `concept_palette_de` | 25 | concept | A brief palette color counts as present when one of the concept's main colors (\u2265 3% of the figure) sits within this distance. Loose on purpose: the player's approved \"deep dark teal\" rendered as navy #14313F. |\n| `color_min_share` | 0.05 | model, mesh | Colors covering less of the concept (or texture) than this are details, not checked. |\n| `color_kept_ratio` | 0.33 | model, mesh | A concept color must keep at least this fraction of its concept share in the texture, or the model lost it. |\n| `color_dab_after` | 5 | model, mesh | Hue/saturation distance (Lab a, b) between a corrected texture cluster and its concept color. |\n| `palette_de_before` | 20 | model, mesh | Concept-less assets (sourced ones measured over their UV footprint): distance before correction for a palette group covering at least `color_min_share`. Correction can repaint a wrong color: blade attempt 1's olive-green blade grouped under Old Bone (27.5 \u0394E) and came out bone-colored. |\n| `palette_de_after` | 12 | model, mesh | Concept-less assets: distance between a corrected palette group's median and its palette color. |\n| `mesh_max_holes` | 10 | model, mesh (generated) | Open boundary loops after welding. Fewer are reported for the judge to weigh (the blade's 4 grip slits are recorded and accepted). |\n| `mesh_kit_max_loops_per_part` | 2 | mesh (**sourced kits**, the rule for them instead of `mesh_max_holes`) | Open boundary loops on any one welded part. Kit pieces are open-backed shells: a KayKit wall is a body plus 22 raised blocks set flush on its face, each open at the back (23 loops), and a barrel hoop is an open band (2). Allowed only where no loop is visible from the judge's views, which is the judge's call. |\n| `motion_root_travel_bh` | 0.0834 | death, in-place clips | Horizontal root (Hips) travel from the first frame, in body heights (see the note below the table): 0.15 m on a humanoid. The pre-fix `Death01` travelled 0.45\u20130.51 m; shipped idles and runs stay under 0.07 m. |\n| `motion_foot_slide_bhps` | 0.2778 | in-place clips | 90th-percentile ground-relative speed of a planted foot (near its lowest point and not moving vertically), at the clip's gameplay speed, in body heights per second: 0.5 m/s on a humanoid, 10% of the player's run. Reported only for action clips (attacks and rolls pivot on planted feet on purpose) and deaths (the feet kick out as the body collapses onto its pinned Hips; `Death01` can't meet both this and the travel limit, since keeping 30% of its travel still slid 0.80 m/s). Per body height the 1 m Tripo boar's walk (0.38) and the 4.6 m Gobkit one (0.53) both fail, as they look; in metres the small one passed. |\n| `motion_bind_deviation_bh` | 1.0 | every clip | Largest vertex displacement from the bind pose in the root's (Hips) frame, in body heights: a character's height (1.8 m on a humanoid), because no attached vertex gets that far from the hips. Normal humanoid clips reach 0.5\u20131.6 m (arms swinging from the T-pose). |\n| `motion_gait_lift_bh` | 0.005 | locomotion clips (a walk, run, jog, trot, gallop or sprint, or `--locomotion`) | Every foot in the limb map lifts at least this far above its contact level (its lowest point in the clip) once per cycle, in body heights: 9 mm on a humanoid. A liveness floor, not a step height: the Gobkit walk's stub legs shuffle at 0.008\u20130.015, humanoid runs lift 0.12\u20130.21. Tripo's quadruped walk froze the boar's front feet (0 lift), and a frozen foot reads as planted with no slide, so no other gate saw it. |\n| `motion_gait_swing_bh` | 0.05 | locomotion clips | Every foot swings at least this far relative to the root once per cycle (the widest horizontal distance between two of its root-relative positions), in body heights: 9 cm on a humanoid. The Gobkit walk reaches 0.09\u20130.25, humanoid runs 0.39\u20130.77; Tripo's frozen front feet 0. |\n| `motion_edge_stretch` | 1.0 | every clip | Largest relative length change of any mesh edge of at least 1 cm from the bind pose: an edge has doubled. Rigid-part characters read 0. |\n| `outfit_stretch_p99_ratio` | 1.15 | shared-body characters (clean stage and CI) | In every clip the character plays, the soft clothes' 99th-percentile edge stretch may be at most this many times that of the untouched outfit with the artist's own weights. A percentile, because artist-made trousers peak at 5\u201315\u00d7 on single edges. |\n| `motion_handover_snap_mps` | 5 | every clip's game handovers (motion review game-path pass); adopted by the user 2026-10-01, asserted by the judge | Across a handover played the game's way (`play()` with the scene's blend settings, per physics frame, cut-short one-shots at four phases, enemy windups posed as `BaseEnemy` poses them), how much faster any hand or foot moves, in the character's own frame, than it ever moves in either clip on its own. 5 m/s is a one-frame pop of about 8 cm at 60 fps. Hard cuts (no blend time) read 16\u201369 m/s on most handovers; with the per-transition blend times in the character scenes every handover reads 4.3 or less (worst: Back-file attack to stagger). `tests/unit/test_anim_blends.gd` holds every game handover to this limit. |\n\n**Motion limits per body height** (adopted by the user 2026-10-02, `motion-gates-gait-and-scale`). Root travel, foot slide and bind deviation are measured in body heights: the rig's height in the bind pose (the vertical extent of its skinned mesh, `body_height_m` in the motion metrics), so a creature is held to the same gait whatever its size. Every humanoid character is 1.8 m tall, so its limits are the metre values these replaced, and its results didn't change: `motion_root_travel_m` 0.15, `motion_foot_slide_mps` 0.5, `motion_bind_deviation_m` 1.8 (each relative limit is the metre value over 1.8, rounded up). The motion review's contact thresholds (3 cm above the lowest point, 0.25 m/s vertical) scale the same way. Height rather than length, because a humanoid's length is its height and the two boars' heights keep their lengths' ratio (3.53 / 0.77 m against 4.6 / 1.0 m). `motion_handover_snap_mps` stays in m/s until a creature's handovers are measured."
+  },
+  "design_notes": [],
+  "images": [
+    {
+      "role": "frame_strip",
+      "path": "assets/manifests/line_soldier/judge/motion-attack_light-1/01_frame_strip.png",
+      "sha256": "7e5276a3692a1c1e2eae3dea55123e50243cd1af5f475580fb433abccf5e6f9d",
+      "source": ".tripo-out/line_soldier/motion/attack_light_strip.png",
+      "source_sha256": "16284e72814c91f7c218cce45a4dd55ebb493689745fb0d4b81d67d63e28b4e5",
+      "size": [
+        2380,
+        500
+      ]
+    },
+    {
+      "role": "onion_skin",
+      "path": "assets/manifests/line_soldier/judge/motion-attack_light-1/02_onion_skin.png",
+      "sha256": "e66fb57efc40c309ddc602a8fbb4bf3d8a71a6bc2b5ffcb0d720d8cb09d4cb49",
+      "source": ".tripo-out/line_soldier/motion/attack_light_onion.png",
+      "source_sha256": "b109391c6353e0402e8d376f3c140426647cdf4e8c0742be53fb7f21c7193901",
+      "size": [
+        1600,
+        707
+      ]
+    },
+    {
+      "role": "plots",
+      "path": "assets/manifests/line_soldier/judge/motion-attack_light-1/03_plots.png",
+      "sha256": "1312ea1c948cfe928c5d1b68216fcf1288e16a0558231d9a038c10c7da60804f",
+      "source": ".tripo-out/line_soldier/motion/attack_light_plots.png",
+      "source_sha256": "0a4e3f82ef35f812c9d22cf4f73afea7773c04842bccb04b80ff5740756a34c8",
+      "size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "role": "stretch_detail",
+      "path": "assets/manifests/line_soldier/judge/motion-attack_light-1/04_stretch_detail.png",
+      "sha256": "89eb548861cca85a153111ee7fcce10e0902ed539081259cda95b1409d864574",
+      "source": ".tripo-out/line_soldier/motion/attack_light_stretch.png",
+      "source_sha256": "ff6440249b138ccf40f5b6f2e797a2daa7a56985167c1db98f937401d7d2c952",
+      "size": [
+        1600,
+        697
+      ]
+    }
+  ],
+  "metrics": {
+    "motion": {
+      "bind_deviation_max_bh": 0.7459,
+      "bind_deviation_max_m": 1.375,
+      "bind_deviation_p99_m": 1.243,
+      "bind_deviation_worst_bone": "LeftRingDistal",
+      "body_height_m": 1.843,
+      "clip": "attack_light",
+      "contact_frames": 18,
+      "contact_height_m": 0.0307166666666667,
+      "edge_stretch_max": 3.36,
+      "edge_stretch_p99": 0.491,
+      "edge_stretch_worst_bone": "LeftUpperArm",
+      "edges": 27096,
+      "foot_slide_max_mps": 7.619,
+      "foot_slide_p90_bhps": 1.9072,
+      "foot_slide_p90_mps": 3.515,
+      "fps": 30.0,
+      "frames_sampled": 15,
+      "gait": {
+        "left": {
+          "lift_bh": 0.0298,
+          "lift_m": 0.055,
+          "swing_bh": 0.4916,
+          "swing_m": 0.906
+        },
+        "right": {
+          "lift_bh": 0.0179,
+          "lift_m": 0.033,
+          "swing_bh": 0.3315,
+          "swing_m": 0.611
+        }
+      },
+      "game_path": {
+        "fps": 60.0,
+        "handover_snap_mps": 4.35,
+        "handover_snap_worst": "attack_light>attack_heavy",
+        "handovers": [
+          {
+            "blend_s": 0.15,
+            "from": "idle",
+            "handover_at_s": 1.883,
+            "own_peak_mps": 4.16,
+            "peak_frame_after_handover": 8,
+            "peak_limb": "left_foot",
+            "peak_mps": 5.39,
+            "phases": 4,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 16,
+            "snap_excess_mps": 1.23,
+            "to": "attack_light",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.15,
+            "from": "run",
+            "handover_at_s": 1.133,
+            "own_peak_mps": 7.12,
+            "peak_frame_after_handover": 4,
+            "peak_limb": "right_foot",
+            "peak_mps": 10.91,
+            "phases": 4,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 16,
+            "snap_excess_mps": 3.79,
+            "to": "attack_light",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.2,
+            "from": "attack_light",
+            "handover_at_s": 0.433,
+            "own_peak_mps": 4.16,
+            "peak_frame_after_handover": 2,
+            "peak_limb": "left_foot",
+            "peak_mps": 6.46,
+            "phases": 1,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 18,
+            "snap_excess_mps": 2.3,
+            "to": "idle",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.2,
+            "from": "attack_light",
+            "handover_at_s": 0.433,
+            "own_peak_mps": 6.27,
+            "peak_frame_after_handover": 2,
+            "peak_limb": "left_foot",
+            "peak_mps": 7.78,
+            "phases": 1,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 18,
+            "snap_excess_mps": 1.51,
+            "to": "run",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.15,
+            "from": "dodge_roll",
+            "handover_at_s": 0.5,
+            "own_peak_mps": 21.96,
+            "peak_frame_after_handover": 13,
+            "peak_limb": "left_hand",
+            "peak_mps": 21.96,
+            "phases": 1,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 16,
+            "snap_excess_mps": 0.0,
+            "to": "attack_light",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.21,
+            "from": "attack_light",
+            "handover_at_s": 0.117,
+            "own_peak_mps": 12.99,
+            "peak_frame_after_handover": 5,
+            "peak_limb": "right_foot",
+            "peak_mps": 14.01,
+            "phases": 4,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 19,
+            "snap_excess_mps": 1.02,
+            "to": "dodge_roll",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.15,
+            "from": "attack_light",
+            "handover_at_s": 0.333,
+            "own_peak_mps": 7.12,
+            "peak_frame_after_handover": 1,
+            "peak_limb": "right_foot",
+            "peak_mps": 11.47,
+            "phases": 4,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 16,
+            "snap_excess_mps": 4.35,
+            "to": "attack_heavy",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.15,
+            "from": "attack_heavy",
+            "handover_at_s": 1.0,
+            "own_peak_mps": 7.12,
+            "peak_frame_after_handover": 6,
+            "peak_limb": "right_foot",
+            "peak_mps": 11.12,
+            "phases": 4,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 16,
+            "snap_excess_mps": 3.99,
+            "to": "attack_light",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.18,
+            "from": "attack_light",
+            "handover_at_s": 0.333,
+            "own_peak_mps": 4.98,
+            "peak_frame_after_handover": 2,
+            "peak_limb": "left_foot",
+            "peak_mps": 7.59,
+            "phases": 4,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 17,
+            "snap_excess_mps": 2.61,
+            "to": "death",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.15,
+            "from": "idle_guard",
+            "handover_at_s": 1.667,
+            "own_peak_mps": 4.16,
+            "peak_frame_after_handover": 8,
+            "peak_limb": "left_foot",
+            "peak_mps": 6.03,
+            "phases": 4,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 16,
+            "snap_excess_mps": 1.87,
+            "to": "attack_light",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          },
+          {
+            "blend_s": 0.2,
+            "from": "attack_light",
+            "handover_at_s": 0.433,
+            "own_peak_mps": 4.16,
+            "peak_frame_after_handover": 2,
+            "peak_limb": "left_foot",
+            "peak_mps": 6.92,
+            "phases": 1,
+            "settle_error_m": 0.0,
+            "settle_frames_after_handover": 18,
+            "snap_excess_mps": 2.76,
+            "to": "idle_guard",
+            "windup_s": 0.0,
+            "wrong_clip_frames": 0
+          }
+        ],
+        "scene": "res://scenes/player/Player.tscn",
+        "settle_error_max_m": 0.0,
+        "wrong_clip_frames": 0
+      },
+      "ground_speed_mps": 0.0,
+      "kind": "action",
+      "length_s": 0.433,
+      "locomotion": false,
+      "model": "res://assets/meshes/line_soldier.glb",
+      "root_travel_final_m": 0.047,
+      "root_travel_max_bh": 0.0796,
+      "root_travel_max_m": 0.147,
+      "seam_gap": {
+        "cover_m": 0.03,
+        "covered_vertices": 1809,
+        "poke_through_max_m": 0.1003,
+        "poke_through_vertices": 90,
+        "poke_through_worst_at": [
+          0.212,
+          1.563,
+          -0.069
+        ],
+        "poke_through_worst_t": 0.0,
+        "seam_gap_max_m": 0.0879,
+        "seam_gap_worst_at": [
+          0.199,
+          1.474,
+          0.015
+        ],
+        "seam_gap_worst_t": 0.166666666666667,
+        "seam_pairs": 1348,
+        "seam_touch_m": 0.005,
+        "shells": 116
+      },
+      "source": "res://data/animations/player_library.tres:attack_light",
+      "strip_times_s": [
+        0.0,
+        0.033,
+        0.067,
+        0.1,
+        0.133,
+        0.167,
+        0.2,
+        0.233,
+        0.267,
+        0.3,
+        0.333,
+        0.367,
+        0.4,
+        0.433
+      ],
+      "vertices": 13433
+    }
+  },
+  "assertions": [
+    {
+      "name": "vertex deviation from bind pose (Hips frame)",
+      "passed": true,
+      "value": 0.7459,
+      "limit": 1.0,
+      "detail": "body heights; 1.375 m, p99 1.243 m; worst vertex on LeftRingDistal"
+    },
+    {
+      "name": "skin stretch (edge length vs bind pose)",
+      "passed": false,
+      "value": 3.36,
+      "limit": 1.0,
+      "detail": "p99 0.491; worst edge on LeftUpperArm"
+    },
+    {
+      "name": "clothing stretch in attack_light",
+      "passed": true,
+      "value": 1.635,
+      "limit": 1.878,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "the expected clip plays through the game's play path",
+      "passed": true,
+      "value": 0,
+      "limit": 0,
+      "detail": "frames with another clip current or the clip not advancing, over 11 handovers (res://scenes/player/Player.tscn); settle error max 0.0 m"
+    },
+    {
+      "name": "no pose snap at handovers (game play path)",
+      "passed": true,
+      "value": 4.35,
+      "limit": 5.0,
+      "detail": "worst attack_light>attack_heavy: right_foot at 11.47 m/s vs its own 7.12 m/s, blend 0.15 s"
+    }
+  ],
+  "questions": [
+    "Onion skin: does the body stay where the clip intends (in place for in-place and death clips), or does it drift, fling or slide?",
+    "Plots: do the planted feet hold still relative to the ground (foot speed near zero while the foot is in contact), and does the root follow the gameplay speed?",
+    "Locomotion clips (walk, run, trot...): does every foot step, lifting and moving through the strip and the foot-height plot? Name any foot that stays put; a frozen foot reads as planted with no slide.",
+    "Frame strip: any broken pose: limbs through the body, arms behind the back where the clip doesn't intend it, twisted or collapsed joints, stretched skin?",
+    "Do the numeric assertions pass? Tie each failing one to what you see in the images."
+  ],
+  "escalate_rules": [
+    "Open style or taste questions (is it appealing, is the silhouette strong enough, is this the right design) are not yours: escalate them.",
+    "A deliberate, recorded design change (see design_notes) is not a defect: don't flag it again, but say so if the asset contradicts the note.",
+    "When the evidence can't settle a question (the view that would show it is missing), escalate rather than guess.",
+    "Revise only when one concrete edit would fix every blocker and major finding. Otherwise escalate."
+  ],
+  "refine_budget": {
+    "per_stage": 1,
+    "used": 0
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "blender": "Blender 5.0.1",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "tripo": "0.5.1"
+  },
+  "sourcing": {
+    "note": "assembled from CC0 packs, no concept: judge against the brief's text and palette"
+  },
+  "subject": {
+    "kind": "animation clip",
+    "clip": "attack_light",
+    "source": "res://data/animations/player_library.tres:attack_light",
+    "model": "res://assets/meshes/line_soldier.glb",
+    "metrics_file": {
+      "path": ".tripo-out/line_soldier/motion/attack_light_metrics.json",
+      "sha256": "ffa8df64beca5070d27e7fc22295b36a83bff6184f78e3544d35a7b209fbc7b7"
+    }
+  },
+  "assertions_failed": 1
+}
