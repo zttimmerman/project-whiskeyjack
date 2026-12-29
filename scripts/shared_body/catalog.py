@@ -15,19 +15,31 @@ _LEGACY = "Legacy/Exports/glTF (Godot-Unreal)/Outfits"
 _HAIR = "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)"
 _SKIN = "Base Characters/Textures"
 
-# file id -> (pack, model, refit): refit moves a model whose rest skeleton differs onto the shared one
+# The locked rest skeletons: same bone names, different joints, so a part fits only the one its file is listed for
+SKELETONS = {"male": "assets/shared_body/male_skeleton.glb", "female": "assets/shared_body/female_skeleton.glb"}
+
+# file id -> (pack, model, refit, skeleton): refit moves a model whose rest skeleton differs onto the locked one. That
+# also puts one body's clothes on the other (the men's loose tunic on her).
 FILES = {
-    "body": ("quaternius_base", "Base Characters/Godot - UE/Superhero_Male_FullBody.gltf", True),
-    "ranger": ("quaternius_outfits", f"{_LEGACY}/Male_Ranger.gltf", False),
-    "peasant": ("quaternius_outfits", f"{_LEGACY}/Male_Peasant.gltf", False),
-    "hair_parted": ("quaternius_base", f"{_HAIR}/Hair_SimpleParted.gltf", False),
-    "hair_buzzed": ("quaternius_base", f"{_HAIR}/Hair_Buzzed.gltf", False),
-    "hair_beard": ("quaternius_base", f"{_HAIR}/Hair_Beard.gltf", False),
+    "body": ("quaternius_base", "Base Characters/Godot - UE/Superhero_Male_FullBody.gltf", True, "male"),
+    "ranger": ("quaternius_outfits", f"{_LEGACY}/Male_Ranger.gltf", False, "male"),
+    "peasant": ("quaternius_outfits", f"{_LEGACY}/Male_Peasant.gltf", False, "male"),
+    "hair_parted": ("quaternius_base", f"{_HAIR}/Hair_SimpleParted.gltf", False, "male"),
+    "hair_buzzed": ("quaternius_base", f"{_HAIR}/Hair_Buzzed.gltf", False, "male"),
+    "hair_beard": ("quaternius_base", f"{_HAIR}/Hair_Beard.gltf", False, "male"),
+    "f_body": ("quaternius_base", "Base Characters/Godot - UE/Superhero_Female_FullBody.gltf", False, "female"),
+    "f_ranger": ("quaternius_outfits", f"{_LEGACY}/Female_Ranger.gltf", False, "female"),
+    "f_peasant": ("quaternius_outfits", f"{_LEGACY}/Female_Peasant.gltf", False, "female"),
+    "f_loose": ("quaternius_outfits", f"{_LEGACY}/Male_Peasant.gltf", True, "female"),
+    "f_hair_long": ("quaternius_base", f"{_HAIR}/Hair_Long.gltf", False, "female"),
 }
 TEXTURES = {
     "head": ("quaternius_base", f"{_SKIN}/T_Superhero_Male_Dark.png"),
     "hands": ("quaternius_outfits", "Textures/Base/T_Regular_Male_Dark_BaseColor.png"),
     "hair": ("quaternius_base", f"{_SKIN}/T_Hair_1_BaseColor.png"),
+    "f_head": ("quaternius_base", f"{_SKIN}/T_Superhero_Female_Dark_BaseColor.png"),
+    "f_hands": ("quaternius_outfits", "Textures/Base/T_Regular_Female_Dark_BaseColor.png"),
+    "f_hair": ("quaternius_base", f"{_SKIN}/T_Hair_2_BaseColor.png"),
     "eyes": ("quaternius_base", f"{_SKIN}/T_Eye_Brown.png"),
     "ranger": ("quaternius_outfits", "Textures/Ranger/T_Ranger_BaseColor.png"),
     "peasant": ("quaternius_outfits", "Textures/Peasant/T_Peasant_BaseColor.png"),
@@ -55,6 +67,17 @@ PARTS = {
     "peasant_tunic": dict(file="peasant", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
     "peasant_trousers": dict(file="peasant", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant"),
     "peasant_boots": dict(file="peasant", meshes=["Male_Peasant_Feet"], kind="hard", texture="peasant"),
+    # The female skeleton's parts
+    "f_head": dict(file="f_body", meshes=["Superhero_Female"], kind="skin", texture="f_head", importance=2.2, shape="head_on_neck"),
+    "f_hands": dict(file="f_ranger", meshes=["Female_Ranger_Arms"], material="MI_Regular", kind="skin", texture="f_hands", importance=0.9),
+    "f_brows": dict(file="f_body", meshes=["Eyebrows"], kind="hair", texture="f_hair", importance=0.7, shape="no_lashes"),
+    "f_eyes": dict(file="f_body", meshes=["Eyes"], kind="eyes", texture="eyes", importance=1.7),
+    "f_hair_long": dict(file="f_hair_long", meshes=["Hair_Long"], kind="hair", texture="f_hair", importance=0.8),
+    "f_hood": dict(file="f_ranger", meshes=["Female_Ranger_Head_Hood"], kind="soft", texture="ranger"),
+    "f_sleeves": dict(file="f_ranger", meshes=["Female_Ranger_Arms"], material="MI_Ranger", kind="soft", texture="ranger"),
+    "f_loose_tunic": dict(file="f_loose", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
+    "f_loose_trousers": dict(file="f_loose", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant"),
+    "f_boots": dict(file="f_peasant", meshes=["Female_Peasant_Feet"], kind="hard", texture="peasant"),
 }
 
 # sRGB, aimed at concept A (dark, worn, earthy)
@@ -64,21 +87,28 @@ DYES = {
     "olive": (0.165, 0.155, 0.13),
     "iron": (0.17, 0.17, 0.185),
     "dark_hair": (0.115, 0.108, 0.112),
+    # Hessane: Peat Black and Barrow Oak, as worn cloth
+    "peat": (0.19, 0.168, 0.152),
+    "oak": (0.222, 0.172, 0.13),
+    "grey_hair": (0.37, 0.36, 0.34),
 }
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")
-FLAGS = ("quilt", "stubble")
+FLAGS = ("quilt", "stubble", "aged")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
 
 
-def part_errors(parts):
-    """What's wrong with a brief's `parts`, in words."""
+def part_errors(parts, skeleton):
+    """What's wrong with a brief's `parts` for its `skeleton` (a path), in words."""
     if not (isinstance(parts, list) and parts and all(isinstance(p, dict) for p in parts)):
         return ["'parts' must be a list of {part, keep, ...} mappings"]
-    errors, seen = [], set()
+    body = next((k for k, path in SKELETONS.items() if path == skeleton), None)
+    errors, seen = [] if body else [f"skeleton {skeleton!r} isn't one of {sorted(SKELETONS.values())}"], set()
     for p in parts:
         name = p.get("part")
         if name not in PARTS:
             errors.append(f"part {name!r} isn't in scripts/shared_body/catalog.py")
+        elif body and FILES[PARTS[name]["file"]][3] != body:
+            errors.append(f"part {name!r} doesn't fit the {body} skeleton")
         if name in seen:
             errors.append(f"part {name!r} is listed twice")
         seen.add(name)

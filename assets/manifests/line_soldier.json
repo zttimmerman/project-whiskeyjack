@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T03:22:34+00:00",
+      "timestamp": "2026-12-29T18:13:26+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier.yaml",
@@ -96,32 +96,36 @@
           "sha256": "a2dfd518cf4562007139725b991a36a640b706f1a987565a4db84e140d4a9674"
         },
         {
+          "path": "scripts/shared_body/aging.py",
+          "sha256": "aace493494dc26a7e04bbf62525d428bab27f1db23ed1bccff00cc3e7f3a5feb"
+        },
+        {
           "path": "scripts/shared_body/bakekit.py",
           "sha256": "9522b3e7fb0dcdf2bb4001bc60b207ffc80f986cfc59d12b6f01e2384582726b"
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "0848c5c786d93e5c9cf4e22310baf850bded5f442565a90b90d32f2227d38be7"
+          "sha256": "b6ccc4ded53f16f4d8ca1237578d2e15f32b8075fc8b89623dd3c3c2944ec0da"
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "aeffdbce736da5185da2c77054229ea274307e400f36ed63b9f601fd2f1deeae"
+          "sha256": "b843ef080744240679e8a15c5742689b811836a64ba9b5b01d6d3cf9c23eec83"
         },
         {
           "path": "scripts/shared_body/lock_skeleton.py",
-          "sha256": "68a5949c5d222170b87ba72a690935e280c9780ae3ebb46bb763cdfae9314a69"
+          "sha256": "beaf216d85693e7135b9e2a76b8a03551e46abff230495424b41192d773cfe25"
         },
         {
           "path": "scripts/shared_body/measure.py",
-          "sha256": "4f202cde6e0788232de14c8758305fa79eb9f7fed05c038e60ffe99a5bcd5418"
+          "sha256": "594b63113683278a69f55c380b851c6b6b96615dee4512d13da071a698a87443"
         },
         {
           "path": "scripts/shared_body/meshkit.py",
-          "sha256": "8e46670adb562da68f143034d0c7f97aeb2d591c827e45be0b27c3e3c780ba99"
+          "sha256": "6730d9bed6eda7b3e404676a0ec097498797da904290ac0e43c3c84a844c2229"
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "09b191f7a724bd9dbff9bcd6448a500fb249efad7959d2a6eac7bfcd3f95a371"
+          "sha256": "6473ac50a8d4a1dee7d18758564e56b02d6ad1ffc6050e3311f6826f7aa135df"
         },
         {
           "path": "scripts/shared_body/record_sources.py",
@@ -3920,7 +3924,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T03:24:37+00:00",
+      "timestamp": "2026-12-29T18:13:33+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier.yaml",
@@ -3950,27 +3954,27 @@
       "outputs": [
         {
           "path": "assets/manifests/line_soldier/front.png",
-          "sha256": "58eb379d37ec8e02cf8c5bd8c757c1beb69ebc14a6089d5f03f4c2f857f31e8c"
+          "sha256": "f290d33518145e41bc097a2c95b38170c234594980b85356bbca75454cb44b64"
         },
         {
           "path": "assets/manifests/line_soldier/right.png",
-          "sha256": "b8ad2e3d442204075bb267d6ee67ef2e8075226d6063a85a2bd3afce2049030a"
+          "sha256": "af51b25a7ff655dd82a2fdf43f0b71b5c69f5660136116856e97a5126490cdb8"
         },
         {
           "path": "assets/manifests/line_soldier/back.png",
-          "sha256": "ff41c71755301344b62b143653c66abde2c59cf407c6ececb7a94b7ced338c95"
+          "sha256": "51dff9995a7b5179e09b9a91e5a533c03589186d87012427d1f79c9a1a5e3941"
         },
         {
           "path": "assets/manifests/line_soldier/top.png",
-          "sha256": "27e47bf0fe4ea2f566f17a9e8a590a6a3f26eb1bea39321e9be7f699ae0c4b3d"
+          "sha256": "04b783810ebb39f584d342b4a6e9f797802b4a3593d5baf602f7d3877ba30a40"
         },
         {
           "path": "assets/manifests/line_soldier/clay_front.png",
-          "sha256": "8c232ccfdae196bf27b843bbc884d574ca5bde8d2ab57b4711eb53370e179c18"
+          "sha256": "6bdacc669787e4f7ab2348e1faff5220ecb4999ff8db2d96260f6521d45aefbd"
         },
         {
           "path": "assets/manifests/line_soldier/wireframe_front.png",
-          "sha256": "6006c36a16dd21965fefbaaff499d1bb26d264aded846576ac43330d39e359c0"
+          "sha256": "8db5340702e385e2c7d261985ce720d64a257eab09dc8f34fa905264cd8a531f"
         }
       ],
       "tool_versions": {
@@ -4326,27 +4330,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/line_soldier/front.png",
               "coverage": 0.1606
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/line_soldier/right.png",
               "coverage": 0.0949
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/line_soldier/back.png",
               "coverage": 0.1606
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/line_soldier/top.png",
               "coverage": 0.0694
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/line_soldier/clay_front.png",
               "coverage": 0.1606
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-player/assets/manifests/line_soldier/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/line_soldier/wireframe_front.png",
               "coverage": 0.1445
             }
           },
@@ -4365,7 +4369,7 @@
     "sha256": "46f1ed76542a0861582091b7296262fb59af63134cc15eb682374d3012dc7d06"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T03:24:37+00:00",
+  "updated_at": "2026-12-29T18:13:33+00:00",
   "judgments": [
     {
       "kind": "verdict",

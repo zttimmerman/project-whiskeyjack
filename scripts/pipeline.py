@@ -290,7 +290,7 @@ def is_shared_body(brief):
 
 def shared_body_brief_errors(b):
     """A shared-body character's brief: a skeleton, an animation library and a parts list instead of a prompt."""
-    errors = shared_body_catalog.part_errors(b.get("parts"))
+    errors = shared_body_catalog.part_errors(b.get("parts"), b.get("skeleton"))
     if b.get("type") != "character":
         errors.append("shared_body assets are characters")
     for key in ("skeleton", "bone_map", "socket_map", "library"):
