@@ -232,6 +232,7 @@ See the file itself: one `~ start` cue branching on quest state and world flags,
 ### Backlog
 - **Work is tracked in `docs/backlog/`,** one file per item, through `scripts/tools/backlog.py` (`next`, `status`, `show`, `lint`; CI lints it). Schema and workflow: `docs/backlog/README.md`.
 - **Open questions are `needs-user` items,** never only chat. Found work becomes a `proposed` item.
+- **Rethink the method, not only the piece:** pilot one before a batch, and stop for a spike when a sign in `docs/backlog/README.md` → "When to stop and rethink the method" appears. Check them after every merge.
 - **Every PR body names its item** (`Backlog: <id>`); package subagents run as `package-worker` (`.claude/agents/package-worker.md`).
 
 ### Commits

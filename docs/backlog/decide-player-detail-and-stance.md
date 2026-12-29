@@ -1,15 +1,19 @@
 ---
 id: decide-player-detail-and-stance
 title: "Decide: the new player's triangle count and standing pose"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: []
 phase: C
 branch: null
 pr: null
-updated: 2026-12-28
+updated: 2026-12-29
 ---
+## Goal
+
+Settle the new player's triangle count and standing pose.
+
 ## Question
 
 Is the new player (`line_soldier`) approved, at which triangle count, and with which standing pose?
@@ -24,3 +28,7 @@ Play them: `scenes/world/trials/PlayerCompare.tscn`, M swaps the model and N the
 ## Recommendation
 
 15,000 triangles and stance (a). After the choice, remove `line_soldier_detail`, the candidate idle library and the comparison scene, and set the art bible's number.
+
+## Outcome
+
+2026-12-29: 14,758 triangles, and upright with the guard only while locked on. The user played the upright stance and said he looked good; they didn't try the lock-on guard. The triangle count was the lead's recommendation, put to the user with the merge question. `line_soldier_detail`, the candidate idles and `PlayerCompare.tscn` go with `retire-shared-body-trial`.

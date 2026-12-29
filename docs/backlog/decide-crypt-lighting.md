@@ -1,14 +1,14 @@
 ---
 id: decide-crypt-lighting
 title: "Choose the light for the roofed crypt levels"
-status: needs-user
+status: done
 kind: decision
 targets: [lvl_floor_luminance_min, read_char_contrast_min]
 after: [level1-crypt-rebuild]
 phase: C
 branch: null
 pr: null
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 ## Goal
 
@@ -35,3 +35,7 @@ The cost: the floor is brighter and sandier than in the crypt room the user like
 ## Recommendation
 
 Keep the new light, then measure again when the shared-body player lands, since his colours change the contrast.
+
+## Outcome
+
+The user played it on 2026-12-29: keep it warm, "lighting looks great". Roofed crypt interiors use the warm key at energy 0.95 with ambient 0.5 (art bible, Rendering). Darkest floor 0.093. Player contrast is 1.52 or more along the route and 1.03 at the exit door, where his teal still separates him from the brown wood.
