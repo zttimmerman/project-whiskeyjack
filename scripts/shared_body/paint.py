@@ -41,8 +41,9 @@ def quilt_coordinates(o):
     layer.data.foreach_set("vector", values.ravel())
 
 
-def bake(parts, recipe, texture_path, size, face=None, body="female"):
-    """The painted atlas, `size` px square, as sRGB floats. `face` is the brief's, for the skin."""
+def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=False):
+    """The painted atlas, `size` px square, as sRGB floats. `face` is the brief's, for the skin;
+    `shifted` says the parts carry how far the face and build moved them."""
     baker = bk.Baker(parts, None, size)
     ids = {o.name: i for i, o in enumerate(parts)}
 
@@ -72,14 +73,17 @@ def bake(parts, recipe, texture_path, size, face=None, body="female"):
     noise = baker.run("EMIT", detail)
     where = baker.run("EMIT", place) - 2
     quilt = baker.run("EMIT", lambda tree, _n: bk.attribute(tree, "quilt"))
-    if faces.shapes(face or {}):  # back to where each point was before the face was shaped, which is where its paint goes
+    if shifted:  # back to where each point was before they were shaped, which is where its paint goes
         where = where - (baker.run("EMIT", shift) - 2)
     hair = next((p.get("dye", "dark_hair") for n, p in recipe.items() if "hair_" in n), None)
+    hooded = any("hood" in n for n in recipe)
     out = np.zeros_like(px)
     for name, i in ids.items():
         m = which == i
         if catalog.PARTS[name]["kind"] == "skin":
-            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, hair)
+            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, hair, hooded)
+        elif catalog.PARTS[name]["kind"] == "eyes":
+            out[m] = eyes(px[m], (face or {}).get("eye_color"))
         else:
             out[m] = paint(name, recipe[name], px[m], noise[m], where[m], quilt[m])
             if name == "f_brows" and (face or {}).get("age", 0) < aging.LASHES_UNTIL:  # her lashes are on the brow mesh
@@ -107,8 +111,6 @@ def smooth(x, low, high):
 
 def paint(name, spec, px, noise, where, quilt):
     kind = catalog.PARTS[name]["kind"]
-    if kind == "eyes":
-        return px * 0.8
     if kind == "hair":
         if spec.get("dye") == "grey_hair":  # the pale strands need more contrast than dark ones
             px = tint(px, "grey_hair", 1.6) * (0.75 + 0.5 * noise[:, 2:3])
@@ -116,21 +118,34 @@ def paint(name, spec, px, noise, where, quilt):
             px = np.array(catalog.DYES[spec.get("dye", "dark_hair")])[None, :] * (0.75 + luma(px)[:, None])
         px = px * (1.5 if name == "brows" and spec.get("dye", "dark_hair") == "dark_hair" else 1)
     else:
-        px = garment(spec, px, where, quilt, catalog.PARTS[name]["texture"])
+        px = garment(spec, px, where, quilt, name)
     px = px * wear(noise, 0.5 if kind == "hard" else 0.35)[:, None]
     mud = np.clip((0.42 - where[:, 2]) / 0.42, 0, 1) * np.clip(noise[:, 0] * 2.2 - 0.6, 0, 1) * 0.45
     return px * (1 - mud[:, None]) + MUD * mud[:, None]
 
 
-def skin(name, spec, px, noise, where, face, body, hair):
+def eyes(px, color):
+    """The pack's brown eyes, or their irises in another colour, keeping the painted ring and glint."""
+    if color:
+        iris = smooth(px.max(axis=1) - px.min(axis=1), 0.06, 0.16)[:, None]
+        light = luma(px)[:, None] / max(np.median(luma(px)[iris[:, 0] > 0.5]), 0.01)
+        px = px * (1 - iris) + np.array(catalog.EYES[color]) * np.clip(light, 0, 2.2) * iris
+    return px * 0.8
+
+
+def skin(name, spec, px, noise, where, face, body, hair, hooded):
     """Their own skin: tone, age, scar, stubble, and the hair's colour on the scalp under it (`hair`, a dye or None)."""
     px = (px * 0.62 + luma(px)[:, None] * 0.38) * np.array([0.84, 0.84, 0.87])
     if "skin" in face:
         px = px * np.array(catalog.SKINS[face["skin"]])
     on_reference = faces.to_reference(where, body)
+    # The male head's painted hairline and the age paint both stop in a hard edge on the skull. Only a hood hides it
+    bare_skull = face and not hooded
+    if bare_skull and name in catalog.HEADS:
+        px = aging.plain_skull(px, noise, on_reference)
     age = face.get("age", 0)
     if age:
-        old = aging.paint(px, noise, on_reference)
+        old = aging.paint(px, noise, on_reference, fade=bare_skull)
         px = old if age == 1 else px + (old - px) * age
     if name not in catalog.HEADS:
         return px
@@ -145,23 +160,17 @@ def skin(name, spec, px, noise, where, face, body, hair):
     return px
 
 
-def garment(spec, px, where, quilt, texture):
+def garment(spec, px, where, quilt, name):
     r, g, b = px.T
     cloth = (g > r * 1.12) & (g > b * 1.05)
-    leather = (r > g * LEATHER_RED.get(texture, 1.12)) & ~cloth
+    leather = (r > g * LEATHER_RED.get(catalog.PARTS[name]["texture"], 1.12)) & ~cloth
     metal = ~cloth & ~leather
     out = px.copy()
     quilted = cloth & bool(spec.get("quilt"))
-    # The peasant outfit's pale cloth is grey enough to count as metal, and it has none but its buckles
-    rest = ("cloth", "leather", "metal") if texture == "peasant" else ("metal", "leather", "cloth")
-    # An area with no dye of its own takes the next one listed, so none of the pack's colours are left (its buckles are
-    # greenish enough to read as cloth on the boots)
-    for region, keys, contrast in (
-        (cloth, ("cloth", "metal", "leather"), 0.8), (leather, ("leather", "cloth", "metal"), 0.8), (metal, rest, 0.8)
-    ):
-        dye = next((spec[k] for k in keys if k in spec), None)
+    for area, region in (("cloth", cloth), ("leather", leather), ("metal", metal)):
+        dye = next((spec[k] for k in catalog.dye_order(name, area) if k in spec), None)
         if region.any() and dye:
-            out[region] = tint(px[region], dye, contrast)
+            out[region] = tint(px[region], dye)
     x, z = np.abs(where[:, 0]), where[:, 2]
     if "short_sleeve" in spec:
         upper = x < SLEEVE_HEM

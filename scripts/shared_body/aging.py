@@ -66,8 +66,26 @@ LINES = (
 )
 
 
-def paint(px, noise, where):
-    """Weathered old skin; on the face, also its lines and hollows."""
+def smooth(x, low, high):
+    t = np.clip((x - low) / (high - low), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def plain_skull(px, noise, where):
+    """The skull above the forehead in the forehead's own skin, so a bald or cropped head has no painted hairline."""
+    x, y, z = np.abs(where[:, 0]), where[:, 1], where[:, 2]
+    forehead = (x < 0.03) & (y < -0.04) & (z > 1.690) & (z < 1.715)
+    if not forehead.any():
+        return px
+    front = smooth(z, 1.690, 1.712)
+    behind = smooth(z, 1.655 - 0.045 * smooth(y, 0.035, 0.06), 1.690) * smooth(y, -0.045, -0.02)  # lower behind the ears
+    over = ((front + (1 - front) * behind) * (x < 0.095))[:, None]
+    tone = np.median(px[forehead], axis=0) * (0.94 + 0.10 * noise[:, 1:2] - 0.10 * smooth(y, -0.03, 0.08)[:, None])
+    return px * (1 - over) + tone * over
+
+
+def paint(px, noise, where, fade=False):
+    """Weathered old skin; on the face, also its lines and hollows, which `fade` lets run out before the ears."""
     luma = px @ np.array([0.299, 0.587, 0.114])
     px = px * 0.72 + luma[:, None] * 0.28 * np.array([1.06, 1.0, 0.93])
     px = px * (1 + (noise[:, 1] - 0.5) * 0.35)[:, None]
@@ -87,9 +105,14 @@ def paint(px, noise, where):
     hollows = (0.30 * blob(x, z, 0.050, 1.603, 0.013, 0.016) + 0.28 * blob(x, z, 0.033, 1.655, 0.020, 0.011)
                + 0.18 * blob(x, z, 0.070, 1.690, 0.012, 0.018))
     light = 0.16 * blob(x, z, 0.045, 1.628, 0.014, 0.006) + 0.12 * blob(x, z, 0.038, 1.570, 0.007, 0.008)
-    px = px * np.where(face, (1 - np.maximum(dark, pleats)) * (1 - hollows) * (1 + light), 1)[:, None]
+    drawn = np.where(face, (1 - np.maximum(dark, pleats)) * (1 - hollows) * (1 + light), 1)
+    if fade:
+        drawn = 1 + (drawn - 1) * (1 - smooth(y, -0.045, -0.005))
+    px = px * drawn[:, None]
     neck = head & (z < 1.54)
     cords = np.clip(np.cos(np.arctan2(x, -(y - 0.03)) * 9 + 3 * noise[:, 0]), 0, 1) ** 3
+    if fade:
+        cords = cords * (1 - smooth(z, 1.50, 1.54))
     return px * np.where(neck, 1 - 0.2 * cords, 1)[:, None]
 
 

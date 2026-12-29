@@ -3,7 +3,7 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T20:11:53+00:00",
+      "timestamp": "2026-12-29T20:46:25+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
@@ -35,7 +35,7 @@
         },
         {
           "path": "scripts/shared_body/aging.py",
-          "sha256": "7b7b3a13f572d6b3c5d34af93c4081e215d543a72cde56d57d5e70672a55b0a5"
+          "sha256": "f8907f86a16ad750cea5f55127f6fc02f6166c69e083cfc6f3f93e2d31b8fe09"
         },
         {
           "path": "scripts/shared_body/bakekit.py",
@@ -43,15 +43,15 @@
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "d010b7b354a8c8e3af65dc0f99ef68f8216e1076e816c4b0b1c5de535de263c1"
+          "sha256": "5bd9a3732a64d40014a2addeaa51dee39a33e31af4e3b88387312cd940defe56"
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "9fa57d3c2399690b1364d3d53b86c6c45ac0654eac115ea596cd4b11a9b52e6d"
+          "sha256": "f8c2b2ce19fa79a5841487755d868f04e8d1efc7ab3f0e6750a2488dc876225a"
         },
         {
           "path": "scripts/shared_body/faces.py",
-          "sha256": "2c950ce1a48e8ac00cc554168efc874d26e5594f7fb60d0d16ae1c668c5fd454"
+          "sha256": "ef6546401ef22e01cc297503aba8f67b3f6a5130bb282ed64ddbac738837a980"
         },
         {
           "path": "scripts/shared_body/lock_skeleton.py",
@@ -67,7 +67,7 @@
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "ed6e51cd28c8610828b5c531ffb9b329496d7c6607e7323f9ae7cb552061df07"
+          "sha256": "d11e8df02eca53d4346f2d19176b5f5eeaa836bb59a1268623c6b25b69217435"
         },
         {
           "path": "scripts/shared_body/record_sources.py",
@@ -3447,7 +3447,7 @@
     "sha256": "8e98f45e7eaef403cbbaaa4e7cd55ff392759e93da81891bb1897b3d5b38cd14"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T20:12:00+00:00",
+  "updated_at": "2026-12-29T20:46:26+00:00",
   "judgments": [
     {
       "kind": "verdict",
