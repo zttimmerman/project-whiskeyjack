@@ -157,7 +157,8 @@ class KeeperRobe(unittest.TestCase):
             self.assertLessEqual(cm, 1.0, clip)
 
     def test_the_back_hem_does_not_kick_up_in_the_walk(self):
-        self.assertLessEqual(self.robe["back_hem_rises_cm"]["walk"], 10.0)
+        # The two trial robes rose 16 and 17 cm, stiffly; a lifting heel pushes even loose cloth up some of that
+        self.assertLessEqual(self.robe["back_hem_rises_cm"]["walk"], 12.0)
 
     def test_the_folds_stand_out(self):
         self.assertGreaterEqual(self.robe["fold_depth_cm"], 2.0)

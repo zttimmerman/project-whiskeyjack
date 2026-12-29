@@ -79,7 +79,8 @@ TEXTURES = {
 }
 
 # kind: skin, hair and eyes are painted as themselves; soft is cloth (its stretch is measured); hard is leather and
-# metal. main: the area the pack paints most of a garment as, when it isn't cloth. importance: texture density against the other parts. material: only the faces using it.
+# metal. made: the script that generates the part instead of a pack file, over the parts it `needs`; its stretch is held to
+# the artist's garment it's worn `instead_of`. main: the area the pack paints most of a garment as, when it isn't cloth. importance: texture density against the other parts. material: only the faces using it.
 PARTS = {
     "head": dict(file="body", meshes=["SuperHero_Male"], kind="skin", texture="head", importance=1.7, shape="head_on_neck"),
     "hands": dict(file="ranger", meshes=["Male_Ranger_Arms"], material="MI_Regular", kind="skin", texture="hands", importance=0.9),
@@ -118,6 +119,10 @@ PARTS = {
     "f_loose_tunic": dict(file="f_loose", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
     "f_loose_trousers": dict(file="f_loose", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant", main="leather"),
     "f_boots": dict(file="f_peasant", meshes=["Female_Peasant_Feet"], kind="hard", texture="peasant"),
+    # Generated (cloth.py): listed last in a brief, in the order they're put on
+    "f_wool_sleeves": dict(made="wool_sleeves", body="female", kind="soft", needs=("f_sleeves",), instead_of="f_sleeves"),
+    "f_robe": dict(made="keeper_robe", body="female", kind="soft", instead_of="f_loose_tunic",
+                   needs=("f_loose_tunic", "f_loose_trousers", "f_boots", "f_hood", "f_sleeves")),
 }
 
 # sRGB, aimed at concept A (dark, worn, earthy)
@@ -160,6 +165,11 @@ def body_of(skeleton):
     return next((k for k, path in SKELETONS.items() if path == skeleton), None)
 
 
+def body_fit(name):
+    """The body a part fits."""
+    return PARTS[name].get("body") or FILES[PARTS[name]["file"]][3]
+
+
 def in_range(value, low, high):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and low <= value <= high
 
@@ -199,10 +209,11 @@ def part_errors(parts, skeleton):
         name = p.get("part")
         if name not in PARTS:
             errors.append(f"part {name!r} isn't in scripts/shared_body/catalog.py")
-        elif body and FILES[PARTS[name]["file"]][3] != body:
+        elif body and body_fit(name) != body:
             errors.append(f"part {name!r} doesn't fit the {body} skeleton")
         if name in seen:
             errors.append(f"part {name!r} is listed twice")
+        errors += [f"{name}: list {n!r} before it" for n in PARTS.get(name, {}).get("needs", ()) if n not in seen]
         seen.add(name)
         errors += [f"{name}: unknown key {k!r}" for k in sorted(set(p) - set(PART_KEYS) - {"aged"})]
         if "aged" in p:
@@ -220,5 +231,7 @@ def files_used(parts):
     used = []
     for p in parts:
         spec = PARTS[p["part"]]
+        if "made" in spec:
+            continue
         used += [FILES[spec["file"]][:2], TEXTURES[spec["texture"]]]
     return sorted(set(used))
