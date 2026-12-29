@@ -8,7 +8,7 @@ after: [art-rules-b2]
 phase: C
 branch: null
 pr: null
-updated: 2026-10-02
+updated: 2026-12-28
 ---
 ## Goal
 
@@ -26,3 +26,5 @@ Move away from KayKit's toy-like style (user, 2026-10-02): the crypt brush room 
 ## Serves
 
 `lvl_dressing_density`, the art direction.
+
+**Update 2026-12-28:** the user chose the scripted crypt set over another kit. Level 1 is `level1-crypt-rebuild`; Level 2 follows once the user has seen it.
