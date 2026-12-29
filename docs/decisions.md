@@ -9,7 +9,7 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 - **Shipped (2026-12-29), after the user played them:** Level 1 in the crypt set (PR #81), the shared-body player `line_soldier` (PR #82), the skills' route table (PR #83) and the Tripo gate (PR #84). All made by committed Blender scripts run headless, not Blender MCP. Start any new asset at the asset-pipeline skill's route table, and any level at the level-building skill. `docs/tests/asset-routes.md` tests whether a fresh agent finds the right route.
 - **Script or live Blender (2026-12-29):** repeated and grid pieces are scripted; one-off hero pieces are shaped live first (Decided, below).
 - **Keeper Idrenna shipped (2026-12-29, PR #92),** approved by the user from photos. The shared-body route now covers women (`assets/shared_body/female_skeleton.glb`).
-- **Next, all approved:** `keeper-posture` (she stands too straight and athletic), then `spike-garment-two-ways` on her (its live half drives the user's open Blender, so tell them first).
+- **Next, all approved:** `keeper-posture` (she stands too straight and athletic), then `shared-body-people` (new men and women from a brief; the packs have one head each) and `spike-garment-two-ways` on her (its live half drives the user's open Blender, so tell them first).
 - **Then:** Level 2 with the crypt set, and an enemy from the shared body's parts. After that, a 10-minute crypt slice.
 - **When to rethink the method:** `docs/backlog/README.md` → "When to stop and rethink the method". Check it after every merge.
 - **Waiting on the user:** an OK on `docs/upstream-issues/`; fal account setup (may no longer be needed). godot-ai 4.6.2 is out (pinned 4.3.0), so trial that instead of finishing the 4.3.0 playtests.
