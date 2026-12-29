@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1xf4pa4vnxkh"
-path="res://.godot/imported/crypt_buttress_b_stone.png-c28cfaf036f8ab8a978ea74602027978.ctex"
+path.s3tc="res://.godot/imported/crypt_buttress_b_stone.png-c28cfaf036f8ab8a978ea74602027978.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fa4ad962de7ceb3d793374fcb809d0f5"
@@ -14,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/meshes/crypt_buttress_b_stone.png"
-dest_files=["res://.godot/imported/crypt_buttress_b_stone.png-c28cfaf036f8ab8a978ea74602027978.ctex"]
+dest_files=["res://.godot/imported/crypt_buttress_b_stone.png-c28cfaf036f8ab8a978ea74602027978.s3tc.ctex"]
 
 [params]
 
