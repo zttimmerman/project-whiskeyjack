@@ -121,7 +121,7 @@ func _line_up(people: PackedStringArray, room: Node, player: CharacterBody3D) ->
 		_camera.current = true
 		await _settle()
 		get_viewport().get_texture().get_image().save_png(
-			_out.path_join("line_up%s.png" % ("" if first == 0 else "_%d" % (first / IN_A_ROW + 1)))
+			_out.path_join("line_up%s.png" % ("" if first == 0 else "_from_%d" % (first + 1)))
 		)
 		for model in models:
 			model.free()
