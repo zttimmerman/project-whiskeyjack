@@ -79,11 +79,13 @@ class SharedBodyBriefs(unittest.TestCase):
         self.assertTrue(P.is_shared_body(self.load(text)))
 
     def test_a_face_loads(self):
-        text = GOOD + "face: {age: 0.5, jaw: 1, nose: -1, skin: fair, scar: cheek_left}\nbuild: -0.5\n"
+        text = GOOD + "face: {head: craggy, age: 0.5, jaw: 1, nose: -1, skin: fair, scar: cheek_left}\nbuild: -0.5\n"
         self.assertEqual(self.load(text)["face"]["age"], 0.5)
 
     def test_face_settings_are_known(self):
-        self.assert_rejects(GOOD + "face: {ears: 0.5}\n", "ears")
+        self.assert_rejects(GOOD + "face: {teeth: 0.5}\n", "teeth")
+        self.assert_rejects(GOOD + "face: {head: melon}\n", "melon")
+        self.assert_rejects(GOOD + "face: {eyeshadow: heavy}\n", "eyeshadow")
         self.assert_rejects(GOOD + "face: {skin: green}\n", "green")
         self.assert_rejects(GOOD + "face: {scar: knee}\n", "knee")
 

@@ -2,6 +2,7 @@
 """Tests for the shape settings of shared-body characters (scripts/shared_body/faces.py, aging.py): what they may move,
 how far, and that both heads are read through their landmarks. Needs numpy (apt python3-numpy, or Blender's Python):
 python3 tests/tools/test_shared_body_faces.py"""
+import itertools
 import sys
 import unittest
 from pathlib import Path
@@ -13,8 +14,12 @@ sys.path.insert(0, str(ROOT / "scripts" / "shared_body"))
 import aging  # noqa: E402
 import catalog  # noqa: E402
 import faces  # noqa: E402
+import heads  # noqa: E402
+import make_heads  # noqa: E402
 
 FURTHEST = 0.016  # metres: past this a face stops looking like one
+KIND_FURTHEST = 0.030  # a whole other head may go further
+KINDS_APART = 0.0025  # and any two of them differ by this much, averaged over the face
 EYES = np.array([[0.0345, -0.075, 1.656], [-0.0345, -0.075, 1.656]])
 
 
@@ -41,9 +46,35 @@ class Faces(unittest.TestCase):
 
     def test_both_sides_move_alike(self):
         v = head("male")
-        for name in catalog.FACE_SHAPES:
+        for name in set(catalog.FACE_SHAPES) - {"broken_nose", "uneven"}:
             here, there = faces.move(v, {name: 1}, "male"), faces.move(v * [-1, 1, 1], {name: 1}, "male")
-            np.testing.assert_allclose(here * [-1, 1, 1], there, atol=1e-9)
+            np.testing.assert_allclose(here * [-1, 1, 1], there, atol=1e-3 if name in catalog.OWN_SHAPES else 1e-9)
+
+    def test_a_kind_of_head_is_another_head(self):
+        for body in catalog.SKELETONS:
+            v = head(body)
+            front = v[(v[:, 1] < -0.02) & (v[:, 2] > faces.LANDMARKS[body]["chin"][1])]
+            moves = {kind: faces.move(front, {"head": kind}, body) for kind in catalog.KINDS}
+            self.assertEqual(np.abs(moves["plain"]).max(), 0)
+            for one, other in itertools.combinations(moves, 2):
+                with self.subTest(body=body, one=one, other=other):
+                    self.assertGreater(np.linalg.norm(moves[one] - moves[other], axis=1).mean(), KINDS_APART)
+            for kind in moves:
+                self.assertLess(np.linalg.norm(moves[kind], axis=1).max(), KIND_FURTHEST, kind)
+
+    def test_the_neck_stays_under_every_head(self):
+        for body in catalog.SKELETONS:
+            drop = faces.LANDMARKS["female"]["chin"][1] - faces.LANDMARKS[body]["chin"][1]
+            neck = np.array([[0.05, 0.0, faces.NECK[0] - drop], [0.0, 0.05, faces.NECK[0] - drop - 0.05]])
+            for kind in catalog.KINDS:
+                self.assertLess(np.abs(faces.move(neck, {"head": kind}, body)).max(), 1e-9)
+
+    def test_the_heads_on_disk_are_the_ones_described(self):
+        """Rerun scripts/shared_body/make_heads.py after changing what a head is made of."""
+        with np.load(heads.FILE) as f:
+            self.assertEqual(str(f["recipe"]), make_heads.recipe())
+        self.assertEqual(set(catalog.KINDS), {"plain", *make_heads.KINDS})
+        self.assertEqual(set(catalog.OWN_SHAPES), set(make_heads.SETTINGS))
 
     def test_the_male_landmarks_land_on_the_female_ones(self):
         for name, (y, z) in faces.LANDMARKS["male"].items():

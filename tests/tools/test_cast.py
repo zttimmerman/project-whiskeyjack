@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "tools")]
 import cast  # noqa: E402
 import pipeline as P  # noqa: E402
+from pipeline import shared_body_catalog  # noqa: E402
 
 JUDGED = ROOT / "tests" / "fixtures" / "people"
 # As photographed: their heights weren't in the brief
@@ -52,6 +53,16 @@ class Alike(unittest.TestCase):
         other["asset_id"] = "other"
         other["face"] = {k: v - 0.25 if isinstance(v, float) else v for k, v in smith["face"].items()}
         self.assertTrue(cast.errors(other, [smith]))
+
+    def test_every_face_setting_is_weighed(self):
+        self.assertEqual(set(cast.FACE), set(shared_body_catalog.FACE_SHAPES))
+
+    def test_another_head_and_figure_make_another_person(self):
+        smith = judged("test_smith")
+        other = copy.deepcopy(smith)
+        other.update(asset_id="other", height=1.68, build=-0.3)
+        other["face"] = {"age": 0.5, "head": "wedge", "chin": -0.6, "ears": 0.8}
+        self.assertEqual(cast.errors(other, [smith]), [])
 
     def test_men_and_women_are_never_confused(self):
         self.assertEqual(cast.errors(judged("test_smith"), [judged("herb_seller")]), [])
