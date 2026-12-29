@@ -6,11 +6,10 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 
 - **Direction (2026-12-23, the user):** stop generating whole characters. One shared base body and skeleton, with outfits fitted to it; hard-surface clutter scripted in Blender; concept A is the style anchor. The PS1/PS2-level look is open to change if better-made models look more advanced: the user decides from the detail comparison. Research and measurements: `docs/trials/shared-base-body.md`.
 - **Scripted props (2026-12-23, the user):** hard-surface props and level pieces are built by committed Blender scripts (PR #75, `docs/trials/scripted-clutter.md`). Tripo is for shapes scripts can't do.
-- **In review:** PR #81 (Level 1 in the crypt set) and PR #82 (the shared-body player). Neither merges until the user has played them together. **Light (the user, 2026-12-29): keep it warm;** the proposed setting is key energy 0.95 with the new player in, not yet confirmed in play.
-- **How they were made:** committed Blender scripts run headless, not Blender MCP. The asset-pipeline skill's route table is the starting point for any new asset.
-- **Approved (2026-12-29):** `keeper-idrenna-character`, and a scripted weapon rack (`level1-leftover-props`, on PR #81's branch).
-- **Next:** `spike-helmet-two-ways` (the live half needs the user's Blender open with its MCP server started, and its addon updated).
-- **Then:** Level 2 with the crypt set, and an NPC and an enemy from the shared body's parts. If they aren't much easier than the first character, stop and rethink. After that, a 10-minute crypt slice.
+- **Shipped (2026-12-29), after the user played them:** Level 1 in the crypt set (PR #81), the shared-body player `line_soldier` (PR #82), the skills' route table (PR #83) and the Tripo gate (PR #84). All made by committed Blender scripts run headless, not Blender MCP. Start any new asset at the asset-pipeline skill's route table.
+- **Next, all approved:** `spike-helmet-two-ways` (the live half drives the user's open Blender, so tell them first), `level1-leftover-props` (weapon rack and potion), `keeper-idrenna-character`, then `spike-garment-two-ways` on her.
+- **Then:** Level 2 with the crypt set, and an enemy from the shared body's parts. After that, a 10-minute crypt slice.
+- **When to rethink the method:** `docs/backlog/README.md` → "When to stop and rethink the method". Check it after every merge.
 - **Waiting on the user:** an OK on `docs/upstream-issues/`; fal account setup (may no longer be needed). godot-ai 4.6.2 is out (pinned 4.3.0), so trial that instead of finishing the 4.3.0 playtests.
 - **Resume:** `python3 scripts/tools/backlog.py status`, then `next`. Spawn a `package-worker` per item and follow `docs/backlog/README.md`. Open questions are the `needs-user` items; ask them when their area comes up.
 - **Tripo:** balance 305 (2026-12-22). The cap resets to 0 each session. One generation at a time: parallel submits get a 429, uncharged. Costs: concept 15, multiview 10, P1 model 50, P2 model 110, v3.1 PBR model 30, rig 25, retarget 10 per preset (a failed combined retarget was refunded). Rig-check by task id when the GLB is large. Read the tripo skill before any spend.
@@ -59,6 +58,8 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 ## Decided (dated, with the user)
 
 Moved from the session handoff on 2026-10-02. Each one-off item it created is named in brackets.
+
+- **2026-12-29:** roofed crypt interiors use a dimmed warm key (`decide-crypt-lighting`). The player is `line_soldier` at 15,000 triangles, upright, with the guard only while locked on (`decide-player-detail-and-stance`). Artist-made clothes are judged against the artist's own stretch (`decide-outfit-edge-stretch`). Shared-body characters leave Fix Silhouette off, because their skeleton is the animation packs' own.
 
 - **2026-09-30:**
   - Tool-script warnings count against §8: fix the 10 GDScript warnings in the baseline in a `chore/` PR (`fix-gdscript-warnings`).

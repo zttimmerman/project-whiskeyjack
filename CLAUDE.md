@@ -232,6 +232,7 @@ See the file itself: one `~ start` cue branching on quest state and world flags,
 ### Backlog
 - **Work is tracked in `docs/backlog/`,** one file per item, through `scripts/tools/backlog.py` (`next`, `status`, `show`, `lint`; CI lints it). Schema and workflow: `docs/backlog/README.md`.
 - **Open questions are `needs-user` items,** never only chat. Found work becomes a `proposed` item.
+- **Rethink the method, not only the piece:** pilot one before a batch, and stop for a spike when a sign in `docs/backlog/README.md` → "When to stop and rethink the method" appears. Check them after every merge.
 - **Every PR body names its item** (`Backlog: <id>`); package subagents run as `package-worker` (`.claude/agents/package-worker.md`).
 
 ### Commits
@@ -318,6 +319,7 @@ All meshes live in `assets/meshes/` as `.glb` files. There are two tools:
 - **Blender MCP is for exploring,** never the source of record: whatever it works out becomes a committed script. Geometry is never typed in vertex by vertex.
 
 - **Two skills, two layers:** the **asset-pipeline** skill (`scripts/pipeline.py <asset-id> --stage concept|multiview|model|rig|clean|validate|all`) orchestrates briefs, stages, Blender cleanup, Godot validation and manifests. The Tripo chain is text-to-image → image-to-multiview → multiview-to-3D, and the pipeline stops after the concept until the user approves it (`--approve-concept N`). Characters are rigged from the **raw** download before cleaning, because Tripo's rigger expects its own +X orientation. The **tripo** skill is the vendor adapter, and every paid `tripo` call goes through it (dry run → the user confirms the cost → paid run). `pipeline.py` only prints `tripo` commands; it never runs a paid one.
+- **Human checks of looks use a photo page:** a private Claude artifact built by `scripts/review/photo_page.py`, only when the asset-pipeline skill → The human check calls for one.
 - **Judge every stage:** after each stage `pipeline.py` prints a `judge:` command. Build the packet (`scripts/judge.py packet`), spawn the `asset-judge` subagent on it, and `record` its verdict. `revise` gets one auto-refine per stage (paid refines still go through the tripo skill's confirmation), and an `escalate` goes to the user with its findings. Animation clips are judged from the motion review (`scripts/review/motion_review.tscn`). Details are in the asset-pipeline skill; tolerances are in the art bible. The judge misses faint facial features, so check faces on new characters yourself.
 - **Art-bible parameters:** `--param pbr=false --param texture=true --param face_limit=<from the brief>`, GLB output only. Never use the `--for` presets; they request PBR materials, 15K faces and 2048² FBX conversion.
 - **Manifest:** `assets/manifests/<asset-id>.json` (committed), written by `pipeline.py`. Each stage records its inputs and outputs (with hashes), the prompt, parameters, the actual credit cost, tool versions (tripo, Blender, Godot, Python) and a timestamp. The CLI is a moving dependency, so versions are always recorded.

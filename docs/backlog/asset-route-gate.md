@@ -1,7 +1,7 @@
 ---
 id: asset-route-gate
 title: "Refuse to print a paid Tripo command unless the brief records why the free routes don't fit"
-status: in-review
+status: done
 kind: chore
 targets: []
 after: []
@@ -28,3 +28,7 @@ The asset route is enforced by code, not only by the skill: scripts for props an
 ## Serves
 
 The user's rule that asset creation is deterministic, with Tripo as the fallback (`docs/decisions.md`, 2026-12-28). No design-bible target.
+
+## Outcome
+
+Merged in PR #84 on 2026-12-29. `pipeline.py` prints no paid `tripo` command until the brief has a `tripo_reason`. It checks that a reason exists, not that it's a good one.
