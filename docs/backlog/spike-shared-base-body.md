@@ -1,13 +1,13 @@
 ---
 id: spike-shared-base-body
 title: "Spike: one shared base body, with outfits fitted to it"
-status: in-progress
+status: in-review
 kind: spike
 targets: []
 after: []
 phase: C
 branch: spike/shared-base-body
-pr: null
+pr: 78
 updated: 2026-12-23
 ---
 ## Goal
@@ -39,3 +39,7 @@ If only the look fails, try MPFB/MakeHuman next. If fitting becomes the time sin
 ## Serves
 
 `player-model-rework`, the art direction, every later NPC and human enemy.
+
+## Outcome so far
+
+Both characters play all six clips on one skeleton, at 14,762 and 14,761 triangles. The stretch limit is missed (character 1 in one clip, character 2 in all six) and the skin check isn't strictly zero. All fix rounds are used. Waiting for the user to play it: `decide-shared-body`, `decide-shared-body-triangles`; follow-up `shared-body-production`.

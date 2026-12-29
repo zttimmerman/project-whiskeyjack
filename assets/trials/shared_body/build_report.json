@@ -1,0 +1,352 @@
+{
+ "joint_gaps": {
+  "Male_Ranger": {
+   "max_joint_gap_cm": 0.0,
+   "bone": "ring_04_leaf_r",
+   "refit": false
+  },
+  "Male_Peasant": {
+   "max_joint_gap_cm": 0.0,
+   "bone": "ring_04_leaf_r",
+   "refit": false
+  },
+  "Hair_SimpleParted": {
+   "max_joint_gap_cm": 0.0,
+   "bone": "ring_04_leaf_r",
+   "refit": false
+  },
+  "Hair_Buzzed": {
+   "max_joint_gap_cm": 0.0,
+   "bone": "ring_04_leaf_r",
+   "refit": false
+  },
+  "Hair_Beard": {
+   "max_joint_gap_cm": 0.0,
+   "bone": "ring_04_leaf_r",
+   "refit": false
+  },
+  "Superhero_Male_FullBody": {
+   "max_joint_gap_cm": 3.409,
+   "bone": "thumb_02_r",
+   "refit": true
+  }
+ },
+ "character1": {
+  "source_triangles": {
+   "skin_head": 2916,
+   "skin_hands": 1880,
+   "hair": 1301,
+   "brows": 984,
+   "eyes": 768,
+   "ranger_sleeves": 3048,
+   "ranger_body": 2998,
+   "ranger_cowl": 1030,
+   "ranger_belts": 1608,
+   "ranger_legs": 1128,
+   "ranger_boots": 9172,
+   "ranger_bracers": 3636,
+   "ranger_plate": 1376
+  },
+  "after_hiding_covered": {
+   "skin_head": [
+    2916,
+    2485
+   ],
+   "skin_hands": [
+    1880,
+    1880
+   ],
+   "hair": [
+    1301,
+    1235
+   ],
+   "brows": [
+    984,
+    920
+   ],
+   "eyes": [
+    768,
+    275
+   ],
+   "ranger_sleeves": [
+    3048,
+    2654
+   ],
+   "ranger_body": [
+    2998,
+    2880
+   ],
+   "ranger_cowl": [
+    1030,
+    925
+   ],
+   "ranger_belts": [
+    1608,
+    1383
+   ],
+   "ranger_legs": [
+    1128,
+    1089
+   ],
+   "ranger_boots": [
+    9172,
+    7298
+   ],
+   "ranger_bracers": [
+    3636,
+    3098
+   ],
+   "ranger_plate": [
+    1376,
+    1221
+   ]
+  },
+  "variants": {
+   "rich": {
+    "triangles": 27343,
+    "px": 2048
+   },
+   "current": {
+    "triangles": 14762,
+    "px": 1024,
+    "parts": {
+     "skin_head": 1934,
+     "skin_hands": 1462,
+     "hair": 960,
+     "brows": 249,
+     "eyes": 128,
+     "ranger_sleeves": 2066,
+     "ranger_body": 2242,
+     "ranger_cowl": 501,
+     "ranger_belts": 430,
+     "ranger_legs": 847,
+     "ranger_boots": 2386,
+     "ranger_bracers": 1084,
+     "ranger_plate": 473
+    }
+   },
+   "retro": {
+    "triangles": 3461,
+    "px": 256
+   }
+  },
+  "stretch_p99": {
+   "attack_heavy": 1.895,
+   "attack_light": 1.997,
+   "death": 1.884,
+   "dodge_roll": 1.881,
+   "idle": 1.855,
+   "run": 1.989
+  },
+  "stretch_p99_worst_clip_by_part": {
+   "ranger_sleeves": 2.359,
+   "ranger_body": 1.707,
+   "ranger_cowl": 3.56,
+   "ranger_legs": 1.832
+  },
+  "rigid_stretch_min_max": [
+   1.0,
+   1.0
+  ],
+  "skin_through_clothing": {
+   "attack_heavy": {
+    "percent": 0.534,
+    "pixels": 17,
+    "at_the_hands": 0,
+    "frame": 5
+   },
+   "attack_light": {
+    "percent": 0.201,
+    "pixels": 8,
+    "at_the_hands": 0,
+    "frame": 5
+   },
+   "death": {
+    "percent": 0.385,
+    "pixels": 13,
+    "at_the_hands": 0,
+    "frame": 4
+   },
+   "dodge_roll": {
+    "percent": 0.801,
+    "pixels": 18,
+    "at_the_hands": 0,
+    "frame": 1
+   },
+   "idle": {
+    "percent": 0.065,
+    "pixels": 3,
+    "at_the_hands": 0,
+    "frame": 7
+   },
+   "run": {
+    "percent": 0.148,
+    "pixels": 6,
+    "at_the_hands": 0,
+    "frame": 10
+   }
+  }
+ },
+ "character2": {
+  "source_triangles": {
+   "skin_head": 2814,
+   "skin_hands2": 3532,
+   "hair": 830,
+   "beard": 1034,
+   "brows": 984,
+   "eyes": 768,
+   "cloth_shirt": 4224,
+   "cloth_trousers": 1916,
+   "leather_mantle": 1778,
+   "leather_belt": 542,
+   "iron_bracers": 768,
+   "peasant_boots": 2588,
+   "ranger_plate": 1376
+  },
+  "after_hiding_covered": {
+   "skin_head": [
+    2814,
+    2140
+   ],
+   "skin_hands2": [
+    3532,
+    3430
+   ],
+   "hair": [
+    830,
+    777
+   ],
+   "beard": [
+    1034,
+    1012
+   ],
+   "brows": [
+    984,
+    921
+   ],
+   "eyes": [
+    768,
+    304
+   ],
+   "cloth_shirt": [
+    4224,
+    3589
+   ],
+   "cloth_trousers": [
+    1916,
+    1640
+   ],
+   "leather_mantle": [
+    1778,
+    1751
+   ],
+   "leather_belt": [
+    542,
+    542
+   ],
+   "iron_bracers": [
+    768,
+    708
+   ],
+   "peasant_boots": [
+    2588,
+    2331
+   ],
+   "ranger_plate": [
+    1376,
+    1121
+   ]
+  },
+  "variants": {
+   "current": {
+    "triangles": 14761,
+    "px": 1024,
+    "parts": {
+     "skin_head": 1792,
+     "skin_hands2": 2872,
+     "hair": 649,
+     "beard": 506,
+     "brows": 268,
+     "eyes": 152,
+     "cloth_shirt": 3005,
+     "cloth_trousers": 1372,
+     "leather_mantle": 1465,
+     "leather_belt": 452,
+     "iron_bracers": 591,
+     "peasant_boots": 1169,
+     "ranger_plate": 468
+    }
+   }
+  },
+  "stretch_p99": {
+   "attack_heavy": 2.497,
+   "attack_light": 2.772,
+   "death": 2.426,
+   "dodge_roll": 2.672,
+   "idle": 2.304,
+   "run": 2.528
+  },
+  "stretch_p99_worst_clip_by_part": {
+   "cloth_shirt": 3.047,
+   "cloth_trousers": 2.281,
+   "leather_mantle": 3.406,
+   "leather_belt": 1.464
+  },
+  "rigid_stretch_min_max": [
+   1.0,
+   1.0
+  ],
+  "skin_through_clothing": {
+   "attack_heavy": {
+    "percent": 0.09,
+    "pixels": 4,
+    "at_the_hands": 2,
+    "frame": 1
+   },
+   "attack_light": {
+    "percent": 0.1,
+    "pixels": 4,
+    "at_the_hands": 1,
+    "frame": 5
+   },
+   "death": {
+    "percent": 0.101,
+    "pixels": 4,
+    "at_the_hands": 4,
+    "frame": 5
+   },
+   "dodge_roll": {
+    "percent": 0.152,
+    "pixels": 6,
+    "at_the_hands": 4,
+    "frame": 7
+   },
+   "idle": {
+    "percent": 0.104,
+    "pixels": 4,
+    "at_the_hands": 3,
+    "frame": 7
+   },
+   "run": {
+    "percent": 0.137,
+    "pixels": 6,
+    "at_the_hands": 4,
+    "frame": 9
+   }
+  }
+ },
+ "ranger_artist_stretch_p99": {
+  "attack_heavy": 1.723,
+  "attack_light": 1.765,
+  "death": 1.606,
+  "dodge_roll": 1.684,
+  "idle": 1.661,
+  "run": 1.803
+ },
+ "ranger_artist_worst_clip_by_part": {
+  "Male_Ranger_Arms": 1.989,
+  "Male_Ranger_Body": 1.707,
+  "Male_Ranger_Legs": 1.83,
+  "Male_Ranger_Head_Hood": 2.27
+ }
+}
