@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_flame_candle
+type: prop
+source: scripted
+generator: flame
+variant: candle
+seed: 9
+brief: "A candle's flame."
+triangle_budget: 1320
+texture_size: 256
+atlas: clutter
+size_m: [0.035, 0.085, 0.03]
+size_tolerance_m: 0.02
+pivot: base
+palette: [Torch Amber, Signal Red]

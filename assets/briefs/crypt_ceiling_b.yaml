@@ -1,0 +1,17 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_ceiling_b
+type: prop
+source: scripted
+generator: ceiling
+variant: slab
+seed: 1102
+brief: "A 4 m tile of a stone ceiling: five rows of long slabs."
+triangle_budget: 1320
+texture_size: 256
+atlas: stone
+size_m: [4.48, 0.46, 4.0]
+size_tolerance_m: 0.1
+pivot: soffit
+palette: [Wet Slate, Rain Stone, Peat Black]
+joins_x_m: 4.0
+join_family: ceiling
