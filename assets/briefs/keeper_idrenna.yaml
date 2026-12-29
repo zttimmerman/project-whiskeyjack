@@ -16,12 +16,13 @@ socket_map: data/rigs/player_sockets.tres
 library: data/animations/keeper_library.tres
 animations: [idle, walk]
 palette: [Peat Black, Barrow Oak]
+face: {age: 1}
 # Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
 parts:
-  - {part: f_head, aged: true}
-  - {part: f_hands, keep: 0.7, aged: true}
+  - {part: f_head}
+  - {part: f_hands, keep: 0.7}
   - {part: f_hair_long, keep: 0.6, dye: grey_hair}
-  - {part: f_brows, keep: 0.3, dye: grey_hair, aged: true}
+  - {part: f_brows, keep: 0.3, dye: grey_hair}
   - {part: f_eyes, keep: 0.5}
   - {part: f_hood, cloth: peat, leather: oak}
   - {part: f_sleeves, keep: 0.85, cloth: peat, leather: peat}

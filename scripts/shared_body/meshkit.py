@@ -173,8 +173,8 @@ def cut(o, planes):
     bm.free()
 
 
-def drop_small_pieces(o, under):
-    """Remove the loose pieces (buckles, buttons) with fewer than `under` triangles."""
+def pieces(o):
+    """Per triangle, which loose piece it belongs to."""
     t, group = triangles(o), list(range(len(o.data.vertices)))
 
     def root(i):
@@ -185,9 +185,21 @@ def drop_small_pieces(o, under):
     for a, b, c in t:
         group[root(a)] = root(b)
         group[root(b)] = root(c)
-    piece = [root(a) for a in t[:, 0]]
+    return [root(a) for a in t[:, 0]]
+
+
+def drop_small_pieces(o, under):
+    """Remove the loose pieces (buckles, buttons) with fewer than `under` triangles."""
+    piece = pieces(o)
     size = {k: piece.count(k) for k in set(piece)}
     keep_faces(o, [size[k] >= under for k in piece])
+
+
+def drop_pieces_past(o, x):
+    """Remove the loose pieces whose middle is further than `x` from the body's."""
+    piece, middles = np.array(pieces(o)), np.abs(positions(o)[triangles(o)][:, :, 0]).mean(axis=1)
+    far = {k for k in set(piece) if middles[piece == k].mean() > x}
+    keep_faces(o, [k not in far for k in piece])
 
 
 def copy(o, name):

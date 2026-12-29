@@ -1,5 +1,6 @@
-"""Shared body: turn the free female head into an old woman's. `reshape` moves the head's vertices by a fixed table of
-small soft pushes, `paint` draws the lines, hollows and spots into its albedo, both placed by position on her face.
+"""Shared body: turn a free head into an old one, by the brief's `face: {age: 0 to 1}`. `reshape` moves the head's vertices
+by a fixed table of small soft pushes, `paint` draws the lines, hollows and spots into its albedo. Both are placed by position
+on the female head; a man's is read through its landmarks (faces.to_reference).
 
 Axes are the build's: x across, -y out of the face, z up, metres in the rest pose. Landmarks on this head: eyes
 (0.033, 1.653), nose tip (0, 1.615), mouth line 1.585 with corners at x 0.027, chin 1.545.
@@ -19,17 +20,19 @@ PUSHES = (
 )
 MOUTH = 1.585
 LIP_THINNING = 0.35
+LASHES_BELOW = 1.667  # her brow mesh carries heavy lashes below this height; an old woman's don't show
+LASHES_UNTIL = 0.6  # the age they go at
 
 
-def reshape(v):
+def reshape(v, amount=1.0):
     out = v.copy()
     for centre, spread, move in PUSHES:
         for side in ((1, -1) if centre[0] else (1,)):
             mirror = np.array([side, 1, 1])
             near = np.exp(-(((v - np.array(centre) * mirror) / spread) ** 2).sum(axis=1) / 2)
-            out += near[:, None] * np.array(move) * mirror
+            out += amount * near[:, None] * np.array(move) * mirror
     lips = np.exp(-((v[:, 0] / 0.024) ** 2 + ((v[:, 2] - MOUTH) / 0.010) ** 2) / 2) * (v[:, 1] < -0.06)
-    out[:, 2] -= (v[:, 2] - MOUTH) * LIP_THINNING * lips
+    out[:, 2] -= (v[:, 2] - MOUTH) * (LIP_THINNING * amount) * lips
     return out
 
 
@@ -63,8 +66,8 @@ LINES = (
 )
 
 
-def paint(px, noise, where, hair):
-    """Weathered old skin; on the face, also its lines and hollows. `hair` colours the scalp behind the hairline."""
+def paint(px, noise, where):
+    """Weathered old skin; on the face, also its lines and hollows."""
     luma = px @ np.array([0.299, 0.587, 0.114])
     px = px * 0.72 + luma[:, None] * 0.28 * np.array([1.06, 1.0, 0.93])
     px = px * (1 + (noise[:, 1] - 0.5) * 0.35)[:, None]
@@ -87,6 +90,37 @@ def paint(px, noise, where, hair):
     px = px * np.where(face, (1 - np.maximum(dark, pleats)) * (1 - hollows) * (1 + light), 1)[:, None]
     neck = head & (z < 1.54)
     cords = np.clip(np.cos(np.arctan2(x, -(y - 0.03)) * 9 + 3 * noise[:, 0]), 0, 1) ** 3
-    px = px * np.where(neck, 1 - 0.2 * cords, 1)[:, None]
-    scalp = np.where(head, np.clip((z - 1.735 + 0.5 * np.maximum(y, 0)) / 0.012, 0, 1), 0)[:, None]
-    return px * (1 - scalp) + hair * (0.7 + 0.6 * noise[:, 2:3]) * scalp
+    return px * np.where(neck, 1 - 0.2 * cords, 1)[:, None]
+
+
+def scalp(px, noise, where, hair):
+    """The skin under her hair takes its colour, behind the hairline."""
+    x, y, z = np.abs(where[:, 0]), where[:, 1], where[:, 2]
+    head = (x < 0.095) & (z > 1.45)
+    under = np.where(head, np.clip((z - 1.735 + 0.5 * np.maximum(y, 0)) / 0.012, 0, 1), 0)[:, None]
+    return px * (1 - under) + hair * (0.7 + 0.6 * noise[:, 2:3]) * under
+
+
+# A healed cut: points (x, z) on the left side of the face, half width. Painted, so it moves with the skin
+SCARS = {
+    "brow": (((0.036, 1.700), (0.040, 1.684), (0.043, 1.668), (0.047, 1.640), (0.046, 1.628)), 0.0024),
+    "cheek": (((0.058, 1.632), (0.048, 1.614), (0.040, 1.600), (0.034, 1.578)), 0.0028),
+    "lip": (((0.010, 1.606), (0.013, 1.592), (0.012, 1.576), (0.016, 1.562)), 0.0022),
+}
+
+
+def scar(px, noise, where, name):
+    """A pale, uneven line that thins towards its ends, a little darker along its edge, on their own left or right."""
+    place, side = name.split("_")
+    points, half = SCARS[place]
+    x, y, z = where[:, 0] * (1 if side == "left" else -1), where[:, 1], where[:, 2]
+    x = x + (noise[:, 1] - 0.5) * 0.004
+    top, bottom = points[0][1], points[-1][1]
+    along = np.clip((top - z) / (top - bottom), 0, 1)
+    taper = np.sqrt(np.clip(np.sin(np.pi * (0.06 + 0.88 * along)), 0, 1)) * (y < 0)
+    edge = stroke(x, z, points, half * 2.0) * taper
+    line = np.clip(stroke(x, z, points, half) * taper * 1.6, 0, 1)
+    px = px * (1 - 0.22 * edge)[:, None]
+    skin = np.median(px[(y < 0) & (z > 1.54)], axis=0)
+    line = (line * 0.9)[:, None]
+    return px * (1 - line) + skin * np.array([1.32, 1.16, 1.12]) * line
