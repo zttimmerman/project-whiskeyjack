@@ -1,0 +1,340 @@
+{
+  "asset_id": "crypt_candles_a",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:45+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:45+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:45+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:47+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_candles_a.yaml",
+          "sha256": "a1fa39dee5f3aa652be3c01ab72fcaefe283b015b64c231d8527d67e33f4ccdd"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/candles.py",
+          "sha256": "a24861cbb2a21719851ba0d6aa5381c837c6aab8d02a77a4038161d340178587"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/crypt_candles_a.glb",
+          "sha256": "be4538812e51fc673b64a8497f4acd144786c45229d7427f898ed0574ebca39b"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/crypt_candles_a.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "candles",
+        "variant": "row",
+        "seed": 1301,
+        "atlas": "stone"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 568,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "568 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "0.559 x 0.280 x 0.182 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y 0.0000 to 0.280, centre x 0.007 z -0.008"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 16 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "16 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 116 px/m, 5-95% 78 to 285"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:56+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_candles_a.yaml",
+          "sha256": "a1fa39dee5f3aa652be3c01ab72fcaefe283b015b64c231d8527d67e33f4ccdd"
+        },
+        {
+          "path": "assets/meshes/crypt_candles_a.glb",
+          "sha256": "be4538812e51fc673b64a8497f4acd144786c45229d7427f898ed0574ebca39b"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/crypt_candles_a/front.png",
+          "sha256": "c052a69e30b667116683b8cade3d2c501b607df81e3e63b6e2794a69013cf72f"
+        },
+        {
+          "path": "assets/manifests/crypt_candles_a/right.png",
+          "sha256": "61625173cd3a261c5f59871e3bd28084df03fbe8546ad4fd7e681a4e6e79e9e7"
+        },
+        {
+          "path": "assets/manifests/crypt_candles_a/back.png",
+          "sha256": "05939f873b9b2b8abea38fcd46e18e64098005daa3ca697c3e32ad9bf4dbf346"
+        },
+        {
+          "path": "assets/manifests/crypt_candles_a/top.png",
+          "sha256": "f9bf3f9e829b84667e817a3ff28feacddef76b9a4a512d1b6894a4d79f8479cf"
+        },
+        {
+          "path": "assets/manifests/crypt_candles_a/clay_front.png",
+          "sha256": "4a9c14408114c30c6836fdc6c98f5ea6784c63fcdaf9c2d2a3489833ae019227"
+        },
+        {
+          "path": "assets/manifests/crypt_candles_a/wireframe_front.png",
+          "sha256": "de1c0896181d6c1b0c7992897c53bab0dbed545632b3d4859ef293f098198fcf"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "crypt_candles_a",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "base",
+        "palette": [
+          "Old Bone"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 568
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "crypt_candles_a",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 568.0,
+          "budget": 1320,
+          "count": 568
+        },
+        "vertex_metrics": {
+          "gpu_count": 866,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_candles_a/front.png",
+              "coverage": 0.1602
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_candles_a/right.png",
+              "coverage": 0.2644
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_candles_a/back.png",
+              "coverage": 0.1601
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_candles_a/top.png",
+              "coverage": 0.1594
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_candles_a/clay_front.png",
+              "coverage": 0.1602
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_candles_a/wireframe_front.png",
+              "coverage": 0.0666
+            }
+          },
+          "errors": [],
+          "triangles": 568,
+          "pieces_welded": 16
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/crypt_candles_a.yaml",
+    "sha256": "a1fa39dee5f3aa652be3c01ab72fcaefe283b015b64c231d8527d67e33f4ccdd"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-29T02:48:56+00:00"
+}

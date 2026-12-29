@@ -166,7 +166,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-23T20:44:49+00:00",
+      "timestamp": "2026-12-29T02:48:23+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_brazier_b.yaml",
@@ -188,27 +188,27 @@
       "outputs": [
         {
           "path": "assets/manifests/crypt_brazier_b/front.png",
-          "sha256": "e5f5a6c79cca7bff1aba755fa45f0ccfa888b0fa9891ea65f5d5a9a5bfb99a72"
+          "sha256": "e1a11c5726ec7706132c514bc103df5b33440a2819ccbd3a6bfe1e58d97a6431"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/right.png",
-          "sha256": "29f7c4e48b965cde334dfb2d2be7fc8c3cddac51f8334dcdce77cd5190402b08"
+          "sha256": "d628768191e6e959a237e5ad73d17f55f3c3fca23c27f694d78419cf23c438d5"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/back.png",
-          "sha256": "9f1240888ac442d2a2569381f3d627c2aac6d3c2025e2bee3eb63116f0e43e63"
+          "sha256": "2b8825149f11b6f5358f6a2089da325d951a7c9f97136eb0525474d532e8e1c1"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/top.png",
-          "sha256": "23d14c039a1dc56a850448290d01d07e1cd7c0f79c7f2251e8d397eebfb5d5fb"
+          "sha256": "ed4ae3f7f719f90fb451c248d561d54b981994a3d36a35d38e5af7a1aa7321c6"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/clay_front.png",
-          "sha256": "70b9dafa6cff79060c87e923555799755fabe412eef97ff9ba6c18725545284d"
+          "sha256": "863d8551500e7993e8aa15031a92610056c6b0fa417629eb6ad7ea5a3afbb660"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/wireframe_front.png",
-          "sha256": "512dddb886586dda82fe5910d960c2d7818e2e9d87dc535c6cdc67d1051e4d09"
+          "sha256": "dddd3a62f2c9905bb7216512fe25e77c5953dc13c2b98c26d04af9f8fc589430"
         }
       ],
       "tool_versions": {
@@ -300,27 +300,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_b/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_brazier_b/front.png",
               "coverage": 0.2807
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_b/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_brazier_b/right.png",
               "coverage": 0.2604
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_b/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_brazier_b/back.png",
               "coverage": 0.2807
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_b/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_brazier_b/top.png",
               "coverage": 0.572
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_b/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_brazier_b/clay_front.png",
               "coverage": 0.2807
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_b/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_brazier_b/wireframe_front.png",
               "coverage": 0.1416
             }
           },
@@ -337,5 +337,5 @@
     "sha256": "4c446a2cbc844052ff2dcfbde0863c94f99c4fe942c381c0f73536309ada1619"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-23T20:55:51+00:00"
+  "updated_at": "2026-12-29T02:48:24+00:00"
 }
