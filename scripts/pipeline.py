@@ -115,8 +115,10 @@ def _parse_scalar(text):
 
 
 def _parse_mapping(text, path, line_no):
-    """One `- {key: value, ...}` list item (the brief's `parts`). Values split from keys at the first
+    """One `{key: value, ...}`: a list item (the brief's `parts`) or a key's value (`face`). Values split from keys at the first
     colon-space, so a value may hold a colon (`bind: rigid:Head`); values may not hold commas."""
+    if re.search(r"\}\s*#", text):
+        raise PipelineError(f"{path}:{line_no}: a comment can't follow an inline mapping; put it on its own line")
     if not text.endswith("}"):
         raise PipelineError(f"{path}:{line_no}: inline mapping must close on the same line")
     out = {}
@@ -160,6 +162,8 @@ def parse_brief_yaml(text, path):
                 i += 1
                 items.append(_parse_mapping(item, path, i) if item.startswith("{") else _parse_scalar(item))
             data[key] = items
+        elif rest.startswith("{"):
+            data[key] = _parse_mapping(rest, path, i)
         elif rest.startswith("["):
             if not rest.endswith("]"):
                 raise PipelineError(f"{path}:{i}: inline list must close on the same line")
@@ -291,6 +295,7 @@ def is_shared_body(brief):
 def shared_body_brief_errors(b):
     """A shared-body character's brief: a skeleton, an animation library and a parts list instead of a prompt."""
     errors = shared_body_catalog.part_errors(b.get("parts"), b.get("skeleton"))
+    errors += shared_body_catalog.person_errors(b.get("face"), b.get("build"), b.get("parts"))
     if b.get("type") != "character":
         errors.append("shared_body assets are characters")
     for key in ("skeleton", "bone_map", "socket_map", "library"):
@@ -1353,6 +1358,7 @@ def stage_build_shared_body(brief, m, args):
     wd = work_dir(aid)
     params_path, report_path, poses = wd / "clean-params.json", wd / "clean-report.json", wd / "poses.json"
     params = {k: brief[k] for k in ("asset_id", "parts", "skeleton", "bone_map", "texture_size", "triangle_budget")}
+    params.update({k: brief[k] for k in ("face", "build") if k in brief})
     dump = [GODOT, "--headless", "--path", ROOT, "-s", SHARED_BODY / "dump_poses.gd", "--",
             f"res://{brief['skeleton']}", f"res://{brief['library']}", poses]
     print("clean: " + " ".join(str(c) for c in dump))

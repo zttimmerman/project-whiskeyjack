@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import pipeline as P  # noqa: E402
+from pipeline import shared_body_catalog  # noqa: E402
 
 GOOD = """asset_id: demo
 type: character
@@ -75,6 +76,47 @@ class SharedBodyBriefs(unittest.TestCase):
     def test_a_female_character_loads(self):
         text = GOOD.replace("male_skeleton", "female_skeleton").replace("part: head", "part: f_head").replace("ranger_vest", "f_hood")
         self.assertTrue(P.is_shared_body(self.load(text)))
+
+    def test_a_face_loads(self):
+        text = GOOD + "face: {age: 0.5, jaw: 1, nose: -1, skin: fair, scar: cheek_left}\nbuild: -0.5\n"
+        self.assertEqual(self.load(text)["face"]["age"], 0.5)
+
+    def test_face_settings_are_known(self):
+        self.assert_rejects(GOOD + "face: {ears: 0.5}\n", "ears")
+        self.assert_rejects(GOOD + "face: {skin: green}\n", "green")
+        self.assert_rejects(GOOD + "face: {scar: knee}\n", "knee")
+
+    def test_face_settings_are_bounded(self):
+        for name in shared_body_catalog.FACE_SHAPES:
+            self.load(GOOD + f"face: {{{name}: -1}}\n")
+            for value in ("1.01", "-1.01", "true", "wide"):
+                self.assert_rejects(GOOD + f"face: {{{name}: {value}}}\n", name)
+        for value in ("-0.1", "1.1", "old"):
+            self.assert_rejects(GOOD + f"face: {{age: {value}}}\n", "age")
+
+    def test_build_is_bounded(self):
+        for value in ("1.5", "-1.5", "heavy"):
+            self.assert_rejects(GOOD + f"build: {value}\n", "build")
+
+    def test_a_face_needs_a_head(self):
+        self.assert_rejects(GOOD.replace("part: head", "part: hands") + "face: {jaw: 1}\n", "head")
+
+    def test_a_face_is_a_mapping(self):
+        self.assert_rejects(GOOD + "face: old\n", "face")
+
+    def test_eye_colour_is_known(self):
+        self.load(GOOD + "face: {eye_color: grey}\n")
+        self.assert_rejects(GOOD + "face: {eye_color: violet}\n", "violet")
+
+    def test_cloth_dyes_the_main_colour_of_every_garment(self):
+        main = {"peasant_tunic": "metal", "peasant_cuffs": "leather", "peasant_trousers": "leather",
+                "f_loose_tunic": "metal", "f_loose_trousers": "leather"}  # how the pack paints them, by area
+        for name, part in shared_body_catalog.PARTS.items():
+            if part["kind"] == "soft":
+                self.assertEqual(shared_body_catalog.dye_order(name, main.get(name, "cloth"))[0], "cloth", name)
+
+    def test_a_comment_after_an_inline_part_says_what_to_do(self):
+        self.assert_rejects(GOOD.replace("keep: 0.9}\n", "keep: 0.9}  # his face\n", 1), "own line")
 
     def test_every_committed_character_is_current_and_within_its_limits(self):
         found = [b for b in (P.load_brief(p.stem) for p in sorted(P.BRIEFS.glob("*.yaml"))) if P.is_shared_body(b)]

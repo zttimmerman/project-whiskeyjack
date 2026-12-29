@@ -3,11 +3,11 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T19:34:09+00:00",
+      "timestamp": "2026-12-29T20:46:25+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
-          "sha256": "6b23932949aae4affbdcf08680afb0ac4d2fbf780e14f6a0f2a48dade6f97cc4"
+          "sha256": "8e98f45e7eaef403cbbaaa4e7cd55ff392759e93da81891bb1897b3d5b38cd14"
         },
         {
           "path": "assets/shared_body/female_skeleton.glb",
@@ -35,7 +35,7 @@
         },
         {
           "path": "scripts/shared_body/aging.py",
-          "sha256": "aace493494dc26a7e04bbf62525d428bab27f1db23ed1bccff00cc3e7f3a5feb"
+          "sha256": "f8907f86a16ad750cea5f55127f6fc02f6166c69e083cfc6f3f93e2d31b8fe09"
         },
         {
           "path": "scripts/shared_body/bakekit.py",
@@ -43,11 +43,15 @@
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "63500eef45bcd7603b483c0481db117a23c8f008c466c6e72515313ce0c26351"
+          "sha256": "5bd9a3732a64d40014a2addeaa51dee39a33e31af4e3b88387312cd940defe56"
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "46765f6b0523d6afcdd1b5e7f7b1bf72f5ef2522ed480b8c2523cd80bd864772"
+          "sha256": "f8c2b2ce19fa79a5841487755d868f04e8d1efc7ab3f0e6750a2488dc876225a"
+        },
+        {
+          "path": "scripts/shared_body/faces.py",
+          "sha256": "ef6546401ef22e01cc297503aba8f67b3f6a5130bb282ed64ddbac738837a980"
         },
         {
           "path": "scripts/shared_body/lock_skeleton.py",
@@ -55,15 +59,15 @@
         },
         {
           "path": "scripts/shared_body/measure.py",
-          "sha256": "594b63113683278a69f55c380b851c6b6b96615dee4512d13da071a698a87443"
+          "sha256": "af49fc13acded490261899e3a1c7cb53a3c7bb2a0f195d9273a13aedbe3e61b0"
         },
         {
           "path": "scripts/shared_body/meshkit.py",
-          "sha256": "af5fe1e069cd40997aea80f4bbb7cec593c24d8d33a38b7263a7e3036d2304ef"
+          "sha256": "95308a7d6fdd63751b001282a2e69411572fd0f9a72a43440bb71054293261c4"
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "6473ac50a8d4a1dee7d18758564e56b02d6ad1ffc6050e3311f6826f7aa135df"
+          "sha256": "d11e8df02eca53d4346f2d19176b5f5eeaa836bb59a1268623c6b25b69217435"
         },
         {
           "path": "scripts/shared_body/record_sources.py",
@@ -96,13 +100,11 @@
         "asset_id": "keeper_idrenna",
         "parts": [
           {
-            "part": "f_head",
-            "aged": true
+            "part": "f_head"
           },
           {
             "part": "f_hands",
-            "keep": 0.7,
-            "aged": true
+            "keep": 0.7
           },
           {
             "part": "f_hair_long",
@@ -112,8 +114,7 @@
           {
             "part": "f_brows",
             "keep": 0.3,
-            "dye": "grey_hair",
-            "aged": true
+            "dye": "grey_hair"
           },
           {
             "part": "f_eyes",
@@ -152,7 +153,10 @@
         "skeleton": "assets/shared_body/female_skeleton.glb",
         "bone_map": "data/rigs/quaternius_bone_map.tres",
         "texture_size": 1024,
-        "triangle_budget": 15000
+        "triangle_budget": 15000,
+        "face": {
+          "age": 1
+        }
       },
       "report": {
         "errors": [],
@@ -3040,11 +3044,11 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T19:33:11+00:00",
+      "timestamp": "2026-12-29T20:12:00+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
-          "sha256": "6b23932949aae4affbdcf08680afb0ac4d2fbf780e14f6a0f2a48dade6f97cc4"
+          "sha256": "8e98f45e7eaef403cbbaaa4e7cd55ff392759e93da81891bb1897b3d5b38cd14"
         },
         {
           "path": "assets/meshes/keeper_idrenna.glb",
@@ -3070,27 +3074,27 @@
       "outputs": [
         {
           "path": "assets/manifests/keeper_idrenna/front.png",
-          "sha256": "8f88a5f78246cdcbac74fbf5c8bd72e739324208306625bac2851d6046129b6b"
+          "sha256": "cb3c90bd693fb4b1201a156dda1c652b4754027c93f8d619059cfee50127bcdf"
         },
         {
           "path": "assets/manifests/keeper_idrenna/right.png",
-          "sha256": "099067a7c481acae5e9c36049e6452424d81dad0a37557475bdf1189b11162d0"
+          "sha256": "9107467a7f855b3d2c5c97a80785c652a5820e54649afd9f1b53f00aaaac540c"
         },
         {
           "path": "assets/manifests/keeper_idrenna/back.png",
-          "sha256": "9dc0b8ceb22c425e9f14be2127850a96ac8cf3a74efd2016495e313c1bbd72e1"
+          "sha256": "8f54fa7048ae26385f67dfbbca6d7d2ec1a971e86848700499373cf4a9613340"
         },
         {
           "path": "assets/manifests/keeper_idrenna/top.png",
-          "sha256": "8b9fef38fa705785f880eeb8de9024159528c7543e3808bf128654ce172d179a"
+          "sha256": "ba1d09f1aedbcbdb8fc2581bd3bf1a3bb4c98a1c4dd2fb7c18530ca3c6cc10c4"
         },
         {
           "path": "assets/manifests/keeper_idrenna/clay_front.png",
-          "sha256": "c914e764038211e66dfb714573e732e0b40e11c3ba94c874e51a1d65ca9f9de5"
+          "sha256": "2234bb02091524768606ec7da2296acdd5bc1383c62dc82085839aee80447fc4"
         },
         {
           "path": "assets/manifests/keeper_idrenna/wireframe_front.png",
-          "sha256": "2846720e583f368a827afe69e68a328b15493cc90eb255e2a6305371e4fe32b6"
+          "sha256": "702948eab33b951090de419ba99d870a1e384a6c3b1bc1033e202dbc12374f08"
         }
       ],
       "tool_versions": {
@@ -3126,13 +3130,11 @@
         "smooth_shading": null,
         "parts": [
           {
-            "part": "f_head",
-            "aged": true
+            "part": "f_head"
           },
           {
             "part": "f_hands",
-            "keep": 0.7,
-            "aged": true
+            "keep": 0.7
           },
           {
             "part": "f_hair_long",
@@ -3142,8 +3144,7 @@
           {
             "part": "f_brows",
             "keep": 0.3,
-            "dye": "grey_hair",
-            "aged": true
+            "dye": "grey_hair"
           },
           {
             "part": "f_eyes",
@@ -3407,27 +3408,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/keeper_idrenna/front.png",
               "coverage": 0.1581
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/keeper_idrenna/right.png",
               "coverage": 0.0955
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/keeper_idrenna/back.png",
               "coverage": 0.1581
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/keeper_idrenna/top.png",
               "coverage": 0.0696
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/keeper_idrenna/clay_front.png",
               "coverage": 0.1581
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-idrenna/assets/manifests/keeper_idrenna/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/keeper_idrenna/wireframe_front.png",
               "coverage": 0.1458
             }
           },
@@ -3443,10 +3444,10 @@
   },
   "brief": {
     "path": "assets/briefs/keeper_idrenna.yaml",
-    "sha256": "6b23932949aae4affbdcf08680afb0ac4d2fbf780e14f6a0f2a48dade6f97cc4"
+    "sha256": "8e98f45e7eaef403cbbaaa4e7cd55ff392759e93da81891bb1897b3d5b38cd14"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T19:35:45+00:00",
+  "updated_at": "2026-12-29T20:46:26+00:00",
   "judgments": [
     {
       "kind": "verdict",

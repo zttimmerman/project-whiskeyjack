@@ -197,6 +197,8 @@ Photos can't show movement, camera or feel. Those still need a build to play (th
 | `attack` | Back-file | `Spell_Simple_Enter` (UAL1) | markers tell 0.47, contact 0.53 (release) | raises the bow arm and aims (was `OverhandThrow`, which swung the bow down and away); the draw (`ArcherEnemy.DRAW_TIME`, 0.9 s) is fitted the same way; a bow clip replaces it by re-measuring its markers, not the draw time. **STAND-IN for a bow draw.** No bow clip in either Standard pack; Quaternius's setup sheet shows `Bow_Aim_*` / `Bow_Notch` in a non-Standard UAL2 tier (not bought yet) |
 | `idle` | Keeper Idrenna | `Idle_FoldArms_Loop` (UAL2) | loop, fingers, posture `old_idle` | guarded, and unlike the player's stance; the pack's wide stance and straight back read as an athlete (Postures, below) |
 | `walk` | Keeper Idrenna | `Walk_Loop` (UAL1) | loop, fingers, posture `old_walk` | nothing plays it yet; her clothes are measured in it. Its stride is shortened to 80%, so its speed is 0.8 m/s |
+| `idle` | villagers, man and woman | `Idle_Loop` (UAL1) | loop, fingers, posture `easy_man` or `easy_woman` | any shared-body character who isn't old or a fighter: feet together, shoulders let go |
+| `walk` | villagers | `Walk_Loop` (UAL1) | loop, fingers | nothing plays it yet; clothes are measured in it |
 | `stagger` | both levies | `Hit_Chest` (UAL1) | | 0.33 s for the 0.4 s stagger |
 | `death` | both levies | `Death01` (UAL1) | in place | the enemy's velocity and navigation stop the frame death starts; it's freed after the clip (2.4 s), fading over the last 0.3 s through material alpha |
 
@@ -315,17 +317,100 @@ Built by a committed, seeded Blender generator in `scripts/scripted_props/`. No 
 
 ### Shared-body characters (`source: shared_body`)
 
-A character assembled from CC0 body and outfit parts on a locked skeleton. No concept, model or rig stage: `clean` builds it and nothing is paid.
+A character assembled from CC0 body and outfit parts on a locked skeleton. No concept, model or rig stage: `clean` builds it and nothing is paid. A new man or woman needs a brief, not code.
 
-- **Brief:** `parts`, a list of `{part, keep, dyes, paint flags}`; the names are in `scripts/shared_body/catalog.py`. `keep` is the share of its triangles a part holds before the final fit to budget. Examples: `assets/briefs/line_soldier.yaml` (a man), `keeper_idrenna.yaml` (an old woman).
-- **Two bodies:** `skeleton` is `assets/shared_body/male_skeleton.glb` or `female_skeleton.glb` (`lock_skeleton.py -- male|female`). Same bone names, joints up to 8 cm apart, so each pack file in the catalog is tied to one body and a brief can't mix them. Her parts start with `f_`. The pack's female body, `Legacy/` outfits and female hair match her skeleton at 0.0 cm. To put a man's garment on her, add its file again with refit `True` and `"female"` (`f_loose`): his loose tunic is the only one in the free packs that isn't cut to the figure. Take her boots from a female outfit, or the soles sink.
-- **Age:** `aged: true` on the head, hands and brows reshapes the free female head and paints lines, hollows and spots (`aging.py`, both tables placed by position on that head, so another head needs its own). `dye: grey_hair` keeps the strands.
-- **Hood up:** hair is pulled inside the hood by `pull_inside`; a new hair or hood needs a line in `seat_hair`.
-- **Dyes near skin colour make sleeves look like bare arms** in torchlight. Keep them darker or greyer than the skin.
-- **Clean:** Godot dumps what every clip does to each joint (`dump_poses.gd`), then Blender (`build.py`) refits, removes hidden faces, reduces, seats sleeves and neck, paints one albedo and measures. It fails when soft clothes stretch past `outfit_stretch_p99_ratio`. Rebuilds are byte-identical. A changed clip needs a rebuild.
-- **Provenance:** `python3 scripts/shared_body/record_sources.py <id>` after changing parts, before `pipeline.py <id> --stage all`. Changing any script in `scripts/shared_body/` makes every shared-body character stale: re-run them all and check that the ones you didn't mean to change are byte-identical.
-- **The packs** are two free CC0 downloads that a fresh machine or worktree doesn't have: Getting the outfit packs, below.
-- **Looking at him:** `scripts/review/player_photos.tscn` (photos, frame time) and `scenes/world/trials/PlayerCompare.tscn` (play; M swaps the model, N the stance). An NPC beside him: `scripts/review/npc_photos.tscn`.
+#### The recipe: a new man or woman
+
+1. **Read who they are:** `docs/world/`, and the people who already exist (`grep -l shared_body assets/briefs/*.yaml`). Decide what makes this one different at play distance first (hair, beard, build, clothes' colour, height), then up close (face).
+   Trades can't be shown yet: there are no aprons, baskets or tools to wear. Say the trade in the brief, and let build, hair and dyes carry the person.
+2. **Get the packs** (next section). In a fresh worktree, import once: `scripts/tools/godot_timeout.sh GODOT_TIMEOUT_IMPORT 900 import /Applications/Godot.app/Contents/MacOS/Godot --headless --path <worktree> --import`.
+3. **Copy a brief** to `assets/briefs/<id>.yaml`: `line_soldier.yaml` for a man, `keeper_idrenna.yaml` for a woman. Keep the budget lines. Set `skeleton`, `library` and `animations` from the table, then `palette`, `face`, `build` and `parts`.
+
+   | | Man | Woman |
+   |---|---|---|
+   | `skeleton` | `assets/shared_body/male_skeleton.glb` | `assets/shared_body/female_skeleton.glb` |
+   | `library`, young to middle-aged (`[idle, walk]`) | `data/animations/villager_man_library.tres` | `data/animations/villager_woman_library.tres` |
+   | `library`, old | add one with a stoop: copy `old_idle` and `old_walk` with `MAN_RIG` (Postures) | `data/animations/keeper_library.tres` |
+   | Skin | `head`, and `bare_arms` (with the peasant tunic) or `hands` (ranger sleeves) | `f_head`, `f_hands` |
+   | Hair, dyed the same as the brows | `hair_parted`, `hair_buzzed`, `hair_long`, `beard`; none for a bald man | `f_hair_long`, `f_hair_up`, `f_hair_buzzed` |
+   | Always | `brows`, `eyes` | `f_brows`, `f_eyes` |
+   | Village clothes | `peasant_tunic`, `peasant_cuffs`, `peasant_trousers`, `peasant_boots`; `ranger_hood` | `f_loose_tunic`, `f_sleeves`, `f_loose_trousers`, `f_boots`; `f_hood` |
+
+4. **Give them a face and a build** (settings below). Pick two or three settings near their limits and keep the rest mild: that reads as a person, where everything at once reads as a caricature.
+5. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all` (about a minute). It imports the result into Godot too. It fails on a wrong name or value and says which are allowed. A comment in the brief needs its own line.
+6. **Look,** beside the player and Idrenna, before anyone else does. It refuses a mesh that's older than its brief:
+   ```
+   scripts/tools/quiet_godot.sh /Applications/Godot.app/Contents/MacOS/Godot --path <worktree> --resolution 1280x720 \
+       res://scripts/review/people_photos.tscn -- <out dir> line_soldier:player keeper_idrenna:keeper:0.95 <id>:<library, without _library>[:<height>]
+   ```
+   Open every sheet it writes. At most three fix rounds. Ask of each: could they be a relative of anyone else in the row? Are the sleeves cloth, not bare arm? Is any of the pack's own colour or a stray buckle left? Does hair or skin come through cloth?
+7. **Judge:** run the printed `judge:` command. There's no concept, so the judge compares the mesh with the brief's text. On `escalate`, sort each finding: the brief's text promises something the parts can't do (an apron, a flowing robe), so correct the text; a plain mistake, so fix it within your rounds; a matter of taste or a limit of the packs, so put it on the photo page for the user and `resolve` it with their answer. Never resolve it yourself.
+8. **Show and place:** a photo page (The human check), then a scene like `scenes/npcs/NPC.tscn`. Their height is the scale of its `Model` node (0.92 to 1.04), the only place it's recorded. Until there's a scene, give the number to `people_photos` and write it in the brief's text.
+
+#### Face and build
+
+Top-level lines in the brief. Leave out what you don't need.
+
+```
+face: {age: 0.5, length: -0.8, jaw: 0.8, nose_width: 0.9, skin: fair, eye_color: grey, scar: brow_right}
+build: 0.9
+```
+
+| Setting | -1 | 1 | At play distance |
+|---|---|---|---|
+| `build` (its own line) | lean: narrow waist, thin limbs and neck | heavy: a belly, thick limbs and neck | the strongest, with hair and dyes |
+| `length` | short, broad face | long, narrow face | reads |
+| `jaw` | narrow, small chin | wide, strong chin | reads |
+| `cheeks` | hollow, high bones | full | a little |
+| `brow` | high and soft | low and heavy (stern) | a little |
+| `nose` | short, turned up | long, high bridge | side on |
+| `nose_width` | narrow | broad | up close |
+| `eyes` | narrow | large | up close |
+| `lips` | thin | full | up close |
+
+- **`age`** runs 0 to 1: about 0.3 for the forties, 0.5 the fifties, 0.7 the sixties, 1 is Idrenna. It lines and hollows the face and spots the skin. Give the hair `grey_hair` yourself.
+- **`skin`:** `pale`, `fair`, `tan` (the default, and the player's), `brown`, `dark`, on the head and hands together. Torchlight makes every tone look lighter.
+- **`eye_color`:** `brown`, `grey`, `green` or `blue`. Up close only.
+- **`scar`:** `brow_`, `cheek_` or `lip_`, then `left` or `right`, their own side. One each. Hair can hide it.
+- **`stubble: true`** on a man's `head`.
+- **A young woman:** the pack's head frowns, so use a `brow` below 0. Large `eyes` with a short `nose` and `length` read as a child: keep `eyes` under 0.4.
+
+#### Dyes
+
+`cloth` is every garment's main colour and `leather` its trim, whatever the pack painted. Boots, belts and bracers are mostly `leather`. Torchlight reddens browns:
+
+| Dye | In torchlight | On skin-tight sleeves it reads as |
+|---|---|---|
+| `peat` | dark grey-brown | cloth on any skin but `dark` |
+| `olive` | near black, faintly green | cloth on any skin but `dark` |
+| `leather` | dark wine-brown | cloth on any skin but `brown` and `dark` |
+| `teal` | deep blue-green, the player's: not for villagers | cloth |
+| `iron` | blue-grey | cloth, or metal |
+| `oak` | warm tan, brighter than its swatch | a bare arm on `tan` and `brown` |
+| `linen` | pale grey-tan | a bare arm on `pale`, `fair` and `tan` |
+| `dark_hair`, `brown_hair` | black, dark brown | |
+| `red_hair`, `fair_hair`, `grey_hair` | dull auburn, straw, pale grey | |
+
+- **How sure this is:** every dye was seen on a swatch in the crypt's torchlight. On sleeves, only `leather` on `pale` and `olive` on `fair` were photographed for this table; the rest of that column is judged from the swatches, so look at your photos.
+- **Factions own colours** (`docs/art-bible.md` → Faction color groupings): check the row before dyeing. `olive` and `linen` aren't in the Hessane row; whether villagers may wear them is open (`decide-hessane-commoner-dyes`).
+
+#### What went wrong before
+
+- **Sleeves that look like bare arms.** `f_sleeves` and `ranger_sleeves` are skin-tight. A dye near the skin's own tone reads as an arm in torchlight (Dyes, above).
+- **The pack's own colours or shapes showing.** Give each clothing part `cloth` and `leather` dyes (ranger parts `metal` too). An area without its own dye takes the next one. The loose tunics lose their buckles and buttons in the build.
+- **Hair through the hood.** Hair is pulled inside `f_hood` and `ranger_hood` by itself. A new hood needs a line in `HOODS` (`build.py`).
+- **Boots from the wrong body** sink into the floor: take them from an outfit of the same body.
+- **A tunic darker than its palette colour:** compare dyes in the photos, not as numbers.
+- **`Hair_Buns`** has two large side buns that suit another genre; `f_hair_up` is that style without them.
+
+#### How it works
+
+- **Two bodies:** same bone names, joints up to 8 cm apart (`lock_skeleton.py -- male|female`), so each pack file in `catalog.py` is tied to one body and a brief can't mix them. To put one body's garment or hair on the other, add its file again with refit `True` and the other body (`f_loose`, `hair_long`).
+- **Faces:** `faces.py` and `aging.py` hold one set of tables, placed on the female head. A man's head is read through its landmarks (`LANDMARKS`), so a change there shows on both: look at both, at -1 and 1. Eyes, brows, beard and hair move with the skin, and paint stays where the unshaped face had it.
+- **`keep`** is the share of its triangles a part holds before the final fit to budget.
+- **Clean:** Godot dumps what every clip does to each joint (`dump_poses.gd`), then Blender (`build.py`) refits, shapes, removes hidden faces, reduces, seats sleeves and neck, paints one albedo and measures. It fails when soft clothes stretch past `outfit_stretch_p99_ratio`. Rebuilds are byte-identical. A changed clip needs a rebuild.
+- **Provenance:** `record_sources.py <id>` after changing parts. Changing any script in `scripts/shared_body/` makes every shared-body character stale: re-run them all and check that the ones you didn't mean to change are byte-identical.
+- **Other views:** the player in play, `scripts/review/player_photos.tscn` and `scenes/world/trials/PlayerCompare.tscn` (M swaps the model, N the stance). The NPC scene in Level 1, `scripts/review/npc_photos.tscn`.
 
 ### Getting the outfit packs
 
