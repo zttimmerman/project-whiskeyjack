@@ -367,6 +367,16 @@ class CompareLogs(unittest.TestCase):
             b = self.write(tmp, "b.jsonl", [ev(1, "hit", target="Player"), ev(1, "hit", target="A")])
             self.assertEqual(rm.compare_logs(a, b)["result"], "same_per_frame")
 
+    def test_two_hits_in_one_frame_may_land_in_either_order(self):
+        """The hp each hit reports is a running total, so it swaps with the order; the frame's outcome doesn't."""
+        def hits(first, second, last=73):
+            return [ev(1, "damage_taken", target="Player", attacker=first, amount=9, hp=82),
+                    ev(1, "damage_taken", target="Player", attacker=second, amount=9, hp=last)]
+        with tempfile.TemporaryDirectory() as tmp:
+            a = self.write(tmp, "a.jsonl", hits("A", "B"))
+            self.assertEqual(rm.compare_logs(a, self.write(tmp, "b.jsonl", hits("B", "A")))["result"], "same_per_frame")
+            self.assertEqual(rm.compare_logs(a, self.write(tmp, "c.jsonl", hits("B", "A", 72)))["result"], "different")
+
     def test_different_logs_report_the_first_frame(self):
         with tempfile.TemporaryDirectory() as tmp:
             a = self.write(tmp, "a.jsonl", [ev(1, "hit", target="A"), ev(5, "death", actor="A")])

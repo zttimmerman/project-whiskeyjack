@@ -232,7 +232,8 @@ def scripted_brief_errors(b):
         "size_m": (lambda v: isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) for x in v),
                    "three numbers: width, height and depth in Godot's axes"),
         "size_tolerance_m": (lambda v: isinstance(v, float) and v > 0, "a positive number"),
-        "pivot": (lambda v: v in ("base", "edge", "surface"), "base, edge (its back on the tile edge) or surface (a floor)"),
+        "pivot": (lambda v: v in ("base", "edge", "surface", "soffit"),
+                  "base, edge (its back on the tile edge), surface (a floor) or soffit (a ceiling)"),
     }
     for key, (ok, desc) in checks.items():
         if key not in b:
@@ -263,9 +264,15 @@ def scripted_errors(brief, manifest):
 
 
 def scripted_inputs(brief):
-    return [brief["_path"], SCRIPTED / "atlas.py", SCRIPTED / "builder.py", SCRIPTED / "build.py", BLENDER_SCRIPT,
-            SCRIPTED / "generators" / f"{brief['generator']}.py"] + (
-                [SCRIPTED / "generators" / "masonry.py"] if brief["generator"] in ("wall", "steps") else [])
+    """The files a scripted mesh is built from: its brief, the shared helpers, its generator and the generators that one imports."""
+    own = [SCRIPTED / "generators" / f"{brief['generator']}.py"]
+    for path in own:  # grows while it's walked
+        for module, names in re.findall(r"^from generators(?:\.(\w+))? import (.+)$", path.read_text(), re.M):
+            for name in [module] if module else names.split(", "):
+                found = SCRIPTED / "generators" / f"{name}.py"
+                if found not in own:
+                    own.append(found)
+    return [brief["_path"], SCRIPTED / "atlas.py", SCRIPTED / "builder.py", SCRIPTED / "build.py", BLENDER_SCRIPT] + own
 
 
 def source_file_ok(brief):

@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_chest
+type: prop
+source: scripted
+generator: chest
+variant: chest
+seed: 901
+brief: "A long, low iron-bound chest."
+triangle_budget: 1320
+texture_size: 256
+atlas: clutter
+size_m: [1.5, 0.64, 0.7]
+size_tolerance_m: 0.08
+pivot: base
+palette: [Barrow Oak, Saddle Leather, Blackened Iron]

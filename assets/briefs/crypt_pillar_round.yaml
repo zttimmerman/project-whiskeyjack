@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_pillar_round
+type: prop
+source: scripted
+generator: pillar
+variant: round
+seed: 603
+brief: "A hall pillar of eight-sided drums with a ring at half height."
+triangle_budget: 1320
+texture_size: 256
+atlas: stone
+size_m: [1.44, 5.05, 1.44]
+size_tolerance_m: 0.08
+pivot: base
+palette: [Wet Slate, Rain Stone, Peat Black]

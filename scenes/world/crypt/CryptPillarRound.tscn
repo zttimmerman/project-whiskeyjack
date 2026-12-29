@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_pillar_round.glb" id="1_mesh"]
+
+[sub_resource type="CylinderShape3D" id="Shaft"]
+height = 5.05
+radius = 0.47
+
+[sub_resource type="BoxShape3D" id="Footing"]
+size = Vector3(1.32, 0.36, 1.32)
+
+[sub_resource type="BoxShape3D" id="Capital"]
+size = Vector3(1.44, 0.3, 1.44)
+
+[node name="CryptPillarRound" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Shaft" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.525, 0)
+shape = SubResource("Shaft")
+
+[node name="Footing" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("Footing")
+
+[node name="Capital" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9, 0)
+shape = SubResource("Capital")

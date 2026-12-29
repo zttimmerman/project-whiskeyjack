@@ -1,0 +1,342 @@
+{
+  "asset_id": "crypt_pillar_banded",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:54:04+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:54:05+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:54:05+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:54:07+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_pillar_banded.yaml",
+          "sha256": "6cc7851e0118f708a7118bb52e1cf997090cbd9a6fd16a09547e573bf52fe2e4"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/pillar.py",
+          "sha256": "226b13387b6f899538d4742246ddcac36545e2165bbd31458f70db35efed4f1d"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/crypt_pillar_banded.glb",
+          "sha256": "53a18a6730eaea7162d6389b9cba5d47db896ecc42d8df725be860a7bc45d896"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/crypt_pillar_banded.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "pillar",
+        "variant": "banded",
+        "seed": 604,
+        "atlas": "stone"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 740,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "740 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "1.408 x 5.050 x 1.408 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y 0.0000 to 5.050, centre x -0.001 z 0.002"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 13 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "13 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 58 px/m, 5-95% 47 to 74"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:54:15+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_pillar_banded.yaml",
+          "sha256": "6cc7851e0118f708a7118bb52e1cf997090cbd9a6fd16a09547e573bf52fe2e4"
+        },
+        {
+          "path": "assets/meshes/crypt_pillar_banded.glb",
+          "sha256": "53a18a6730eaea7162d6389b9cba5d47db896ecc42d8df725be860a7bc45d896"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/crypt_pillar_banded/front.png",
+          "sha256": "b566550922d7b2d87dc1aed39ed1bfe82feae12109b6987cb91cda3ed6853a5e"
+        },
+        {
+          "path": "assets/manifests/crypt_pillar_banded/right.png",
+          "sha256": "794992841d6cc52d20dff52cbb0a344977e7800aecd1201e55e081b1a79e949e"
+        },
+        {
+          "path": "assets/manifests/crypt_pillar_banded/back.png",
+          "sha256": "af4bbd2f1d77ea529eff35c35e268f02f75c5e8d3faae51ff4eec899af301197"
+        },
+        {
+          "path": "assets/manifests/crypt_pillar_banded/top.png",
+          "sha256": "86e0f7b1cc6d182dc60f7542fe0dd7c6aa614a370847ffe299417d16c2ae4122"
+        },
+        {
+          "path": "assets/manifests/crypt_pillar_banded/clay_front.png",
+          "sha256": "12e3a983aa8167059345d7547e3b66156c686c8c10621a02896043dd13252f34"
+        },
+        {
+          "path": "assets/manifests/crypt_pillar_banded/wireframe_front.png",
+          "sha256": "1feaea3013dd7dba247e487069329f1a1807c8bb48f32262ef49acf3f05ca024"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "crypt_pillar_banded",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "base",
+        "palette": [
+          "Wet Slate",
+          "Rain Stone",
+          "Peat Black"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 740
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "crypt_pillar_banded",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 740.0,
+          "budget": 1320,
+          "count": 740
+        },
+        "vertex_metrics": {
+          "gpu_count": 1380,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_pillar_banded/front.png",
+              "coverage": 0.17
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_pillar_banded/right.png",
+              "coverage": 0.169
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_pillar_banded/back.png",
+              "coverage": 0.1699
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_pillar_banded/top.png",
+              "coverage": 0.8174
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_pillar_banded/clay_front.png",
+              "coverage": 0.17
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_pillar_banded/wireframe_front.png",
+              "coverage": 0.0638
+            }
+          },
+          "errors": [],
+          "triangles": 740,
+          "pieces_welded": 13
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/crypt_pillar_banded.yaml",
+    "sha256": "6cc7851e0118f708a7118bb52e1cf997090cbd9a6fd16a09547e573bf52fe2e4"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-29T02:54:15+00:00"
+}

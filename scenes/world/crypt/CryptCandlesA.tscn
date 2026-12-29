@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/crypt/CryptFire.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_candles_a.glb" id="2_mesh"]
+[ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptCandleFlame.tscn" id="3_flame"]
+
+[node name="CryptCandlesA" type="Node3D" groups=["fire"]]
+script = ExtResource("1_script")
+
+[node name="Mesh" parent="." instance=ExtResource("2_mesh")]
+
+[node name="Flame1" parent="." instance=ExtResource("3_flame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.178, -0.01)
+
+[node name="Flame2" parent="." instance=ExtResource("3_flame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.268, 0.02)
+
+[node name="Flame3" parent="." instance=ExtResource("3_flame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.118, -0.03)
+
+[node name="Flame4" parent="." instance=ExtResource("3_flame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.208, 0.02)
+
+[node name="Flame5" parent="." instance=ExtResource("3_flame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 0.138, -0.02)
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.12)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 0.7
+omni_range = 2.6
+omni_attenuation = 1.6

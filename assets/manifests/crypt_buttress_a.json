@@ -1,0 +1,346 @@
+{
+  "asset_id": "crypt_buttress_a",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:24+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:24+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:24+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:26+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_buttress_a.yaml",
+          "sha256": "74ce6ab7462844fde33083b8b7beac8b5232049d579354656953973f4151f4c7"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/pier.py",
+          "sha256": "24894c612fa15e415c8d76e5af87a7e68a5d4c3f0bb36b53c5620a0921591d24"
+        },
+        {
+          "path": "scripts/scripted_props/generators/masonry.py",
+          "sha256": "d63ff920e0bf0f067effe44577b3820767a849c90d5fd5567c327f50dcd4adee"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/crypt_buttress_a.glb",
+          "sha256": "102849d1434d22bc4986829502e4befd791a3c6fa0a356096181a5ddae38f661"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/crypt_buttress_a.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "pier",
+        "variant": "buttress",
+        "seed": 1141,
+        "atlas": "stone"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 340,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "340 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "1.619 x 4.000 x 0.983 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y 0.0000 to 4.000, centre x -0.005 z 0.008"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 11 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "11 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 59 px/m, 5-95% 38 to 78"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:48:34+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_buttress_a.yaml",
+          "sha256": "74ce6ab7462844fde33083b8b7beac8b5232049d579354656953973f4151f4c7"
+        },
+        {
+          "path": "assets/meshes/crypt_buttress_a.glb",
+          "sha256": "102849d1434d22bc4986829502e4befd791a3c6fa0a356096181a5ddae38f661"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/crypt_buttress_a/front.png",
+          "sha256": "0a6a5980f141e1b595e885236c900f41ea6a392aca2d736ce663f1c4f0e60108"
+        },
+        {
+          "path": "assets/manifests/crypt_buttress_a/right.png",
+          "sha256": "2ac769621488125fbabf02f8c66bd0b710a2c5cbc3b219e82500e96b978d55bd"
+        },
+        {
+          "path": "assets/manifests/crypt_buttress_a/back.png",
+          "sha256": "68f342828d19e66c62ba1f2be92c7279f4dcc5778481fc32bb1eaab4d40c4c0e"
+        },
+        {
+          "path": "assets/manifests/crypt_buttress_a/top.png",
+          "sha256": "2cc0a92dff45f523f3bd9a1c3b413d020bae85569c9a7bacf2e538ae8d138e0e"
+        },
+        {
+          "path": "assets/manifests/crypt_buttress_a/clay_front.png",
+          "sha256": "5947949df79a81ca20b43b8cc0cb37ca32c0b482f197681707c09d161a06cdd3"
+        },
+        {
+          "path": "assets/manifests/crypt_buttress_a/wireframe_front.png",
+          "sha256": "50470785ab95f873f49a55b00a27041cc5b796226be7ab0a700bedd6f656d922"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "crypt_buttress_a",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "base",
+        "palette": [
+          "Wet Slate",
+          "Rain Stone",
+          "Peat Black"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 340
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "crypt_buttress_a",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 340.0,
+          "budget": 1320,
+          "count": 340
+        },
+        "vertex_metrics": {
+          "gpu_count": 642,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_buttress_a/front.png",
+              "coverage": 0.3001
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_buttress_a/right.png",
+              "coverage": 0.1738
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_buttress_a/back.png",
+              "coverage": 0.3001
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_buttress_a/top.png",
+              "coverage": 0.4928
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_buttress_a/clay_front.png",
+              "coverage": 0.3001
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_buttress_a/wireframe_front.png",
+              "coverage": 0.0806
+            }
+          },
+          "errors": [],
+          "triangles": 340,
+          "pieces_welded": 11
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/crypt_buttress_a.yaml",
+    "sha256": "74ce6ab7462844fde33083b8b7beac8b5232049d579354656953973f4151f4c7"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-29T02:48:34+00:00"
+}

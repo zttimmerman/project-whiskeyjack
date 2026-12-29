@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_ceiling_d.glb" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="Slab"]
+size = Vector3(4.2, 0.46, 4)
+
+[node name="CryptCeilingD" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Slab" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("Slab")

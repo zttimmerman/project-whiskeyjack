@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_tun
+type: prop
+source: scripted
+generator: cask
+variant: tun
+seed: 812
+brief: "A big cask lying on two chocks."
+triangle_budget: 1320
+texture_size: 256
+atlas: clutter
+size_m: [1.45, 1.16, 1.12]
+size_tolerance_m: 0.08
+pivot: base
+palette: [Barrow Oak, Saddle Leather, Blackened Iron]
