@@ -11,10 +11,18 @@ advisory, not asserted, until it is adopted.
 The clip's own gates (motion_assertions) are per body height (motion-gates-gait-and-scale, user decision
 2026-10-02): root travel, foot slide and bind deviation against the art bible's *_bh limits, and in a
 locomotion clip the gait check (every foot lifts and swings).
+
+A shared-body character's clothes are gated on outfit_stretch_p99_ratio, not the single worst edge
+(decide-outfit-edge-stretch, 2026-12-29); every other character is gated on motion_edge_stretch.
 """
+import argparse
+import json
 import os
 import sys
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -168,6 +176,50 @@ class GaitCheck(unittest.TestCase):
         for old in ("motion_root_travel_m", "motion_foot_slide_mps", "motion_bind_deviation_m"):
             self.assertNotIn(old, tol)
         self.assertFalse(set(REL) & judge.proposed_tolerances())
+
+
+EDGE, OUTFIT = "skin stretch (edge length vs bind pose)", "clothing stretch in run"
+
+
+class OutfitStretchGate(unittest.TestCase):
+    """The whole motion packet, for any `source: shared_body` brief and for every other character."""
+
+    def packet(self, source, edge=3.251, p99=1.658, artist=1.729):
+        mm = {**clip(), "edge_stretch_max": edge, "edge_stretch_worst_bone": "LeftLowerArm"}
+        clean = {"stretch_p99": {"run": p99}, "stretch_p99_artist": {"run": artist}} if p99 else {}
+        packet = {"assertions": [], "metrics": {}, "images": []}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(judge, "add_images"), \
+                mock.patch.object(judge.P, "file_record", return_value={}), \
+                mock.patch.object(judge.P, "outfit_stretch_limit", return_value=1.15):
+            (Path(d) / "run_metrics.json").write_text(json.dumps(mm))
+            judge.packet_motion(packet, Path(d), {"asset_id": "anyone", "source": source},
+                                {"stages": {"clean": {"report": clean}}}, argparse.Namespace(clip="run", motion_dir=d), REL)
+        return packet, {a["name"]: a for a in packet["assertions"]}
+
+    def test_shared_body_worst_edge_is_reported_not_asserted(self):
+        packet, a = self.packet("shared_body")
+        self.assertNotIn(EDGE, a)
+        self.assertTrue(all(x["passed"] for x in a.values()), a)
+        self.assertEqual(packet["metrics"]["motion"]["edge_stretch_max"], 3.251)
+        self.assertIn("outfit_stretch_p99_ratio", packet["metrics"]["edge_stretch_note"])
+
+    def test_shared_body_over_the_outfit_ratio_fails(self):
+        _, a = self.packet("shared_body", p99=1.99, artist=1.729)
+        self.assertFalse(a[OUTFIT]["passed"])
+        self.assertEqual(a[OUTFIT]["limit"], 1.988)
+
+    def test_shared_body_without_an_outfit_measurement_fails(self):
+        # The only stretch gate left can't be skipped by a clip the clean stage never measured
+        _, a = self.packet("shared_body", p99=None)
+        self.assertFalse(a[OUTFIT]["passed"])
+
+    def test_other_characters_keep_the_single_edge_gate(self):
+        for source in (None, "tripo"):
+            packet, a = self.packet(source)
+            self.assertFalse(a[EDGE]["passed"])
+            self.assertEqual(a[EDGE]["limit"], REL["motion_edge_stretch"])
+            self.assertNotIn(OUTFIT, a)
+            self.assertNotIn("edge_stretch_note", packet["metrics"])
 
 
 if __name__ == "__main__":
