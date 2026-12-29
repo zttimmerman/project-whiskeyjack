@@ -6,8 +6,8 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 
 - **Direction (2026-12-23, the user):** stop generating whole characters. One shared base body and skeleton, with outfits fitted to it; hard-surface clutter scripted in Blender; concept A is the style anchor. The PS1/PS2-level look is open to change if better-made models look more advanced: the user decides from the detail comparison. Research and measurements: `docs/trials/shared-base-body.md`.
 - **Scripted props (2026-12-23, the user):** hard-surface props and level pieces are built by committed Blender scripts (PR #75, `docs/trials/scripted-clutter.md`). Tripo is for shapes scripts can't do.
-- **Shipped (2026-12-29), after the user played them:** Level 1 in the crypt set (PR #81), the shared-body player `line_soldier` (PR #82), the skills' route table (PR #83) and the Tripo gate (PR #84). All made by committed Blender scripts run headless, not Blender MCP. Start any new asset at the asset-pipeline skill's route table.
-- **Helmet test (2026-12-29):** script and live Blender came out about level in a blind pick; scripts stay the default (`spike-helmet-two-ways`).
+- **Shipped (2026-12-29), after the user played them:** Level 1 in the crypt set (PR #81), the shared-body player `line_soldier` (PR #82), the skills' route table (PR #83) and the Tripo gate (PR #84). All made by committed Blender scripts run headless, not Blender MCP. Start any new asset at the asset-pipeline skill's route table, and any level at the level-building skill. `docs/tests/asset-routes.md` tests whether a fresh agent finds the right route.
+- **Script or live Blender (2026-12-29):** repeated and grid pieces are scripted; one-off hero pieces are shaped live first (Decided, below).
 - **Next, all approved:** `level1-leftover-props` (weapon rack and potion), `keeper-idrenna-character`, then `spike-garment-two-ways` on her (its live half drives the user's open Blender, so tell them first).
 - **Then:** Level 2 with the crypt set, and an enemy from the shared body's parts. After that, a 10-minute crypt slice.
 - **When to rethink the method:** `docs/backlog/README.md` → "When to stop and rethink the method". Check it after every merge.
@@ -61,6 +61,8 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 Moved from the session handoff on 2026-10-02. Each one-off item it created is named in brackets.
 
 - **2026-12-29:** roofed crypt interiors use a dimmed warm key (`decide-crypt-lighting`). The player is `line_soldier` at 15,000 triangles, upright, with the guard only while locked on (`decide-player-detail-and-stance`). Artist-made clothes are judged against the artist's own stretch (`decide-outfit-edge-stretch`). Shared-body characters leave Fix Silhouette off, because their skeleton is the animation packs' own.
+- **2026-12-29, live Blender (the user):** replaces "start with a script, and go live only when a shape is stuck". Families and anything repeated or sized to a grid (walls, crates, doors, variants) stay scripted. A one-off sculpted hero piece (ornate helmet, statue, garment shape) is shaped live first when the user's Blender is open and they've been told, otherwise by script. Either way the deliverable is a committed script that rebuilds it headlessly byte for byte, compared with the live shape. Procedure: the live-blender skill.
+  - **Evidence, which is thin:** one helmet each, and a narrow blind pick for the live one that the user called style more than quality. 18 minutes and about 12 rounds live against 11.5 minutes and 7 rounds scripted, so about 1.5 minutes per look either way. Live isn't shown to be faster or better; the user prefers its feedback loop. Check it again with `spike-garment-two-ways`.
 
 - **2026-09-30:**
   - Tool-script warnings count against §8: fix the 10 GDScript warnings in the baseline in a `chore/` PR (`fix-gdscript-warnings`).
@@ -186,9 +188,10 @@ Moved from the session handoff on 2026-10-02. Each one-off item it created is na
 - `scripts/pipeline.py <id> --stage all`, `scripts/judge.py packet|record|resolve|log`, and `scripts/tools/import_pack.py` for kits;
 - `scripts/tools/build_animation_library.gd`, `make_bone_maps.gd`, `make_held_props.gd`, `bake_navmeshes.gd`, `check_path_clearance.gd`, `build_brush_maps.gd`, `make_textures.py` and `playtest-branch.sh`;
 - `scripts/tools/backlog.py next|status|show|lint` for the backlog;
+- the skills: asset-pipeline, level-building, live-blender, tripo, godot-mcp, playtest-branch;
 - `tests/run.sh` (gdUnit4), `scripts/review/run_scenario.sh <scenario>` (replay twice, compare, metrics) and `scripts/review/capture_evidence.sh <scenario>` (MP4, event frames, contact sheet);
 - review scenes in `scripts/review/`: `motion_review`, `anim_sheet`, `level1_play_capture`, `level1_compare`, `replay`;
-- the Godot MCP (CLAUDE.md → Godot MCP), and headless playtests with briefs in `docs/playtests/`.
+- the Godot MCP (the godot-mcp skill), and headless playtests with briefs in `docs/playtests/`.
 
 ## Next
 
