@@ -8,7 +8,7 @@ after: [level1-spoke-spacing]
 phase: gameplay-2
 branch: null
 pr: null
-updated: 2026-10-08
+updated: 2026-12-29
 ---
 ## Goal
 
@@ -18,6 +18,7 @@ updated: 2026-10-08
 
 - A HUD line on `picked_up` (the item's name), and a prompt while the interact ray finds a pickup
 - A pickup sound through `AudioManager.play_ui` if a CC0 one fits; no paid assets
+- A cue that reads from across a room: the scripted bottle (level1-leftover-props) is dark and small from about 15 m, on a crate of the same tone
 - Whether a full inventory says so is a design question for the user
 
 ## Acceptance
