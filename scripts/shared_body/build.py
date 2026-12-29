@@ -236,7 +236,13 @@ def run(args, report):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     src = Sources(params)
     poses = mk.load_poses(args.poses, ROOT / params["bone_map"], src.names)
-    parts = list(assemble(src, params["parts"]).values())
+    parts = assemble(src, params["parts"])
+    if "gb_robe" in parts:  # garment trial, route B
+        sys.path.append(str(ROOT / "scripts" / "tools" / "trials"))
+        sys.modules["build"] = sys.modules[__name__]
+        from garment_b import dress
+        dress.dress(parts, src, poses)
+    parts = list(parts.values())
     report["source_triangles"] = {o.name: len(mk.triangles(o)) for o in parts}
     report["after_hiding_covered"] = hide_covered(parts, src.names, poses)
     parts = [o for o in parts if len(o.data.polygons)]

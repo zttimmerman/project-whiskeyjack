@@ -78,6 +78,10 @@ PARTS = {
     "f_loose_tunic": dict(file="f_loose", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
     "f_loose_trousers": dict(file="f_loose", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant"),
     "f_boots": dict(file="f_peasant", meshes=["Female_Peasant_Feet"], kind="hard", texture="peasant"),
+    # Garment trial, route B (scripts/tools/trials/garment_b/): placeholders, replaced by the generated over-robe
+    "gb_robe": dict(file="f_loose", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
+    "gb_mantle": dict(file="f_loose", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
+    "gb_cord": dict(file="f_loose", meshes=["Male_Peasant_Body"], kind="hard", texture="peasant"),
 }
 
 # sRGB, aimed at concept A (dark, worn, earthy)
