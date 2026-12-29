@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "summary": "The light attack stays in place, holds a coherent lunge-and-swing pose in every frame and passes all four assertions; the elbow stretch shows no visible tear, leaving only minor findings.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The gambeson sleeve ends stretch at both elbows, up to 4.36x bind length on the left upper arm at t=0.30 s. The marked edges sit where the teal sleeve meets the olive undersleeve; the cloth there looks continuous, with no visible gap, tear or spike.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-attack_light-2/04_stretch_detail.png; motion.edge_stretch_max 3.36 (reported only); assertion 'clothing stretch in attack_light' 1.635 against 1.878"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "At the raised left shoulder the leather mantle's edge lifts into a small dark pointed flap over the sleeve, with a tiny dark speck just below it on the mantle's edge. It is visible in the close-up but not in the full-figure strip.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-attack_light-2/04_stretch_detail.png (FRONT); motion.seam_gap.seam_gap_max_m 0.0879 and poke_through_max_m 0.1003 are reported near shoulder height, but at other times in the clip (0.167 s and 0.0 s)"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The feet slide while flagged as planted as the stance widens into the lunge: the right foot starts at about 7.6 m/s, and both feet are still at roughly 1 to 1.6 m/s around 0.27-0.30 s, settling near zero from about 0.37 s. Foot slide is reported only for action clips, so this fails no limit.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-attack_light-2/03_plots.png (ground-relative speed plot); motion.foot_slide_p90_mps 3.515"
+    }
+  ],
+  "questions_answered": [
+    "The body stays in place: the Hips move at most 0.147 m forward and end 0.047 m from the start, around the origin post. The spread in the onion skin is the forward crouch and the rear leg extending back into the lunge, not a drift or fling.",
+    "Not throughout: the feet slide while the stance widens in the first 0.3 s or so, then hold nearly still from about 0.37 s. This is reported only for action clips. The gameplay ground speed is 0, and the root stays near the origin accordingly.",
+    "Not a locomotion clip, so the gait check does not apply. Neither foot is frozen: left lift 0.055 m and swing 0.906 m, right lift 0.033 m and swing 0.611 m.",
+    "No broken pose seen: no limb passes through the body, no joint is collapsed or twisted, and the arms follow a readable wind-up, swing and follow-through. Stretch is confined to the sleeve ends at the elbows with no visible tear; the mantle edge lifts slightly at the left shoulder.",
+    "All four pass: bind deviation 0.7459 of 1.0 body heights, clothing stretch 1.635 of 1.878, 0 wrong-clip frames over 11 handovers, and worst handover snap 4.35 of 5.0 m/s (attack_light to attack_heavy, right foot). None fail."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-attack_light-2/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-attack_light-2/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-attack_light-2/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-attack_light-2/04_stretch_detail.png"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "verdict": "pass",
+  "summary": "The death clip collapses backward in place onto its back with no drift, fling, broken limb or visible tear, and all five assertions pass; only minor findings remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Lying on his back, the hip and coat-hem area dips below the floor line, by roughly 0.1 m at the lowest point (estimated from the figure's height in the side view). It starts around the landing at t=1.11 s and persists to the last frame. In game the floor would hide the sunken part.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-death-2/02_onion_skin.png (SIDE, just right of the origin post); assets/manifests/line_soldier/judge/motion-death-2/01_frame_strip.png (side row, frames 7-14)"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Both feet slide while counted as planted: about 1.1 m/s in the first 0.1 s, then rising to about 2.5-3.2 m/s at roughly 0.75-0.95 s as the legs kick out and the body drops onto its pinned hips. The art bible reports foot slide but does not gate it for deaths, for this reason.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-death-2/03_plots.png (ground-relative speed); motion.foot_slide_p90_mps 1.06, foot_slide_max_mps 3.246"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "A small cluster of edges on the left upper arm stretches to 4.86x bind length at t=1.37 s and stays near that to the end. The marked edges are drawn through the mesh and sit behind the bracer, hand and boot in both views, so the stretched surface itself is not directly visible. No tear, spike or stretched sheet shows around it, and the arm outline is intact in the strip and onion skin. Single-edge stretch is reported only for shared-body characters, and the p99 clothing gate passes.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-death-2/04_stretch_detail.png; assets/manifests/line_soldier/judge/motion-death-2/02_onion_skin.png (TOP); motion.edge_stretch_max 3.857; assertion 'clothing stretch in death'"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report a seam gap of up to 8.6 cm near the shoulder at t=0.9 s, and 99 vertices poking through a covering shell by up to 10.2 cm near the shoulder at t=0. Neither has a limit in the packet, and no gap or poke-through can be made out at the strip's resolution.",
+      "evidence": "motion.seam_gap (seam_gap_max_m 0.0857, poke_through_max_m 0.1018); assets/manifests/line_soldier/judge/motion-death-2/01_frame_strip.png (frames 1 and 6)"
+    }
+  ],
+  "questions_answered": [
+    "The body stays in place: hips travel is 0.00 m and the Hips path is a single dot at the origin. He falls backward around the pinned hips with no drift or fling; the hip and hem area dips about 0.1 m below the floor when lying down.",
+    "Not throughout: the feet are nearly still from about 0.15 to 0.5 s and after about 1.5 s, but slide at the start (about 1.1 m/s) and during the collapse (up to about 3.2 m/s). That is reported only for deaths. The root stays at 0 m/s, matching the 0 m/s ground speed.",
+    "Not applicable: death is not a locomotion clip. Both feet do lift (about 0.37 m) as the legs kick up on landing, then settle, so neither is frozen.",
+    "No broken pose seen: he staggers, sits back, lands with legs and arms raised, then lies flat with arms overhead. No limbs pass through the body and no joints are twisted or collapsed. The left upper arm has a few heavily stretched edges but no visible tear.",
+    "All five pass: root travel 0.0 (limit 0.0834), bind deviation 0.6969 (limit 1.0), clothing stretch p99 1.525 (limit 1.711), expected clip playing with 0 wrong frames, and handover snap 3.43 m/s (limit 5.0, worst run>death). None fails, and the images do not contradict them."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-death-2/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-death-2/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-death-2/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-death-2/04_stretch_detail.png"
+  ]
+}

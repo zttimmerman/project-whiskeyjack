@@ -465,16 +465,22 @@ def packet_motion(packet, pdir, brief, m, args, tol):
                               ("plots", d / f"{args.clip}_plots.png", 1600)]
                  + ([("stretch_detail", d / f"{args.clip}_stretch.png", 1600)] if (d / f"{args.clip}_stretch.png").exists() else []))
     packet["metrics"]["motion"] = {k: v for k, v in mm.items() if k != "series"}
-    motion_assertions(packet, mm, tol)
-    if P.is_shared_body(brief):
+    shared = P.is_shared_body(brief)
+    motion_assertions(packet, mm, tol, single_edge_gate=not shared)
+    if shared:
+        packet["metrics"]["edge_stretch_note"] = (
+            "motion.edge_stretch_max is reported, not asserted: artist-made clothes stretch single edges past "
+            "motion_edge_stretch by design, so outfit_stretch_p99_ratio is the gate; look for a visible tear")
         clean = (m["stages"].get("clean") or {}).get("report") or {}
         outfit_stretch_assertion(packet, clean, args.clip, P.outfit_stretch_limit())
     game_path_assertions(packet, mm, tol, proposed_tolerances())
 
 
-def motion_assertions(packet, mm, tol):
+def motion_assertions(packet, mm, tol, single_edge_gate=True):
     """One clip's own gates, per body height (the rig's bind-pose height; every humanoid is 1.8 m, where the
-    limits are the metre values they replaced; motion-gates-gait-and-scale, user decision 2026-10-02)."""
+    limits are the metre values they replaced; motion-gates-gait-and-scale, user decision 2026-10-02).
+    single_edge_gate is off for shared-body characters, whose clothes are held to the artist's own stretch
+    (outfit_stretch_assertion; decide-outfit-edge-stretch, 2026-12-29)."""
     if "body_height_m" not in mm:
         raise JudgeError("the motion metrics have no body_height_m (written before the size-relative gates); "
                          "re-run the motion review")
@@ -495,8 +501,9 @@ def motion_assertions(packet, mm, tol):
     assertion(packet, "vertex deviation from bind pose (Hips frame)", mm["bind_deviation_max_bh"] <= tol["motion_bind_deviation_bh"],
               mm["bind_deviation_max_bh"], tol["motion_bind_deviation_bh"],
               f"body heights; {mm['bind_deviation_max_m']} m, p99 {mm['bind_deviation_p99_m']} m; worst vertex on {mm.get('bind_deviation_worst_bone')}")
-    assertion(packet, "skin stretch (edge length vs bind pose)", mm["edge_stretch_max"] <= tol["motion_edge_stretch"],
-              mm["edge_stretch_max"], tol["motion_edge_stretch"], f"p99 {mm['edge_stretch_p99']}; worst edge on {mm.get('edge_stretch_worst_bone')}")
+    if single_edge_gate:
+        assertion(packet, "skin stretch (edge length vs bind pose)", mm["edge_stretch_max"] <= tol["motion_edge_stretch"],
+                  mm["edge_stretch_max"], tol["motion_edge_stretch"], f"p99 {mm['edge_stretch_p99']}; worst edge on {mm.get('edge_stretch_worst_bone')}")
     if mm.get("locomotion") and mm.get("gait"):
         gait_assertions(packet, mm["gait"], h, tol)
 

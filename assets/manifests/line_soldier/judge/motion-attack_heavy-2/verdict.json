@@ -1,0 +1,43 @@
+{
+  "verdict": "pass",
+  "summary": "All four assertions pass and the images show an in-place overhead heavy attack with no broken pose, fling or visible tear; only minor findings remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Local skin stretch at the sleeve ends when the right arm is raised overhead (t=0.60 s): the worst edge reaches 4.48x its bind length at the right upper arm near the elbow, with a second, smaller cluster at the left elbow. The cloth stays closed in both views, with no visible tear or spike. This is outside the skirt area covered by the design note, so it is listed, but it is below 5x and the clothing gate passes (1.634 against 1.872).",
+      "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/04_stretch_detail.png; edge_stretch_max 3.477 (relative change); assertion 'clothing stretch in attack_heavy'"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The right foot moves at up to about 3.5 m/s during its brief planted window around t=0.23-0.30 s, as the body turns into the windup. This is a short pivot in an action clip, where foot slide is reported and not gated.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/03_plots.png (speed plot); foot_slide_max_mps 3.512, foot_slide_p90_mps 0.742"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "In the held lunge (about t=0.75-1.1 s) the front (left) foot's contact point sits roughly 0.08 m above its height in the final stance, and its boot sole is drawn slightly higher than in the last frames, so the lunge appears to float a few centimetres. No tolerance covers this.",
+      "evidence": "assets/manifests/line_soldier/judge/motion-attack_heavy-2/03_plots.png (heights plot); assets/manifests/line_soldier/judge/motion-attack_heavy-2/01_frame_strip.png frames 6-8 against 12-14"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "The metrics report 79 normally covered vertices poking through by up to 0.10 m, worst at t=2.0 s near shoulder height (x 0.212, y 1.563, z -0.069). No poke-through is discernible in the final strip frames, but they are small and the only close-up is at t=0.60 s, so this is a reported number and not a confirmed visual defect. It has no assertion.",
+      "evidence": "metrics.motion.seam_gap (poke_through_max_m 0.1003, poke_through_vertices 79); assets/manifests/line_soldier/judge/motion-attack_heavy-2/01_frame_strip.png frame 14"
+    }
+  ],
+  "questions_answered": [
+    "The body stays in place: the Hips move at most 0.194 m and finish 0.052 m from the start, consistent with the weight shift of the windup and lunge. There is no fling or progressive drift (image 02).",
+    "Mostly. In the closing stance (left foot from about 1.47 s, right from about 1.6 s) both feet are near still, apart from the left foot settling as its contact begins. The exception is the right foot's brief pivot at 0.23-0.30 s, at up to 3.5 m/s. Gameplay speed is 0 and the root stays near the origin (image 03).",
+    "Not a locomotion clip, so the gait check does not apply. Neither foot is frozen: the left lifts 0.435 m and the right 0.167 m (images 01 and 03).",
+    "No broken pose seen: no limb through the body, and no twisted or collapsed joint. The arm extended behind in the lunge reads as the swing's follow-through. The stretch at the right upper arm and left elbow is local, with no visible tear (images 01 and 04).",
+    "Yes, all four pass: bind deviation 0.7217 of 1.0 body heights, clothing stretch 1.634 of 1.872, 0 wrong-clip frames, and handover snap 4.35 of 5.0 m/s (worst attack_light to attack_heavy). There are no failures to tie to the images."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-attack_heavy-2/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-attack_heavy-2/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-attack_heavy-2/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-attack_heavy-2/04_stretch_detail.png"
+  ]
+}

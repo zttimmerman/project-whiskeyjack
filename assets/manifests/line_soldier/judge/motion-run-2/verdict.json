@@ -1,0 +1,31 @@
+{
+  "verdict": "pass",
+  "summary": "The run clip stays in place, both feet step and plant cleanly, no pose is broken, and all 8 assertions pass; only minor single-edge clothing stretch at the right elbow and left rear armpit remains.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The 12 worst-stretched edges (2.5x to 4.3x bind length at t=0.00 s) sit in two small clusters: the outside of the bent right elbow, where the teal sleeve meets the bracer, and the back of the left armpit, where the olive undersleeve meets the teal short sleeve. The cloth still reads as continuous in both places, with no visible tear or hole. This is outside the skirt area covered by the accepted stretch note, so it is listed here, but it is under 5x and the clothing gate passes (p99 1.658 against 1.988).",
+      "evidence": "assets/manifests/line_soldier/judge/motion-run-2/04_stretch_detail.png; metric motion.edge_stretch_max 3.251 (RightUpperArm); assertion 'clothing stretch in run'"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report 56 of 1809 covered vertices poking through by up to 0.082 m, and a seam gap of up to 0.060 m, both worst around the left shoulder. No breakthrough or open gap is identifiable there in the frame strip or in the close-up. The close-up is at t=0.00 s, not at the worst times (0.23 s and 0.43 s), so this rests on the small strip frames for those moments.",
+      "evidence": "metrics motion.seam_gap.poke_through_max_m 0.0823 and seam_gap_max_m 0.0603; assets/manifests/line_soldier/judge/motion-run-2/01_frame_strip.png frames 4 and 6; assets/manifests/line_soldier/judge/motion-run-2/04_stretch_detail.png"
+    }
+  ],
+  "questions_answered": [
+    "The body stays in place: the silhouettes stack on the origin post in the side and top views, with 0.037 m maximum hips travel (a small sideways sway) and 0.00 m at the end. No drift, fling or slide.",
+    "Yes. Each foot's ground-relative speed falls close to zero during its planted band (left about 0.07-0.17 s, right about 0.63-0.73 s), with a 90th percentile of 0.184 m/s over 6 contact frames. The root line holds at the 5.0 m/s gameplay speed.",
+    "Both feet step. Left lifts 0.391 m and swings 1.449 m; right lifts 0.397 m and swings 1.444 m. They alternate half a cycle apart in the strip and the height plot. No foot stays put.",
+    "No broken pose: the arms pump at the sides with bent elbows, the knees and elbows bend the right way, no limb visibly passes through the body, and the first and last frames match. The only stretch is the minor elbow and armpit stretch in image 04, with no visible tear.",
+    "All 8 assertions pass, so there is no failure to tie to the images. The closest to its limit is the handover snap, 4.61 against 5.0 m/s (run to dodge_roll, left hand); the images don't show handovers, so that rests on the measurement."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/motion-run-2/01_frame_strip.png",
+    "assets/manifests/line_soldier/judge/motion-run-2/02_onion_skin.png",
+    "assets/manifests/line_soldier/judge/motion-run-2/03_plots.png",
+    "assets/manifests/line_soldier/judge/motion-run-2/04_stretch_detail.png"
+  ]
+}
