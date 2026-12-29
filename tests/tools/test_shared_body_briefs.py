@@ -77,6 +77,24 @@ class SharedBodyBriefs(unittest.TestCase):
         text = GOOD.replace("male_skeleton", "female_skeleton").replace("part: head", "part: f_head").replace("ranger_vest", "f_hood")
         self.assertTrue(P.is_shared_body(self.load(text)))
 
+    ROBED = """  - {part: f_sleeves, cloth: peat}
+  - {part: f_hood, cloth: peat}
+  - {part: f_loose_tunic, cloth: oak}
+  - {part: f_loose_trousers, cloth: peat}
+  - {part: f_boots, cloth: peat}
+  - {part: f_robe, cloth: oak, mantle: peat}
+"""
+
+    def test_a_generated_robe_loads_over_what_it_is_fitted_to(self):
+        text = GOOD.replace("male_skeleton", "female_skeleton").split("parts:")[0] + "parts:\n" + self.ROBED
+        brief = self.load(text)
+        plain = [p for p in brief["parts"] if p["part"] != "f_robe"]
+        self.assertEqual(shared_body_catalog.files_used(brief["parts"]), shared_body_catalog.files_used(plain))
+        self.assert_rejects(text.replace("  - {part: f_boots, cloth: peat}\n", ""), "f_boots")
+
+    def test_a_generated_robe_fits_one_body(self):
+        self.assert_rejects(GOOD + "  - {part: f_robe}\n", "f_robe")
+
     def test_a_face_loads(self):
         text = GOOD + "face: {age: 0.5, jaw: 1, nose: -1, skin: fair, scar: cheek_left}\nbuild: -0.5\n"
         self.assertEqual(self.load(text)["face"]["age"], 0.5)
@@ -124,6 +142,29 @@ class SharedBodyBriefs(unittest.TestCase):
         for brief in found:
             with self.subTest(brief["asset_id"]):
                 self.assertEqual(P.shared_body_errors(brief, P.load_manifest(brief["asset_id"])), [])
+
+
+class KeeperRobe(unittest.TestCase):
+    """docs/backlog/keeper-robe.md, measured by the build in every frame of her clips and kept in her manifest."""
+
+    def setUp(self):
+        manifest = P.load_manifest("keeper_idrenna")["stages"]["clean"]
+        self.report = manifest["report"]
+        self.robe = self.report["garments"]["f_robe"]
+
+    def test_no_leg_comes_through_the_skirt(self):
+        for clip, cm in self.robe["leg_through_cm"].items():
+            self.assertLessEqual(cm, 1.0, clip)
+
+    def test_the_back_hem_does_not_kick_up_in_the_walk(self):
+        # The two trial robes rose 16 and 17 cm, stiffly; a lifting heel pushes even loose cloth up some of that
+        self.assertLessEqual(self.robe["back_hem_rises_cm"]["walk"], 12.0)
+
+    def test_the_folds_stand_out(self):
+        self.assertGreaterEqual(self.robe["fold_depth_cm"], 2.0)
+
+    def test_her_sleeves_are_cloth_and_slimmer_than_the_packs(self):
+        self.assertLess(self.report["garments"]["f_wool_sleeves"]["widest_cm"], 12.5)  # the pack's shoulder is 14
 
 
 if __name__ == "__main__":

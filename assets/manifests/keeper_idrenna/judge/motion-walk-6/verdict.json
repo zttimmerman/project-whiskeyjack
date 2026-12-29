@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "summary": "The walk stays in place, both feet step and plant within tolerance, no limb breaks and all 7 assertions pass; only minor shoulder-layer, hem-stretch and foot-roll findings remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The shoulder layer stands off the character's right shoulder as a stiff point while that arm swings back (3/4 row, about t=0.51-0.92 s, clearest at 0.62-0.82 s). The metrics put the widest seam gap there: 0.10 m at t=0.70 s, at (-0.236, 1.378, -0.074). They also report 75 vertices poking through by up to 0.074 m at the left shoulder at t=0.73 s. No hole or skin is visible at strip scale, no assertion covers either value, and the packet has no shoulder close-up.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-6/01_frame_strip.png; metrics motion.seam_gap.seam_gap_max_m, motion.seam_gap.poke_through_max_m"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "A few robe edges on the character's right side stretch as the right knee comes forward at t=0.47 s: the worst is 3.23x its bind length and the other marked edges are 1.8-2.3x, mostly in a line down the side fold to the hem. The cloth stays continuous, with no visible tear, and the boots don't cut through it in this view.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-6/04_stretch_detail.png; metric motion.edge_stretch_max; assertion 'clothing stretch in walk' (1.386 against 1.789, passed)"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Each foot moves briefly at the end of its contact, as it rolls off: the left peaks near 0.55 m/s at about t=0.70 s and the right near 0.66 m/s at t=0.00 s. The 90th percentile is 0.284 m/s, within the limit.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-6/03_plots.png; assertion \"planted feet don't slide\" (0.1577 against 0.2778, passed)"
+    }
+  ],
+  "questions_answered": [
+    "Yes, it stays in place. The onion-skin silhouettes stack on the origin; the hips sway sideways by at most 0.059 m, with almost no forward drift, and return to 0.00 m. No fling or slide.",
+    "Yes. Both feet sit near 0 m/s for most of each contact, with a short rise at roll-off (0.66 m/s at most, 0.284 m/s at the 90th percentile). The root holds a steady speed of about 0.8 m/s, matching the gameplay speed.",
+    "Yes, both feet step alternately. Left lifts 0.184 m and swings 0.643 m; right lifts 0.184 m and swings 0.647 m. Neither foot is frozen.",
+    "No broken pose seen: no twisted or collapsed joints, no torn cloth, and the forward stoop is consistent through the cycle. The shoulder layer stands off the right shoulder on the back-swing (minor). The right arm is largely hidden by the torso during its back-swing in both views, so its clearance from the robe isn't directly shown; the left arm's matching back-swing is visible and clear of the robe.",
+    "All 7 assertions pass; none failed. The images agree with them. The reported-only maximum edge stretch (2.231) is confined to a few robe edges with no visible tear."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-walk-6/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-6/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-6/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-6/04_stretch_detail.png"
+  ]
+}

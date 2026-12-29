@@ -1,0 +1,628 @@
+{
+  "asset_id": "keeper_idrenna",
+  "stage": "mesh",
+  "created_at": "2026-12-29T21:42:25+00:00",
+  "replay": null,
+  "packet_dir": "assets/manifests/keeper_idrenna/judge/mesh-6",
+  "brief": {
+    "type": "character",
+    "brief": "Keeper Idrenna, the old Hessane barrow-keeper of Oskett (docs/world/07-mvp-slice.md): a lined, hollow-cheeked face\nand long grey hair under a raised peat-black hood. A long, heavy oak-brown wool over-robe hangs in folds to mid-shin,\nwrapped at the front and tied with a knotted cord, with a frayed, mud-dark hem and two stitched patches. A short\nshoulder layer with a stitched edge lies over it, a little lighter than the hood. Peat-dark wool sleeves, fingerless\ngloves and worn boots. No armour, no buckles. Her clothes carry no amber: the art bible keeps it for a lamp.",
+    "prompt": null,
+    "face_limit": null,
+    "triangle_budget": 15000,
+    "texture_size": 1024,
+    "target_size_m": 1.8,
+    "pivot": null,
+    "tip_end": null,
+    "rigid_parts": null,
+    "skirt_reweight": null,
+    "source": "shared_body",
+    "source_scale": null,
+    "orientation": null
+  },
+  "brief_palette": {
+    "Peat Black": {
+      "hex": "#2E2926",
+      "plain": "very dark brown-black"
+    },
+    "Barrow Oak": {
+      "hex": "#8C5933",
+      "plain": "warm mid-brown"
+    }
+  },
+  "art_bible": {
+    "brief_section": null,
+    "form_block": "Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art.",
+    "concept_lighting_block": "Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights.",
+    "tolerances": "## Judge tolerances\n\nThe numeric assertions the asset judge checks (`scripts/judge.py`, which reads this table; nothing else holds these numbers). \u0394E is CIE76 in Lab. Each value is set on principle and checked against the replays in `assets/manifests/judge_replays/`: the known-bad inputs fail, and where a shipped asset or clip fails too, it's a real finding recorded in `docs/decisions.md`, not a reason to loosen the limit.\n\n| Check | Limit | Applies to | Why |\n|---|---|---|---|\n| `concept_palette_de` | 25 | concept | A brief palette color counts as present when one of the concept's main colors (\u2265 3% of the figure) sits within this distance. Loose on purpose: the player's approved \"deep dark teal\" rendered as navy #14313F. |\n| `color_min_share` | 0.05 | model, mesh | Colors covering less of the concept (or texture) than this are details, not checked. |\n| `color_kept_ratio` | 0.33 | model, mesh | A concept color must keep at least this fraction of its concept share in the texture, or the model lost it. |\n| `color_dab_after` | 5 | model, mesh | Hue/saturation distance (Lab a, b) between a corrected texture cluster and its concept color. |\n| `palette_de_before` | 20 | model, mesh | Concept-less assets (sourced ones measured over their UV footprint): distance before correction for a palette group covering at least `color_min_share`. Correction can repaint a wrong color: blade attempt 1's olive-green blade grouped under Old Bone (27.5 \u0394E) and came out bone-colored. |\n| `palette_de_after` | 12 | model, mesh | Concept-less assets: distance between a corrected palette group's median and its palette color. |\n| `mesh_max_holes` | 10 | model, mesh (generated) | Open boundary loops after welding. Fewer are reported for the judge to weigh (the blade's 4 grip slits are recorded and accepted). |\n| `mesh_kit_max_loops_per_part` | 2 | mesh (**sourced kits**, the rule for them instead of `mesh_max_holes`) | Open boundary loops on any one welded part. Kit pieces are open-backed shells: a KayKit wall is a body plus 22 raised blocks set flush on its face, each open at the back (23 loops), and a barrel hoop is an open band (2). Allowed only where no loop is visible from the judge's views, which is the judge's call. |\n| `motion_root_travel_bh` | 0.0834 | death, in-place clips | Horizontal root (Hips) travel from the first frame, in body heights (see the note below the table): 0.15 m on a humanoid. The pre-fix `Death01` travelled 0.45\u20130.51 m; shipped idles and runs stay under 0.07 m. |\n| `motion_foot_slide_bhps` | 0.2778 | in-place clips | 90th-percentile ground-relative speed of a planted foot (near its lowest point and not moving vertically), at the clip's gameplay speed, in body heights per second: 0.5 m/s on a humanoid, 10% of the player's run. Reported only for action clips (attacks and rolls pivot on planted feet on purpose) and deaths (the feet kick out as the body collapses onto its pinned Hips; `Death01` can't meet both this and the travel limit, since keeping 30% of its travel still slid 0.80 m/s). Per body height the 1 m Tripo boar's walk (0.38) and the 4.6 m Gobkit one (0.53) both fail, as they look; in metres the small one passed. |\n| `motion_bind_deviation_bh` | 1.0 | every clip | Largest vertex displacement from the bind pose in the root's (Hips) frame, in body heights: a character's height (1.8 m on a humanoid), because no attached vertex gets that far from the hips. Normal humanoid clips reach 0.5\u20131.6 m (arms swinging from the T-pose). |\n| `motion_gait_lift_bh` | 0.005 | locomotion clips (a walk, run, jog, trot, gallop or sprint, or `--locomotion`) | Every foot in the limb map lifts at least this far above its contact level (its lowest point in the clip) once per cycle, in body heights: 9 mm on a humanoid. A liveness floor, not a step height: the Gobkit walk's stub legs shuffle at 0.008\u20130.015, humanoid runs lift 0.12\u20130.21. Tripo's quadruped walk froze the boar's front feet (0 lift), and a frozen foot reads as planted with no slide, so no other gate saw it. |\n| `motion_gait_swing_bh` | 0.05 | locomotion clips | Every foot swings at least this far relative to the root once per cycle (the widest horizontal distance between two of its root-relative positions), in body heights: 9 cm on a humanoid. The Gobkit walk reaches 0.09\u20130.25, humanoid runs 0.39\u20130.77; Tripo's frozen front feet 0. |\n| `motion_edge_stretch` | 1.0 | every clip, except shared-body characters' (reported only; `outfit_stretch_p99_ratio` is their gate) | Largest relative length change of any mesh edge of at least 1 cm from the bind pose: an edge has doubled. Rigid-part characters read 0. |\n| `outfit_stretch_p99_ratio` | 1.15 | shared-body characters (clean stage, CI and the judge's mesh and motion stages), instead of `motion_edge_stretch` | In every clip the character plays, the soft clothes' 99th-percentile edge stretch may be at most this many times that of the untouched outfit with the artist's own weights. A percentile, because artist-made trousers peak at 5\u201315\u00d7 on single edges. |\n| `motion_handover_snap_mps` | 5 | every clip's game handovers (motion review game-path pass); adopted by the user 2026-10-01, asserted by the judge | Across a handover played the game's way (`play()` with the scene's blend settings, per physics frame, cut-short one-shots at four phases, enemy windups posed as `BaseEnemy` poses them), how much faster any hand or foot moves, in the character's own frame, than it ever moves in either clip on its own. 5 m/s is a one-frame pop of about 8 cm at 60 fps. Hard cuts (no blend time) read 16\u201369 m/s on most handovers; with the per-transition blend times in the character scenes every handover reads 4.3 or less (worst: Back-file attack to stagger). `tests/unit/test_anim_blends.gd` holds every game handover to this limit. |\n\n**Motion limits per body height** (adopted by the user 2026-10-02, `motion-gates-gait-and-scale`). Root travel, foot slide and bind deviation are measured in body heights: the rig's height in the bind pose (the vertical extent of its skinned mesh, `body_height_m` in the motion metrics), so a creature is held to the same gait whatever its size. Every humanoid character is 1.8 m tall, so its limits are the metre values these replaced, and its results didn't change: `motion_root_travel_m` 0.15, `motion_foot_slide_mps` 0.5, `motion_bind_deviation_m` 1.8 (each relative limit is the metre value over 1.8, rounded up). The motion review's contact thresholds (3 cm above the lowest point, 0.25 m/s vertical) scale the same way. Height rather than length, because a humanoid's length is its height and the two boars' heights keep their lengths' ratio (3.53 / 0.77 m against 4.6 / 1.0 m). `motion_handover_snap_mps` stays in m/s until a creature's handovers are measured."
+  },
+  "design_notes": [],
+  "images": [
+    {
+      "role": "front",
+      "path": "assets/manifests/keeper_idrenna/judge/mesh-6/01_front.png",
+      "sha256": "ce498666d478de92fb18e7aa1e4c8ac4409bcea7a7b34af7e3e540a31b2db119",
+      "source": "assets/manifests/keeper_idrenna/judge/mesh-6/work/views/front.png",
+      "source_sha256": "ce498666d478de92fb18e7aa1e4c8ac4409bcea7a7b34af7e3e540a31b2db119",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "right",
+      "path": "assets/manifests/keeper_idrenna/judge/mesh-6/02_right.png",
+      "sha256": "0c903507da197589250a0995154e2cc0547306c698a2843b4fb6efeda4a9be29",
+      "source": "assets/manifests/keeper_idrenna/judge/mesh-6/work/views/right.png",
+      "source_sha256": "0c903507da197589250a0995154e2cc0547306c698a2843b4fb6efeda4a9be29",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "back",
+      "path": "assets/manifests/keeper_idrenna/judge/mesh-6/03_back.png",
+      "sha256": "64764c1a1a5a7ae057b3c03365511d7d39261ce5b3d565efcc0353e218cd6951",
+      "source": "assets/manifests/keeper_idrenna/judge/mesh-6/work/views/back.png",
+      "source_sha256": "64764c1a1a5a7ae057b3c03365511d7d39261ce5b3d565efcc0353e218cd6951",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "top",
+      "path": "assets/manifests/keeper_idrenna/judge/mesh-6/04_top.png",
+      "sha256": "2cf418e06a7ecad0fc46632e02f42ef63d14f3a2f73182c279490c9966c7850e",
+      "source": "assets/manifests/keeper_idrenna/judge/mesh-6/work/views/top.png",
+      "source_sha256": "2cf418e06a7ecad0fc46632e02f42ef63d14f3a2f73182c279490c9966c7850e",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "clay_front",
+      "path": "assets/manifests/keeper_idrenna/judge/mesh-6/05_clay_front.png",
+      "sha256": "6eb0f45c555cef31d2f7e1125470b6218a7755820f7d93b073d92ccd50656a8b",
+      "source": "assets/manifests/keeper_idrenna/judge/mesh-6/work/views/clay_front.png",
+      "source_sha256": "6eb0f45c555cef31d2f7e1125470b6218a7755820f7d93b073d92ccd50656a8b",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "wireframe_front",
+      "path": "assets/manifests/keeper_idrenna/judge/mesh-6/06_wireframe_front.png",
+      "sha256": "011b5b7cfbc0ee2570c82814ab86dccc2f88966c0c84b6615b3203882375d37b",
+      "source": "assets/manifests/keeper_idrenna/judge/mesh-6/work/views/wireframe_front.png",
+      "source_sha256": "011b5b7cfbc0ee2570c82814ab86dccc2f88966c0c84b6615b3203882375d37b",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "closeup_front",
+      "path": "assets/manifests/keeper_idrenna/judge/mesh-6/07_closeup_front.png",
+      "sha256": "c7c5b5679b8c3e47edd350c9ea3e87eae80a3faab1782481355054439642c4bf",
+      "source": "assets/manifests/keeper_idrenna/judge/mesh-6/work/views/closeup_front.png",
+      "source_sha256": "c7c5b5679b8c3e47edd350c9ea3e87eae80a3faab1782481355054439642c4bf",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "closeup_back",
+      "path": "assets/manifests/keeper_idrenna/judge/mesh-6/08_closeup_back.png",
+      "sha256": "b5752b489a2f6db496438624ef9219efbdc064701ed260bed55082fadc850e4d",
+      "source": "assets/manifests/keeper_idrenna/judge/mesh-6/work/views/closeup_back.png",
+      "source_sha256": "b5752b489a2f6db496438624ef9219efbdc064701ed260bed55082fadc850e4d",
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "metrics": {
+    "mesh": {
+      "triangles": 14766,
+      "triangle_budget": 15000,
+      "texture_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "part_count": 129,
+      "parts": [
+        {
+          "triangles": 3482,
+          "size_m": [
+            0.6009,
+            0.6764,
+            1.2249
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 2253,
+          "size_m": [
+            0.1778,
+            0.2066,
+            0.2822
+          ],
+          "boundary_loops": 15
+        },
+        {
+          "triangles": 1645,
+          "size_m": [
+            0.3266,
+            0.3418,
+            0.3204
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 907,
+          "size_m": [
+            0.5733,
+            0.3105,
+            0.4178
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 714,
+          "size_m": [
+            0.2212,
+            0.1196,
+            0.0891
+          ],
+          "boundary_loops": 7
+        },
+        {
+          "triangles": 712,
+          "size_m": [
+            0.2212,
+            0.1196,
+            0.0891
+          ],
+          "boundary_loops": 7
+        },
+        {
+          "triangles": 462,
+          "size_m": [
+            0.4063,
+            0.099,
+            0.101
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 462,
+          "size_m": [
+            0.4063,
+            0.099,
+            0.101
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 457,
+          "size_m": [
+            0.1631,
+            0.1881,
+            0.4165
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 431,
+          "size_m": [
+            0.1631,
+            0.1881,
+            0.4165
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 293,
+          "size_m": [
+            0.347,
+            0.2911,
+            0.0643
+          ],
+          "boundary_loops": 4
+        },
+        {
+          "triangles": 292,
+          "size_m": [
+            0.3514,
+            0.3007,
+            0.0397
+          ],
+          "boundary_loops": 8
+        },
+        {
+          "triangles": 143,
+          "size_m": [
+            0.1147,
+            0.3021,
+            0.1791
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 142,
+          "size_m": [
+            0.1147,
+            0.3021,
+            0.179
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 122,
+          "size_m": [
+            0.0755,
+            0.0214,
+            0.0228
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 122,
+          "size_m": [
+            0.0755,
+            0.0214,
+            0.0228
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 118,
+          "size_m": [
+            0.0655,
+            0.022,
+            0.0214
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 118,
+          "size_m": [
+            0.0922,
+            0.0211,
+            0.0234
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 118,
+          "size_m": [
+            0.0655,
+            0.022,
+            0.0214
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 118,
+          "size_m": [
+            0.0922,
+            0.0211,
+            0.0234
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 104,
+          "size_m": [
+            0.096,
+            0.0653,
+            0.1337
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 102,
+          "size_m": [
+            0.1487,
+            0.1626,
+            0.2231
+          ],
+          "boundary_loops": 4
+        },
+        {
+          "triangles": 100,
+          "size_m": [
+            0.0373,
+            0.0714,
+            0.3034
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 98,
+          "size_m": [
+            0.149,
+            0.1591,
+            0.2231
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 94,
+          "size_m": [
+            0.0377,
+            0.1205,
+            0.2319
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 86,
+          "size_m": [
+            0.0318,
+            0.0162,
+            0.019
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 83,
+          "size_m": [
+            0.086,
+            0.093,
+            0.1697
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 81,
+          "size_m": [
+            0.0318,
+            0.0162,
+            0.019
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 81,
+          "size_m": [
+            0.0574,
+            0.0374,
+            0.0552
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 80,
+          "size_m": [
+            0.0488,
+            0.0323,
+            0.0178
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 76,
+          "size_m": [
+            0.0488,
+            0.0314,
+            0.0178
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 66,
+          "size_m": [
+            0.1075,
+            0.0589,
+            0.1637
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 66,
+          "size_m": [
+            0.0698,
+            0.087,
+            0.1597
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 53,
+          "size_m": [
+            0.0316,
+            0.095,
+            0.1461
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 48,
+          "size_m": [
+            0.045,
+            0.0808,
+            0.1984
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 46,
+          "size_m": [
+            0.0338,
+            0.0643,
+            0.1414
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 44,
+          "size_m": [
+            0.0538,
+            0.0466,
+            0.0969
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 44,
+          "size_m": [
+            0.0338,
+            0.0643,
+            0.1414
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 39,
+          "size_m": [
+            0.0216,
+            0.0544,
+            0.094
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 19,
+          "size_m": [
+            0.0632,
+            0.066,
+            0.1109
+          ],
+          "boundary_loops": 1
+        }
+      ],
+      "holes_boundary_loops": 122,
+      "non_manifold_edges": 0,
+      "true_dims_m": [
+        1.664,
+        0.676,
+        1.801
+      ],
+      "true_length_m": null,
+      "target_size_m": 1.8,
+      "source_scale": null,
+      "clean_warnings": [],
+      "clean_errors": [],
+      "view_coverage": {
+        "front": 0.2029,
+        "right": 0.1686,
+        "back": 0.203,
+        "top": 0.1147,
+        "closeup_front": 0.4853,
+        "closeup_back": 0.4852,
+        "clay_front": 0.2029,
+        "wireframe_front": 0.1838
+      },
+      "holes_note": "open edges are cuffs, hems and collars; look for visible gaps or skin"
+    },
+    "validate": {
+      "status": "pass",
+      "errors": [],
+      "warnings": [
+        "bones 'spine_01' and 'spine_02' both look like Spine",
+        "bones 'spine_01' and 'spine_03' both look like Spine",
+        "animations missing (they'll come from the shared library): [\"idle\", \"walk\"]",
+        "gross check: holes: 122 open boundary loops after welding"
+      ],
+      "humanoid_mappable": true,
+      "missing_required": [],
+      "sockets": {
+        "hand_l": {
+          "bone": "LeftHand",
+          "found": true,
+          "skeleton_bone": "hand_l"
+        },
+        "hand_r": {
+          "bone": "RightHand",
+          "found": true,
+          "skeleton_bone": "hand_r"
+        }
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "triangles within budget",
+      "passed": true,
+      "value": 14766,
+      "limit": 15000,
+      "detail": "art bible: triangles after triangulation, summed across the GLB"
+    },
+    {
+      "name": "one albedo texture at the brief's size",
+      "passed": true,
+      "value": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "limit": 1024,
+      "detail": ""
+    },
+    {
+      "name": "clothing stretch in idle",
+      "passed": true,
+      "value": 1.399,
+      "limit": 1.83,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "clothing stretch in walk",
+      "passed": true,
+      "value": 1.386,
+      "limit": 1.789,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "validate stage passed",
+      "passed": true,
+      "value": "pass",
+      "limit": "pass",
+      "detail": ""
+    }
+  ],
+  "questions": [
+    "Does the mesh match the approved concept (or, with no concept, the brief's prompt) part for part? List each named element as present, absent or changed.",
+    "Is anything missing or malformed: holes, fused limbs or parts that should be separate, separate pieces that should be one (see the part list), spikes, floating fragments, extra props?",
+    "Budget and scale: do the triangle, texture and size assertions pass?",
+    "Colors: do the color assertions pass? Name any concept or palette color the texture lost, or a large area in a color the brief doesn't ask for.",
+    "Rigged characters: does the validate report map every required humanoid bone, and do the sockets resolve?",
+    "Face (characters): in the closeups (or the concept), list the eyes, nose and mouth, each as clearly present, faint, or absent. A faint or absent feature the concept shows is a missing finding."
+  ],
+  "escalate_rules": [
+    "Open style or taste questions (is it appealing, is the silhouette strong enough, is this the right design) are not yours: escalate them.",
+    "A deliberate, recorded design change (see design_notes) is not a defect: don't flag it again, but say so if the asset contradicts the note.",
+    "When the evidence can't settle a question (the view that would show it is missing), escalate rather than guess.",
+    "Revise only when one concrete edit would fix every blocker and major finding. Otherwise escalate."
+  ],
+  "refine_budget": {
+    "per_stage": 1,
+    "used": 0
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "blender": "Blender 5.0.1",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "tripo": "0.5.1"
+  },
+  "sourcing": {
+    "note": "assembled from CC0 packs, no concept: judge against the brief's text and palette"
+  },
+  "subject": {
+    "kind": "shipped mesh",
+    "path": "assets/meshes/keeper_idrenna.glb",
+    "sha256": "50c779c6b0990a877012417d0da8dc09c63109f53326fe3b13a63f86bd4580d8",
+    "concept": null
+  },
+  "assertions_failed": 0
+}

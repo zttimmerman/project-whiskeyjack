@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "summary": "The folded-arms idle stays in place with planted feet, loops cleanly, shows no broken pose or visible tear, and passes all five assertions; three minor findings remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "In the 3/4 row, a few small pale specks sit on the dark upper sleeve just below the shoulder layer's edge, in most frames. They look like the bare fingertips of the folded hand, partly sunk into the sleeve or shoulder layer, so only fragments show. They are a few pixels wide at strip scale, and the packet has no close-up to confirm the cause.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-6/01_frame_strip.png (3/4 row, clearest around frames 2-9)"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report 68 of 1316 covered vertices poking through by up to 0.094 m near one shoulder (x 0.256, y 1.406, t=0.6 s), and a seam gap of up to 0.106 m near the other shoulder (x -0.236, y 1.378, t=1.87 s). Neither value has an assertion limit. No open gap or hole is visible at either shoulder in the strip, but there is no shoulder close-up.",
+      "evidence": "metrics.motion.seam_gap; assets/manifests/keeper_idrenna/judge/motion-idle-6/01_frame_strip.png (frames 4 and 11, both rows)"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The 12 most stretched edges (1.8x to 2.4x bind length) cluster on one side fold of the robe's skirt, from about knee height to the hem. The fold's outline steps in and then flares out at the hem. The cloth stays closed with no tear, and the texture is not visibly smeared.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-6/04_stretch_detail.png (left edge of FRONT, right edge of BACK); metrics.motion.edge_stretch_max 1.417"
+    }
+  ],
+  "questions_answered": [
+    "The body stays in place. The first and last silhouettes overlap almost exactly in the side and top views, and Hips travel is 0.008 m at most and 0.000 m at the end (02_onion_skin.png).",
+    "Yes. Both feet are planted for the whole clip with ground-relative speed at 0.0 m/s. Ground speed is 0, and the root only sways by up to 0.008 m and returns to its start (03_plots.png).",
+    "Not applicable: this is a standing idle, not a locomotion clip. Both feet stay planted, as intended.",
+    "No broken pose. The arms are folded across the chest in every frame, as the source clip (Idle_FoldArms_Loop) intends, with no twisted or collapsed joints and no limb through the torso or skirt. The only marks are the small pale specks on the upper sleeve and mild stretching on one skirt side fold, both minor (01_frame_strip.png, 04_stretch_detail.png).",
+    "All five assertions pass: root travel 0.0043 of 0.0834 body heights, foot slide 0.0 of 0.2778, bind deviation 0.559 of 1.0, clothing stretch p99 1.399 of 1.83, and 0 wrong-clip frames. Nothing in the images contradicts them."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-idle-6/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-6/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-6/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-6/04_stretch_detail.png"
+  ]
+}

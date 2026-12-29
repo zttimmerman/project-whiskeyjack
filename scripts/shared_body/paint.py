@@ -1,5 +1,7 @@
 """Shared body: one albedo for the whole character. Keeps the artist's painted light and shade, replaces the colours with
 the brief's dyes, and adds quilting, a mantle, stubble and wear by position. Aimed at concept A (dark, worn, earthy)."""
+import importlib
+
 import aging
 import bakekit as bk
 import catalog
@@ -14,6 +16,8 @@ MUD = np.array([0.16, 0.135, 0.11])
 
 
 def sharp_angle(name):
+    if "made" in catalog.PARTS[name]:
+        return 100
     return 180 if catalog.PARTS[name]["kind"] in ("skin", "hair") else 50
 
 
@@ -48,6 +52,8 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
     ids = {o.name: i for i, o in enumerate(parts)}
 
     def color(tree, name):
+        if "made" in catalog.PARTS[name]:  # painted from its own coordinates
+            return bk.constant(tree, (0, 0, 0))
         return bk.texture(tree, bk.image(texture_path(name), "sRGB"))
 
     def part_id(tree, name):
@@ -111,6 +117,8 @@ def smooth(x, low, high):
 
 def paint(name, spec, px, noise, where, quilt):
     kind = catalog.PARTS[name]["kind"]
+    if "made" in catalog.PARTS[name]:
+        return importlib.import_module(catalog.PARTS[name]["made"]).paint(spec, noise, quilt, catalog.DYES)
     if kind == "hair":
         if spec.get("dye") == "grey_hair":  # the pale strands need more contrast than dark ones
             px = tint(px, "grey_hair", 1.6) * (0.75 + 0.5 * noise[:, 2:3])

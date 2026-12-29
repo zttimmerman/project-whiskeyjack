@@ -4,6 +4,7 @@ extends Node
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 1280x720 \
 #       res://scripts/review/npc_photos.tscn -- <out dir>
 # In the crypt room, under its own lights: both of them front, side and back, then the NPC alone, her face and head.
+# Then her walk, side and front, stopped where the back heel lifts.
 # In Level 1's start room, with the game's camera: from where the player starts, at talking distance, and mid-talk.
 # Every run uses the same cameras, so two versions of a character can be compared shot for shot.
 
@@ -29,6 +30,8 @@ const ALONE := [
 	["arms_right", -0.7, Vector3(0.0, 1.45, 0.95), 1.24],
 	["shoulders_back", PI - 0.5, Vector3(0, 1.75, 1.3), 1.42],
 ]
+const WALK := [["walk_side", PI / 2], ["walk_front", 0.0]]
+const WALK_MOMENT := 0.5  # share of the clip
 
 var _out := ""
 var _camera := Camera3D.new()
@@ -66,7 +69,20 @@ func _in_the_room() -> void:
 	for shot: Array in ALONE:
 		npc.rotation.y = shot[1]
 		await _from(shot[0], SPOT + shot[2], SPOT + Vector3(0, shot[3], 0))
+	await _walking(npc)
 	room.free()
+
+
+func _walking(npc: Node3D) -> void:
+	var clips := npc.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	if not clips.has_animation("walk"):
+		return
+	clips.play("walk", 0.0)
+	clips.speed_scale = 0.0
+	clips.seek(clips.current_animation_length * WALK_MOMENT, true)
+	for shot: Array in WALK:
+		npc.rotation.y = shot[1]
+		await _from(shot[0], SPOT + Vector3(0, 1.2, 3.0), SPOT + Vector3(0, 0.92, 0))
 
 
 func _in_the_level() -> void:
