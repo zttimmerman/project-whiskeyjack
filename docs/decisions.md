@@ -6,7 +6,9 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 
 - **Direction (2026-12-23, the user):** stop generating whole characters. One shared base body and skeleton, with outfits fitted to it; hard-surface clutter scripted in Blender; concept A is the style anchor. The PS1/PS2-level look is open to change if better-made models look more advanced: the user decides from the detail comparison. Research and measurements: `docs/trials/shared-base-body.md`.
 - **Scripted props (2026-12-23, the user):** hard-surface props and level pieces are built by committed Blender scripts (PR #75, `docs/trials/scripted-clutter.md`). Tripo is for shapes scripts can't do.
-- **Running (2026-12-28):** `level1-crypt-rebuild` and `shared-body-production`, both free. Neither merges until the user has seen its photos.
+- **In review:** PR #81 (Level 1 in the crypt set) and PR #82 (the shared-body player). Neither merges until the user has played them together. **Light (the user, 2026-12-29): keep it warm;** the proposed setting is key energy 0.95 with the new player in, not yet confirmed in play.
+- **How they were made:** committed Blender scripts run headless, not Blender MCP. The asset-pipeline skill's route table is the starting point for any new asset.
+- **Approved (2026-12-29):** `keeper-idrenna-character`, and a scripted weapon rack (`level1-leftover-props`, on PR #81's branch).
 - **Next:** `spike-helmet-two-ways` (the live half needs the user's Blender open with its MCP server started, and its addon updated).
 - **Then:** Level 2 with the crypt set, and an NPC and an enemy from the shared body's parts. If they aren't much easier than the first character, stop and rethink. After that, a 10-minute crypt slice.
 - **Waiting on the user:** an OK on `docs/upstream-issues/`; fal account setup (may no longer be needed). godot-ai 4.6.2 is out (pinned 4.3.0), so trial that instead of finishing the 4.3.0 playtests.

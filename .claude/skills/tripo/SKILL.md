@@ -1,9 +1,11 @@
 ---
 name: tripo
-description: Vendor adapter for the Tripo CLI. Owns command construction, spend gating, the per-session credit cap, balance checks and URL expiry. Use for any `tripo` command. The asset-pipeline skill orchestrates everything around it. Supersedes the skill bundled with tripo-cli.
+description: Vendor adapter for the Tripo CLI. Owns command construction, spend gating, the per-session credit cap, balance checks and URL expiry. Use for any `tripo` command, but only after the asset-pipeline skill's route table lands on Tripo: props, level pieces and human characters don't. The asset-pipeline skill orchestrates everything around it. Supersedes the skill bundled with tripo-cli.
 ---
 
 # Tripo CLI adapter
+
+**Fallback route.** Props and level pieces are scripted, and humans use the shared body (asset-pipeline skill → Pick the route first). Tripo is for creatures, carved figures and shapes those can't make.
 
 **Execution:** the `tripo` CLI through Bash, one paid command per call, after the user's confirmation. No Godot or Blender MCP.
 

@@ -1,6 +1,6 @@
 ---
 name: asset-pipeline
-description: Orchestrates 3D asset production for this project with scripts/pipeline.py. It owns briefs, stage order (concept → multiview → model → rig → clean → validate), Blender cleanup, Godot validation and the per-asset manifest. Use when creating, regenerating, cleaning or validating any mesh in assets/meshes/.
+description: Start here for any 3D asset in this project (props, level pieces, characters, clothes, animation). Picks the route first - committed Blender scripts for props and level pieces, the shared body for human characters, Tripo only as the fallback - then runs scripts/pipeline.py for briefs, builds, Godot validation and manifests. Use when creating, changing, cleaning or validating any mesh in assets/meshes/.
 ---
 
 # Asset pipeline (orchestrator)
@@ -10,6 +10,22 @@ description: Orchestrates 3D asset production for this project with scripts/pipe
 **Layering:** this skill orchestrates; the **tripo** skill (`.claude/skills/tripo/`) is the vendor adapter. Any paid `tripo` call, including concept images and models, follows the tripo skill: its confirmation flow, credit cap, balance checks and URL-expiry rules. None of those are repeated here. `pipeline.py` never runs a paid `tripo` command; it prints the command, and the agent runs it through the tripo skill.
 
 **Budgets:** `docs/art-bible.md` is the only source of budget numbers (`face_limit`, triangle budget, texture size, target size, pivot, palette). Each asset carries them in its brief YAML. To change a number, change the art bible first, then copy it into the brief. Never write a number into this skill, the tripo skill, or a script.
+
+## Pick the route first
+
+Use the first row that fits. Decided by the user on 2026-12-23 and 2026-12-28, after the scripted crypt and the shared-body player beat everything we had generated.
+
+| Making | Route | Worked example |
+|---|---|---|
+| Walls, floors, ceilings, doors, furniture, clutter, racks, simple weapons | **Scripted:** a seeded Blender generator (Scripted assets, below). Free | `docs/trials/scripted-crypt-set.md` |
+| A human: the player, an NPC, a human enemy | **Shared body:** one body and locked skeleton, artist-made outfits and hair, chosen and dyed in the brief (`source: shared_body`). Free | `docs/trials/shared-base-body.md` |
+| Rigid armour on a human (helmet, plate, bracer) | A script-made or sourced piece, bound 100% to one bone | the same |
+| A creature, a carved figure, or anything the rows above can't do | A sourced CC0 mesh first, then **Tripo** (paid, through the tripo skill) | Sourced assets, below |
+
+- **Tripo is the fallback, not the default.** The concept, multiview, model and rig stages below apply only to that route.
+- **Why scripts work now:** the agent looks at photos of its own work in the game's lighting and fixes it, up to three rounds, and every piece shares one set of proportions, one atlas and one palette. Never skip the looking.
+- **Blender MCP is for exploring.** What it works out becomes a committed script.
+- **Show the user photos before merging** a new character or level, then a build to play.
 
 ## Command
 
@@ -188,6 +204,8 @@ Rules:
 Every stage records the SHA-256 of its inputs (brief, source GLB, spend records, and the stage's own script) and outputs. A re-run skips a stage whose recorded hashes still match what's on disk, so editing the brief or a script re-runs exactly the affected stages. Nothing depends on a stored Tripo `task_id`: generated URLs expire about 5 minutes after success, so the tripo skill downloads in the same run, and the pipeline only ever reads files.
 
 ## Adding an asset
+
+These steps are the Tripo route. Scripted and shared-body assets have their own sections.
 
 1. Write the brief in `docs/art-bible.md`, including the budget, `face_limit`, scale and pivot, and palette.
 2. Copy it into `assets/briefs/<asset-id>.yaml`. Pick an ID that isn't an existing file name, because stage 3 refuses to overwrite its own input.
