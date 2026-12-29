@@ -91,8 +91,8 @@ func _take(shot: String, camera: Camera3D) -> void:
 		await get_tree().physics_frame
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
-	var width := mini(image.get_width(), image.get_height() * TILE.x / TILE.y)
-	image = image.get_region(Rect2i((image.get_width() - width) / 2, 0, width, image.get_height()))
+	var width := mini(image.get_width(), roundi(image.get_height() * float(TILE.x) / TILE.y))
+	image = image.get_region(Rect2i(roundi((image.get_width() - width) / 2.0), 0, width, image.get_height()))
 	image.resize(TILE.x, TILE.y, Image.INTERPOLATE_LANCZOS)
 	_tiles.get_or_add(shot, []).append(image)
 
