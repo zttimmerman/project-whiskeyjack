@@ -17,6 +17,9 @@ const TALK_DISTANCE := 1.7
 const SETTLE := 30
 const IN_A_ROW := 8  # the line-up
 const APART := 0.72
+const LINE_UP_SPOT := Vector3(0, 0, 0.2)
+const LINE_UP_DISTANCE := 4.4
+const LINE_UP_FOV := 48.0
 const TILE := Vector2i(480, 640)
 # [name, their turn away from the camera, the camera's distance]; the face shots look at the head, wherever it's carried
 const SHOTS := [
@@ -104,13 +107,17 @@ func _stand(person: PackedStringArray, room: Node, spot: Vector3) -> Node3D:
 
 func _line_up(people: PackedStringArray, room: Node, player: CharacterBody3D) -> void:
 	player.visible = false
+	player.global_position = SPOT + Vector3(0, 0.9, 6)
+	_camera.fov = LINE_UP_FOV
 	for first in range(0, people.size(), IN_A_ROW):
 		var row := people.slice(first, first + IN_A_ROW)
 		var models: Array[Node3D] = []
 		for i in row.size():
-			models.append(_stand(row[i].split(":"), room, SPOT + Vector3((i - (row.size() - 1) / 2.0) * APART, 0, 0)))
-		var target := SPOT + Vector3(0, 0.95, 0)
-		_camera.look_at_from_position(target + Vector3(0, 0, 4.4), target, Vector3.UP)
+			models.append(
+				_stand(row[i].split(":"), room, LINE_UP_SPOT + Vector3((i - (row.size() - 1) / 2.0) * APART, 0, 0))
+			)
+		var target := LINE_UP_SPOT + Vector3(0, 0.95, 0)
+		_camera.look_at_from_position(target + Vector3(0, 0, LINE_UP_DISTANCE), target, Vector3.UP)
 		_camera.current = true
 		await _settle()
 		get_viewport().get_texture().get_image().save_png(

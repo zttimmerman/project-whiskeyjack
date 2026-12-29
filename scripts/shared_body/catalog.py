@@ -9,11 +9,11 @@ cloth, leather, metal   dyes. On a garment `cloth` is its main colour and `leath
 
 and may give the person their own face and build (limits below; what each does: the asset-pipeline skill):
 
-    face: {age: 0.5, jaw: 0.6, nose: -0.4, skin: fair, scar: cheek_left}
-    build: 0.5
+    face: {head: <kind>, age: <0 to 1>, <shape>: <-1 to 1>, skin: <tone>, scar: <where>}
+    build: <-1 to 1>
 """
 
-# Each runs from -1 to 1, 0 being the pack's own head. The numbers behind them: faces.py
+# Each runs from -1 to 1, 0 being the pack's own head. The numbers behind them: faces.py, make_heads.py
 FACE_SHAPES = {
     "length": "short and broad .. long and narrow",
     "jaw": "narrow, small chin .. wide, strong chin",
@@ -23,6 +23,26 @@ FACE_SHAPES = {
     "brow": "high and soft .. low and heavy",
     "eyes": "narrow .. large",
     "lips": "thin .. full",
+    "eye_spacing": "close together .. far apart",
+    "forehead": "low, sloping back .. high, upright",
+    "chin": "weak, set back .. long, jutting",
+    "ears": "small, flat .. large, sticking out",
+    "nose_hook": "dished, tip up .. humped, tip down",
+    "mouth": "small .. wide",
+    "broken_nose": "bent to their right .. to their left",
+    "uneven": "jaw askew and one brow higher: their left .. their right",
+}
+# The settings whose shapes are in heads.npz with the kinds of head (make_heads.py), not in faces.py's tables
+OWN_SHAPES = ("eye_spacing", "forehead", "chin", "ears", "nose_hook", "mouth", "broken_nose", "uneven")
+# Whole heads to start from (`head`); the settings above then adjust them
+KINDS = {
+    "plain": "the pack's own: even, oval",
+    "round": "wide, full and short-chinned",
+    "square": "straight-sided, with a broad flat chin",
+    "long": "tall and narrow, flat-cheeked, long nose",
+    "wedge": "wide at the brow, down to a small pointed chin",
+    "pear": "narrow at the top, heavy in the jowls, short chin",
+    "craggy": "high wide cheekbones over hollows, humped nose, strong chin",
 }
 # Skin tones: what the packs' dark skin is multiplied by, on head and hands alike
 SKINS = {
@@ -182,6 +202,10 @@ def person_errors(face, build, parts):
     for name, value in face.items():
         if name in FACE_SHAPES:
             errors += [] if in_range(value, -1, 1) else [f"face {name} must be from -1 to 1: {FACE_SHAPES[name]} (got {value!r})"]
+        elif name == "head":
+            errors += [] if value in KINDS else [f"face head {value!r} isn't one of {sorted(KINDS)}"]
+        elif name == "eyeshadow":
+            errors += [] if isinstance(value, bool) else [f"face eyeshadow must be true or false (got {value!r})"]
         elif name == "age":
             errors += [] if in_range(value, 0, 1) else [f"face age must be from 0 (young) to 1 (very old) (got {value!r})"]
         elif name == "skin":
@@ -191,7 +215,7 @@ def person_errors(face, build, parts):
         elif name == "scar":
             errors += [] if value in SCARS else [f"face scar {value!r} isn't one of {list(SCARS)}"]
         else:
-            errors.append(f"face setting {name!r} isn't one of {[*FACE_SHAPES, 'age', 'skin', 'eye_color', 'scar']}")
+            errors.append(f"face setting {name!r} isn't one of {['head', *FACE_SHAPES, 'age', 'skin', 'eye_color', 'scar', 'eyeshadow']}")
     return errors
 
 

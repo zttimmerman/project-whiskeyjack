@@ -313,7 +313,8 @@ def shared_body_brief_errors(b):
 
 
 def shared_body_scripts():
-    return sorted(SHARED_BODY.glob("*.py")) + sorted(SHARED_BODY.glob("*.gd"))
+    """Every script, and the shapes of the heads they read."""
+    return sorted(SHARED_BODY.glob("*.py")) + sorted(SHARED_BODY.glob("*.gd")) + [ROOT / "assets" / "shared_body" / "heads.npz"]
 
 
 def shared_body_packs(brief):

@@ -3,7 +3,7 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T21:11:27+00:00",
+      "timestamp": "2026-12-29T21:46:54+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
@@ -35,7 +35,7 @@
         },
         {
           "path": "scripts/shared_body/aging.py",
-          "sha256": "f8907f86a16ad750cea5f55127f6fc02f6166c69e083cfc6f3f93e2d31b8fe09"
+          "sha256": "4df57f10d7a3825a1f0035dc692611c435ec40b0da558dac77890e00e5ea4c33"
         },
         {
           "path": "scripts/shared_body/bakekit.py",
@@ -47,15 +47,23 @@
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "6c2d7fd7e4c31a039959c68ff1b8bbe256a992b508e9b59f0652e78500dd757b"
+          "sha256": "a7ebf63e0061348f9ef566f2b5fda66543208d80db8339a87bd22d11e7e9adf5"
         },
         {
           "path": "scripts/shared_body/faces.py",
-          "sha256": "ef6546401ef22e01cc297503aba8f67b3f6a5130bb282ed64ddbac738837a980"
+          "sha256": "0e87895c9cacce0f5a20e96dd018a7b8d67460f8482baca5ccb458cbee57e182"
+        },
+        {
+          "path": "scripts/shared_body/heads.py",
+          "sha256": "2bb699b05b57380d38e3c7c44c03cb472cda4015a056b71d473629ea080c1cb8"
         },
         {
           "path": "scripts/shared_body/lock_skeleton.py",
           "sha256": "beaf216d85693e7135b9e2a76b8a03551e46abff230495424b41192d773cfe25"
+        },
+        {
+          "path": "scripts/shared_body/make_heads.py",
+          "sha256": "846206fc2ab8f2576d3ba99b409ada80851c12d93fdaa4d9e0f668e5396801c3"
         },
         {
           "path": "scripts/shared_body/measure.py",
@@ -67,7 +75,7 @@
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "d11e8df02eca53d4346f2d19176b5f5eeaa836bb59a1268623c6b25b69217435"
+          "sha256": "501cddb4a50819042a1992453d4d1ee831a50f948efc8e387bd320c016abc102"
         },
         {
           "path": "scripts/shared_body/record_sources.py",
@@ -80,6 +88,10 @@
         {
           "path": "scripts/shared_body/dump_poses.gd",
           "sha256": "d3819add4792f581171729c219eb7b6d1039ce8fc8660f4dcff2a734e95c6a3d"
+        },
+        {
+          "path": "assets/shared_body/heads.npz",
+          "sha256": "28f149e9a3bce35c4140e0bd316108c1aae22863d441d94a4e44a85515457c57"
         }
       ],
       "outputs": [
@@ -3045,11 +3057,11 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T20:12:00+00:00",
+      "timestamp": "2026-12-29T21:50:28+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
-          "sha256": "8e98f45e7eaef403cbbaaa4e7cd55ff392759e93da81891bb1897b3d5b38cd14"
+          "sha256": "f0ca5a8104ab6185ed57112e30e4d1b65ce6e12bfd70d0210b21ee916e21de40"
         },
         {
           "path": "assets/meshes/keeper_idrenna.glb",
@@ -3075,27 +3087,27 @@
       "outputs": [
         {
           "path": "assets/manifests/keeper_idrenna/front.png",
-          "sha256": "cb3c90bd693fb4b1201a156dda1c652b4754027c93f8d619059cfee50127bcdf"
+          "sha256": "9d94f5de3ebb0ae8da2c73c709ce50f68be734120765818f367a9ace333a5cd8"
         },
         {
           "path": "assets/manifests/keeper_idrenna/right.png",
-          "sha256": "9107467a7f855b3d2c5c97a80785c652a5820e54649afd9f1b53f00aaaac540c"
+          "sha256": "3fa3c872dbb243b26def690d76d0335796b6c45367c4e097f953257832c2f71f"
         },
         {
           "path": "assets/manifests/keeper_idrenna/back.png",
-          "sha256": "8f54fa7048ae26385f67dfbbca6d7d2ec1a971e86848700499373cf4a9613340"
+          "sha256": "4e151d550815c6f96d5d5fbae34d6ca2769b760bdfc4dc1360f515cc49debc7d"
         },
         {
           "path": "assets/manifests/keeper_idrenna/top.png",
-          "sha256": "ba1d09f1aedbcbdb8fc2581bd3bf1a3bb4c98a1c4dd2fb7c18530ca3c6cc10c4"
+          "sha256": "721aeb1568deace358f0b932b98ee3eeb567bf77aaa8f91275e2fa5b30aeed34"
         },
         {
           "path": "assets/manifests/keeper_idrenna/clay_front.png",
-          "sha256": "2234bb02091524768606ec7da2296acdd5bc1383c62dc82085839aee80447fc4"
+          "sha256": "fbcde5b6ccf0b1ca75ad022c5794be1a5e9074ec051af35beb9c4f810aa838bf"
         },
         {
           "path": "assets/manifests/keeper_idrenna/wireframe_front.png",
-          "sha256": "702948eab33b951090de419ba99d870a1e384a6c3b1bc1033e202dbc12374f08"
+          "sha256": "e9cb185febd4875933737995c524a0849fbf9e97a7ce452d12d50ee0d8774ab8"
         }
       ],
       "tool_versions": {
@@ -3448,7 +3460,7 @@
     "sha256": "f0ca5a8104ab6185ed57112e30e4d1b65ce6e12bfd70d0210b21ee916e21de40"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T21:11:28+00:00",
+  "updated_at": "2026-12-29T21:50:28+00:00",
   "judgments": [
     {
       "kind": "verdict",

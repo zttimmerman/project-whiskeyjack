@@ -61,6 +61,25 @@
         "pivot": "source"
       }
     },
+    "makehuman": {
+      "title": "MakeHuman base mesh and head targets (data only, none of its AGPL code)",
+      "homepage": "http://www.makehumancommunity.org",
+      "source_url": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
+      "author": "MakeHuman Team (Data Collection AB, Joel Palmius, Jonas Hauquier)",
+      "license": "CC0-1.0",
+      "version": "master at a8bc2d54 (2024-06-26), downloaded 2026-12-29",
+      "archive": {
+        "file": ".downloads/makehuman/data",
+        "files": 447,
+        "sha256": "d479dc7fc3994fac6984354699d341de1e536efb82cb24c41ba4ac5e9b4a94c8",
+        "sha256_of": "`shasum -a 256` lines of every file, sorted by path from this folder"
+      },
+      "license_file": {
+        "file": ".downloads/makehuman/data/LICENSE.md",
+        "sha256": "edd99571ca62698f78c943fd4fffb159a413c315fa0d4819d3cec5cadaf8b4f1"
+      },
+      "used_for": "assets/shared_body/heads.npz (scripts/shared_body/make_heads.py)"
+    },
     "quaternius_base": {
       "title": "Universal Base Characters [Standard]",
       "homepage": "https://quaternius.itch.io/universal-base-characters",

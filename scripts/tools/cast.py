@@ -24,7 +24,9 @@ TALK_MIN, PLAY_MIN = 1.2, 0.9
 COLOURS_MOST = 0.35
 
 # What a full step (one unit of a setting, or another kind) is worth up close
-FACE = {"length": 0.8, "jaw": 0.8, "cheeks": 0.5, "nose": 0.7, "nose_width": 0.5, "brow": 0.4, "eyes": 0.4, "lips": 0.35}
+FACE = {"length": 0.8, "jaw": 0.8, "cheeks": 0.5, "nose": 0.7, "nose_width": 0.5, "brow": 0.4, "eyes": 0.4, "lips": 0.35,
+        "eye_spacing": 0.5, "forehead": 0.5, "chin": 0.7, "ears": 0.5, "nose_hook": 0.6, "mouth": 0.4, "broken_nose": 0.5, "uneven": 0.4}
+HEAD = 1.0
 HAIR, BEARD, AGE = 0.7, 0.8, 1.2
 # and across a room
 BUILD, HEIGHT_10_CM, OUTLINE, FAR_BEARD, GARMENT, FAR_AGE, STANCE = 0.6, 0.6, 0.6, 0.5, 0.4, 0.4, 0.4
@@ -32,6 +34,7 @@ DYES = {"hair": 0.2, "top": 0.2, "legs": 0.12}
 FACE_COLOURS = {"skin": 0.15, "eye_color": 0.05, "scar": 0.15}
 
 ADVICE = {
+    "head": "the kind of head (face head)",
     "hair": "the hair's style", "beard": "a beard or none", "outline": "the hair's style or a hood", "build": "the build",
     "height": "the height", "garments": "the clothes' pieces, not only their dyes",
 }
@@ -54,7 +57,8 @@ def person(brief):
     hood = next((n for n in names if n.endswith("hood")), None)
     face = brief.get("face") or {}
     return {
-        "body": catalog.body_of(brief["skeleton"]), "face": face, "age": face.get("age", 0), "beard": "beard" in names,
+        "body": catalog.body_of(brief["skeleton"]), "face": face, "age": face.get("age", 0),
+        "beard": 1 if "beard" in names else 0.4 if any(p.get("stubble") for p in brief["parts"]) else 0,
         "hair": hair, "outline": hood or hair, "build": brief.get("build", 0), "height": brief["height"],
         "stance": brief.get("library"),
         "garments": {n.removeprefix("f_") for n in names if any(w in n for w in CLOTHES)},
@@ -74,10 +78,11 @@ def differences(a, b):
         return a["face"].get(name, 0) - b["face"].get(name, 0)
 
     talk = {name: weight * abs(face(name)) for name, weight in FACE.items()}
-    talk |= {"hair": HAIR * (a["outline"] != b["outline"]), "beard": BEARD * (a["beard"] != b["beard"]), "age": AGE * abs(face("age"))}
+    talk["head"] = HEAD * (a["face"].get("head", "plain") != b["face"].get("head", "plain"))
+    talk |= {"hair": HAIR * (a["outline"] != b["outline"]), "beard": BEARD * abs(a["beard"] - b["beard"]), "age": AGE * abs(face("age"))}
     play = {
         "build": BUILD * abs(a["build"] - b["build"]), "height": HEIGHT_10_CM * abs(a["height"] - b["height"]) / 0.1,
-        "outline": OUTLINE * (a["outline"] != b["outline"]), "beard": FAR_BEARD * (a["beard"] != b["beard"]),
+        "outline": OUTLINE * (a["outline"] != b["outline"]), "beard": FAR_BEARD * abs(a["beard"] - b["beard"]),
         "garments": GARMENT * min(len(a["garments"] ^ b["garments"]) / 2, 2), "age": FAR_AGE * abs(face("age")),
         "stance": STANCE * (a["stance"] != b["stance"]),
     }
@@ -124,7 +129,7 @@ def errors(brief, people):
     up_close, across, _, _ = differences(brief, other)
     who, out = f"{brief['asset_id']} reads as {other['asset_id']}", []
     if talk < TALK_MIN:
-        weights = {"beard": BEARD, "hair": HAIR, **FACE}
+        weights = {"beard": BEARD, "hair": HAIR, "head": HEAD, **FACE}
         if person(brief)["body"] == "female":
             del weights["beard"]
         out.append(f"{who} up close ({talk:.2f}, needs {TALK_MIN}). Most to gain: {advice(up_close, weights)}")

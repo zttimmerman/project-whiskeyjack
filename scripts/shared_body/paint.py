@@ -144,6 +144,8 @@ def skin(name, spec, px, noise, where, face, body, hair, hooded):
     if bare_skull and name in catalog.HEADS:
         px = aging.plain_skull(px, noise, on_reference)
     age = face.get("age", 0)
+    if name == "f_head" and face and age < aging.LASHES_UNTIL and not face.get("eyeshadow"):  # the age paint covers it later
+        px = aging.bare_lids(px, on_reference)
     if age:
         old = aging.paint(px, noise, on_reference, fade=bare_skull)
         px = old if age == 1 else px + (old - px) * age

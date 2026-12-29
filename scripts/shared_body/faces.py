@@ -1,12 +1,15 @@
 """Shared body: one person's own head and build, from the brief's `face` and `build` (names and limits: catalog.py).
 
 Every setting is a list of soft pushes and stretches placed once, on the female head. A man's head is read through its
-landmarks (`to_reference`), so both heads share the tables here and in aging.py. Everything on the head is moved by the same
+landmarks (`to_reference`), so both heads share the tables here and in aging.py. The kinds of head and the settings in
+catalog.OWN_SHAPES come from heads.py instead, which has each body's own. Everything on the head is moved by the same
 field, so eyes stay in their lids, and hair and beard follow.
 
 Axes are the build's: x across (her left is +), -y out of the face, z up, metres in the rest pose.
 """
 import aging
+import catalog
+import heads
 import numpy as np
 
 # (y, z) down the middle of each head; the eye's are its front, off to the side
@@ -93,7 +96,10 @@ def to_reference(v, body):
 
 
 def shapes(face):
-    return {k: face[k] for k in ("length", *SHAPES) if face.get(k)}
+    out = {k: face[k] for k in ("length", *SHAPES, *catalog.OWN_SHAPES) if face.get(k)}
+    if face.get("head", "plain") != "plain":
+        out["head"] = face["head"]
+    return out
 
 
 def move(v, face, body):
@@ -114,6 +120,7 @@ def move(v, face, body):
         up = r[:, 2] - EYE
         out[:, 2] += chosen["length"] * up * np.where(up < 0, LENGTH_BELOW, LENGTH_ABOVE)
         out[:, 0] += chosen["length"] * r[:, 0] * LENGTH_WIDTH
+    out += heads.move(v, chosen, body, catalog.OWN_SHAPES)
     fade = smooth(r[:, 2], *NECK) * (1 - smooth(np.abs(r[:, 0]), *HEAD_HALF))
     return out * fade[:, None]
 

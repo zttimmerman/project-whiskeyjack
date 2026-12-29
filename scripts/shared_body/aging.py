@@ -71,6 +71,26 @@ def smooth(x, low, high):
     return t * t * (3 - 2 * t)
 
 
+# Her head is painted with dark violet shadow round the eyes: (its middle, how far it spreads) on the left side
+EYESHADOW = ((0.0345, 1.660), (0.024, 0.017))
+
+
+def bare_lids(px, where):
+    """Her lids and the sockets round them in her cheeks' own skin, with a little of the shade left to give them depth."""
+    x, y, z = np.abs(where[:, 0]), where[:, 1], where[:, 2]
+    cheek = (x > 0.030) & (x < 0.055) & (y < -0.03) & (z > 1.605) & (z < 1.625)
+    if not cheek.any():
+        return px
+    (cx, cz), (wide, high) = EYESHADOW
+    from_middle = np.hypot((x - cx) / wide, (z - cz) / high)
+    near = ((1 - smooth(from_middle, 0.75, 1.35)) * (y < -0.02))[:, None]
+    tone = np.median(px[cheek], axis=0)
+    weights = np.array([0.299, 0.587, 0.114])
+    shade = np.clip((px @ weights) / (tone @ weights), 0, 1.15)
+    bare = tone * (0.45 + 0.55 * shade)[:, None]
+    return px * (1 - near) + bare * near
+
+
 def plain_skull(px, noise, where):
     """The skull above the forehead in the forehead's own skin, so a bald or cropped head has no painted hairline."""
     x, y, z = np.abs(where[:, 0]), where[:, 1], where[:, 2]
