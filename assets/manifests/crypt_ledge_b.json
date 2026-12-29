@@ -3,7 +3,7 @@
   "stages": {
     "concept": {
       "status": "ok",
-      "timestamp": "2026-12-23T20:45:51+00:00",
+      "timestamp": "2026-12-29T17:40:28+00:00",
       "inputs": [],
       "outputs": [],
       "tool_versions": {
@@ -12,12 +12,12 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "message": "not needed: the clean stage builds it (source: scripted)",
       "actual_cost_credits": 0
     },
     "multiview": {
       "status": "ok",
-      "timestamp": "2026-12-23T20:45:52+00:00",
+      "timestamp": "2026-12-29T17:40:29+00:00",
       "inputs": [],
       "outputs": [],
       "tool_versions": {
@@ -26,12 +26,12 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "message": "not needed: the clean stage builds it (source: scripted)",
       "actual_cost_credits": 0
     },
     "model": {
       "status": "ok",
-      "timestamp": "2026-12-23T20:45:52+00:00",
+      "timestamp": "2026-12-29T17:40:29+00:00",
       "inputs": [],
       "outputs": [],
       "tool_versions": {
@@ -40,12 +40,12 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "message": "not needed: the clean stage builds it (source: scripted)",
       "actual_cost_credits": 0
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T02:53:02+00:00",
+      "timestamp": "2026-12-29T17:40:31+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_ledge_b.yaml",
@@ -53,7 +53,7 @@
         },
         {
           "path": "scripts/scripted_props/atlas.py",
-          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+          "sha256": "776a800607c82eda7f962db60b9e7421bc11e3469205eb88d1a69b9bd439cfff"
         },
         {
           "path": "scripts/scripted_props/builder.py",
@@ -61,7 +61,7 @@
         },
         {
           "path": "scripts/scripted_props/build.py",
-          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+          "sha256": "cac32fc069d2b782bbc782ed870e92a1aa8273d5593d049bd34244424f326c94"
         },
         {
           "path": "scripts/blender_cleanup.py",
@@ -175,7 +175,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T02:53:07+00:00",
+      "timestamp": "2026-12-29T17:40:35+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_ledge_b.yaml",
@@ -197,27 +197,27 @@
       "outputs": [
         {
           "path": "assets/manifests/crypt_ledge_b/front.png",
-          "sha256": "ab788a744c71ae617ccfe838b7aa678a1133f396a1f201df171c26569750c311"
+          "sha256": "7b06f27b6a36334be3cff6b6eaec8a7471a81163258074dbd058d23ebc69d1a5"
         },
         {
           "path": "assets/manifests/crypt_ledge_b/right.png",
-          "sha256": "ae6481c5f8b004ab6c13e45f774d85139a4297c1f29f53282f0b81e9753c04dd"
+          "sha256": "b971a68f1de77a7e35896641d674df8e866e89ba74dcd0ea73fad7e572f0c807"
         },
         {
           "path": "assets/manifests/crypt_ledge_b/back.png",
-          "sha256": "79067a1ec6d601f1eda805d1eda035d485223d38ae62dd498d07ab0dbad8bb31"
+          "sha256": "8e95d16825feb578757cf21c94a1ffd21ba2796eb03adbfbcee082c69f982438"
         },
         {
           "path": "assets/manifests/crypt_ledge_b/top.png",
-          "sha256": "05517de7e2115262c3309cdec365c196c5929bd72b9ed2dee383d70b381a0309"
+          "sha256": "9d4878161303621294f053d68da18f2ab972a4b0073864dd046208c6058f00f4"
         },
         {
           "path": "assets/manifests/crypt_ledge_b/clay_front.png",
-          "sha256": "39327ed07694ef393c22309662270420a8ac434e06bb35aef887bababedd65a0"
+          "sha256": "831308cf5009b0eb8b07811073ba61fa7e279151b7bd65588beb95bc8099029b"
         },
         {
           "path": "assets/manifests/crypt_ledge_b/wireframe_front.png",
-          "sha256": "f468078ebf267534948752dafe7bcfb866a7a2f54a353ce98942d4678120a3a9"
+          "sha256": "d58cdda1d3be597162ac6a76d2d49afb554cb1ec0a8cebf0cb28dedfe65be929"
         }
       ],
       "tool_versions": {
@@ -310,27 +310,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ledge_b/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_ledge_b/front.png",
               "coverage": 0.2043
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ledge_b/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_ledge_b/right.png",
               "coverage": 0.3424
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ledge_b/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_ledge_b/back.png",
               "coverage": 0.2043
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ledge_b/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_ledge_b/top.png",
               "coverage": 0.0877
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ledge_b/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_ledge_b/clay_front.png",
               "coverage": 0.2043
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ledge_b/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_ledge_b/wireframe_front.png",
               "coverage": 0.062
             }
           },
@@ -347,5 +347,5 @@
     "sha256": "9dae8e0f9725bac1f9e92a820ac94d0e397f57b165e96c74f036c24596e213ac"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T02:53:07+00:00"
+  "updated_at": "2026-12-29T17:40:35+00:00"
 }
