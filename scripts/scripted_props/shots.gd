@@ -6,10 +6,9 @@ extends Node
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 640x360 res://scripts/scripted_props/shots.tscn -- \
 #       --sheet bay|walls|niches|stone|clutter|set [--dir <folder of GLBs>] --out <png>
 #   ... --time <scene>              median frame time at the player's spawn, looking four ways
-#   ... --room 1 --out <png>        the crypt room through the player's own camera, one frame per ROOM_SHOTS entry
+#   ... --room crypt|level1 --out <png>    a room through the player's own camera, one frame per ROOMS entry
 # --dir defaults to the shipped assets/meshes/; build.py writes to .replay-out/scripted/.
 
-const ROOM := "res://scenes/world/crypt/CryptRoom.tscn"
 const CELL := Vector2i(640, 480)
 const FRAME := Vector2i(1920, 1080)
 # Views: [camera position, look-at]
@@ -101,6 +100,51 @@ const SHEETS := {
 		["brazier b", ["crypt_brazier_b"], PROP],
 		["barrel c", ["crypt_barrel_c"], PROP],
 	],
+	"hall":
+	[
+		[
+			"ceiling, ribs, corbel, from a hall's floor",
+			[
+				"crypt_ceiling_a@-2,5.45,0",
+				"crypt_ceiling_b@2,5.45,0,180",
+				"crypt_ceiling_c@-2,5.45,-4,180",
+				"crypt_ceiling_d@2,5.45,-4",
+				"crypt_rib_a@0,5.05,0,90",
+				"crypt_rib_b@0,5.05,-4,90",
+				"crypt_corbel_a@-2,4,-6.55",
+				"crypt_corbel_b@2,4,-6.55",
+				"crypt_wall_a@-2,0,-6.25",
+				"crypt_wall_c@2,0,-6.25",
+				"crypt_pillar_round@0,0,-2",
+			],
+			[Vector3(0.9, 1.6, 4.0), Vector3(0, 3.4, -3)]
+		],
+		["ceiling c, from below", ["crypt_ceiling_c"], [Vector3(0.4, -4.4, 1.0), Vector3(0, 0, 0)]],
+		["corbel a, from below", ["crypt_corbel_a"], [Vector3(0.8, -1.2, 5.0), Vector3(0, 0.7, 0.8)]],
+		[
+			"pillars round, banded, broken",
+			["crypt_pillar_round@-2,0,0", "crypt_pillar_banded", "crypt_pillar_broken@2,0,0"],
+			[Vector3(0.6, 1.8, 7.4), Vector3(0, 2.4, 0)]
+		],
+		[
+			"piers a, b, buttresses a, b",
+			["crypt_pier_a@-2.6,0,0", "crypt_pier_b@-1,0,0,90", "crypt_buttress_a@0.7,0,0", "crypt_buttress_b@2.7,0,0"],
+			[Vector3(0.6, 1.8, 6.4), Vector3(0, 1.9, 0)]
+		],
+		["door", ["crypt_doorway", "crypt_door"], WALL],
+		[
+			"keg, tun, tub",
+			["crypt_keg@-1.2,0,0", "crypt_tun", "crypt_tub@1.5,0,0"],
+			[Vector3(0.6, 1.8, 3.3), Vector3(0.1, 0.45, 0)]
+		],
+		["chest, case", ["crypt_chest@-0.5,0,0", "crypt_case@0.8,0,0,20"], PAIR],
+		[
+			"candles a, b",
+			["crypt_candles_a", "crypt_candles_b@0.5,0,0"],
+			[Vector3(0.3, 0.6, 0.9), Vector3(0.15, 0.1, 0)]
+		],
+		["sill, half floor", ["crypt_floor_a@-1,0,0", "crypt_floor_half@2,0,0", "crypt_sill@3,0,0,90"], FLOOR],
+	],
 	"set":
 	[
 		["wall a", ["crypt_wall_a"], WALL],
@@ -142,16 +186,37 @@ const SHEETS := {
 		],
 	],
 }
-# The room from the player's camera: [player position, heading in degrees, pitch in radians]. The first is the trial's.
-const ROOM_SHOTS := [
-	[Vector3(-0.9, 0.95, 0.6), 0.0, 0.05],
-	[Vector3(-1.8, 0.95, -1.5), 180.0, 0.0],
-	[Vector3(1.6, 0.95, 0.2), -72.0, 0.0],
-	[Vector3(0.6, 0.95, 1.0), 68.0, 0.0],
-	[Vector3(-2.9, 0.95, 0.9), 90.0, 0.0],
-	[Vector3(0.6, 1.95, 7.9), 172.0, 0.0],
-	[Vector3(0.5, 1.95, 7.6), -10.0, -0.12],
-]
+# Rooms from the player's camera: [scene, [player position, heading in degrees, pitch in radians]...]
+const ROOMS := {
+	"crypt":
+	[
+		"res://scenes/world/crypt/CryptRoom.tscn",
+		[Vector3(-0.9, 0.95, 0.6), 0.0, 0.05],
+		[Vector3(-1.8, 0.95, -1.5), 180.0, 0.0],
+		[Vector3(1.6, 0.95, 0.2), -72.0, 0.0],
+		[Vector3(0.6, 0.95, 1.0), 68.0, 0.0],
+		[Vector3(-2.9, 0.95, 0.9), 90.0, 0.0],
+		[Vector3(0.6, 1.95, 7.9), 172.0, 0.0],
+		[Vector3(0.5, 1.95, 7.6), -10.0, -0.12],
+	],
+	"level1":
+	[
+		"res://scenes/world/Level1.tscn",
+		[Vector3(-3.0, 0.95, 1.0), -90.0, 0.0],  # start room, towards Corridor A
+		[Vector3(3.0, 0.95, 1.5), 60.0, 0.0],  # start room, the north-west corner
+		[Vector3(7.5, 0.95, 0.0), -90.0, 0.0],  # Corridor A
+		[Vector3(8.5, 0.95, -6.0), 0.0, 0.0],  # side passage, into the side room
+		[Vector3(8.5, 0.95, -18.0), 0.0, 0.0],  # side room, towards the potion
+		[Vector3(4.0, 0.95, -26.0), 215.0, 0.0],  # side room, looking back
+		[Vector3(17.5, 0.95, 0.5), -80.0, 0.0],  # central room from Corridor A
+		[Vector3(29.5, 0.95, 5.5), 50.0, 0.0],  # central room, the far corner
+		[Vector3(24.0, 0.95, 9.0), 180.0, 0.0],  # Corridor B
+		[Vector3(24.0, 0.95, 20.0), 180.0, 0.0],  # exit room, towards the doorway
+		[Vector3(21.0, 0.95, 27.0), -40.0, 0.0],  # exit room, looking back
+		[Vector3(22.0, 0.95, 3.0), -45.0, 0.6],  # central room, looking up
+		[Vector3(0.0, 0.95, 3.0), 0.0, 0.6],  # start room, looking up
+	],
+}
 
 var _env: Environment
 var _sun: DirectionalLight3D
@@ -169,7 +234,7 @@ func _ready() -> void:
 	if args.has("time"):
 		await _time(args["time"])
 	elif args.has("room"):
-		await _room(args["out"])
+		await _room(ROOMS[args["room"]], args["out"])
 	else:
 		await _sheet(SHEETS[args["sheet"]], args["out"])
 	get_tree().quit()
@@ -196,20 +261,20 @@ func _sheet(cells: Array, out: String) -> void:
 	print("SAVED ", out)
 
 
-func _room(out: String) -> void:
+func _room(room: Array, out: String) -> void:
 	var view := SubViewport.new()
 	view.size = FRAME
 	view.own_world_3d = true
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(view)
-	var scene: Node = (load(ROOM) as PackedScene).instantiate()
+	var scene: Node = (load(room[0]) as PackedScene).instantiate()
 	view.add_child(scene)
 	(scene.get_node("CanvasLayer") as CanvasLayer).visible = false
 	for enemy in get_tree().get_nodes_in_group("enemy"):
 		(enemy as Node).set_physics_process(false)
 	var player: CharacterBody3D = scene.get_node("Player")
-	for i in ROOM_SHOTS.size():
-		var shot: Array = ROOM_SHOTS[i]
+	for i in range(1, room.size()):
+		var shot: Array = room[i]
 		player.global_position = shot[0]
 		player.velocity = Vector3.ZERO
 		player.apply_view_state(
@@ -220,7 +285,7 @@ func _room(out: String) -> void:
 		await RenderingServer.frame_post_draw
 		var img := view.get_texture().get_image()
 		img.convert(Image.FORMAT_RGB8)
-		var path := "%s_%d.png" % [out.trim_suffix(".png"), i + 1]
+		var path := "%s_%d.png" % [out.trim_suffix(".png"), i]
 		img.save_png(path)
 		print("SAVED ", path)
 
@@ -230,6 +295,8 @@ func _time(path: String) -> void:
 	view.size = FRAME
 	view.own_world_3d = true
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	# Only the root viewport takes this from the project settings, and the time should be the game's
+	view.use_occlusion_culling = ProjectSettings.get_setting("rendering/occlusion_culling/use_occlusion_culling")
 	add_child(view)
 	var scene: Node = (load(path) as PackedScene).instantiate()
 	view.add_child(scene)

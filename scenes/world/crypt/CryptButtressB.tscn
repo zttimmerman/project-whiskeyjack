@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_buttress_b.glb" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="Shaft"]
+size = Vector3(1.44, 4, 0.78)
+
+[sub_resource type="BoxShape3D" id="Footing"]
+size = Vector3(1.62, 0.52, 0.94)
+
+[sub_resource type="BoxShape3D" id="Coping"]
+size = Vector3(1.62, 0.46, 0.94)
+
+[node name="CryptButtressB" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Shaft" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("Shaft")
+
+[node name="Footing" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+shape = SubResource("Footing")
+
+[node name="Coping" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.77, 0)
+shape = SubResource("Coping")

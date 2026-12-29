@@ -192,11 +192,13 @@ def lab(rgb):
     return 116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])
 
 
-def edge_profile(pos, tris, up=1, levels=48):
-    """The x extent of the piece's face at `levels` heights (up=1, a wall) or depths (up=2, a floor): [(left, right) or
-    None, ...]. Only the face counts: the core behind the stones is cut square, and never shows."""
-    out_axis = 2 if up == 1 else 1
-    face = 0.5 * max(p[2] for p in pos) if up == 1 else -0.045
+def edge_profile(pos, tris, pivot, levels=48):
+    """The x extent of the piece's face at `levels` heights (a wall) or depths (a floor, or a ceiling's underside):
+    [(left, right) or None, ...]. Only the face counts: the core behind the stones is cut square, and never shows."""
+    if pivot == "soffit":  # a ceiling is a floor hung upside down, with deeper joints
+        pos = [(p[0], -p[1], p[2]) for p in pos]
+    up, out_axis = (2, 1) if pivot in ("surface", "soffit") else (1, 2)
+    face = {"surface": -0.045, "soffit": -0.16}.get(pivot) or 0.5 * max(p[2] for p in pos)
     lo, hi = min(p[up] for p in pos), max(p[up] for p in pos)
     out = []
     for k in range(levels):
@@ -226,7 +228,7 @@ def join_errors(briefs, folder=MESHES):
     for b in briefs:
         if "join_family" in b:
             pos, _, tris = geometry(*read_glb(folder / f"{b['asset_id']}.glb"))
-            families[b["join_family"]].append((b["asset_id"], edge_profile(pos, tris, 2 if b["pivot"] == "surface" else 1), b["joins_x_m"]))
+            families[b["join_family"]].append((b["asset_id"], edge_profile(pos, tris, b["pivot"]), b["joins_x_m"]))
     for pieces in families.values():
         for name_a, a, tile_a in pieces:
             for name_b, b, tile_b in pieces:
@@ -267,8 +269,9 @@ def check_asset(path, spec, regions, texture_size):
     add("size", all(abs(size[i] - spec["size_m"][i]) <= tol for i in range(3)),
         " x ".join(f"{s:.3f}" for s in size) + " m")
     # base: on the floor, centred (the centre may drift with the silhouette, by at most the size tolerance). edge: the
-    # same, but its back lies on the tile edge (z 0). surface: a floor, its walking surface at y 0
-    placed = {"base": abs(lo[1]) <= 0.002 and abs(lo[2] + hi[2]) / 2 <= tol, "edge": abs(lo[1]) <= 0.002 and abs(lo[2]) <= 0.06,
+    # same, but its back lies on the tile edge (z 0). surface: a floor, its walking surface at y 0. soffit: a ceiling, its
+    # lowest stone at y 0
+    placed = {"soffit": abs(lo[1]) <= 0.002 and abs(lo[2] + hi[2]) / 2 <= tol, "base": abs(lo[1]) <= 0.002 and abs(lo[2] + hi[2]) / 2 <= tol, "edge": abs(lo[1]) <= 0.002 and abs(lo[2]) <= 0.06,
               "surface": abs(hi[1]) <= 0.03 and abs(lo[2] + hi[2]) / 2 <= tol}[spec["pivot"]]
     add("pivot", placed and abs(lo[0] + hi[0]) / 2 <= tol,
         f"y {lo[1]:.4f} to {hi[1]:.3f}, centre x {(lo[0] + hi[0]) / 2:.3f} z {(lo[2] + hi[2]) / 2:.3f}")
@@ -380,7 +383,7 @@ def check_asset(path, spec, regions, texture_size):
         add("tip_end", (long_axis or size[1] >= max(size) - tol) and top < 0.8 * bottom,
             f"tip section {top * 1e4:.2f} cm2, pommel {bottom * 1e4:.2f} cm2")
     if "joins_x_m" in spec:
-        edge = edge_profile(pos, tris, 2 if spec["pivot"] == "surface" else 1)
+        edge = edge_profile(pos, tris, spec["pivot"])
         gap = profile_gap(edge, edge, spec["joins_x_m"], spec["joins_x_m"])
         add("joins", gap <= JOIN_GAP_MAX, f"misses its copy one tile along by {gap * 100:.1f} cm")
     return out

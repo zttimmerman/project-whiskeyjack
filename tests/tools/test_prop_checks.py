@@ -174,7 +174,7 @@ class PropChecks(unittest.TestCase):
             for n, hi in (("a", 0.5), ("b", 0.6)):
                 check.write_glb(Path(d) / n, *join(box(hi=(0.5, 0.5, 0.5)), box(lo=(hi - 1, 0.5, -0.5), hi=(hi, 1, 0.5))), image=png())
                 pos, _, tris = check.geometry(*check.read_glb(Path(d) / n))
-                profiles.append(check.edge_profile(pos, tris, 1))
+                profiles.append(check.edge_profile(pos, tris, "base"))
         self.assertLess(check.profile_gap(profiles[0], profiles[0], 1, 1), 0.001)
         self.assertGreater(check.profile_gap(*profiles, 1, 1), 0.09)
 

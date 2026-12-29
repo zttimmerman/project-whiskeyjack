@@ -1,0 +1,355 @@
+{
+  "asset_id": "crypt_ceiling_d",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:49:53+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:49:54+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:49:54+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:49:56+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_ceiling_d.yaml",
+          "sha256": "139ba27935e0fdf4b4ce547c540f47dd6ff9900c4fa0ea588d87c907ca3531a4"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/ceiling.py",
+          "sha256": "ee6f58c29a17bc8edd047b2473ca0d3bfd23d4ddf995ebbae527fc3dbc77e2db"
+        },
+        {
+          "path": "scripts/scripted_props/generators/floor.py",
+          "sha256": "93dc8a1eb40071b14d6d8515507b49eb7fc493b0a83adb1b50607bfe5f106109"
+        },
+        {
+          "path": "scripts/scripted_props/generators/masonry.py",
+          "sha256": "d63ff920e0bf0f067effe44577b3820767a849c90d5fd5567c327f50dcd4adee"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/crypt_ceiling_d.glb",
+          "sha256": "3a385b0302058899834e08dae8ff2c23a35e21635deb209d7d948ef35eea6099"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/crypt_ceiling_d.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "ceiling",
+        "variant": "slab",
+        "seed": 1104,
+        "atlas": "stone"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 512,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "512 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "4.480 x 0.508 x 4.000 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y 0.0000 to 0.508, centre x 0.000 z 0.000"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 18 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "18 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 49 px/m, 5-95% 38 to 60"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          },
+          {
+            "check": "joins",
+            "ok": true,
+            "detail": "misses its copy one tile along by 0.0 cm"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-29T02:50:04+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_ceiling_d.yaml",
+          "sha256": "139ba27935e0fdf4b4ce547c540f47dd6ff9900c4fa0ea588d87c907ca3531a4"
+        },
+        {
+          "path": "assets/meshes/crypt_ceiling_d.glb",
+          "sha256": "3a385b0302058899834e08dae8ff2c23a35e21635deb209d7d948ef35eea6099"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/crypt_ceiling_d/front.png",
+          "sha256": "e8b5d99cd910bc9f36bb704a99a6e399eba7f1777b958837011e4d80a4437297"
+        },
+        {
+          "path": "assets/manifests/crypt_ceiling_d/right.png",
+          "sha256": "7f737d7cb15703bf54aceaeeb3ae300eef6d8cc8cc8b4a292076ed6b709ea5e4"
+        },
+        {
+          "path": "assets/manifests/crypt_ceiling_d/back.png",
+          "sha256": "15759c733b89840f93ec9b05a3531b1b226745efab7bce35f91c12bc7e2aab11"
+        },
+        {
+          "path": "assets/manifests/crypt_ceiling_d/top.png",
+          "sha256": "3583f96aff7fe88d24d19a0701b3b4b957d98862051916438638e08cb7f65883"
+        },
+        {
+          "path": "assets/manifests/crypt_ceiling_d/clay_front.png",
+          "sha256": "5a34b47e1d39dbb3a423ed9755f3a1aeaeee5f7d52e229af627226f305a26827"
+        },
+        {
+          "path": "assets/manifests/crypt_ceiling_d/wireframe_front.png",
+          "sha256": "ae1e3330e306616aa4fdef31613623a718d9d91d65887ac0a82bc234f0349e2a"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "crypt_ceiling_d",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "soffit",
+        "palette": [
+          "Wet Slate",
+          "Rain Stone",
+          "Peat Black"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 512
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "crypt_ceiling_d",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 512.0,
+          "budget": 1320,
+          "count": 512
+        },
+        "vertex_metrics": {
+          "gpu_count": 1012,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ceiling_d/front.png",
+              "coverage": 0.0864
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ceiling_d/right.png",
+              "coverage": 0.0951
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ceiling_d/back.png",
+              "coverage": 0.0864
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ceiling_d/top.png",
+              "coverage": 0.6873
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ceiling_d/clay_front.png",
+              "coverage": 0.0864
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_ceiling_d/wireframe_front.png",
+              "coverage": 0.0605
+            }
+          },
+          "errors": [],
+          "triangles": 512,
+          "pieces_welded": 18
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/crypt_ceiling_d.yaml",
+    "sha256": "139ba27935e0fdf4b4ce547c540f47dd6ff9900c4fa0ea588d87c907ca3531a4"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-29T02:50:04+00:00"
+}

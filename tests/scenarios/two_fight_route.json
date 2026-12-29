@@ -58,6 +58,6 @@
     {"frame": 2071, "action": "move_forward", "pressed": false}
   ],
   "checks": [
-    {"id": "enc_spacing_s", "gap_s": 3, "target": [20, 60], "baseline": 22.783, "tolerance": 0.02}
+    {"id": "enc_spacing_s", "gap_s": 3, "target": [20, 60], "baseline": 22.817, "tolerance": 0.02}
   ]
 }

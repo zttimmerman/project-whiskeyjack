@@ -448,8 +448,17 @@ def evaluate(scenario, events):
 
 
 def _canonical(events):
+    # Two hits on one target in one frame each report the hp left so far, which depends on their order: compare
+    # what the frame left instead
+    left = {}
+    for e in events:
+        if e["event"] == "damage_taken":
+            key = (e["frame"], e.get("target"))
+            left[key] = min(left.get(key, math.inf), e.get("hp", math.inf))
     by_frame = {}
     for e in events:
+        if "hp" in e and e["event"] == "damage_taken":
+            e = dict(e, hp=left[(e["frame"], e.get("target"))])
         by_frame.setdefault(e["frame"], []).append(json.dumps(e, sort_keys=True))
     return {f: sorted(lines) for f, lines in by_frame.items()}
 

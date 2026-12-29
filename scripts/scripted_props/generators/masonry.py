@@ -10,9 +10,9 @@ TEETH = [0.10, -0.20, 0.16, -0.12, 0.21, -0.16, 0.12]
 DENSITY = 80  # texels per metre on the hidden and through faces
 
 
-def stone(b, left, right, z0, z1, depth, bulge, chip=0.5, fixed=(), region=None, back=None):
+def stone(b, left, right, z0, z1, depth, bulge, chip=0.5, fixed=(), region=None, back=None, most=0.5):
     """One through-stone. left and right are its (bottom, top) x. The painted face runs over the worn arris. Points at an
-    x listed in `fixed` stay put (tile edges). back: the far face's depth, when it differs."""
+    x listed in `fixed` stay put (tile edges). back: the far face's depth, when it differs. most: the deepest a face may stand."""
     rng = b.rng
     j = 0.012
     ring = [np.array(p) for p in ((left[0], z0), (right[0], z0), (right[1], z1), (left[1], z1))]
@@ -36,7 +36,7 @@ def stone(b, left, right, z0, z1, depth, bulge, chip=0.5, fixed=(), region=None,
         d = (depth if side == 0 or back is None else back) + rng.uniform(-0.02, 0.02)
         inset = [p + np.clip(centre - p, -1, 1) / np.maximum(np.abs(centre - p), 0.12) * rng.uniform(0.022, 0.060, 2) for p in ring]
         tilt = rng.uniform(-0.018, 0.018, 2)
-        proud = [min(d + bulge + tilt @ np.sign(p - centre) + rng.uniform(-0.008, 0.008), 0.5) for p in inset]
+        proud = [min(d + bulge + tilt @ np.sign(p - centre) + rng.uniform(-0.008, 0.008), most) for p in inset]
         outer = [(p[0], sign * d * 0.985, p[1]) for p in ring]
         inner = [(p[0], sign * q, p[1]) for p, q in zip(inset, proud)]
         rows += [inner, outer] if side == 0 else [outer, inner]
@@ -65,7 +65,7 @@ def stone(b, left, right, z0, z1, depth, bulge, chip=0.5, fixed=(), region=None,
     b._part([v for r in rows for v in r], faces, coords)
 
 
-def course(b, z0, z1, spans, depth, bulge, width, missing=(), chip=0.5, stagger=0.0, back=None):
+def course(b, z0, z1, spans, depth, bulge, width, missing=(), chip=0.5, stagger=0.0, back=None, most=0.5):
     """Lays stones along each (x0, x1, slope0, slope1) span; slopes shift that end's top edge (a leaning jamb). Joints
     wander, and `stagger` moves them off the course below's, as a fraction of a stone. `missing` stones have fallen out."""
     rng, g = b.rng, 0.008
@@ -86,7 +86,7 @@ def course(b, z0, z1, spans, depth, bulge, width, missing=(), chip=0.5, stagger=
                     s = rng.uniform(0.20, 0.32)
                     b.lump((rng.uniform(left[0] + 0.24, right[0] - 0.24), side * 0.20, z0 + s * 0.4), (s * 1.4, s, s), b.pick("stone", 8))
             else:
-                stone(b, left, right, z0 + g, z1 - g, depth + rng.uniform(-0.025, 0.03), bulge, chip, outer, back=back)
+                stone(b, left, right, z0 + g, z1 - g, depth + rng.uniform(-0.025, 0.03), bulge, chip, outer, back=back, most=most)
             laid += 1
 
 

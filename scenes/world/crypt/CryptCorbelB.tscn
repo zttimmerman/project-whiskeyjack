@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_corbel_b.glb" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="Low"]
+size = Vector3(4.1, 0.46, 1.1)
+
+[sub_resource type="BoxShape3D" id="Middle"]
+size = Vector3(4.1, 0.48, 1.56)
+
+[sub_resource type="BoxShape3D" id="High"]
+size = Vector3(4.1, 0.51, 2.03)
+
+[node name="CryptCorbelB" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Low" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0.55)
+shape = SubResource("Low")
+
+[node name="Middle" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.78)
+shape = SubResource("Middle")
+
+[node name="High" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.195, 1.015)
+shape = SubResource("High")

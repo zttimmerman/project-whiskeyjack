@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_buttress_b
+type: prop
+source: scripted
+generator: pier
+variant: buttress
+seed: 1142
+brief: "A broad pier over the gap between two bays."
+triangle_budget: 1320
+texture_size: 256
+atlas: stone
+size_m: [1.62, 4.0, 0.95]
+size_tolerance_m: 0.06
+pivot: base
+palette: [Wet Slate, Rain Stone, Peat Black]

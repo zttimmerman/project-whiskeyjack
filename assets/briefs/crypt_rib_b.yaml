@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_rib_b
+type: prop
+source: scripted
+generator: ceiling
+variant: rib
+seed: 1112
+brief: "A stone beam under a hall's ceiling."
+triangle_budget: 1320
+texture_size: 256
+atlas: stone
+size_m: [4.2, 0.42, 0.65]
+size_tolerance_m: 0.1
+pivot: base
+palette: [Wet Slate, Rain Stone, Peat Black]

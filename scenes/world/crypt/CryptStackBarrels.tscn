@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_barrel_b.glb" id="1_mesh"]
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_barrel_a.glb" id="2_mesh"]
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_keg.glb" id="3_mesh"]
+
+[sub_resource type="CylinderShape3D" id="L"]
+height = 1
+radius = 0.48
+
+[sub_resource type="CylinderShape3D" id="R"]
+height = 1
+radius = 0.48
+
+[sub_resource type="CylinderShape3D" id="Top"]
+height = 0.66
+radius = 0.32
+
+[node name="CryptStackBarrels" type="StaticBody3D"]
+
+[node name="BarrelL" parent="." instance=ExtResource("1_mesh")]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -0.5, 0, 0)
+
+[node name="BarrelR" parent="." instance=ExtResource("2_mesh")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 0.5, 0, 0.03)
+
+[node name="Keg" parent="." instance=ExtResource("3_mesh")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -0.05, 1, 0.02)
+
+[node name="L" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5, 0)
+shape = SubResource("L")
+
+[node name="R" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.03)
+shape = SubResource("R")
+
+[node name="Top" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.33, 0.02)
+shape = SubResource("Top")

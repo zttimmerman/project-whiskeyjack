@@ -1,10 +1,12 @@
 extends GdUnitTestSuite
 
-# Level 1 dressed with the KayKit Dungeon Remastered kit (design bible §5, targets in §9):
+# Level 1 built from the scripted crypt set (design bible §5, targets in §9; backlog level1-crypt-rebuild):
+# - no KayKit piece is left;
 # - what you see is what you collide with: every mesh on the level's navigation region belongs to a
 #   static body whose collision spans the same bounds, and no blockout CSG is left;
-# - the kit keeps one scale for the whole pack, set at import (assets/sources.json source_scale), so
-#   placed pieces are never scaled;
+# - placed pieces are never scaled, and no room shows the same wall face or neighbouring floor tile twice;
+# - lvl_interior_ceiling: every walkable spot is roofed, corridors at 3.5–4.5 m and halls at 5–8 m;
+# - lvl_bare_wall_run_max: no wall runs more than 8 m without a niche, pier, torch, prop or opening;
 # - lvl_dressing_density: 1–3 dressing props per 10 m² in each room;
 # - lvl_light_spacing: no stretch of the critical path longer than 12 m without a visible light source
 #   (the user accepted denser spacing than the band's 8 m, 2026-09-30), and every local light sits on a
@@ -17,10 +19,12 @@ extends GdUnitTestSuite
 const LEVEL := "res://scenes/world/Level1.tscn"
 const CRITICAL_PATH := "res://tests/critical_paths/level1.json"
 const REGION := "NavigationRegion3D"
-const KIT_PREFIX := "res://assets/meshes/kaykit_dungeon_"
-const TORCH_SCENE := "res://assets/meshes/prop_torch.glb"
+const SET := "res://scenes/world/crypt/"
 # Collision may differ from the visible bounds by this much per side (chamfers, raised blocks).
 const BOUNDS_TOLERANCE_M := 0.15
+# A wall's, floor's and ceiling's courses reach this far into the next piece (masonry.py TEETH), where that
+# piece's collision is.
+const TOOTH_M := 0.25
 # Room floors (x, z, width, depth) inside the walls' faces, as laid out in Level1.tscn.
 const ROOMS := {
 	"start": Rect2(-6, -6, 12, 12),
@@ -28,6 +32,20 @@ const ROOMS := {
 	"exit": Rect2(18, 18, 12, 12),
 	"side": Rect2(0.5, -30, 16, 16),
 }
+# Corridor floors, the same way
+const CORRIDORS := {
+	"corridor A": Rect2(6, -2, 10, 4),
+	"corridor B": Rect2(22, 8, 4, 10),
+	"side passage": Rect2(6.5, -14, 4, 12),
+}
+const CORRIDOR_CEILING_M := [3.5, 4.5]
+const HALL_CEILING_M := [5.0, 8.0]
+# Along a hall's walls the ceiling steps down onto them, this far into the room
+const CORBEL_M := 1.75
+const CORBEL_FOOT_M := 3.9
+const BARE_WALL_RUN_MAX_M := 8.0
+# A prop this close to a wall's line stands against it; a torch or niche sits on it
+const WALL_REACH_M := 1.8
 const DRESSING_PER_10M2 := [1.0, 3.0]
 # Wall-mounted props sit in the wall's thickness, just outside the floor rectangle.
 const ROOM_MARGIN_M := 1.0
@@ -57,18 +75,29 @@ func after_test() -> void:
 # box as its meshes (no walk-through walls, no invisible walls), and the CSG blockout is gone.
 func test_level1_collision_matches_visible() -> void:
 	var region: Node3D = _level.get_node(REGION)
+	var ceilings := _level.get_node_or_null("Ceilings")
+	assert_object(ceilings).override_failure_message("Level1 has no Ceilings").is_not_null()
 	var csg := region.find_children("*", "CSGShape3D", true, false)
 	assert_array(csg.map(func(n: Node) -> String: return str(region.get_path_to(n)))).is_empty()
-	for mesh: Node in region.find_children("*", "GeometryInstance3D", true, false):
+	var shown := region.find_children("*", "GeometryInstance3D", true, false)
+	if ceilings:
+		shown += ceilings.find_children("*", "GeometryInstance3D", true, false)
+	for mesh: Node in shown:
+		if _in_fire(mesh):
+			continue
 		(
-			assert_object(_static_body_of(mesh, region))
-			. override_failure_message("%s has no StaticBody3D, so it can be walked through" % region.get_path_to(mesh))
+			assert_object(_static_body_of(mesh, _level))
+			. override_failure_message("%s has no StaticBody3D, so it can be walked through" % _level.get_path_to(mesh))
 			. is_not_null()
 		)
 	var bodies := region.find_children("*", "StaticBody3D", true, false)
+	if ceilings:
+		bodies += ceilings.find_children("*", "StaticBody3D", true, false)
 	assert_int(bodies.size()).is_greater(0)
 	for body: Node in bodies:
-		var what := str(region.get_path_to(body))
+		var what := str(_level.get_path_to(body))
+		var toothed := ["Walls", "Floors", "Ceilings"].has(str(body.get_parent().name))
+		var along := _level_xform(body).basis.x.abs().max_axis_index()
 		var seen := _visible_bounds(body)
 		var solid := _collision_bounds(body)
 		assert_bool(seen.has_volume()).override_failure_message("%s shows nothing (an invisible wall)" % what).is_true()
@@ -84,14 +113,18 @@ func test_level1_collision_matches_visible() -> void:
 						% [what, solid, seen, maxf(d_min, d_max), axis]
 					)
 				)
-				. is_less_equal(BOUNDS_TOLERANCE_M)
+				. is_less_equal(TOOTH_M if toothed and axis == along else BOUNDS_TOLERANCE_M)
 			)
 
 
-# The kit's one scale factor is applied at import; every placed kit piece keeps unit scale.
-func test_level1_kit_pieces_unscaled() -> void:
+func test_level1_has_no_kaykit_piece() -> void:
+	for node: Node in _level.find_children("*", "", true, false):
+		assert_str(node.scene_file_path).not_contains("kaykit").not_contains("/kit/")
+
+
+func test_level1_pieces_unscaled() -> void:
 	var pieces := _level.find_children("*", "Node3D", true, false).filter(
-		func(n: Node) -> bool: return n.scene_file_path.begins_with(KIT_PREFIX)
+		func(n: Node) -> bool: return n.scene_file_path.begins_with(SET)
 	)
 	assert_int(pieces.size()).is_greater(0)
 	for piece: Node3D in pieces:
@@ -101,6 +134,106 @@ func test_level1_kit_pieces_unscaled() -> void:
 			. override_failure_message("%s is scaled %s" % [_level.get_path_to(piece), scale])
 			. is_equal_approx(Vector3.ONE, Vector3.ONE * 0.001)
 		)
+
+
+# lvl_interior_ceiling: over every half metre of floor there is a ceiling piece, and the lowest one there hangs
+# at the design bible's height. A hall may step down to CORBEL_FOOT_M on its walls, over the last CORBEL_M.
+func test_lvl_interior_ceiling() -> void:
+	var roofs := _ceiling_bounds()
+	assert_int(roofs.size()).is_greater(0)
+	if roofs.is_empty():
+		return
+	for space: String in CORRIDORS:
+		_assert_ceiling(space, _grid(CORRIDORS[space]), roofs, CORRIDOR_CEILING_M)
+	for space: String in ROOMS:
+		var middle: Rect2 = (ROOMS[space] as Rect2).grow(-CORBEL_M)
+		var points := _grid(ROOMS[space])
+		var inner := points.filter(func(at: Vector2) -> bool: return middle.has_point(at))
+		_assert_ceiling(space, inner, roofs, HALL_CEILING_M)
+		_assert_ceiling(space, points, roofs, [CORBEL_FOOT_M, HALL_CEILING_M[1]])
+
+
+# lvl_bare_wall_run_max: along each wall, the longest stretch between breaks. Breaks are its ends (a corner or an
+# opening) and every niche, pier, pillar, torch and prop on or against it.
+func test_lvl_bare_wall_run_max() -> void:
+	var breaks: Array[Vector2] = []
+	for group in [REGION + "/Pillars", REGION + "/CorridorPillars", REGION + "/Piers", REGION + "/Dressing", "Torches"]:
+		for child in _level.get_node(group).get_children():
+			if child is Node3D and not child is Light3D:
+				var at := _level_xform(child).origin
+				breaks.append(Vector2(at.x, at.z))
+	for wall in _pieces("Walls"):
+		if "Niche" in wall.scene_file_path or "Doorway" in wall.scene_file_path:
+			var at := _level_xform(wall).origin
+			breaks.append(Vector2(at.x, at.z))
+	var spaces := ROOMS.duplicate()
+	spaces.merge(CORRIDORS)
+	for space: String in spaces:
+		var r: Rect2 = spaces[space]
+		var corners := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]
+		for i in 4:
+			var from: Vector2 = corners[i]
+			var to: Vector2 = corners[(i + 1) % 4]
+			var marks: Array[float] = [0.0, from.distance_to(to)]
+			for at in breaks:
+				var q := Geometry2D.get_closest_point_to_segment(at, from, to)
+				if q.distance_to(at) <= WALL_REACH_M:
+					marks.append(from.distance_to(q))
+			marks.sort()
+			for k in range(1, marks.size()):
+				(
+					assert_float(marks[k] - marks[k - 1])
+					. override_failure_message("%s, %s to %s: %.1f m bare" % [space, from, to, marks[k] - marks[k - 1]])
+					. is_less_equal(BARE_WALL_RUN_MAX_M)
+				)
+
+
+# Walls have two different faces; no room shows one twice. The face is told by which side the room is on.
+func test_no_room_repeats_a_wall_face() -> void:
+	for room: String in ROOMS:
+		var rect: Rect2 = ROOMS[room]
+		var centre := Vector3(rect.get_center().x, 0, rect.get_center().y)
+		var seen := {}
+		for wall in _pieces("Walls"):
+			var xform := _level_xform(wall)
+			if not rect.grow(0.5).has_point(Vector2(xform.origin.x, xform.origin.z)):
+				continue
+			var front := (centre - xform.origin).dot(xform.basis.z) > 0
+			var face := "%s %s" % [wall.scene_file_path.get_file(), "front" if front else "back"]
+			(
+				assert_bool(seen.has(face))
+				. override_failure_message("%s: %s repeats %s (%s)" % [room, wall.name, seen.get(face), face])
+				. is_false()
+			)
+			seen[face] = wall.name
+		assert_int(seen.size()).override_failure_message("%s shows %d walls" % [room, seen.size()]).is_greater(8)
+
+
+# No two neighbouring floor tiles, crates, barrels or pillars are the same piece the same way round
+func test_neighbouring_pieces_differ() -> void:
+	for group: Array in [["Floors", 4.6], ["Dressing", 2.2], ["Pillars", 7.0]]:
+		var pieces := _pieces(group[0])
+		for i in pieces.size():
+			for j in i:
+				var a := _level_xform(pieces[i])
+				var b := _level_xform(pieces[j])
+				if pieces[i].scene_file_path != pieces[j].scene_file_path or a.origin.distance_to(b.origin) > group[1]:
+					continue
+				var turned: bool = group[0] == "Floors" and a.basis.x.dot(b.basis.x) < 0.9
+				(
+					assert_bool(turned)
+					. override_failure_message("%s and %s are the same piece" % [pieces[i].name, pieces[j].name])
+					. is_true()
+				)
+
+
+# BaseEnemy looks the player up in its _ready, so an enemy placed before him in the scene never fights
+func test_enemies_come_after_the_player() -> void:
+	var player := _level.get_node("Player")
+	var enemies := _level.get_children().filter(func(n: Node) -> bool: return n.scene_file_path.contains("/enemies/"))
+	assert_int(enemies.size()).is_equal(7)
+	for enemy: Node in enemies:
+		assert_int(enemy.get_index()).override_failure_message(enemy.name).is_greater(player.get_index())
 
 
 # lvl_dressing_density: 1–3 dressing props per 10 m² of floor in each room (crates, barrels, pillars,
@@ -160,20 +293,20 @@ func test_lvl_light_spacing() -> void:
 		)
 
 
-# Art bible → Rendering: local lights only on visible sources. Every OmniLight3D the level places
-# sits within 1 m of a torch.
+# Art bible → Rendering: local lights only on visible sources. Every OmniLight3D in the level sits within 1 m of a
+# visible fire.
 func test_level1_lights_on_visible_sources() -> void:
-	var torches := _level.find_children("*", "Node3D", true, false).filter(
-		func(n: Node) -> bool: return n.scene_file_path == TORCH_SCENE
+	var fires := _level.find_children("*", "Node3D", true, false).filter(
+		func(n: Node) -> bool: return n.is_in_group("fire")
 	)
 	for light in _level_lights():
 		var at := _level_xform(light).origin
 		var nearest := INF
-		for torch: Node3D in torches:
-			nearest = minf(nearest, at.distance_to(_level_xform(torch).origin))
+		for fire: Node3D in fires:
+			nearest = minf(nearest, at.distance_to(_level_xform(fire).origin))
 		(
 			assert_float(nearest)
-			. override_failure_message("%s is %.2f m from the nearest torch" % [_level.get_path_to(light), nearest])
+			. override_failure_message("%s is %.2f m from the nearest fire" % [_level.get_path_to(light), nearest])
 			. is_less_equal(LIGHT_SOURCE_REACH_M)
 		)
 
@@ -211,13 +344,80 @@ func test_level1_side_room_payoff_in_sight() -> void:
 	)
 
 
-# The level's own local lights (not those inside instanced scenes, such as the player's fill light).
+# The occluders hide what the walls hide and no more: none reaches past the wall it stands in, into a room, a corridor
+# or an opening, where it would make visible things vanish
+func test_level1_occluders_stay_inside_the_walls() -> void:
+	var walls := _pieces("Walls").map(_visible_bounds)
+	walls.append_array(_pieces("Piers").map(_visible_bounds))
+	walls.append_array(_level.get_node("Ceilings").get_children().map(_visible_bounds))
+	var occluders := _level.get_node("Occluders").get_children()
+	assert_int(occluders.size()).is_greater(20)
+	for occluder: OccluderInstance3D in occluders:
+		var size := (occluder.occluder as BoxOccluder3D).size
+		var along := Vector3.RIGHT if size.x > size.z else Vector3.BACK
+		for i in range(-10, 11):
+			for y: float in [-0.4, 0.0, 0.4]:
+				var at := occluder.position + along * size.dot(along) * 0.049 * i + Vector3.UP * size.y * y
+				var covered := walls.any(func(box: AABB) -> bool: return box.grow(0.05).has_point(at))
+				assert_bool(covered).override_failure_message("%s: nothing solid at %s" % [occluder.name, at]).is_true()
+
+
+# The level's local lights: all but the player's fill light
 func _level_lights() -> Array[Node3D]:
 	var lights: Array[Node3D] = []
 	for light in _level.find_children("*", "OmniLight3D", true, false):
-		if light.owner == _level:
+		if not _level.get_node("Player").is_ancestor_of(light):
 			lights.append(light)
 	return lights
+
+
+func _pieces(group: String) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for child in _level.get_node(REGION + "/" + group).get_children():
+		out.append(child as Node3D)
+	return out
+
+
+func _ceiling_bounds() -> Array[AABB]:
+	var out: Array[AABB] = []
+	var parent := _level.get_node_or_null("Ceilings")
+	if parent:
+		for piece in parent.get_children():
+			out.append(_collision_bounds(piece))
+	return out
+
+
+# Points every 0.5 m over a floor rectangle, 0.25 m in from its edges
+func _grid(rect: Rect2) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	for i in int(rect.size.x * 2):
+		for j in int(rect.size.y * 2):
+			out.append(rect.position + Vector2(i + 0.5, j + 0.5) * 0.5)
+	return out
+
+
+# The lowest ceiling over each point is within the band; reports the first point that isn't
+func _assert_ceiling(space: String, points: Array[Vector2], roofs: Array[AABB], band: Array) -> void:
+	for at in points:
+		var low := INF
+		for roof in roofs:
+			if roof.position.x <= at.x and at.x <= roof.end.x and roof.position.z <= at.y and at.y <= roof.end.z:
+				low = minf(low, roof.position.y)
+		(
+			assert_float(low)
+			. override_failure_message("%s at %s: ceiling at %.2f m, not %s" % [space, at, low, band])
+			. is_between(band[0], band[1])
+		)
+		if low < band[0] or low > band[1]:
+			return
+
+
+func _in_fire(node: Node) -> bool:
+	while node != null and node != _level:
+		if node.is_in_group("fire"):
+			return true
+		node = node.get_parent()
+	return false
 
 
 func _critical_path() -> Array[Vector2]:
@@ -265,6 +465,8 @@ func _level_xform(node: Node) -> Transform3D:
 func _visible_bounds(body: Node) -> AABB:
 	var bounds := AABB()
 	for mesh in body.find_children("*", "MeshInstance3D", true, false):
+		if _in_fire(mesh):
+			continue
 		bounds = _merge(bounds, _level_xform(mesh) * (mesh as MeshInstance3D).get_aabb())
 	return bounds
 

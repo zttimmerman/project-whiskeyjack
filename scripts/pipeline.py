@@ -27,7 +27,8 @@ Shared-body characters (brief `source: shared_body`) skip them as well: the clea
 from CC0 packs onto the shared skeleton (scripts/shared_body/), and validate adds the stretch limit and staleness check.
 
 This script never runs a paid Tripo command. When a stage's output is missing, it prints the
-exact `tripo` command; the agent runs that command through the tripo skill
+exact `tripo` command (only if the brief's `tripo_reason` says why the free routes
+don't fit); the agent runs that command through the tripo skill
 (.claude/skills/tripo/), which owns spend gating. Re-running the stage then ingests the
 downloaded files. Resuming is file-based: stages compare SHA-256 hashes of their inputs
 and outputs on disk, never a stored task_id.
@@ -239,7 +240,8 @@ def scripted_brief_errors(b):
         "size_m": (lambda v: isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) for x in v),
                    "three numbers: width, height and depth in Godot's axes"),
         "size_tolerance_m": (lambda v: isinstance(v, float) and v > 0, "a positive number"),
-        "pivot": (lambda v: v in ("base", "edge", "surface"), "base, edge (its back on the tile edge) or surface (a floor)"),
+        "pivot": (lambda v: v in ("base", "edge", "surface", "soffit"),
+                  "base, edge (its back on the tile edge), surface (a floor) or soffit (a ceiling)"),
     }
     for key, (ok, desc) in checks.items():
         if key not in b:
@@ -270,9 +272,15 @@ def scripted_errors(brief, manifest):
 
 
 def scripted_inputs(brief):
-    return [brief["_path"], SCRIPTED / "atlas.py", SCRIPTED / "builder.py", SCRIPTED / "build.py", BLENDER_SCRIPT,
-            SCRIPTED / "generators" / f"{brief['generator']}.py"] + (
-                [SCRIPTED / "generators" / "masonry.py"] if brief["generator"] in ("wall", "steps") else [])
+    """The files a scripted mesh is built from: its brief, the shared helpers, its generator and the generators that one imports."""
+    own = [SCRIPTED / "generators" / f"{brief['generator']}.py"]
+    for path in own:  # grows while it's walked
+        for module, names in re.findall(r"^from generators(?:\.(\w+))? import (.+)$", path.read_text(), re.M):
+            for name in [module] if module else names.split(", "):
+                found = SCRIPTED / "generators" / f"{name}.py"
+                if found not in own:
+                    own.append(found)
+    return [brief["_path"], SCRIPTED / "atlas.py", SCRIPTED / "builder.py", SCRIPTED / "build.py", BLENDER_SCRIPT] + own
 
 
 def is_shared_body(brief):
@@ -828,6 +836,19 @@ def next_attempt_dir(asset_id, kind, attempts, offset=0):
     return f".tripo-out/{asset_id}/{kind}-{n}"
 
 
+def require_tripo_reason(brief, stage):
+    """Every paid command is printed behind this gate: Tripo is the fallback, so the brief must say why the free
+    routes don't fit. It doesn't replace the user's credit confirmation (the tripo skill asks for that)."""
+    reason = brief.get("tripo_reason")
+    if not isinstance(reason, str) or not reason.strip() or "\n" in reason:
+        raise PipelineError(
+            f"{stage}: refusing to print a paid tripo command: {rel(brief['_path'])} has no 'tripo_reason'. Tripo is the "
+            "fallback. Use the first free route that fits (.claude/skills/asset-pipeline/SKILL.md -> Pick the route first): "
+            "scripted (props, level pieces), the shared body (humans), then a sourced CC0 mesh. If none can make this "
+            "asset, add one line to the brief, tripo_reason: \"<what was tried, or why each can't>\", and re-run.")
+    print(f"{stage}: Tripo fallback, because: {reason.strip()}")
+
+
 def tripo_command(*parts):
     return " ".join(p for p in parts if p)
 
@@ -922,6 +943,7 @@ def stage_concept(brief, m, args):
                    approval=m.get("concept_approval") if approved else None, **spend_fields(attempts), **extra)
 
     if args.refine is not None:
+        require_tripo_reason(brief, "concept")
         src = concept_image(find_attempt(attempts, "concept", args.refine))
         prompt = compose_prompt(brief, "refine", args.edit)
         cmd = tripo_command("tripo generate image-to-image", shlex.quote(rel(src)), f"--model {model}",
@@ -946,6 +968,7 @@ def stage_concept(brief, m, args):
         save("awaiting_approval", f"waiting on the user's approval of one of {[a['dir'].name for a in candidates]}")
         return EXIT_AWAITING_APPROVAL
     else:
+        require_tripo_reason(brief, "concept")
         prompt = compose_prompt(brief, "concept")
         cmds = [tripo_command("tripo generate text-to-image", shlex.quote(prompt), f"--model {model}",
                               param_flags(params), f"-o {next_attempt_dir(aid, 'concept', attempts, i)} --no-open --json")
@@ -1013,6 +1036,7 @@ def stage_multiview(brief, m, args):
         print(f"multiview: waiting on the user's concept approval ({why}); run --stage concept")
         return EXIT_AWAITING_APPROVAL
     elif pick is None:
+        require_tripo_reason(brief, "multiview")
         cmd = tripo_command("tripo generate image-to-multiview", shlex.quote(rel(approved)),
                             f"-o {next_attempt_dir(aid, 'multiview', attempts)} --no-open --json")
         print(f"multiview: {reason}. Generate it through the tripo skill:\n  {cmd}")
@@ -1088,6 +1112,7 @@ def stage_model(brief, m, args):
             print(f"model: no base mesh on disk, and no multiview sheet to build one from ({why or 'the sheet has no front view'}). "
                   "Run --stage concept, then --stage multiview.")
             return EXIT_AWAITING_APPROVAL if approved_concept(brief, m)[0] is None else EXIT_AWAITING
+        require_tripo_reason(brief, "model")
         cmd = tripo_command("tripo make", " ".join(shlex.quote(rel(views[v])) for v in VIEWS if v in views),
                             f"--model {brief['tripo_model']}", param_flags(params),
                             f"-o {next_attempt_dir(aid, 'attempt', attempts)} --no-open --json")
@@ -1188,6 +1213,7 @@ def stage_rig(brief, m, args):
             record(m, "rig", status, inputs, list(outputs), msg, params=params, **spend_fields(attempts), **extra)
 
     if pick is None:
+        require_tripo_reason(brief, "rig")
         cmd = tripo_command("tripo anim rig", shlex.quote(rel(model)), "--rig-type biped", f"--spec {RIG_SPEC}",
                             "--out-format glb", param_flags({"model": rig_model}),
                             f"-o {next_attempt_dir(aid, 'rig', attempts)} --no-open --json")
