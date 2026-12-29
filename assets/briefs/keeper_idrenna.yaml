@@ -17,14 +17,18 @@ library: data/animations/keeper_library.tres
 animations: [idle, walk]
 palette: [Peat Black, Barrow Oak]
 # Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
+# Garment trial, route B: the over-robe from scripts/tools/trials/garment_b/ (gb_ parts)
 parts:
   - {part: f_head, aged: true}
   - {part: f_hands, keep: 0.7, aged: true}
-  - {part: f_hair_long, keep: 0.6, dye: grey_hair}
+  - {part: f_hair_long, keep: 0.55, dye: grey_hair}
   - {part: f_brows, keep: 0.3, dye: grey_hair, aged: true}
   - {part: f_eyes, keep: 0.5}
   - {part: f_hood, cloth: peat, leather: oak}
-  - {part: f_sleeves, keep: 0.85, cloth: peat, leather: peat}
+  - {part: f_sleeves, keep: 0.5, cloth: peat, leather: peat}
   - {part: f_loose_tunic, cloth: oak, leather: peat, metal: oak}
   - {part: f_loose_trousers, cloth: peat, leather: peat}
-  - {part: f_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}
+  - {part: f_boots, keep: 0.35, cloth: peat, leather: peat, metal: peat}
+  - {part: gb_robe}
+  - {part: gb_mantle}
+  - {part: gb_cord}
