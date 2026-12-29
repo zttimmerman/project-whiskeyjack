@@ -145,7 +145,7 @@ Each group owns one **primary** color that no other group uses as a primary, so 
 
 ## Sourcing: generate or download
 
-**Generate what carries identity; download the rest.** Characters, faction-marked gear and anything the camera lingers on go through the Tripo pipeline and a brief. Generic dressing (barrels, crates, rubble, furniture) can come from CC0 sources. Downloaded assets go through the same clean stage (facing, flat shading, color correction toward the palette, budget assert), so they land in the same color space and shading standard as generated ones. How to import them is in the asset-pipeline skill (`.claude/skills/asset-pipeline/SKILL.md` → Sourced assets).
+**The asset-pipeline skill's route table decides how each kind of asset is made** (scripts, the shared body, live Blender, CC0 sources, Tripo last). Whatever the route, it gets a brief. Downloaded assets go through the same clean stage (facing, flat shading, color correction toward the palette, budget assert), so they land in the same color space and shading standard as generated ones. How to import them is in the asset-pipeline skill (`.claude/skills/asset-pipeline/SKILL.md` → Sourced assets).
 
 ## Design brief format
 

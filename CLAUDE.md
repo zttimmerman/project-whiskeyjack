@@ -293,7 +293,7 @@ The `addons/godot_ai` editor plugin (pinned v4.3.0) lets Claude drive a running 
 - **Three fix rounds at most** on a route; then the next one, or stop and report. An agent looks at photos of its own work in the game's lighting before the user does.
 - **Never hand-code a body, face or creature, or type geometry in vertex by vertex,** and don't repair generated meshes by script (baked-in weapons, hands, faces): regenerate with a better prompt, or fix them by hand in Blender's GUI.
 - **Everything goes through `scripts/pipeline.py`** and gets a committed manifest: brief, clean, validate. Clean drops every map but the albedo and fails anything over budget; it never decimates.
-- **Judge every stage:** run the `judge:` command `pipeline.py` prints, with the `asset-judge` subagent. `escalate` goes to the user. The judge misses faint facial features, so check faces on new characters yourself.
+- **Judge every stage that prints a `judge:` command** (scripted assets don't): run it, with the `asset-judge` subagent. `escalate` goes to the user. The judge misses faint facial features, so check faces on new characters yourself.
 - **The user checks looks on a photo page** (`scripts/review/photo_page.py`), only when the asset-pipeline skill → The human check calls for one.
 - **Sourced assets are CC0 only,** with provenance in `assets/sources.json`. Raw packs stay in the gitignored `.downloads/`.
 - **Blender MCP:** it's the user's open program. Read the `live-blender` skill before any call, tell the user first, and never use its generators, libraries or cloud render (`generate_*`, `rig_model`, `render_cloud`, `search_assets`, `import_asset`): they bypass the manifest, the licence check and the spend cap.
@@ -310,7 +310,7 @@ The `addons/godot_ai` editor plugin (pinned v4.3.0) lets Claude drive a running 
 
 - **Animation comes from the shared Quaternius library,** retargeted onto each character, never authored per model. Use the asset-pipeline skill → Animation library for any clip work, its fix ladder for a bad clip, and the motion review to judge it.
 - **No armatures, painted weights or keyframes by hand or through an MCP.** The only exceptions are deterministic steps or committed scripts: rigid rebinding, skirt reweighting, scripted keyframe clips, and weight transfer onto clothing shells. When each applies is in the asset-pipeline skill → Rigging rules.
-- **Characters use a humanoid skeleton that maps onto `SkeletonProfileHumanoid`.** If a model has none, stop and ask the user how it should be rigged.
+- **Human-shaped characters use a humanoid skeleton that maps onto `SkeletonProfileHumanoid`.** If a model has none, stop and ask the user how it should be rigged. Creatures keep their own rig, with a limb map (asset-pipeline skill).
 - **Never write bone names in scripts, scenes or call sites:** they live in the rig's `SocketMap` (`data/rigs/<rig>_sockets.tres`), and props attach through `held_props`.
 - **Clip names the game code plays:** player `idle`, `idle_guard`, `run`, `dodge_roll`, `attack_light`, `attack_heavy`, `death`; enemies `idle`, `run`, `attack`, `stagger`, `death`.
 

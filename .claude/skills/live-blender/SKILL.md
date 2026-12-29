@@ -25,7 +25,7 @@ description: Shape a one-off hero piece (ornate helmet, statue, altar, garment s
 7. **Keep the code as you go,** in a script file in your worktree. Rebuild from it regularly, rather than reconstructing the steps at the end.
 8. **Finish with the script** (below). Then switch the window back to the user's scene, leave your scene unless they want it gone, and **tell the user you're done**, with its name.
 
-**Stop at three rounds of the same fault,** as on every route (asset-pipeline skill).
+**Stop at three rounds of the same fault,** as on every route. Looks that move the shape forward don't count: the trial helmet took about 12.
 
 ## Never
 
@@ -41,7 +41,7 @@ description: Shape a one-off hero piece (ornate helmet, statue, altar, garment s
 1. **It starts from nothing,** in headless Blender (`-b --factory-startup`), with fixed seeds, no downloads and no reference to the live file. Example: `git show spike/helmet-b:scripts/tools/trials/helmet_b/build_helmet.py`.
 2. **Run it twice** under `scripts/tools/godot_timeout.sh BLENDER_TIMEOUT 300 <label>` and compare the GLBs' SHA-256: they must be identical.
 3. **Compare it with the live shape:** same triangle count, bounding box and vertex positions (allow rounding), and the same view of both side by side. If they differ, the script is wrong or a live step is missing from it.
-4. **Carry on with its route** in the asset-pipeline skill: a prop becomes a generator with a `source: scripted` brief. A worn piece has no pipeline brief yet, so follow `docs/backlog/helmets-to-ship.md`.
+4. **Carry on with its route** in the asset-pipeline skill: a prop becomes a generator with a `source: scripted` brief. A worn piece can't ship until its brief type and budget exist (the same skill → Pick the route first, "Anything worn and rigid").
 5. **Photograph it in the game,** then the human check. Blender's view isn't the game's light.
 
 ## Setup

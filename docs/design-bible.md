@@ -203,7 +203,7 @@ Units are metres; the player is 1.8 m tall.
 | `ttk_levy_player` | 10–14 hits | levy hits to kill the player, equal level, starting gear equipped | 12 (9 damage per hit) |
 | `enc_first_fight_hp_cost` | 10–15% | HP lost in the scripted sensible-player 1-on-1 | 0% for the scripted perfect dodger (the skilled ceiling); no "reasonable player" scenario yet |
 | `enc_group_max_first_area` | ≤ 3 | enemies engaged in any one fight, first area | 3 |
-| `enc_spacing_s` | 20–60 s | walking time between fights on a spoke | about 5–10 s |
+| `enc_spacing_s` | 20–60 s | walking time between fights on a spoke | 22.8 s (Level 1) |
 | `lvl_interior_ceiling` | present | every interior space has a ceiling | Level 1: all (corridors 4.05 m, halls 5.45 m under ribs at 5.03 m); Level 2: none |
 | `lvl_corridor_width_min` | ≥ 3 m | narrowest combat corridor | 4 m |
 | `lvl_bare_wall_run_max` | ≤ 8 m | longest unbroken wall run | Level 1: 8 m or less; Level 2 not measured |

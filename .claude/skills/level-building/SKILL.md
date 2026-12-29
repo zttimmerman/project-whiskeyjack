@@ -15,7 +15,8 @@ description: How to build or change a level, room, corridor or dungeon in this p
 
 1. **Which kind of job is it?**
    - A new room or level: go on.
-   - Replacing or relayouting a level that ships: that's wholesale, so **ask the user first**. Rebuild it without changing the layout, routes, encounters, triggers or node names unless they asked for that.
+   - "The crypt" or "the next room" without a name is ambiguous: Level 1 is the Eastern Road but uses the crypt set, Level 2 is the Hollow Choir and is still grey boxes, and `CryptRoom.tscn` is only a reference room. Say which you'd take, and ask.
+   - Replacing or relayouting a level that ships, or one of its rooms: that's wholesale, so **ask the user first**. Rebuild it without changing the layout, routes, encounters, triggers or node names unless they asked for that.
    - The first level in a new style: build one small room, and get the user's yes before a whole level (`docs/backlog/README.md` → When to stop and rethink the method).
 2. **Read** the design bible sections above, the place's entry in `docs/world/`, and `docs/backlog/camera-wall-snap-in.md`.
 3. **Take the "before" photos and measurements now** if the level exists (step 6), from the untouched scene.
@@ -27,7 +28,7 @@ description: How to build or change a level, room, corridor or dungeon in this p
 - **The pieces** are the wrapper scenes `scenes/world/crypt/Crypt*.tscn`: a StaticBody3D with the mesh and box or cylinder collision. Their sizes are `size_m` in `assets/briefs/crypt_*.yaml`. Don't use `scenes/world/kit/` (KayKit); it's being replaced.
 - **A piece that's missing** (a sarcophagus, a different door): build it with the asset-pipeline skill → Scripted assets, then write its wrapper scene like `CryptChest.tscn`. Collision must span what you see.
 - **Never scale a piece.** Use the half pieces for odd lengths, and turn floors and ceilings by 180° for variety.
-- **The grid:** floors, walls and ceilings are 4 m bays that interlock at their joins; half pieces are 2 m.
+- **The grid:** floors, walls and ceilings are 4 m bays that interlock at their joins; half pieces are 2 m. An old room that isn't a multiple of 2 m (Level 2's 5 × 6 m alcoves) needs a small size change or a new piece; put it in your question to the user.
 
 | Piece | Where it goes (as in Level 1) |
 |---|---|
@@ -55,7 +56,8 @@ description: How to build or change a level, room, corridor or dungeon in this p
 
 - **Roofed crypt interiors use the warm key the user approved.** Copy Level 1's `DirectionalLight3D` and `Environment_level1`; the values and their reason are in the art bible → Rendering. The cool standard key in `CryptRoom.tscn` isn't the one for levels.
 - **Every other light sits on a visible flame.** `CryptTorch.tscn` carries its own light. Never add a light with no source, and never brighten a texture to fix a dark room.
-- **If the floor or the characters read too dark,** move or add torches first, then change ambient or key energy, and measure again. A different key or mood is the user's decision.
+- **If the floor or the characters read too dark,** move or add torches first, then change ambient or key energy, and measure again. A different key or mood is the user's decision, and so is a place whose world-bible light isn't warm flame (the Hollow Choir's grey shafts).
+- **Key and environment belong to the whole level.** Rebuilding one room of a level relights the others too, so photograph those as well.
 
 ## 5. Register it, and test
 
