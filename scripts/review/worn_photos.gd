@@ -9,9 +9,9 @@ extends Node
 const FOV := 34.0
 # name: [degrees around him from the front, distance (m), camera height above the piece (m)]
 const VIEWS := {
-	"front": [0.0, 0.95, 0.05],
-	"three_quarter": [40.0, 0.95, 0.15],
-	"side": [90.0, 0.95, 0.05],
+	"front": [0.0, 1.1, 0.05],
+	"three_quarter": [40.0, 1.1, 0.15],
+	"side": [90.0, 1.1, 0.05],
 	"back": [180.0, 1.0, 0.2],
 	"rear_quarter": [145.0, 1.1, 0.25],
 	"five_metres": [160.0, 5.0, 0.6],
@@ -84,7 +84,7 @@ func _pose(anim: AnimationPlayer, skel: Skeleton3D, clip: String, share: float) 
 
 func _shoot(cam: Camera3D, hook: Node3D, forward: Vector3, view: Array, shot: String) -> void:
 	await _frames(2)
-	var at := hook.global_position + Vector3(0, 0.06, 0)
+	var at := hook.global_position + Vector3(0, 0.12, 0)
 	cam.global_position = at + forward.rotated(Vector3.UP, deg_to_rad(view[0])) * view[1] + Vector3(0, view[2], 0)
 	cam.look_at(at)
 	await _frames(3)
