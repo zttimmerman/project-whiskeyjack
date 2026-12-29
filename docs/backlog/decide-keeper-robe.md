@@ -1,7 +1,7 @@
 ---
 id: decide-keeper-robe
 title: "Does Idrenna's finished robe ship?"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: []
@@ -10,6 +10,10 @@ branch: null
 pr: null
 updated: 2026-12-29
 ---
+## Goal
+
+The user decides whether Idrenna's finished robe ships.
+
 ## Question
 
 Is the finished robe good to merge? The photos are in `.replay-out/robe/`, beside the two trials.
@@ -22,3 +26,7 @@ Is the finished robe good to merge? The photos are in `.replay-out/robe/`, besid
 ## Recommendation
 
 Merge, and accept the judge's mesh finding as a rest-pose effect. Do the sleeve before she first walks in the game.
+
+## Outcome
+
+Yes (the user, 2026-12-29), from the page https://claude.ai/artifact/QrBzH81x3Hj6HLG9BZ5G3S, on condition that the sleeve in the walk is fixed later: `cape-over-hanging-arms`, before she first walks.

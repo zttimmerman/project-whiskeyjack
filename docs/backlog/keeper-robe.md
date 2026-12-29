@@ -1,7 +1,7 @@
 ---
 id: keeper-robe
 title: "Finish Keeper Idrenna's robe: A's design with B's folds"
-status: in-review
+status: done
 kind: asset
 targets: []
 after: [spike-garment-two-ways, shared-body-people]

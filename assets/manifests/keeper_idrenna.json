@@ -3482,7 +3482,7 @@
     "sha256": "e46d9a4eed32ef1cda3917962b148c7f4f14fddef6eca7eb5a00a21a26c66a45"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T21:47:01+00:00",
+  "updated_at": "2026-12-29T21:58:59+00:00",
   "judgments": [
     {
       "kind": "verdict",
@@ -4888,6 +4888,12 @@
       "escalation_reason": null,
       "summary": "The walk stays in place, both feet step and plant within tolerance, no limb breaks and all 7 assertions pass; only minor shoulder-layer, hem-stretch and foot-roll findings remain.",
       "next": "proceed to the next stage"
+    },
+    {
+      "kind": "resolution",
+      "stage": "mesh",
+      "recorded_at": "2026-12-29T21:58:59+00:00",
+      "decision": "User approved the finished robe from photos, 2026-12-29. The robe cutting the cape with arms straight out is a rest-pose effect the game never shows."
     }
   ]
 }

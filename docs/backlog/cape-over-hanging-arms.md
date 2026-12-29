@@ -1,7 +1,7 @@
 ---
 id: cape-over-hanging-arms
 title: "Keep a sleeve from breaking through a cape's edge in the walk"
-status: proposed
+status: ready
 kind: fix
 targets: []
 after: [keeper-robe]
@@ -13,6 +13,8 @@ updated: 2026-12-29
 ## Goal
 
 Idrenna's right upper arm stays under her shoulder cape in the walk. It breaks through the trimmed edge by up to 2.8 cm at the back of the arm. Her idle is clean, and she only stands in the game today, so it shows only once she walks.
+
+**Must be done before Idrenna first walks in the game.** The user approved the robe on that condition, 2026-12-29: "Yes approved, if we fix the walk issue later." Any item that makes her walk lists this one in `after`.
 
 ## Scope
 
