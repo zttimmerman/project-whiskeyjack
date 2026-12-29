@@ -12,7 +12,7 @@ updated: 2026-12-29
 ---
 ## Goal
 
-After `people-variety`, eyes and brows are what the people of one sex still share: every man has the same thick, notched brows and every woman the same lids and lashes, only moved, narrowed or dyed. They're the last strong "family likeness" at talking distance.
+After `people-variety`, eyes and brows are what the people of one sex still share: every man has the same brows and every woman the same lids, only moved, thinned or dyed. They're the last strong "family likeness" at talking distance.
 
 ## Scope
 
