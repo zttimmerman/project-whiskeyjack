@@ -1,7 +1,7 @@
 ---
 id: keeper-idrenna-character
 title: "Replace the grey capsule in Level 1 with Keeper Idrenna"
-status: in-review
+status: done
 kind: asset
 targets: []
 after: [shared-body-production, level1-crypt-rebuild]

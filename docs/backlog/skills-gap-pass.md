@@ -1,7 +1,7 @@
 ---
 id: skills-gap-pass
 title: "Write down how assets and levels are made now, and test it on fresh agents"
-status: in-review
+status: done
 kind: docs
 targets: []
 after: []

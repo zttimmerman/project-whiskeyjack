@@ -1,7 +1,7 @@
 ---
 id: spike-helmet-two-ways
 title: "Spike: one ornate helmet, by script and by live Blender"
-status: in-review
+status: done
 kind: spike
 targets: []
 after: [decide-shared-body]

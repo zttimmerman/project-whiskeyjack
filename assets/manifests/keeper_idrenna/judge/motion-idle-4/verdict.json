@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "summary": "The folded-arms idle stays in place with both feet still, shows no broken joints or visible tears, and passes all five assertions; only close-up minor findings remain.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "A tiny pale, skin-colored triangle shows on the character's left upper arm, beside the sleeve strap where the tunic sleeve meets the dark undersleeve. It looks like skin poking through or a small gap in the cloth. It is about 1 cm across and can't be seen in the frame strip.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-4/04_stretch_detail.png (FRONT, right side of the image, just left of the strap)"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The metrics report 17 covered vertices poking through by up to 5.0 cm, and a seam gap of up to 5.9 cm, at the upper back/neck near the hood's lower edge (height 1.52 m, t=2.1 s). Nothing is visible there in the side view at t=2.12 s or in the back close-up. That close-up is at t=0.60 s, so no image shows the worst moment from behind.",
+      "evidence": "metrics.motion.seam_gap; assets/manifests/keeper_idrenna/judge/motion-idle-4/01_frame_strip.png (side, frame 12); assets/manifests/keeper_idrenna/judge/motion-idle-4/04_stretch_detail.png (BACK)"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "Both upper sleeves carry a dark strap with what looks like a buckle or fastening tab, while the brief says 'no buckles'. This belongs to the outfit, not the clip, and reads only up close.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-4/04_stretch_detail.png (FRONT, both upper arms); brief.brief"
+    }
+  ],
+  "questions_answered": [
+    "It stays in place. The 14 silhouettes overlap almost completely in the side and top views, with only a thin fringe at the head and forearms; hips travel is 0.008 m at most and 0.0 m at the end.",
+    "Yes. Both feet are planted for the whole clip at 0.0 m/s, and the root only sways by up to 0.008 m, which fits a gameplay speed of 0 m/s.",
+    "Not applicable: this is an idle, not a locomotion clip. Both feet stay planted throughout, as intended.",
+    "No broken pose. The arms stay folded in front of the chest without visibly passing through the torso, and no joint is twisted or collapsed. She holds a steady stoop with clearly bent knees and a forward head in every frame, which reads as a deliberate old-woman posture. The worst-stretched edges (up to 4.64x, at the shoulders and right armpit) show no visible tear; the only blemish is the tiny pale triangle on the left upper arm.",
+    "All five pass: root travel 0.0043 (limit 0.0834), foot slide 0.0 (0.2778), bind deviation 0.559 (1.0), clothing stretch 1.652 (1.83), and 0 wrong-clip frames (0). The play-path check covered 0 handovers, so this packet says nothing about blending between idle and walk. The single-edge stretch maximum of 3.643 is reported only, not asserted."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-idle-4/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-4/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-4/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-4/04_stretch_detail.png"
+  ]
+}

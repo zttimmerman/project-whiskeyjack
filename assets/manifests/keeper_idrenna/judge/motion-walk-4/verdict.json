@@ -1,0 +1,43 @@
+{
+  "verdict": "pass",
+  "summary": "The walk stays in place, both feet step and plant within tolerance, no pose is broken and all 7 assertions pass; only minor findings remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Each foot slips briefly at the end of its stance, as the other foot lands: the left foot peaks at about 0.5 m/s near t=0.70 s, and the right foot is at about 0.66 m/s at t=0.00 s, falling to near zero by about 0.10 s. Through the rest of each stance the foot speed is near zero, and the 90th percentile (0.284 m/s) is within the limit.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-4/03_plots.png (ground-relative speed plot); foot_slide_max_mps 0.66, foot_slide_p90_bhps 0.1577"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "A few tunic edges at the front of both armpits stretch to about 4.4x their bind length. The cloth there shows no tear, spike or hole in the front or back view, and the clothing p99 gate passes.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-4/04_stretch_detail.png; edge_stretch_max 3.382; assertion 'clothing stretch in walk' 1.566 against 1.789"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report 31 covered vertices poking through by up to 3.8 cm, worst at the back of the neck (height 1.52 m, t=0.80 s). No skin shows through the hood or collar in the back view at t=0.93 s or in the strip, so nothing is visible in the supplied views.",
+      "evidence": "seam_gap.poke_through_max_m 0.0379, poke_through_vertices 31; assets/manifests/keeper_idrenna/judge/motion-walk-4/04_stretch_detail.png (BACK), 01_frame_strip.png"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "This concerns the mesh, not the clip: a small dark strap with what looks like a buckle or fastening sits on the outer edge of the character's left short sleeve, while the brief says no buckles. It is small and visible only up close.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-4/04_stretch_detail.png (FRONT, right side of the image, sleeve edge)"
+    }
+  ],
+  "questions_answered": [
+    "The body stays in place. In the onion skin the torso overlaps itself around the origin post, and the hips only sway sideways, 0.059 m at most, ending at 0.00 m with no forward drift or fling.",
+    "Yes. Planted feet sit near zero ground-relative speed for most of each stance, with a short slip as weight transfers (peaks about 0.5 to 0.66 m/s, p90 0.284 m/s, within the limit). The root holds steady at the 0.8 m/s gameplay speed.",
+    "Yes, both feet step alternately. Left and right each lift 0.184 m and swing 0.643 m and 0.647 m, visible in the strip and as two matching humps in the height plot. No foot is frozen.",
+    "No broken pose. Knees and elbows bend the right way, the arms stay at the sides or in front with no limb through the body, and no skin or cloth is visibly torn. The torso and head hold a consistent forward stoop in every frame. The armpit stretch is not visible as a defect.",
+    "All 7 assertions pass, so there is no failure to tie to the images. The reported-only edge stretch maximum (3.382) is at the armpits and shows no visible tear."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-walk-4/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-4/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-4/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-4/04_stretch_detail.png"
+  ]
+}

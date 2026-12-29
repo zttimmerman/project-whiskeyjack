@@ -1,0 +1,48 @@
+{
+  "verdict": "pass",
+  "summary": "Every element in the brief is present, all five assertions pass, and only small close-up flaws remain at the sleeve cuffs, the back of one shoulder and the hair length.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "A small thin tab sticks up from the top outer edge of both short-sleeve cuffs, with a sliver of background showing between it and the cuff. It reads as a tiny spike or loose fragment. At full-body size it is only a nub on each cuff.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-4/07_closeup_front.png and assets/manifests/keeper_idrenna/judge/mesh-4/08_closeup_back.png (both cuffs, top outer corner); nubs also visible in 01_front.png and 05_clay_front.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "A hard-edged vertical step in shading runs down the back of the tunic where the sleeve meets the body, on the image-right side only. The other shoulder blends smoothly. The images don't show whether it is a texture seam or a small fold in the mesh.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-4/08_closeup_back.png (image-right shoulder, just inside the sleeve); fainter in 03_back.png"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "The grey hair is clearly present but ends at about the base of the neck, inside the hood, so it reads as medium length and not distinctly long.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-4/07_closeup_front.png, 05_clay_front.png"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "The wireframe view shows long straight lines running from the sleeves and hands out of the frame on both sides. I read these as a wireframe render artifact, not real spikes: the textured and clay views show nothing there, and the measured size is 1.664 x 0.377 x 1.801 m, which leaves no room for geometry that far out. They may come from sliver triangles near the cuffs.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-4/06_wireframe_front.png against 01_front.png and 05_clay_front.png; metrics.mesh.true_dims_m"
+    }
+  ],
+  "questions_answered": [
+    "No concept, and brief.prompt is null, so judged against the brief text. Lined, hollow-cheeked old face: present. Grey hair: present, but changed in length (ends about the base of the neck). Raised peat-black hood: present. Oak-brown tunic: present, belted, with a flared hem; it sits fairly close to the torso, so 'loose' is only partly met. Peat-dark sleeves: present, running into fingerless hand coverings. Trousers: present, gathered below the knee. Worn boots: present. Plain belt: present. No armour and no buckles seen; the chest has plain dark toggle bars. No amber on the clothes.",
+    "Nothing is missing and no limbs are fused; the fingers are separate. The 100 open loops show no visible gaps or exposed skin at the hems, collar or hood in these views. Small flaws: a thin tab with a sliver gap on top of each sleeve cuff, and a one-sided hard step at the back of one shoulder. No extra props. The long lines in the wireframe view look like a render artifact.",
+    "Yes. 14769 of 15000 triangles, and one 1024 x 1024 albedo texture. There is no size assertion, but the measured height is 1.801 m against the 1.8 m target.",
+    "The packet has no color assertions, so there is no measured color result. By eye both palette colors are present: Peat Black on the hood, sleeves, trousers, belt and boots, and Barrow Oak on the tunic. The tunic renders much darker than #8C5933, but the face is also very dark in these views, so the dim render probably accounts for at least part of that. No large area is in a color the brief doesn't ask for.",
+    "Yes. humanoid_mappable is true, missing_required is empty, and both sockets resolve (hand_l to LeftHand, hand_r to RightHand). The warnings about several spine bones looking like Spine and about idle and walk coming from the shared library did not fail validation.",
+    "Eyes: clearly present (brown irises, lids and brows). Nose: clearly present. Mouth: clearly present, with lines around it. All seen in 07_closeup_front.png."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/mesh-4/01_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-4/02_right.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-4/03_back.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-4/04_top.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-4/05_clay_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-4/06_wireframe_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-4/07_closeup_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-4/08_closeup_back.png"
+  ]
+}

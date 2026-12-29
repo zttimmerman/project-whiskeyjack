@@ -1,7 +1,7 @@
 ---
 id: level1-leftover-props
 title: "Replace Level 1's weapon rack and red potion with scripted ones"
-status: in-review
+status: done
 kind: asset
 targets: []
 after: [level1-crypt-rebuild]
