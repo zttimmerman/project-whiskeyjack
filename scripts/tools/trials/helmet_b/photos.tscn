@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/trials/helmet_b/photos.gd" id="1_photos"]
+
+[node name="HelmetPhotos" type="Node"]
+script = ExtResource("1_photos")
