@@ -201,7 +201,7 @@ class OutfitStretchGate(unittest.TestCase):
                 mock.patch.object(judge.P, "outfit_stretch_limit", return_value=1.15):
             (Path(d) / "run_metrics.json").write_text(json.dumps(mm))
             judge.packet_motion(packet, Path(d), {"asset_id": "anyone", "source": source},
-                                {"stages": {"clean": {"report": clean}}}, argparse.Namespace(clip="run", motion_dir=d), REL)
+                                {"stages": {"clean": {"report": clean}}}, argparse.Namespace(clip="run", motion_dir=d, replay=None), REL)
         return packet, {a["name"]: a for a in packet["assertions"]}
 
     def test_shared_body_worst_edge_is_reported_not_asserted(self):

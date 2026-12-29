@@ -24,7 +24,10 @@ func test_the_model_library_and_its_clips_are_hashed() -> void:
 
 func test_a_raw_pack_counts_as_the_library() -> void:
 	var pack := "res://assets/animations/quaternius/UAL1_Standard.glb"
-	var files := ReviewSources.files(MODEL, "", [pack])
+	var packs := ReviewSources.packs("UAL1:Death01=death_raw,UAL1:Idle=idle_raw", {"UAL1": pack, "UAL2": "unused"})
+	assert_array(packs).is_equal([pack])
+	assert_array(ReviewSources.packs("", {})).is_empty()
+	var files := ReviewSources.files(MODEL, "", packs)
 	assert_array(files.map(func(f): return f["role"])).is_equal(["model", "library"])
 
 
