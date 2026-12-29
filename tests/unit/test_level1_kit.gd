@@ -122,6 +122,21 @@ func test_level1_has_no_kaykit_piece() -> void:
 		assert_str(node.scene_file_path).not_contains("kaykit").not_contains("/kit/")
 
 
+# Nothing beside the crypt set may predate it: every mesh in the dressing comes from a scripted piece
+func test_level1_dressing_is_all_scripted() -> void:
+	for mesh: Node in _level.get_node(REGION + "/Dressing").find_children("*", "MeshInstance3D", true, false):
+		if _in_fire(mesh):
+			continue
+		var from := mesh
+		while from != _level and not from.scene_file_path.begins_with("res://assets/meshes/"):
+			from = from.get_parent()
+		(
+			assert_str(from.scene_file_path.get_file())
+			. override_failure_message("%s isn't a crypt piece" % _level.get_path_to(mesh))
+			. starts_with("crypt_")
+		)
+
+
 func test_level1_pieces_unscaled() -> void:
 	var pieces := _level.find_children("*", "Node3D", true, false).filter(
 		func(n: Node) -> bool: return n.scene_file_path.begins_with(SET)
