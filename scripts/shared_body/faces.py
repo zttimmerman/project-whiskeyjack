@@ -76,6 +76,12 @@ LEGS = {
 UPPER_ARM, FOREARM, THIGH, CALF, NECK_GROWS = 0.30, 0.20, 0.20, 0.12, 0.20
 INNER_THIGH = 0.4  # legs grow this much of it towards each other, so they don't meet
 
+# The packs' eyes are a cartoon's: they show 1.7 times as much as MakeHuman's average head's, on both bodies. A grounded
+# person's are this much smaller, lids and all, and their brows are thinner
+SMALLER_EYES = {"male": 0.11, "female": 0.16}
+EYE_MIDDLE, EYE_ROUND, EYE_FADE = (0.0345, -0.064, EYE), (0.018, 0.035, 0.015), (0.7, 1.5)  # nothing past the socket moves
+BROWS_THINNER, BROWS_SUNK = 0.62, 0.0012  # and metres closer to the skin, or they stand out as a shelf
+
 
 def smooth(x, low, high):
     t = np.clip((x - low) / (high - low), 0, 1)
@@ -96,7 +102,7 @@ def to_reference(v, body):
 
 
 def shapes(face):
-    out = {k: face[k] for k in ("length", *SHAPES, *catalog.OWN_SHAPES) if face.get(k)}
+    out = {k: face[k] for k in ("length", *SHAPES, *catalog.OWN_SHAPES, "grounded") if face.get(k)}
     if face.get("head", "plain") != "plain":
         out["head"] = face["head"]
     return out
@@ -116,6 +122,11 @@ def move(v, face, body):
                 away = r - np.array(centre) * mirror
                 near = np.exp(-((away / spread) ** 2).sum(axis=1) / 2)[:, None]
                 out += amount * near * np.array(change) * (mirror if kind == PUSH else away)
+    if "grounded" in chosen:
+        for side in (1, -1):
+            away = r - np.array(EYE_MIDDLE) * [side, 1, 1]
+            near = 1 - smooth(np.linalg.norm(away / EYE_ROUND, axis=1), *EYE_FADE)[:, None]
+            out -= SMALLER_EYES[body] * near * away * [1, 0, 1]
     if "length" in chosen:
         up = r[:, 2] - EYE
         out[:, 2] += chosen["length"] * up * np.where(up < 0, LENGTH_BELOW, LENGTH_ABOVE)
@@ -134,6 +145,17 @@ def apply(v, face, body, ages):
         out = aged if r is v else v + (aged - r)
     shift = move(v, face, body)
     return out + shift if shapes(face) else out, shift
+
+
+def thin_brows(v):
+    """The brow mesh drawn in towards its own middle line, which takes most of its ragged edge with it."""
+    out = np.array(v, dtype=float)
+    for side in (v[:, 0] > 0, v[:, 0] < 0):
+        x, z = v[side, 0], v[side, 2]
+        middle = np.polyval(np.polyfit(x, z, 2), x)
+        out[side, 2] = middle + (z - middle) * BROWS_THINNER
+    out[:, 1] += BROWS_SUNK
+    return out
 
 
 def limb(v, joints, along, upper, lower):

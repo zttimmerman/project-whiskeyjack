@@ -19,21 +19,21 @@ OUT = ROOT / "assets" / "shared_body" / "heads.npz"
 
 # What each is made of: {target: share}, "@" standing for both sides. A setting has its -1 and its 1.
 KINDS = {
-    "round": {"head/head-round": 0.9, "head/head-fat-incr": 0.8, "nose/nose-volume-incr": 0.6, "nose/nose-point-up": 0.6,
-              "eyes/@eye-trans-in": 0.4, "chin/chin-height-decr": 0.6},
+    "round": {"head/head-round": 0.45, "head/head-fat-incr": 0.35, "cheek/@cheek-volume-incr": 0.5, "nose/nose-volume-incr": 0.4,
+              "nose/nose-point-up": 0.4, "chin/chin-height-decr": 0.3},
     "square": {"head/head-square": 0.8, "chin/chin-width-incr": 0.9, "chin/chin-prominent-incr": 0.8,
                "nose/nose-compression-compress": 0.6, "eyes/@eye-trans-out": 0.5, "head/head-scale-vert-incr": 0.25},
-    "long": {"head/head-rectangular": 0.7, "head/head-scale-horiz-decr": 0.7, "nose/nose-scale-vert-incr": 0.7,
-             "chin/chin-height-incr": 0.6, "cheek/@cheek-volume-decr": 0.9, "head/head-scale-vert-incr": 0.4},
-    "wedge": {"head/head-invertedtriangular": 1.35, "chin/chin-width-decr": 1.0, "chin/chin-triangle": 0.6,
-              "nose/nose-point-down": 0.6, "cheek/@cheek-bones-incr": 0.8, "forehead/forehead-scale-vert-incr": 0.1},
-    "pear": {"head/head-triangular": 1.1, "head/head-fat-incr": 0.3, "chin/chin-prognathism-decr": 0.7,
-             "nose/nose-scale-horiz-incr": 0.8, "forehead/forehead-trans-backward": 0.6, "mouth/mouth-scale-horiz-incr": 0.6},
+    "long": {"head/head-rectangular": 0.4, "head/head-scale-horiz-decr": 0.2, "nose/nose-scale-vert-incr": 0.4,
+             "chin/chin-height-incr": 0.35, "cheek/@cheek-volume-decr": 0.7, "head/head-scale-vert-incr": 0.1},
+    "wedge": {"head/head-invertedtriangular": 1.05, "nose/nose-point-down": 0.8, "nose/nose-scale-horiz-decr": 0.5, "cheek/@cheek-bones-incr": 1.0,
+              "chin/chin-prominent-incr": 0.6, "chin/chin-width-incr": 0.35, "forehead/forehead-scale-vert-incr": 0.12},
+    "pear": {"head/head-triangular": 0.2, "head/head-fat-incr": 0.4, "neck/neck-double-incr": 0.8, "chin/chin-prognathism-decr": 0.5,
+             "nose/nose-scale-horiz-incr": 0.6, "forehead/forehead-trans-backward": 0.3, "mouth/mouth-scale-horiz-incr": 0.4},
     "craggy": {"head/head-diamond": 0.9, "nose/nose-hump-incr": 1.0, "nose/nose-scale-depth-incr": 0.8,
                "cheek/@cheek-bones-incr": 1.0, "cheek/@cheek-volume-decr": 1.0, "chin/chin-prognathism-incr": 0.8,
                "eyes/@eye-trans-in": 0.4},
 }
-HERS = {"long": 0.75, "pear": 0.75, "square": 0.8, "wedge": 0.85}  # how much of these her head takes: in full they read as a man's
+HERS = {"long": 0.75, "pear": 0.75, "square": 0.8, "wedge": 0.7}  # how much of these her head takes: in full they read as a man's
 SETTINGS = {
     "eye_spacing": ({"eyes/@eye-trans-in": 2.0}, {"eyes/@eye-trans-out": 2.0}),
     "forehead": ({"forehead/forehead-scale-vert-decr": 0.45, "forehead/forehead-trans-backward": 0.9},

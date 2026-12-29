@@ -20,7 +20,7 @@ import catalog  # noqa: E402
 
 sys.path.remove(str(ROOT / "scripts" / "shared_body"))  # as pipeline.py: its build.py mustn't shadow another
 
-TALK_MIN, PLAY_MIN = 1.2, 0.9
+TALK_MIN, PLAY_MIN = 1.0, 0.9
 COLOURS_MOST = 0.35
 
 # What a full step (one unit of a setting, or another kind) is worth up close
