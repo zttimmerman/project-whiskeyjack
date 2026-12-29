@@ -97,6 +97,15 @@ class Baker:
         return px.reshape(self.size, self.size, 4)[:, :, :3]
 
 
+    def occlusion(self, reach, samples):
+        """How open to the light each point is, from 0 to 1, counting only what's nearer than `reach`: no light has a direction."""
+        light = bpy.context.scene.world.light_settings
+        before, light.distance = light.distance, reach
+        px = self.run("AO", None, samples)[:, :, 0]
+        light.distance = before
+        return px
+
+
 def texture(tree, img, layer="src"):
     uv = tree.nodes.new("ShaderNodeUVMap")
     uv.uv_map = layer

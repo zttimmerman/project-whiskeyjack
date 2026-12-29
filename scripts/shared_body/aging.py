@@ -75,6 +75,11 @@ def smooth(x, low, high):
 EYESHADOW = ((0.0345, 1.660), (0.024, 0.017))
 
 
+def lashes(face):
+    """Whether her brow mesh keeps its heavy lashes: not on the old, nor on a grounded person unless she's made up."""
+    return face.get("age", 0) < LASHES_UNTIL and (not face.get("grounded") or bool(face.get("eyeshadow")))
+
+
 def bare_lids(px, where):
     """Her lids and the sockets round them in her cheeks' own skin, with a little of the shade left to give them depth."""
     x, y, z = np.abs(where[:, 0]), where[:, 1], where[:, 2]

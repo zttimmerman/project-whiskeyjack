@@ -299,6 +299,8 @@ def shared_body_brief_errors(b):
     errors += shared_body_catalog.person_errors(b.get("face"), b.get("build"), b.get("parts"))
     errors += shared_body_catalog.linen_errors(b.get("face"), b.get("parts"))
     errors += shared_body_catalog.height_errors(b.get("height"), b.get("skeleton"))
+    if not isinstance(b.get("grounded", True), bool):
+        errors.append(f"grounded must be true or false (got {b['grounded']!r})")
     if b.get("type") != "character":
         errors.append("shared_body assets are characters")
     for key in ("skeleton", "bone_map", "socket_map", "library"):
@@ -1362,7 +1364,7 @@ def stage_build_shared_body(brief, m, args):
     wd = work_dir(aid)
     params_path, report_path, poses = wd / "clean-params.json", wd / "clean-report.json", wd / "poses.json"
     params = {k: brief[k] for k in ("asset_id", "parts", "skeleton", "bone_map", "texture_size", "triangle_budget")}
-    params.update({k: brief[k] for k in ("face", "build") if k in brief})
+    params.update({k: brief[k] for k in ("face", "build", "grounded") if k in brief})
     params["shown_at_scale"] = round(cast.scale(brief), 4)  # read by people_photos.gd
     dump = [GODOT, "--headless", "--path", ROOT, "-s", SHARED_BODY / "dump_poses.gd", "--",
             f"res://{brief['skeleton']}", f"res://{brief['library']}", poses]
