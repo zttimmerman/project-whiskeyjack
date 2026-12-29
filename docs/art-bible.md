@@ -53,8 +53,9 @@ Hex values are either set exactly in a scene or script, or sampled from a shippe
 - **Rendering:** the Compatibility renderer. One directional light plus ambient per area, under the **level lighting standard** (adopted 2026-10-02 from look-dev B2, `docs/trials/look-dev.md`), which every level's `WorldEnvironment` and torches follow:
   - **Ambient:** warm grey `#8F8073` at energy 0.8 (it was Wet Slate at 0.5), so figures read against the floor away from torchlight.
   - **Tonemap:** filmic, exposure 1.15.
-  - **Fog:** depth fog `#1F1712` at density 0.03 (sky affect 0), so the far end of a room recedes. The background is near-black `#080605` instead of the default grey sky; Level 1 has no ceiling.
+  - **Fog:** depth fog `#1F1712` at density 0.03 (sky affect 0), so the far end of a room recedes. The background is near-black `#080605` instead of the default grey sky.
   - **Key:** the directional light cool `#C7D6FF` at energy 0.55.
+  - **Roofed crypt interiors use a different key** (the user, 2026-12-29, after playing Level 1): warm `Color(1, 0.86, 0.7)`, 78° above the horizon, energy 0.95, with ambient at 0.5. It lights the floor and leaves the walls dark. Torches, fog and tonemap keep the standard's values.
   - **Torches (and candelabras):** Torch Amber warmed to `#FFB366`, energy 1.6, range 7 m, attenuation 1.6 (a steeper falloff than Godot's default 1), so each throws a visible pool and the walls between drop toward a warm dark.
   - Dark floors and dim characters are still fixed with these levers (ambient and torch energy, torch spacing), checked against `lvl_floor_luminance_min` and `read_char_contrast_min` with `scripts/review/level_luminance.tscn`.
 

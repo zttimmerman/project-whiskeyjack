@@ -213,8 +213,8 @@ Units are metres; the player is 1.8 m tall.
 | `lvl_poi_interval_s` | 30–45 s | walking time between points of interest outdoors | not applicable (no outdoor space yet) |
 | `lvl_landmark_visible` | yes | a landmark visible from each area's entrance | no |
 | `lvl_light_spacing` | 8–12 m | distance between visible light sources along interior paths | largest gap 11 m (13 torches); some 5–6 m, accepted as denser (2026-09-30) |
-| `lvl_floor_luminance_min` | ≥ 0.05 | walkable floor luminance from the gameplay camera | 0.135 (Level 1's darkest waypoint) |
-| `read_char_contrast_min` | ≥ 1.3 | character vs background luminance contrast | Level 1's lowest waypoint: player 1.32, enemies 1.56 |
+| `lvl_floor_luminance_min` | ≥ 0.05 | walkable floor luminance from the gameplay camera | 0.093 (Level 1's darkest waypoint) |
+| `read_char_contrast_min` | ≥ 1.3 | character vs background luminance contrast | Level 1, player: 1.52 or more along the route, but 1.03 at the exit door, where only his colour separates him |
 | `perf_fps_min` | ≥ 60 | fps at the gameplay camera, any area | not measured |
 
 ---

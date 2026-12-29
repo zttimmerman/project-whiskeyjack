@@ -133,7 +133,7 @@ script = ExtResource("1_script")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1325910861]
 transform = Transform3D(0.866, -0.4891, 0.104, 0, 0.2079, 0.9781, -0.5, -0.8471, 0.1801, 0, 10, 0)
 light_color = Color(1, 0.86, 0.7, 1)
-light_energy = 1.45
+light_energy = 0.95
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_level1")
