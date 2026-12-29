@@ -6,6 +6,7 @@ extends GdUnitTestSuite
 const PLAYER_SCENE := "res://scenes/player/Player.tscn"
 const FakeEnemy := preload("res://tests/doubles/fake_enemy.gd")
 const UPRIGHT_MIN := 0.94  # head height over its rest height; the old idle (Sword_Idle) reads 0.87
+const SOLE_MIN_DROP_M := 0.05  # ankle over toe joint; level joints mean he stands on his heels, toes in the air
 const GRIP_MIN_DEG := 25.0  # each middle finger joint bends at least this far from the flat bind hand
 
 var _player: CharacterBody3D
@@ -35,6 +36,21 @@ func _lowest_head(clip: String) -> float:
 
 func test_idle_stands_upright() -> void:
 	assert_float(_lowest_head("idle")).is_greater_equal(UPRIGHT_MIN)
+
+
+func test_he_stands_on_his_soles() -> void:
+	for clip: String in ["idle", "idle_guard"]:
+		_animator.play(clip, 0.0)
+		_animator.seek(0.5, true)
+		_skeleton.force_update_all_bone_transforms()
+		for side: String in ["Left", "Right"]:
+			var ankle := _skeleton.get_bone_global_pose(_skeleton.find_bone(side + "Foot")).origin.y
+			var toes := _skeleton.get_bone_global_pose(_skeleton.find_bone(side + "Toes")).origin.y
+			(
+				assert_float(ankle - toes)
+				. override_failure_message("%s: %s toes only %.3f m below the ankle" % [clip, side, ankle - toes])
+				. is_greater_equal(SOLE_MIN_DROP_M)
+			)
 
 
 func test_he_guards_only_while_locked_on() -> void:
