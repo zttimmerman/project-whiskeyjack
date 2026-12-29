@@ -90,6 +90,8 @@ jobs:
         run: python3 tests/tools/test_brief_parts.py
       - name: Test the brief's smooth_shading flag (scripts/pipeline.py)
         run: python3 tests/tools/test_brief_shading.py
+      - name: Test that no paid Tripo command is printed without the brief's tripo_reason (scripts/pipeline.py)
+        run: python3 tests/tools/test_tripo_gate.py
       - name: Test the scripted props' checks and briefs, then check the committed pieces (scripts/scripted_props/)
         run: |
           python3 tests/tools/test_prop_checks.py
