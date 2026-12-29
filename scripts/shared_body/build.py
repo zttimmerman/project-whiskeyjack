@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import bakekit as bk  # noqa: E402
+import aging  # noqa: E402
 import blender_cleanup  # noqa: E402
 import catalog  # noqa: E402
 import measure  # noqa: E402
@@ -31,9 +32,15 @@ SUPERSAMPLE = 2  # the atlas is baked at this multiple of its size
 VISIBILITY_FRAMES = {"idle": [0], "idle_guard": [0], "run": [2, 8], "attack_heavy": [4, 7], "attack_light": [5], "dodge_roll": [6], "death": [11]}
 # The sleeve goes under the vest up to the armhole and is his own past it (metres from the middle)
 SLEEVE_FULL, SLEEVE_NONE = 0.195, 0.25
+LONG_SLEEVE_FULL, LONG_SLEEVE_NONE = 0.29, 0.33  # the loose tunic has short sleeves, over these to the elbow
 COLLAR_CUT = ((0, 0.03, 1.625), (0, -0.35, 1))
 COLLAR_FROM_HEAD = 0.9  # the hood turned with the head; cut down to a collar it rests on the shoulders and neck
 NECK_FULL, NECK_NONE = 1.60, 1.65  # heights: below, the neck keeps inside the collar and moves with it
+BUCKLE_SIZE = 200  # the loose tunic's buckle and buttons have fewer triangles than this, its belt far more
+TAB_TOP = ((0.19, 0.25, 0.33), (1.474, 1.484, 1.490))  # its sleeve tabs stand off the cuff: pressed to this height along x
+FEMALE_DROP = 0.05  # her head and neck sit this much lower than his
+LASHES_BELOW = 1.667  # her brow mesh carries heavy lashes; an old woman's don't show
+SKULL = (0.0, 0.01, 1.66)  # her skull's middle, which hair is pulled in towards to fit under a hood
 
 
 class Sources:
@@ -56,8 +63,8 @@ class Sources:
 
     def file(self, key):
         if key not in self.files:
-            pack, model, refit = catalog.FILES[key]
-            arm, meshes = mk.import_gltf(self.path(pack, model))
+            pack, model, refit, body = catalog.FILES[key]
+            arm, meshes = mk.import_gltf(self.path(pack, model), clean=body != "male")
             gap, bone = mk.joint_gap_cm(arm, self.lock)
             self.gaps[key] = {"max_joint_gap_cm": gap, "bone": bone, "refit": refit}
             if gap > mk.JOINT_TOLERANCE_CM and not refit:
@@ -87,20 +94,30 @@ class Sources:
         return o
 
 
-def head_on_neck(o, radius=0.085):
+def head_on_neck(o, drop=0.0, radius=0.085):
     """The free head on its neck. Below the jaw only a neck-sized column stays, so his shoulders can't poke out."""
-    mk.cut(o, [((0, 0, 1.5), (0, 0, -1)), ((0.13, 0, 0), (1, 0, 0)), ((-0.13, 0, 0), (-1, 0, 0))])
+    mk.cut(o, [((0, 0, 1.5 - drop), (0, 0, -1)), ((0.13, 0, 0), (1, 0, 0)), ((-0.13, 0, 0), (-1, 0, 0))])
     v = mk.positions(o)
     mk.keep_faces(o, [
-        all(v[i][2] > 1.55 or (v[i][0] ** 2 + (v[i][1] - 0.03) ** 2) ** 0.5 < radius for i in p.vertices)
+        all(v[i][2] > 1.55 - drop or (v[i][0] ** 2 + (v[i][1] - 0.03) ** 2) ** 0.5 < radius for i in p.vertices)
         for p in o.data.polygons
     ])
 
 
+def plain_tunic(o):
+    """The loose tunic without its buckle and buttons, its raised sleeve tabs lying flat on the cuff."""
+    mk.drop_small_pieces(o, BUCKLE_SIZE)
+    v = mk.positions(o)
+    x = np.abs(v[:, 0])
+    v[:, 2] = np.where(x > TAB_TOP[0][0], np.minimum(v[:, 2], np.interp(x, *TAB_TOP)), v[:, 2])
+    mk.set_positions(o, v)
+
+
 def seat_sleeves(parts, names):
     if "ranger_sleeves" in parts and "ranger_vest" in parts:
-        return mk.tuck(parts["ranger_sleeves"], parts["ranger_vest"], names, lambda p: abs(p[0]), SLEEVE_FULL, SLEEVE_NONE)
-    return 0
+        mk.tuck(parts["ranger_sleeves"], parts["ranger_vest"], names, lambda p: abs(p[0]), SLEEVE_FULL, SLEEVE_NONE)
+    if "f_sleeves" in parts and "f_loose_tunic" in parts:
+        mk.tuck(parts["f_sleeves"], parts["f_loose_tunic"], names, lambda p: abs(p[0]), LONG_SLEEVE_FULL, LONG_SLEEVE_NONE)
 
 
 def seat_neck(parts, names):
@@ -108,18 +125,36 @@ def seat_neck(parts, names):
     for garment in ("ranger_vest", "ranger_collar"):
         if "head" in parts and garment in parts:
             mk.tuck_neck(parts["head"], parts[garment], names, NECK_FULL, NECK_NONE)
+    if "f_head" in parts and "f_loose_tunic" in parts:
+        mk.tuck_neck(parts["f_head"], parts["f_loose_tunic"], names, NECK_FULL - FEMALE_DROP, NECK_NONE - FEMALE_DROP)
+
+
+def seat_hair(parts):
+    """Hair under a raised hood keeps inside it."""
+    if "f_hair_long" in parts and "f_hood" in parts:
+        mk.pull_inside(parts["f_hair_long"], parts["f_hood"], SKULL)
 
 
 def assemble(src, wanted):
     parts = {p["part"]: src.take(p["part"]) for p in wanted}
     if "head" in parts:
         head_on_neck(parts["head"])
+    if "f_head" in parts:
+        head_on_neck(parts["f_head"], FEMALE_DROP)
+    if "f_loose_tunic" in parts:
+        plain_tunic(parts["f_loose_tunic"])
+    if "f_brows" in parts:
+        mk.cut(parts["f_brows"], [((0, 0, LASHES_BELOW), (0, 0, -1))])
+    for p in wanted:
+        if p.get("aged") and p["part"] in ("f_head", "f_brows"):
+            mk.set_positions(parts[p["part"]], aging.reshape(mk.positions(parts[p["part"]])))
     if "ranger_collar" in parts:
         mk.cut(parts["ranger_collar"], [COLLAR_CUT])
         mk.move_weight(parts["ranger_collar"], src.names, "Head", "neck_01", COLLAR_FROM_HEAD / 2)
         mk.move_weight(parts["ranger_collar"], src.names, "Head", "spine_03", COLLAR_FROM_HEAD / (2 - COLLAR_FROM_HEAD))
     seat_sleeves(parts, src.names)
     seat_neck(parts, src.names)
+    seat_hair(parts)
     return parts
 
 
@@ -217,6 +252,7 @@ def run(args, report):
     by_name = {o.name: o for o in parts}  # reducing moves the surfaces a little, so seat them again
     seat_sleeves(by_name, src.names)
     seat_neck(by_name, src.names)
+    seat_hair(by_name)
     body = export(parts, src, args.output, albedo)
     v = mk.positions(body)
     report["triangle_count"] = len(mk.triangles(body))

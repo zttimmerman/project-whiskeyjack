@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b34e2mkwcfeqq"]
 
 [ext_resource type="Script" uid="uid://xct3u52q2dd1" path="res://scenes/npcs/NPC.gd" id="1_npc"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_npc"]
+[ext_resource type="PackedScene" path="res://assets/meshes/keeper_idrenna.glb" id="2_model"]
+[ext_resource type="AnimationLibrary" path="res://data/animations/keeper_library.tres" id="3_anims"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
 radius = 0.4
@@ -16,8 +16,14 @@ script = ExtResource("1_npc")
 dialogue_id = "village_elder"
 npc_name = "Elder"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_npc")
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(-0.6717514, 0, 0.6717514, 0, 0.95, 0, -0.6717514, 0, -0.6717514, 0, -1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Model"]
+root_node = NodePath("..")
+libraries = {&"": ExtResource("3_anims")}
+autoplay = &"idle"
+playback_default_blend_time = 0.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_npc")

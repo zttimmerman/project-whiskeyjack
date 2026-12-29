@@ -66,6 +66,16 @@ class SharedBodyBriefs(unittest.TestCase):
     def test_generation_fields_are_rejected(self):
         self.assert_rejects(GOOD + "face_limit: 5000\n", "face_limit")
 
+    def test_parts_fit_the_skeleton(self):
+        self.assert_rejects(GOOD.replace("part: ranger_vest", "part: f_hood"), "f_hood")
+
+    def test_the_skeleton_is_a_locked_one(self):
+        self.assert_rejects(GOOD.replace("male_skeleton", "other_skeleton"), "other_skeleton")
+
+    def test_a_female_character_loads(self):
+        text = GOOD.replace("male_skeleton", "female_skeleton").replace("part: head", "part: f_head").replace("ranger_vest", "f_hood")
+        self.assertTrue(P.is_shared_body(self.load(text)))
+
     def test_every_committed_character_is_current_and_within_its_limits(self):
         found = [b for b in (P.load_brief(p.stem) for p in sorted(P.BRIEFS.glob("*.yaml"))) if P.is_shared_body(b)]
         self.assertTrue(found, "no shared-body character committed")

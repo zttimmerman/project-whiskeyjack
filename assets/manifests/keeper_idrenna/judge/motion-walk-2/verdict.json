@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "summary": "The walk stays in place, both feet step and plant in alternation, no pose breaks or visible tears appear, and all 7 assertions pass; only minor findings remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Each foot slips briefly at the end of its stance, around heel-off: the left peaks at about 0.7 m/s near t=0.70 s, and the right starts the clip at about 0.86 m/s and settles by about t=0.13 s. Through the rest of each stance the speed is near zero.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-2/03_plots.png (ground-relative speed); foot_slide_max_mps 0.856, foot_slide_p90_bhps 0.2343 against 0.2778"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The 12 most stretched edges, 2.4 to 4.0 times bind length, sit in two small clusters at the left and right armpits of the tunic. The cloth there shows no tear, hole or spike from front or back.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-2/04_stretch_detail.png; edge_stretch_max 2.962 (reported only); clothing stretch assertion 1.564 against 1.789"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report 22 covered vertices poking through by up to 9.3 mm near one shoulder (t=0.70 s) and a seam gap of up to 15.4 mm at the back of the neck (t=0.10 s). Neither is visible in the packet images, though the only close-up is at t=0.33 s.",
+      "evidence": "metrics seam_gap.poke_through_max_m, poke_through_vertices, seam_gap_max_m; assets/manifests/keeper_idrenna/judge/motion-walk-2/01_frame_strip.png and 04_stretch_detail.png"
+    }
+  ],
+  "questions_answered": [
+    "Yes, it stays in place. The body overlays itself on the origin post; the hips sway sideways by at most 0.059 m, have almost no forward drift and return to 0.00 m.",
+    "Mostly yes. Planted feet sit near zero speed through mid-stance, with short slips around heel-off (peak 0.856 m/s, 90th percentile 0.422 m/s, within the limit). The root holds a steady 1.0 m/s, matching the ground speed.",
+    "Yes, both feet step. Left and right each lift 0.184 m and swing about 0.77 m, alternating half a cycle apart in the strip and the height plot. Neither foot stays put.",
+    "No broken pose seen in the 14 frames from either view. Knees and elbows bend the right way, the arms swing modestly at the sides, no limb passes through the body, and there is no visible stretched or torn skin.",
+    "Yes, all 7 assertions pass, so there are no failures to tie to the images. The raw edge stretch maximum of 2.962 is reported only, and corresponds to the armpit edges in image 04, where no tear is visible."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-walk-2/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-2/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-2/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-2/04_stretch_detail.png"
+  ]
+}

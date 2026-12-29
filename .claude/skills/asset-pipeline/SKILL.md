@@ -195,6 +195,8 @@ Photos can't show movement, camera or feel. Those still need a build to play (th
 | `idle` | Back-file | `Idle_Loop` (UAL1) | loop | upright, the art bible's Back-file posture |
 | `run` | Back-file | `Walk_Loop` (UAL1) | 1.44×, loop | 1.5 m/s: **speed lowered from 2.5 to 1.4, then raised to 1.5** (the levy's size). Not `Walk_Formal_Loop`, which clasps the hands behind the back |
 | `attack` | Back-file | `Spell_Simple_Enter` (UAL1) | markers tell 0.47, contact 0.53 (release) | raises the bow arm and aims (was `OverhandThrow`, which swung the bow down and away); the draw (`ArcherEnemy.DRAW_TIME`, 0.9 s) is fitted the same way; a bow clip replaces it by re-measuring its markers, not the draw time. **STAND-IN for a bow draw.** No bow clip in either Standard pack; Quaternius's setup sheet shows `Bow_Aim_*` / `Bow_Notch` in a non-Standard UAL2 tier (not bought yet) |
+| `idle` | Keeper Idrenna | `Idle_FoldArms_Loop` (UAL2) | loop, fingers | guarded, and unlike the player's stance |
+| `walk` | Keeper Idrenna | `Walk_Loop` (UAL1) | loop, fingers | nothing plays it yet; her clothes are measured in it. At 1.0 m/s her planted feet pass the slide limit |
 | `stagger` | both levies | `Hit_Chest` (UAL1) | | 0.33 s for the 0.4 s stagger |
 | `death` | both levies | `Death01` (UAL1) | in place | the enemy's velocity and navigation stop the frame death starts; it's freed after the clip (2.4 s), fading over the last 0.3 s through material alpha |
 
@@ -307,14 +309,17 @@ Built by a committed, seeded Blender generator in `scripts/scripted_props/`. No 
 
 ### Shared-body characters (`source: shared_body`)
 
-A character assembled from CC0 body and outfit parts on one locked skeleton (`assets/shared_body/male_skeleton.glb`). No concept, model or rig stage: `clean` builds it and nothing is paid.
+A character assembled from CC0 body and outfit parts on a locked skeleton. No concept, model or rig stage: `clean` builds it and nothing is paid.
 
-- **Brief:** `parts`, a list of `{part, keep, dyes, paint flags}`; the names are in `scripts/shared_body/catalog.py`. `keep` is the share of its triangles a part holds before the final fit to budget. Example: `assets/briefs/line_soldier.yaml`.
+- **Brief:** `parts`, a list of `{part, keep, dyes, paint flags}`; the names are in `scripts/shared_body/catalog.py`. `keep` is the share of its triangles a part holds before the final fit to budget. Examples: `assets/briefs/line_soldier.yaml` (a man), `keeper_idrenna.yaml` (an old woman).
+- **Two bodies:** `skeleton` is `assets/shared_body/male_skeleton.glb` or `female_skeleton.glb` (`lock_skeleton.py -- male|female`). Same bone names, joints up to 8 cm apart, so each pack file in the catalog is tied to one body and a brief can't mix them. Her parts start with `f_`. The pack's female body, `Legacy/` outfits and female hair match her skeleton at 0.0 cm. To put a man's garment on her, add its file again with refit `True` and `"female"` (`f_loose`): his loose tunic is the only one in the free packs that isn't cut to the figure. Take her boots from a female outfit, or the soles sink.
+- **Age:** `aged: true` on the head, hands and brows reshapes the free female head and paints lines, hollows and spots (`aging.py`, both tables placed by position on that head, so another head needs its own). `dye: grey_hair` keeps the strands.
+- **Hood up:** hair is pulled inside the hood by `pull_inside`; a new hair or hood needs a line in `seat_hair`.
+- **Dyes near skin colour make sleeves look like bare arms** in torchlight. Keep them darker or greyer than the skin.
 - **Clean:** Godot dumps what every clip does to each joint (`dump_poses.gd`), then Blender (`build.py`) refits, removes hidden faces, reduces, seats sleeves and neck, paints one albedo and measures. It fails when soft clothes stretch past `outfit_stretch_p99_ratio`. Rebuilds are byte-identical. A changed clip needs a rebuild.
 - **Provenance:** `python3 scripts/shared_body/record_sources.py <id>` after changing parts, before `pipeline.py <id> --stage all`. Changing any script in `scripts/shared_body/` makes every shared-body character stale: re-run them all and check that the ones you didn't mean to change are byte-identical.
-- **Women:** `female_skeleton.glb` and its parts arrive with `keeper-idrenna-character`. If they aren't there yet, finish that first; don't lock a second one.
 - **The packs** are two free CC0 downloads that a fresh machine or worktree doesn't have: Getting the outfit packs, below.
-- **Looking at him:** `scripts/review/player_photos.tscn` (photos, frame time) and `scenes/world/trials/PlayerCompare.tscn` (play; M swaps the model, N the stance).
+- **Looking at him:** `scripts/review/player_photos.tscn` (photos, frame time) and `scenes/world/trials/PlayerCompare.tscn` (play; M swaps the model, N the stance). An NPC beside him: `scripts/review/npc_photos.tscn`.
 
 ### Getting the outfit packs
 

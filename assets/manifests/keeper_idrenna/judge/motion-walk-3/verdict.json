@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "summary": "The walk stays in place, both feet step and plant in alternation, no pose breaks, and all 7 assertions pass; only three minor findings remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Each planted foot slips briefly at the end of its contact, around toe-off: the left foot peaks at about 0.7 m/s near t=0.70 s, and the right foot reads about 0.86 m/s at t=0.00 s, falling over the next frames. Both feet are near zero for the rest of their contact. The 90th percentile is within the limit.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-3/03_plots.png (ground-relative speed plot); foot_slide_max_mps 0.856, foot_slide_p90_bhps 0.2343 against 0.2778"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The most stretched edges are two small clusters at the left and right armpits, up to 3.96x their bind length. The tunic surface there shows no tear, hole or spike in the front or back view.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-3/04_stretch_detail.png; edge_stretch_max 2.962 (reported only); clothing stretch in walk 1.564 against 1.789"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report 22 covered vertices poking through by up to 9.3 mm, worst near one shoulder at t=0.70 s, and a seam gap of up to 15.4 mm at the back of the neck at t=0.10 s. Neither is visible in the frame strip at its resolution. The stretch close-up shows no gap or poke-through, but it is at t=0.33 s, not at the worst moments.",
+      "evidence": "seam_gap metrics (poke_through_max_m 0.0093, seam_gap_max_m 0.0154); assets/manifests/keeper_idrenna/judge/motion-walk-3/01_frame_strip.png; assets/manifests/keeper_idrenna/judge/motion-walk-3/04_stretch_detail.png"
+    }
+  ],
+  "questions_answered": [
+    "It stays in place. The torso and head overlap across all 14 frames, with only a small vertical bob. The Hips move sideways by at most 0.059 m and return to 0.00 m, with no drift, fling or slide (image 02).",
+    "Yes. Planted feet sit near zero ground-relative speed for most of each contact, with a brief slip around toe-off (left about 0.7 m/s, right about 0.86 m/s). The root holds a steady 1.0 m/s, matching the gameplay speed (image 03).",
+    "Yes, both feet step. Each lifts 0.184 m and swings about 0.77 m, half a cycle apart, in the strip and the foot-height plot. No foot stays put (images 01 and 03).",
+    "No broken pose seen. Arms swing beside the body, knees and elbows bend the right way, and no limb visibly passes through the body. The armpit stretch shows no tear (images 01 and 04).",
+    "All 7 assertions pass; none fails."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-walk-3/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-3/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-3/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-3/04_stretch_detail.png"
+  ]
+}

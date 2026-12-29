@@ -1,0 +1,43 @@
+{
+  "verdict": "pass",
+  "summary": "The crossed-arms idle stays in place, loops cleanly and shows no broken pose or visible tear; every assertion passes and only close-up minor findings remain.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Small seam opening at the back of the collar: tiny light specks show where the hood meets the tunic. The metrics put the worst seam gap at 2.6 cm, at the back of the neck (t=1.6 s). Not visible in the frame strip.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png (BACK, hood hem); metrics seam_gap.seam_gap_max_m 0.0264, seam_gap_worst_at"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report 26 of 988 covered vertices poking through the clothing by up to 2.9 cm, at upper-chest/shoulder height (t=2.0 s). I can't pick out a distinct poke-through there in the images; the detail view is at t=0.60 s, not the worst frame.",
+      "evidence": "metrics seam_gap.poke_through_max_m 0.0294, poke_through_vertices 26, poke_through_worst_at; assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png"
+    },
+    {
+      "check": "pose",
+      "severity": "minor",
+      "observation": "Where the front forearm meets the opposite upper arm (image left), it ends in a smooth tunic-brown shape with no readable fingers, and the other hand is hidden by the fold. It reads as a tucked or covered hand at gameplay distance, but this view can't show whether it is a hand or overlapping cloth.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png (FRONT, image left, below the shoulder)"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "A model matter, not caused by this clip: layered bands and a strap with a raised loop sit on the upper arm at image right, and read close up as buckled gear, which the brief excludes. Worth checking at the mesh stage.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png (FRONT, image right, upper arm); brief.brief"
+    }
+  ],
+  "questions_answered": [
+    "It stays in place: the 14 silhouettes overlap almost completely, with only a slight sway at the head and arms. Hips travel is 0.008 m at most and returns to 0.",
+    "Yes. The right foot stays at or below about 0.03 m/s. The left peaks at about 0.10 m/s during three small lifts of up to 2.7 cm between about 0.7 and 1.8 s, which look like a foot tap, not a slide. The 90th percentile is 0.055 m/s. The root stays near zero, matching the 0 m/s gameplay speed.",
+    "Not applicable: this is an idle, not a locomotion clip. The right foot stays planted and the left makes small taps, both acceptable here.",
+    "No broken pose. The arms are folded in front of the chest in every frame, the staggered stance is stable, and no joint is twisted or collapsed. The worst-stretched edges (up to 4.59x bind length) are at the shoulders and near the armpit, with no visible tear there.",
+    "All five pass: root travel 0.0043 (limit 0.0834), foot slide 0.0305 (0.2778), bind deviation 0.5462 (1.0), clothing stretch 1.655 (1.837), wrong-clip frames 0 (0). The last covers 0 handovers, so transitions were not tested. The 3.587 maximum edge stretch is reported only, not a gate."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-idle-1/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-1/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-1/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-1/04_stretch_detail.png"
+  ]
+}

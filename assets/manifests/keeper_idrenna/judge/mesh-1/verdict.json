@@ -1,0 +1,61 @@
+{
+  "verdict": "escalate",
+  "summary": "All assertions pass and the face, hair, hood, sleeves, trousers and boots match the brief, but both shoulders carry strap-and-buckle pieces standing off the sleeves and the belt has a large buckle, against the brief's 'no buckled gear'; no available revise action fits a concept-less shared-body assembly.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "major",
+      "observation": "On top of each sleeve cuff a thin strap with a squared, buckle-like outer end stands off the cloth, with background visible between strap and sleeve. The inner end finishes in a ragged point near the shoulder. It is on both shoulders, breaks the outline in the full-figure front and back views, and reads as a leftover armour fastening.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/07_closeup_front.png and 08_closeup_back.png (both shoulders, at the sleeve cuffs); also 01_front.png, 03_back.png, 05_clay_front.png"
+    },
+    {
+      "check": "concept_match",
+      "severity": "major",
+      "observation": "The brief says 'no buckled gear', but the waist belt has a large raised diamond-shaped buckle at the front centre, and the shoulder straps also look buckled. The belt itself isn't mentioned in the brief.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/05_clay_front.png (waist centre), 07_closeup_front.png (bottom centre), 01_front.png; brief.brief"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "The brief asks for a loose tunic. This one is a short, belted, jerkin-like garment that follows the torso and flares only below the belt, ending at the hip. Whether it is loose enough is the user's call.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/01_front.png, 02_right.png, 05_clay_front.png"
+    },
+    {
+      "check": "color",
+      "severity": "minor",
+      "observation": "The irises are a saturated orange-brown that reads close to amber, and the brief says 'no amber'. The area is tiny and visible only up close.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/07_closeup_front.png (both eyes)"
+    },
+    {
+      "check": "color",
+      "severity": "minor",
+      "observation": "The tunic renders as a very dark brown, well below the warm mid-brown of Barrow Oak (#8C5933), so it separates only weakly from the peat-dark hood and trousers. The renders are dimly lit and the packet has no color measurement, so the albedo itself can't be confirmed as off-palette.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/01_front.png, 03_back.png, 07_closeup_front.png; no color assertion in assertions"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "A short, hard-edged vertical dark step shows on the back of the tunic beside the image-right armhole, with no equally sharp counterpart on the other side. It looks like a shading or texture seam.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-1/08_closeup_back.png (image-right shoulder blade, about x 355, y 240-275)"
+    }
+  ],
+  "escalation_reason": "The mesh is assembled from CC0 packs with no concept, so refine_concept and reroll don't apply, and library_change is for motion only. The likely fix is in the outfit assembly: remove the two shoulder strap pieces and remove or replace the belt buckle, then rebuild. Questions for the user: (1) does 'no buckled gear' rule out the belt buckle, or is a plain belt acceptable; (2) is this fitted, hip-length tunic loose enough; (3) are the orange-brown irises acceptable under the no-amber rule. The tunic's color against Barrow Oak also needs an albedo measurement, which this packet lacks.",
+  "questions_answered": [
+    "Lined, hollow-cheeked old face: present. Long grey hair: present, falling to about the collar inside the hood. Raised peat-black hood: present. Oak-brown tunic: changed (brown but very dark, and fitted rather than loose). Peat-dark sleeves: present. Peat-dark trousers: present. Worn boots: present. No armour: no plates, but the shoulder straps look like armour fastenings. No buckled gear: contradicted by the belt buckle and shoulder straps. No amber: no amber object or clothing, but the irises are orange-brown.",
+    "Extra and malformed: a strap on each shoulder standing off the sleeve with a visible gap, plus a belt buckle. No missing limbs, fused limbs or spikes seen; the fingers are separate in the top view. The 111 open boundary loops show no visible hole or exposed skin gap in the supplied views; the packet notes them as cuffs, hems and collars. A minor seam shows on the back of the tunic.",
+    "Yes. Triangles are 14767 of 15000, there is one 1024 x 1024 albedo texture, and height is 1.801 m against a 1.8 m target (from the metrics; there is no separate size assertion).",
+    "The packet has no color assertions, so there is no pass or fail to report. Peat Black reads as present. Barrow Oak reads much darker than its hex in these dim renders and can't be confirmed. No large area is in an unrequested hue.",
+    "Yes. humanoid_mappable is true, missing_required is empty, and hand_l and hand_r both resolve. The validate warnings are the spine-bone name ambiguity, idle and walk coming from the shared library, and the open boundary loops.",
+    "Eyes: clearly present. Nose: clearly present. Mouth: clearly present. Wrinkles and hollow cheeks are also clear in the front closeup."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/mesh-1/01_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-1/02_right.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-1/03_back.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-1/04_top.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-1/05_clay_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-1/06_wireframe_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-1/07_closeup_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-1/08_closeup_back.png"
+  ]
+}

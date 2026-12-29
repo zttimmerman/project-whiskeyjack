@@ -1,11 +1,13 @@
 """Shared body: one albedo for the whole character. Keeps the artist's painted light and shade, replaces the colours with
 the brief's dyes, and adds quilting, a mantle, stubble and wear by position. Aimed at concept A (dark, worn, earthy)."""
+import aging
 import bakekit as bk
 import catalog
 import numpy as np
 
 SLEEVE_HEM = 0.40  # metres from the middle: the short quilted sleeve ends here
 SKIRT_TOP = 1.035  # the vest's leather flaps start below this height
+LEATHER_RED = {"peasant": 1.3}  # red over green that counts as leather; the peasant cloth's shaded seams reach 1.2
 MUD = np.array([0.16, 0.135, 0.11])
 
 
@@ -92,21 +94,26 @@ def paint(name, spec, px, noise, where, quilt):
         return px * 0.8
     if kind == "skin":
         px = (px * 0.62 + luma(px)[:, None] * 0.38) * np.array([0.84, 0.84, 0.87])
+        if spec.get("aged"):
+            return aging.paint(px, noise, where, np.array(catalog.DYES["grey_hair"]))
         return scalp(stubble(px, noise, where), noise, where) if spec.get("stubble") else px
     if kind == "hair":
-        px = np.array(catalog.DYES[spec.get("dye", "dark_hair")])[None, :] * (0.75 + luma(px)[:, None])
+        if spec.get("dye") == "grey_hair":  # the pale strands need more contrast than dark ones
+            px = tint(px, "grey_hair", 1.6) * (0.75 + 0.5 * noise[:, 2:3])
+        else:
+            px = np.array(catalog.DYES[spec.get("dye", "dark_hair")])[None, :] * (0.75 + luma(px)[:, None])
         px = px * (1.5 if name == "brows" else 1)
     else:
-        px = garment(spec, px, where, quilt)
+        px = garment(spec, px, where, quilt, LEATHER_RED.get(catalog.PARTS[name]["texture"], 1.12))
     px = px * wear(noise, 0.5 if kind == "hard" else 0.35)[:, None]
     mud = np.clip((0.42 - where[:, 2]) / 0.42, 0, 1) * np.clip(noise[:, 0] * 2.2 - 0.6, 0, 1) * 0.45
     return px * (1 - mud[:, None]) + MUD * mud[:, None]
 
 
-def garment(spec, px, where, quilt):
+def garment(spec, px, where, quilt, leather_red):
     r, g, b = px.T
     cloth = (g > r * 1.12) & (g > b * 1.05)
-    leather = (r > g * 1.12) & ~cloth
+    leather = (r > g * leather_red) & ~cloth
     metal = ~cloth & ~leather
     out = px.copy()
     quilted = cloth & bool(spec.get("quilt"))

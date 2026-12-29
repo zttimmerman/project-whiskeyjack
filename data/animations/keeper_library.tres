@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Animation" path="res://data/animations/clips/Idle_FoldArms_Loop_loop_fingers.res" id="1_ptke0"]
+[ext_resource type="Animation" path="res://data/animations/clips/Walk_Loop_loop_fingers.res" id="2_5a5os"]
+
+[resource]
+_data = {
+&"idle": ExtResource("1_ptke0"),
+&"walk": ExtResource("2_5a5os")
+}

@@ -67,6 +67,12 @@ const LIBRARIES := {
 		"torch_arm": ["UAL1", "Idle_Torch_Loop", {"loop": true, "fingers": true}],
 		"shield_arm": ["UAL2", "Idle_Shield_Loop", {"loop": true, "fingers": true}],
 	},
+	# Keeper Idrenna. The walk isn't played yet: her clothes are measured in it, and spike-garment-two-ways needs it
+	"keeper":
+	{
+		"idle": ["UAL2", "Idle_FoldArms_Loop", {"loop": true, "fingers": true}],  # guarded, and unlike the player
+		"walk": ["UAL1", "Walk_Loop", {"loop": true, "fingers": true}],
+	},
 	"levy_frontfile":
 	{
 		"idle": ["UAL1", "Sword_Idle", {"loop": true}],

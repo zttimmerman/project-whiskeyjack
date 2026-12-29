@@ -1,0 +1,48 @@
+{
+  "verdict": "pass",
+  "summary": "Every element the brief names is present, the face reads clearly, and all five assertions pass; the remaining defects are small ones at the sleeve cuffs and one shoulder seam, plus a tunic colour the packet doesn't measure.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "A small hooked sliver sticks up at the top outer edge of both short-sleeve cuffs and looks almost detached from the cuff. The lower cuff edges are also jagged, with small points. At full-body distance these are only tiny nubs.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-3/07_closeup_front.png, assets/manifests/keeper_idrenna/judge/mesh-3/08_closeup_back.png, assets/manifests/keeper_idrenna/judge/mesh-3/01_front.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The wireframe view shows long straight lines running from the cuff and arm area on both sides to the frame edge. The shaded and clay views don't show them, and the measured width is 1.664 m, so they aren't real geometry of that length. The likely cause is the wireframe render exaggerating very thin or degenerate triangles near the cuffs; I inferred this and the packet doesn't measure it.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-3/06_wireframe_front.png, compared with assets/manifests/keeper_idrenna/judge/mesh-3/01_front.png and assets/manifests/keeper_idrenna/judge/mesh-3/05_clay_front.png; metric mesh.true_dims_m"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "On the back of the tunic, the shoulder seam on the image's right side has a hard, notched step where the sleeve meets the body. The other shoulder blends smoothly. No gap or skin shows through.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-3/08_closeup_back.png"
+    },
+    {
+      "check": "color",
+      "severity": "minor",
+      "observation": "The tunic is the right brown hue but renders as a dark brown, well below the 'warm mid-brown' of Barrow Oak (#8C5933). The skin and grey hair are dim in the same views, so at least part of this may be the review lighting. The packet has no color assertion to separate the two.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/mesh-3/07_closeup_front.png, assets/manifests/keeper_idrenna/judge/mesh-3/03_back.png; brief_palette Barrow Oak; no color entry in assertions"
+    }
+  ],
+  "questions_answered": [
+    "There is no concept and brief.prompt is null, so I judged against the brief's text. Present: lined face, hollow cheeks (shown by dark painted shading), long grey hair to about the collar, raised peat-black hood, oak-brown tunic (darker than the palette color, and fairly close at the torso with a flared hem), peat-dark sleeves, trousers, worn boots, plain belt. No armour, and no clear buckle on the belt. Not named in the brief: dark toggle fastenings down the tunic front, strap-like tabs on the sleeve cuffs (image 04), and sleeves that run on as fingerless hand coverings. None contradicts the brief.",
+    "Nothing is missing, and no limbs are fused. The fingers are separate. Minor defects: hooked slivers and jagged edges at both sleeve cuffs, and a notched seam at one back shoulder. The wireframe's long lines are absent from the shaded and clay views and from the measured width. The part list has 144 parts and 106 open boundary loops, but no hole or skin gap is visible in the supplied views.",
+    "Yes. Triangles are 14769 of 15000 and there is one 1024 x 1024 texture; both assertions pass. There is no size assertion, but the measured height is 1.801 m against a 1.8 m target.",
+    "The packet has no color assertions, so none pass or fail. By eye, both palette hues are present: peat black on the hood, sleeves, trousers and boots, and oak brown on the tunic, though the tunic renders darker than Barrow Oak. There is no large area in an unrequested color and no amber on the clothes; the irises are orange-brown.",
+    "Yes. humanoid_mappable is true, missing_required is empty, and hand_l and hand_r both resolve. The only bone warnings are that spine_01 is ambiguous with spine_02 and spine_03 as Spine. Idle and walk are listed as coming from the shared library.",
+    "Eyes: clearly present. Nose: clearly present. Mouth: clearly present."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/mesh-3/01_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-3/02_right.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-3/03_back.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-3/04_top.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-3/05_clay_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-3/06_wireframe_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-3/07_closeup_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-3/08_closeup_back.png"
+  ]
+}

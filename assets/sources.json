@@ -279,6 +279,67 @@
       "source_file": ".downloads/kaykit_dungeon_remastered/KayKit-Dungeon-Remastered-1.0-b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/gltf/wall_half.gltf.glb",
       "source_sha256": "9e65c438f55d96cbcd554489bf2dec236feb575a8192c709d3bf6886599339a8"
     },
+    "keeper_idrenna": {
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "files": [
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+          "pack": "quaternius_base",
+          "sha256": "adedf28000a0716f689b009a70314506fc62f827498f77ba852acb5610f3f3f4"
+        },
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Base Characters/Textures/T_Eye_Brown.png",
+          "pack": "quaternius_base",
+          "sha256": "d08e3356a83211bc6ca21fe3a8e39f4b5c1a3b8f85457fc2c0fb57be09935025"
+        },
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Base Characters/Textures/T_Hair_2_BaseColor.png",
+          "pack": "quaternius_base",
+          "sha256": "f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3"
+        },
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Base Characters/Textures/T_Superhero_Female_Dark_BaseColor.png",
+          "pack": "quaternius_base",
+          "sha256": "d366843ee7d9e9f37ec87a0e1c98c7f2e45573c08eeb80a51a6d9344e68cf288"
+        },
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Long.gltf",
+          "pack": "quaternius_base",
+          "sha256": "27e2c63e8f98c79fb600268ffcc92b36c621b8653b5a7dcbadb08328f3f887a9"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "43ba98058b933cae9acbde0f3ef8c3dda4ba9f69f338606f9d87666d9efffb31"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "9b98b2ae6af3b4a1ec22bf8928b939e0751f08b25b636de82bfa7364fb34d3e1"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "8f5a6cf6c1cf96e0a0f8e1a861b4245d42b7f88d44e5076da3d48f3fc52f4e76"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Base/T_Regular_Female_Dark_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "3b6ab973f9f3d6f8961226a0dbd99cf6d1b72df3795a8a5c1620a55754c161c2"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Peasant/T_Peasant_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "d3dfb6e4d6ed15182438ebed18cfbeb1c42f018f101632996584b75c9bffa079"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Ranger/T_Ranger_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "846ef2170b04ee584ad83bb8a1e86dab57a9a43b1193204505912c274d949925"
+        }
+      ]
+    },
     "line_soldier": {
       "license": "CC0-1.0",
       "author": "Quaternius",

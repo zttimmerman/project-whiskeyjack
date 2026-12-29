@@ -1,0 +1,38 @@
+{
+  "verdict": "escalate",
+  "summary": "The idle stays in place, loops and passes every assertion, but neither hand can be seen in the crossed-arms pose, and the packet can't show whether they are tucked or sunk through the opposite sleeves.",
+  "findings": [
+    {
+      "check": "pose",
+      "severity": "major",
+      "observation": "Possible hand-through-sleeve clipping, not confirmed. In the front close-up, the upper forearm runs from the viewer-right elbow towards the viewer-left upper arm and stops at a hard diagonal edge against a brown, tunic-coloured patch just below the viewer-left cuff, where the wrist and hand should be. No fingers or skin-coloured hand are visible there. The other hand is also hidden, at the viewer-right cuff. The arms stay crossed in all 14 strip frames, so if this is clipping it lasts the whole loop.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-2/04_stretch_detail.png (FRONT, below the viewer-left cuff); assets/manifests/keeper_idrenna/judge/motion-idle-2/01_frame_strip.png (3/4 row, too small to settle it)"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "A few tiny pale specks show along the seam between the hood's lower edge and the tunic at the back of the neck. This agrees with the measured poke-through of 16 vertices, 0.015 m at most, near height 1.51 m. It is visible only up close.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-2/04_stretch_detail.png (BACK, nape); metric motion.seam_gap"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "The short-sleeve cuffs are dark straps, and the viewer-right one has what looks like a rectangular buckle. The brief says 'no buckles'. It is dark on dark and does not read in the strip. This is a mesh matter that no clip change would fix.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-idle-2/04_stretch_detail.png (FRONT, viewer-right cuff); brief.brief"
+    }
+  ],
+  "escalation_reason": "Question 4 can't be settled from this packet. The only close-up is a single front/back pair at t=0.60 s with red stretch marks near the arms, and it shows a forearm ending at brown cloth with no hand visible. Please check an unmarked close-up of the crossed arms from the front, both front three-quarter sides and slightly above. If the hands are gloved or plausibly tucked, nothing else here blocks a pass. If a hand passes through the sleeve, the clip or its arm pose needs changing. Separately, the user should decide whether the cuff buckle is acceptable given the brief's 'no buckles'.",
+  "questions_answered": [
+    "Yes, it stays in place. The 14 onion-skin silhouettes nearly coincide, with only a slight sway at the head, arms and front knee. Hips travel is 0.008 m at most and 0.000 m at the end.",
+    "Yes. The right foot stays at about 0.03 m/s or less. The left foot peaks at about 0.10 m/s between roughly 0.7 and 1.8 s, during three small lifts of up to 0.027 m that look like a foot tap, not a slide. The p90 is 0.055 m/s. The root stays near zero, matching the 0 m/s ground speed.",
+    "Not applicable: this is an idle, not a locomotion clip. The left foot makes three small lifts and the right foot stays planted, which is fine for an idle.",
+    "No collapsed or twisted joints, no arms behind the back and no visible tear at the red-marked shoulder edges. The exception is the hands: neither is visible in the crossed arms, and one forearm ends at a hard edge against brown cloth, so clipping through the sleeve can't be ruled out.",
+    "Yes, all five pass: root travel 0.0043 of 0.0834, foot slide 0.0305 of 0.2778, bind deviation 0.5462 of 1.0, clothing stretch 1.658 of 1.837, and 0 wrong-clip frames. The single-edge stretch of 3.587 is reported only, and no tear is visible there."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-idle-2/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-2/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-2/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-idle-2/04_stretch_detail.png"
+  ]
+}

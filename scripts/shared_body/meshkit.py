@@ -14,8 +14,12 @@ MAX_INFLUENCES = 4
 # ---------- import and skeleton ----------
 
 
-def import_gltf(path):
-    """(armature, {source mesh name: object}) with meshes in world space, welded, UVs in a layer named 'src'."""
+def import_gltf(path, clean=True):
+    """(armature, {source mesh name: object}) with meshes in world space, welded, UVs in a layer named 'src'.
+
+    `clean` drops the packs' vertex colours by name. Without it they go through a list that shifts as it's read: some stay,
+    and on some models the UVs go instead. The male parts are still read that way, so line_soldier's file doesn't change.
+    """
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(path))
     new = [o for o in bpy.data.objects if o not in before]
@@ -31,8 +35,12 @@ def import_gltf(path):
         o.modifiers.clear()
         o.data.transform(world)
         o.matrix_world.identity()
-        for a in list(o.data.color_attributes):
-            o.data.color_attributes.remove(a)
+        if clean:
+            for name in [a.name for a in o.data.color_attributes]:
+                o.data.color_attributes.remove(o.data.color_attributes[name])
+        else:
+            for a in list(o.data.color_attributes):
+                o.data.color_attributes.remove(a)
         if o.data.uv_layers:
             while len(o.data.uv_layers) > 1:
                 o.data.uv_layers.remove(o.data.uv_layers[-1])
@@ -165,6 +173,23 @@ def cut(o, planes):
     bm.free()
 
 
+def drop_small_pieces(o, under):
+    """Remove the loose pieces (buckles, buttons) with fewer than `under` triangles."""
+    t, group = triangles(o), list(range(len(o.data.vertices)))
+
+    def root(i):
+        while group[i] != i:
+            i = group[i]
+        return i
+
+    for a, b, c in t:
+        group[root(a)] = root(b)
+        group[root(b)] = root(c)
+    piece = [root(a) for a in t[:, 0]]
+    size = {k: piece.count(k) for k in set(piece)}
+    keep_faces(o, [size[k] >= under for k in piece])
+
+
 def copy(o, name):
     new = o.copy()
     new.data = o.data.copy()
@@ -236,6 +261,18 @@ def tuck_neck(o, collar, names, full, none, axis=(0.0, 0.035), clearance=0.014):
         w[i] = w[i] * (1 - share) + at(p)[3] * share
     set_positions(o, v)
     set_weights(o, names, w)
+
+
+def pull_inside(o, shell, centre, clearance=0.006, reach=0.05):
+    """Draw whatever reaches the shell, or stands up to `reach` past it, back towards `centre` until it's inside."""
+    v, bvh = positions(o), tree(shell)
+    for i, p in enumerate(v):
+        out = p - np.array(centre)
+        radius = np.linalg.norm(out)
+        hit, _, _, wall = bvh.ray_cast(Vector(centre), Vector(out / radius), 0.4)
+        if hit is not None and wall - clearance < radius < wall + reach:
+            v[i] = np.array(centre) + out / radius * (wall - clearance)
+    set_positions(o, v)
 
 
 def move_weight(o, names, source, target, share):

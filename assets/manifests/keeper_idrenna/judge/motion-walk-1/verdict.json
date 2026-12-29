@@ -1,0 +1,49 @@
+{
+  "verdict": "pass",
+  "summary": "The walk stays in place, both feet step and plant, no pose breaks and all 7 assertions pass; the minor findings include a belt buckle that belongs to the mesh stage, not this clip.",
+  "findings": [
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "Each planted foot slides briefly at the end of its contact, as it rolls to toe-off: the left foot peaks at about 0.7 m/s near t=0.70 s, and the right foot is at about 0.86 m/s at t=0.00 s, falling as it leaves the ground. Through the rest of the stance both feet are near zero.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-1/03_plots.png (ground-relative speed plot); foot_slide_max_mps 0.856, foot_slide_p90_bhps 0.2343 against 0.2778"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The worst stretched edges (up to 3.96x bind length) are two small, symmetric clusters at the front of the armpits on the upper chest. The tunic surface there shows no tear, spike or hole.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-1/04_stretch_detail.png; edge_stretch_max 2.962 (reported only); assertion 'clothing stretch in walk' 1.563 against 1.789"
+    },
+    {
+      "check": "motion",
+      "severity": "minor",
+      "observation": "The metrics report 35 of 988 covered vertices poking through by up to 2.7 cm, worst near the shoulder/upper chest at t=0.73 s. No poke-through is visible in the strip at t=0.72 s, but there is no close-up of that moment.",
+      "evidence": "seam_gap.poke_through_max_m 0.0268, poke_through_vertices 35; assets/manifests/keeper_idrenna/judge/motion-walk-1/01_frame_strip.png"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "The thin dark straps on the outside of both short sleeves stand off the cloth, with background visible between strap and sleeve. One frame can't show whether the walk causes this or the outfit is built that way.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-1/04_stretch_detail.png (front and back, both upper arms)"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "Not a motion defect: the tunic is worn with a grey belt that has a large diamond-shaped buckle at the front, while the brief says 'no buckled gear'. No design note covers it. It should be settled at the mesh stage; changing this clip can't fix it.",
+      "evidence": "assets/manifests/keeper_idrenna/judge/motion-walk-1/04_stretch_detail.png (front, waist); brief.brief"
+    }
+  ],
+  "questions_answered": [
+    "Yes, the body stays in place: the onion-skin silhouettes stack on the origin, with hips travel of 0.059 m at most (side-to-side sway) and 0.00 m at the end. No drift, fling or slide.",
+    "Mostly: planted feet sit near zero ground speed through mid-stance, with short blips at toe-off (left about 0.7 m/s, right about 0.86 m/s), and the 90th percentile of 0.422 m/s is within the limit. The root holds steady at about the 1.0 m/s gameplay speed.",
+    "Yes, both feet step alternately: each lifts 0.184 m and swings about 0.77 m, visible in the strip and as two matching humps half a cycle apart in the height plot. Neither foot is frozen.",
+    "No broken pose in any of the 14 frames in either view: no limb passes through the body, the arms swing opposite the legs and stay at the sides or in front, and knees and elbows bend the right way. The only stretch is the small armpit clusters, with no visible tear.",
+    "All 7 assertions pass, and the images agree with them. None fail."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/motion-walk-1/01_frame_strip.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-1/02_onion_skin.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-1/03_plots.png",
+    "assets/manifests/keeper_idrenna/judge/motion-walk-1/04_stretch_detail.png"
+  ]
+}
