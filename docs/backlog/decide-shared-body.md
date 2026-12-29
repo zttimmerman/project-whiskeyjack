@@ -1,27 +1,19 @@
 ---
 id: decide-shared-body
 title: "Decide: do humans move to the shared Quaternius body, and at which detail level?"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: [spike-shared-base-body]
 phase: C
 branch: null
 pr: null
-updated: 2026-12-23
+updated: 2026-12-28
 ---
-## Question
+## Goal
 
-After playing the trial (`docs/trials/shared-base-body.md` → Play it): do you prefer character 1 or 2 to today's player, and which detail level should characters aim for?
+Decide whether humans move to the shared Quaternius body, and at which detail level.
 
-## Options
+## Outcome
 
-1. **Shared body with artist-made outfits** (character 1's route), scripted rigid pieces only.
-2. **Shared body with scripted clothes** (character 2's route).
-3. **Neither:** try MPFB/MakeHuman, or generate whole outfits on the same skeleton.
-
-Detail: retro (256 px), current rules (1024 px, colour texture only), or rich (2048 px with normal and ORM maps; changes the albedo-only rule and needs lighting work).
-
-## Recommendation
-
-Option 1 at the current rules. Character 1 is much closer to clothing than character 2, and rich adds little at the gameplay camera.
+The user played the trial in the crypt room and chose character 1 (2026-12-28): the shared body with artist-made outfits, scripts only for rigid pieces. Materials stay albedo-only. The user finds the low-detail mesh weaker than the high-detail one but doesn't want characters to outclass the props, so `shared-body-production` compares a higher triangle count with the same albedo-only materials. The standing pose is too hunched; it's fixed there too.
