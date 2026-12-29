@@ -11,6 +11,8 @@ extends SceneTree
 # Identical clip specs are saved once and shared.
 # The mapping mirrors the table in .claude/skills/asset-pipeline/SKILL.md → Animation library.
 
+const ClipPosture := preload("res://scripts/tools/clip_posture.gd")
+
 const SAMPLE_FPS := 30.0
 const SOURCES := {
 	"UAL1": "res://assets/animations/quaternius/UAL1_Standard.glb",
@@ -47,7 +49,8 @@ const FINGERS := ["Thumb", "Index", "Middle", "Ring", "Little"]
 # code name -> [pack, clip, options]. Options: loop (bool), speed (playback multiplier baked in),
 # trim ([start, end] seconds of the source), in_place (bool: hold Hips/Root horizontal position at
 # the first frame, so a clip with travel baked in (Death01 falls backward) plays on the spot),
-# fingers (bool: keep the finger rotations, for characters with finger bones).
+# fingers (bool: keep the finger rotations, for characters with finger bones),
+# posture (a name from POSTURES: a body carried differently from the pack's, the same on every frame).
 const LIBRARIES := {
 	"player":
 	{
@@ -70,8 +73,9 @@ const LIBRARIES := {
 	# Keeper Idrenna. The walk isn't played yet: her clothes are measured in it, and spike-garment-two-ways needs it
 	"keeper":
 	{
-		"idle": ["UAL2", "Idle_FoldArms_Loop", {"loop": true, "fingers": true}],  # guarded, and unlike the player
-		"walk": ["UAL1", "Walk_Loop", {"loop": true, "fingers": true}],
+		# guarded, and unlike the player
+		"idle": ["UAL2", "Idle_FoldArms_Loop", {"loop": true, "fingers": true, "posture": "old_idle"}],
+		"walk": ["UAL1", "Walk_Loop", {"loop": true, "fingers": true, "posture": "old_walk"}],
 	},
 	"levy_frontfile":
 	{
@@ -91,6 +95,28 @@ const LIBRARIES := {
 		"attack": ["UAL1", "Spell_Simple_Enter", {}],
 		"stagger": ["UAL1", "Hit_Chest", {}],
 		"death": ["UAL1", "Death01", {"in_place": true}],
+	},
+}
+
+# Postures (the keys are explained in clip_posture.gd). Every standing idle in both packs has the same wide fighting
+# stance and straight back, except Zombie_Idle and Idle_Rail, which bend from the hips.
+const OLD_WOMAN_RIG := "res://assets/shared_body/female_skeleton.glb"
+const POSTURES := {
+	"old_idle":
+	{
+		"rig": OLD_WOMAN_RIG,
+		"hips": Vector3(0.0, 0.012, 0.02),
+		"spine": {"Spine": 1.0, "Chest": 8.0, "UpperChest": 12.0, "Neck": 8.0, "Head": -28.0},
+		"arms": -6.0,
+		"feet": {"Left": [0.1, 0.0, 10.0], "Right": [-0.1, -0.1, 18.0]},
+	},
+	"old_walk":
+	{
+		"rig": OLD_WOMAN_RIG,
+		"hips": Vector3(0.0, 0.012, 0.0),
+		"spine": {"Spine": 0.0, "Chest": 8.0, "UpperChest": 11.0, "Neck": 6.0, "Head": -29.0},
+		"arms": -16.0,
+		"step": [0.02, 0.8],
 	},
 }
 
@@ -182,6 +208,8 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 		key += "_inplace"
 	if opts.get("fingers", false):
 		key += "_fingers"
+	if opts.has("posture"):
+		key += "_" + opts["posture"]
 	if _built.has(key):
 		return _built[key]
 	# Godot's glTF importer strips a "_Loop" suffix from clip names (and marks the clip looping)
@@ -239,6 +267,10 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 					% [clip, path.get_concatenated_subnames(), travel]
 				)
 			)
+	if opts.has("posture"):
+		var error := ClipPosture.apply(out, POSTURES[opts["posture"]])
+		if error:
+			_fail("build_animation_library: %s, posture %s: %s" % [clip, opts["posture"], error])
 	var marks: Dictionary = MARKERS.get(clip, {})
 	for mark: String in marks:
 		var at: float = (float(marks[mark]) - t0) / speed
