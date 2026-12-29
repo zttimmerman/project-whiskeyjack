@@ -27,7 +27,7 @@ Use the first row that fits. Decided by the user on 2026-12-23 and 2026-12-28, a
 - **The code enforces it.** `pipeline.py` exits 1 instead of printing any paid `tripo` command while the brief has no `tripo_reason`. Write a true reason, never a filler to get past the gate. It **doesn't replace the user's credit confirmation**: every paid run still needs their yes. Shipped assets don't need the key until they're regenerated; don't add it to their briefs before then, because a brief edit makes the manifest stale.
 - **Why scripts work now:** the agent looks at photos of its own work in the game's lighting and fixes it, up to three rounds, and every piece shares one set of proportions, one atlas and one palette. Never skip the looking.
 - **Blender MCP is for exploring.** What it works out becomes a committed script.
-- **Show the user photos before merging** a new character or level, then a build to play.
+- **Show the user photos before merging** a new character or level, on a photo page (The human check, below), then a build to play.
 
 ## Command
 
@@ -143,6 +143,20 @@ For each clip it writes a timestamped 14-frame strip (side and three-quarter, or
 **Sizes and gait.** The motion limits are per body height (art bible → Judge tolerances, adopted 2026-10-02): the review measures the rig's bind-pose height (`body_height_m`) and reports root travel, foot slide and bind deviation in metres and per body height (`root_travel_max_bh`, `foot_slide_p90_bhps`, `bind_deviation_max_bh`); the judge asserts the relative ones, and the contact thresholds scale with the body too. Every humanoid is 1.8 m, the reference the metre limits were set on, so humanoid results are unchanged. Every clip also reports each foot's `gait`: its lift above its contact level and its swing relative to the root, in metres and body heights (also in the plots' header). In a **locomotion** clip (a name with a walk, run, jog, trot, gallop or sprint word, or `--locomotion <clip>=true|false`) the judge asserts that every foot lifts and swings (`motion_gait_lift_bh`, `motion_gait_swing_bh`): a frozen foot reads as planted with no slide, so slide alone passed Tripo's boar walk with its front legs locked. A locomotion name also makes the clip `in_place` by default (`--kind` overrides).
 
 **Limb maps (any body plan).** Which bones are feet, hands and the root comes from a per-rig `LimbMap` (`scripts/review/LimbMap.gd`), passed with `--limbs res://data/rigs/<rig>_limbs.tres`; without it the review uses the humanoid map (`data/rigs/humanoid_limbs.tres`, the same as the defaults), so humanoid results don't change. A map lists each foot's contact candidates (the lowest wins), the hands or striking parts the game-path pass watches, the root bone, and `tips`: bone-space points for leaf bones with no child joint (a stub leg's sole). `--own-clips all|a,b` reviews the clips a sourced rig ships with (not `--embedded`, which Godot takes for itself). Example, the Gobkit boar: `--model res://assets/meshes/gobkit_Boar.glb --own-clips all --limbs res://data/rigs/gobkit_limbs.tres --kind dead=death`.
+
+## The human check: a photo page
+
+The user's preferred way to approve looks (2026-12-29) is a private Claude artifact with the photos side by side, not image files or loose pictures in chat.
+
+**When it's needed:** the first of a new kind of thing, a new character or level, a choice between options, a change to the art style, or a judge's `escalate` about looks. **When it isn't:** another piece of an approved family that passes its checks and the agent's own look. Don't ask for those.
+
+1. **Take the photos** with a committed shot scene, never by hand: the same cameras, light and size for every option. Include the gameplay camera, and the current version or something already approved beside the new one.
+2. **Look at every photo yourself first** and fix what you can. Write what's still wrong in `known_flaws`.
+3. **Build the page:** `python3 scripts/review/photo_page.py spec.json <new-dir>` (the format is in its docstring). It refuses a missing view, mismatched sizes or missing flaws. Use `"blind": true` when comparing methods.
+4. **Create a private artifact** from the folder with `mcp__claude-artifacts__publish_files`. For another round, update the same artifact. Never include the `.key.json`. Without that tool, show the user the images directly.
+5. **Ask one question in chat** with the link, your pick (except on a blind page, where a pick would bias them) and what happens next. Record the answer in the backlog item, with the link.
+
+Photos can't show movement, camera or feel. Those still need a build to play (the playtest-branch skill).
 
 ## Animation library (Quaternius, CC0)
 

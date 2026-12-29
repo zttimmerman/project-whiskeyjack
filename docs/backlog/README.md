@@ -81,7 +81,7 @@ Set on 2026-12-29, because the best methods so far (scripted props, the shared b
 **How a spike runs:**
 - One question, one small piece, a time limit set in advance, against today's method with the same brief.
 - A fresh agent does it. Its brief gives the goal, the bar and the constraints, not our earlier conclusions or favourite.
-- The user picks from unlabelled photos or by playing.
+- The user picks from unlabelled photos (a blind photo page: asset-pipeline skill → The human check) or by playing.
 - It ends in a decision: adopt, drop, or retry when a named thing changes. An adopted method goes into the skill, and into a code check where one can enforce it, in the same PR. The old method is marked as the fallback or removed.
 
 **Fresh-eyes review.** After each playable milestone (a finished level or slice), and when a new frontier model arrives, a fresh agent looks at the current photos, the last items' time and fix rounds, and what other developers are doing now. It names the worst bottleneck and at most two experiments. The user picks.
