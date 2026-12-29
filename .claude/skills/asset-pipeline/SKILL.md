@@ -270,7 +270,7 @@ These steps are the Tripo route. Scripted and shared-body assets have their own 
 
 Built by a committed, seeded Blender generator in `scripts/scripted_props/`. No spend and no concept. First set: `docs/trials/scripted-crypt-set.md`.
 
-1. **Generator:** one module per family in `generators/`, with `build(b, variant)`, on the shared `builder.py`. Pictures come from the two shared 256 px atlases painted by `atlas.py` (`stone`, `clutter`).
+1. **Generator:** one module per family in `generators/`, with `build(b, variant)`, on the shared `builder.py`. Pictures come from the shared 256 px atlases painted by `atlas.py` (`stone`, `clutter`, and `wares` for small carried things).
 2. **Brief:** `source: scripted` plus `generator`, `variant`, `seed`, `atlas`, `size_m`, `size_tolerance_m`, `pivot` (`base`, `edge`, `surface`, or `soffit` for pieces that hang overhead: the underside sits at y 0) and `palette`; optionally `joins_x_m` and `join_family` (pieces of a family must interlock at the 4 m joins), `upright` and `tip_end`. A new look is usually a new seed: copy a brief.
 3. **Look first:** `build.py [ids]` writes to `.replay-out/scripted/`, `check.py --dir .replay-out/scripted` checks it, and `shots.tscn` photographs it in the level lighting (command in `shots.gd`, always through `quiet_godot.sh`). Look at every sheet, then at the piece in a room from the gameplay camera. At most three fix rounds.
 4. **Ship:** `pipeline.py <id> --stage all`. The clean stage builds the mesh, validate adds the numeric checks, and the manifest records the hashes of the brief, generator and helper. Changing `atlas.py` or `builder.py` makes every scripted asset stale, so re-run them all.

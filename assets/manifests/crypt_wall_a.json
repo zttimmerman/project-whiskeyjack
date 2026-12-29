@@ -3,7 +3,7 @@
   "stages": {
     "concept": {
       "status": "ok",
-      "timestamp": "2026-12-23T20:46:33+00:00",
+      "timestamp": "2026-12-29T17:42:43+00:00",
       "inputs": [],
       "outputs": [],
       "tool_versions": {
@@ -12,12 +12,12 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "message": "not needed: the clean stage builds it (source: scripted)",
       "actual_cost_credits": 0
     },
     "multiview": {
       "status": "ok",
-      "timestamp": "2026-12-23T20:46:33+00:00",
+      "timestamp": "2026-12-29T17:42:44+00:00",
       "inputs": [],
       "outputs": [],
       "tool_versions": {
@@ -26,12 +26,12 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "message": "not needed: the clean stage builds it (source: scripted)",
       "actual_cost_credits": 0
     },
     "model": {
       "status": "ok",
-      "timestamp": "2026-12-23T20:46:33+00:00",
+      "timestamp": "2026-12-29T17:42:44+00:00",
       "inputs": [],
       "outputs": [],
       "tool_versions": {
@@ -40,12 +40,12 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "message": "not needed: the clean stage builds it (source: scripted)",
       "actual_cost_credits": 0
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T02:55:50+00:00",
+      "timestamp": "2026-12-29T17:42:46+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_wall_a.yaml",
@@ -53,7 +53,7 @@
         },
         {
           "path": "scripts/scripted_props/atlas.py",
-          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+          "sha256": "776a800607c82eda7f962db60b9e7421bc11e3469205eb88d1a69b9bd439cfff"
         },
         {
           "path": "scripts/scripted_props/builder.py",
@@ -61,7 +61,7 @@
         },
         {
           "path": "scripts/scripted_props/build.py",
-          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+          "sha256": "cac32fc069d2b782bbc782ed870e92a1aa8273d5593d049bd34244424f326c94"
         },
         {
           "path": "scripts/blender_cleanup.py",
@@ -175,7 +175,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T02:55:55+00:00",
+      "timestamp": "2026-12-29T17:42:51+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_wall_a.yaml",
@@ -197,27 +197,27 @@
       "outputs": [
         {
           "path": "assets/manifests/crypt_wall_a/front.png",
-          "sha256": "f0fa625535acad11a5bf7b748d72a875b533c70af4a8986467960076075bf530"
+          "sha256": "ae132bf07717ce8c6baadb3ad040b642b856600de6fd43520cfab458a0ad8e0a"
         },
         {
           "path": "assets/manifests/crypt_wall_a/right.png",
-          "sha256": "24f7ebf4b18a93895e8730a692419631ba8916e71045d8db6a483f86ad5f1ad1"
+          "sha256": "2b565ebc67b622cedcaad55f8cafcc3fbb045c2afe237e6d8a596cc2eaeb935e"
         },
         {
           "path": "assets/manifests/crypt_wall_a/back.png",
-          "sha256": "f17870bac23e52714afedb9caec09cbe41dee209fb1ae7697de09c6b6475e4da"
+          "sha256": "bdde69f7b869030d161b4bb930a5f4ccb97613454144293cacf67bd3d911fbf4"
         },
         {
           "path": "assets/manifests/crypt_wall_a/top.png",
-          "sha256": "4b4a9a84d30aed65661b57c86a4dda471d6b2bfc36e76fd5a38f66e2dce72b66"
+          "sha256": "f1d95112a42b14005e4b1e23163832320e7039515a7b2e91baa27a0e8b6f4da7"
         },
         {
           "path": "assets/manifests/crypt_wall_a/clay_front.png",
-          "sha256": "1055dab2087a7b84da011ec532ea01c5a325f68a497a4788b61110b102d39e30"
+          "sha256": "88ec63271b76590084fb44dc1cfc9c9a08fd24e54e8bb96e2897d133519e19ba"
         },
         {
           "path": "assets/manifests/crypt_wall_a/wireframe_front.png",
-          "sha256": "51544ec269a00bb637ea715c80145e55e627bd5c095870552411c42b7bbbb933"
+          "sha256": "455b01616d9f1e1fcc80f6fcd974bca923eacd930371b565fd18004fec3075d8"
         }
       ],
       "tool_versions": {
@@ -310,27 +310,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_wall_a/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_wall_a/front.png",
               "coverage": 0.7038
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_wall_a/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_wall_a/right.png",
               "coverage": 0.1641
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_wall_a/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_wall_a/back.png",
               "coverage": 0.7037
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_wall_a/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_wall_a/top.png",
               "coverage": 0.1826
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_wall_a/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_wall_a/clay_front.png",
               "coverage": 0.7038
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_wall_a/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_wall_a/wireframe_front.png",
               "coverage": 0.1943
             }
           },
@@ -347,5 +347,5 @@
     "sha256": "f80de382bfac57454c60f969ed1177dfebbe3a2d42d30de3dc8f6b84273c7a82"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T02:55:55+00:00"
+  "updated_at": "2026-12-29T17:42:51+00:00"
 }

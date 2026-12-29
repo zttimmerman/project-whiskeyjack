@@ -1,4 +1,4 @@
-"""Paints the two shared 256 px albedo atlases, stone and clutter (numpy, seeded). Colours are mixes of art-bible palette values.
+"""Paints the shared 256 px albedo atlases, stone, clutter and wares (numpy, seeded). Colours are mixes of art-bible palette values.
 
 Every surface is a small height field with a fixed top-left light rubbed into the colour, the way a hand-painted
 texture is shaded, then quantised softly so it reads as brush patches. Painted at 4x and box-filtered down.
@@ -29,6 +29,11 @@ ATLASES = {
         "iron": [128, 80, 64, 64, 22], "soot": [192, 80, 64, 32, 23], "embers": [192, 112, 64, 32, 24],
         "strap": [128, 144, 128, 12, 25], "blade": [128, 156, 128, 24, 26], "leather": [128, 180, 64, 24, 27],
         "brass": [192, 180, 32, 24, 29], "steel": [224, 180, 32, 24, 30],
+    },
+    "wares": {  # small things picked up and carried: bottles, their stoppers and labels
+        "vial": [0, 0, 160, 128, 80], "glass": [160, 0, 64, 64, 81], "cork": [224, 0, 32, 64, 82],
+        "sealwax": [160, 64, 64, 64, 83], "cord": [0, 128, 128, 16, 84], "tag": [128, 128, 64, 64, 85],
+        "dark": [224, 64, 32, 32, 13],
     },
 }
 
@@ -336,6 +341,62 @@ def flame(rng, h, w):
     return mix(col, mix(RED, LEATHER, 0.35), step(0.60, 0.95, heat))
 
 
+def vial(rng, h, w):
+    """Dark bottle glass, along x from the foot to the lip and across y once round: a deep red draught to just over the
+    shoulder, lit through from the side away from the light, with a hard streak where the glass catches it."""
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w])[:, None, None]
+    swirl = (fbm(rng, h, w, 3, 3, 3) - 0.5)
+    turn = np.cos(4 * np.pi * (yy - 0.36 + swirl * 0.05))  # two lit sides, so one faces the camera from anywhere
+    level = 0.60 + 0.006 * np.sin(4 * np.pi * yy)
+    empty = mix(BLACK, mix(PEAT, SLATE, 0.45), soft_steps(0.42 + 0.35 * turn + swirl * 0.7, 5))
+    depth = np.clip(0.40 + 0.42 * turn + swirl * 0.8 - 0.55 * np.abs(xx / level - 0.42), 0, 1)
+    draught = mix(mix(RED, BLACK, 0.88), mix(RED, LEATHER, 0.10), soft_steps(depth ** 1.25, 6))
+    col = mix(draught, empty, step(level - 0.006, level + 0.006, xx))
+    col = mix(col, mix(RED, BONE, 0.35) * 0.62, np.exp(-((xx - level + 0.012) / 0.008) ** 2) * 0.7)  # the draught's rim
+    col = mix(col, BLACK, (1 - step(0.0, 0.07, xx)) * 0.7)  # thick glass at the foot
+    for at, wide, k in ((0.13, 0.020, 0.85), (0.63, 0.020, 0.85), (0.19, 0.008, 0.45), (0.69, 0.008, 0.45)):
+        streak = np.exp(-(((yy - at) + 0.012 * np.sin(7 * xx)) / wide) ** 2)
+        run = step(0.10, 0.16, xx) * (1 - step(0.50, 0.56, xx)) + step(0.70, 0.74, xx) * (1 - step(0.86, 0.90, xx)) * 0.7
+        col = mix(col, mix(SLATE, BONE, 0.65), step(0.35, 0.75, streak) * run * k)
+    grime = step(0.55, 0.75, fbm(rng, h, w, 6, 8, 3))
+    return mix(col, mix(PEAT, RAIN, 0.5), grime * 0.30)
+
+
+def sealwax(rng, h, w):
+    """Dull oxblood wax, scuffed paler on its high spots."""
+    big = fbm(rng, h, w, 4, 4, 3)
+    t = 0.45 + (big - 0.5) * 0.9 + light(big * 6, 0.4) * 0.5
+    col = mix(mix(LEATHER, BLACK, 0.72), mix(RED, LEATHER, 0.80) * 0.85, soft_steps(t, 5))
+    return mix(col, mix(LEATHER, BONE, 0.45), step(0.74, 0.95, t) * 0.5)
+
+
+def cork(rng, h, w):
+    pits = step(0.62, 0.72, fbm(rng, h, w, 9, 6, 2))
+    col = mix(mix(OAK, PEAT, 0.45), mix(OAK, BONE, 0.40), soft_steps(fbm(rng, h, w, 3, 3, 3) * 1.5 - 0.25, 4))
+    return mix(col, BLACK, pits * 0.6)
+
+
+def cord(rng, h, w):
+    """Twisted hemp, along x."""
+    yy, xx = np.mgrid[0:h, 0:w] / SS
+    s = (xx + yy * 0.8) / 5.0
+    f = s - np.floor(s)
+    col = mix(mix(LEATHER, PEAT, 0.4), mix(BONE, OAK, 0.40), soft_steps(np.sin(np.pi * f) * 0.8 + (fbm(rng, h, w, 3, 20, 2) - 0.5) * 0.6, 4))
+    return mix(col, BLACK, (1 - step(0.05, 0.22, np.minimum(f, 1 - f))) * 0.6)
+
+
+def tag(rng, h, w):
+    """A scrap of vellum with a few uneven lines of faded ink."""
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w])[:, None, None]
+    rough = fbm(rng, h, w, 6, 6, 3) - 0.5
+    col = mix(mix(BONE, LEATHER, 0.50), mix(BONE, SLATE, 0.12), soft_steps(0.55 + rough * 1.4, 4))
+    broken = step(0.30, 0.42, fbm(rng, h, w, 9, 14, 2))
+    for at, end in ((0.32, 0.82), (0.46, 0.68), (0.60, 0.78), (0.76, 0.46)):
+        line = (1 - step(0.010, 0.024, np.abs(yy - at + rough * 0.04))) * step(0.16, 0.20, xx) * (1 - step(end - 0.04, end, xx))
+        col = mix(col, PEAT, line * broken * 0.7)
+    return mix(col, mix(LEATHER, PEAT, 0.4), (1 - step(0.5, 5.0, edge_distance(h, w) + rough * 6)) * 0.65)
+
+
 def bone(rng, h, w):
     t = 0.55 + (fbm(rng, h, w, 3, 8, 3) - 0.5) * 1.1
     return mix(mix(BONE, LEATHER, 0.55), BONE * 1.02, soft_steps(t, 4))
@@ -354,7 +415,7 @@ def grit(rng, h, w):
 
 
 def makers():
-    """name -> painter(rng, h, w), for both atlases."""
+    """name -> painter(rng, h, w), for every atlas."""
     tones = [0.85, 0.55, 0.30, 0.70, 0.45, 0.95, 0.15, 0.60]
     out = {f"stone{i}": lambda r, h, w, i=i: stone(r, h, w, tones[i], cracks=0) for i in range(8)}
     out |= {f"plank{i}": lambda r, h, w, i=i: plank(r, h, w, [0.35, 0.55, 0.2, 0.7, 0.45, 0.3, 0.5][i], [0, 0, 0.3, 0, 0, 0.8, 0.9][i])
@@ -371,6 +432,8 @@ def makers():
         "iron": iron, "soot": lambda r, h, w: iron(r, h, w, 0.15, -0.2) * 0.75, "embers": embers, "strap": strap, "blade": blade,
         "leather": leather, "steel": lambda r, h, w: iron(r, h, w, 0.25, 0.28, 12),
         "brass": lambda r, h, w: mix(LEATHER * 0.55, GOLD * 0.85, soft_steps(fbm(r, h, w, 5, 6, 3) * 1.7 - 0.35, 5)), "flame": flame,
+        "vial": vial, "glass": lambda r, h, w: mix(BLACK, mix(PEAT, RAIN, 0.5), soft_steps(fbm(r, h, w, 3, 3, 3), 4)),
+        "cork": cork, "sealwax": sealwax, "cord": cord, "tag": tag,
     }
 
 

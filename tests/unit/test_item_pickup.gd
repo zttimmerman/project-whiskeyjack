@@ -59,3 +59,18 @@ func test_pickup_is_in_the_pickup_group() -> void:
 		return
 	# SaveManager finds taken pickups by this group when it loads a save
 	assert_bool(pickup.is_in_group("pickup")).is_true()
+
+
+# The potion is a made bottle, not engine primitives, standing on the pickup's origin at a size a hand could lift:
+# about a sixth of the 1.8 m player and well under the 1 m crate it stands on
+func test_pickup_shows_a_hand_sized_bottle() -> void:
+	if pickup == null:
+		return
+	var box := AABB()
+	for mesh: MeshInstance3D in pickup.find_children("*", "MeshInstance3D", true, false):
+		assert_bool(mesh.mesh is PrimitiveMesh).override_failure_message("%s is a primitive" % mesh.name).is_false()
+		var at := pickup.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
+		box = at if not box.has_volume() else box.merge(at)
+	assert_float(box.position.y).is_equal_approx(0.0, 0.01)
+	assert_float(box.size.y).is_between(0.2, 0.35)
+	assert_float(maxf(box.size.x, box.size.z)).is_between(0.1, 0.2)

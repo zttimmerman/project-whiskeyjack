@@ -3,7 +3,7 @@
   "stages": {
     "concept": {
       "status": "ok",
-      "timestamp": "2026-12-29T02:50:25+00:00",
+      "timestamp": "2026-12-29T17:38:00+00:00",
       "inputs": [],
       "outputs": [],
       "tool_versions": {
@@ -12,12 +12,12 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "message": "not needed: the clean stage builds it (source: scripted)",
       "actual_cost_credits": 0
     },
     "multiview": {
       "status": "ok",
-      "timestamp": "2026-12-29T02:50:26+00:00",
+      "timestamp": "2026-12-29T17:38:00+00:00",
       "inputs": [],
       "outputs": [],
       "tool_versions": {
@@ -26,12 +26,12 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "message": "not needed: the clean stage builds it (source: scripted)",
       "actual_cost_credits": 0
     },
     "model": {
       "status": "ok",
-      "timestamp": "2026-12-29T02:50:26+00:00",
+      "timestamp": "2026-12-29T17:38:00+00:00",
       "inputs": [],
       "outputs": [],
       "tool_versions": {
@@ -40,12 +40,12 @@
         "godot": "4.7.2.stable.official.ed1daf0bf",
         "tripo": "0.5.1"
       },
-      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "message": "not needed: the clean stage builds it (source: scripted)",
       "actual_cost_credits": 0
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T02:50:28+00:00",
+      "timestamp": "2026-12-29T17:38:03+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_corbel_a.yaml",
@@ -53,7 +53,7 @@
         },
         {
           "path": "scripts/scripted_props/atlas.py",
-          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+          "sha256": "776a800607c82eda7f962db60b9e7421bc11e3469205eb88d1a69b9bd439cfff"
         },
         {
           "path": "scripts/scripted_props/builder.py",
@@ -61,7 +61,7 @@
         },
         {
           "path": "scripts/scripted_props/build.py",
-          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+          "sha256": "cac32fc069d2b782bbc782ed870e92a1aa8273d5593d049bd34244424f326c94"
         },
         {
           "path": "scripts/blender_cleanup.py",
@@ -179,7 +179,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T02:50:38+00:00",
+      "timestamp": "2026-12-29T17:38:07+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_corbel_a.yaml",
@@ -201,27 +201,27 @@
       "outputs": [
         {
           "path": "assets/manifests/crypt_corbel_a/front.png",
-          "sha256": "9c25e8fd02c70747e69d2c1bb3072e1da851d14e4d278fdf02608be2d371a2e5"
+          "sha256": "f7e51ef9cf1ad4c3411d32086e596c972eb55313b28c82ea61a78dc89c851661"
         },
         {
           "path": "assets/manifests/crypt_corbel_a/right.png",
-          "sha256": "d5e8635d86b5eb059529b00e593802bc499986ba5adf227806ceb30ae77157f6"
+          "sha256": "b08245b4f199a59e7f9f8753afdb580e01c5ebda58e5c9f3b80afb974e83f3cc"
         },
         {
           "path": "assets/manifests/crypt_corbel_a/back.png",
-          "sha256": "8c8314da9a531154fc1cd41b4a0ff259bff103ba18e0efe3214f8cadd64934ca"
+          "sha256": "bbb70c7c2af1d152780a801aa479d20ca7f288c21ad7d86c88e7d9522e694493"
         },
         {
           "path": "assets/manifests/crypt_corbel_a/top.png",
-          "sha256": "b236cafcae4db1b12de4766d2bcce66a00c41695f2348120e047aa19bdd4c268"
+          "sha256": "1c3d70196264f9dadfd227e7f1ea5da90499485291dff22650bd61945f9e29ba"
         },
         {
           "path": "assets/manifests/crypt_corbel_a/clay_front.png",
-          "sha256": "bd433538f9cf8a8e6ddb4f69c3395aeedafb01e5b6b8ec348f5b79272e2b29fc"
+          "sha256": "e634ca2eb256a5ff5ca6638b000ec44f73ab92ec4c77d9375122cd809caf3188"
         },
         {
           "path": "assets/manifests/crypt_corbel_a/wireframe_front.png",
-          "sha256": "c840c331c0cb1e482220452de4fb910d335971eaa7c8e31be135fc6b78ea9418"
+          "sha256": "44898199c8871431d55f55cbfaae63770107c32fe72ea6a7a177d77f93afa224"
         }
       ],
       "tool_versions": {
@@ -314,27 +314,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_corbel_a/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_corbel_a/front.png",
               "coverage": 0.2552
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_corbel_a/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_corbel_a/right.png",
               "coverage": 0.4437
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_corbel_a/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_corbel_a/back.png",
               "coverage": 0.2552
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_corbel_a/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_corbel_a/top.png",
               "coverage": 0.3866
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_corbel_a/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_corbel_a/clay_front.png",
               "coverage": 0.2552
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-level1/assets/manifests/crypt_corbel_a/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_corbel_a/wireframe_front.png",
               "coverage": 0.0812
             }
           },
@@ -351,5 +351,5 @@
     "sha256": "bb13fda27c872291e75b8240017566ff9bbfbe0618c32b622926ff30200fe583"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T02:50:38+00:00"
+  "updated_at": "2026-12-29T17:38:07+00:00"
 }
