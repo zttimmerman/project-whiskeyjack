@@ -61,3 +61,29 @@ An item is **next** when it's `ready` and every item in its `after` list is `don
 `lint` fails on: a bad front-matter line, missing or unknown keys, unknown statuses, kinds or phases, ids that aren't kebab-case or don't match their file, `after` naming a missing or dropped item, `after` cycles, target IDs not in the design bible's §9 table, a `done` or `in-review` item without a `pr` (except `decision` and `docs` kinds), and a body missing its status's sections.
 
 Work before Phase A (PRs #1–#13: the world bible slice, the pipeline, the Godot MCP trial, the design bible) isn't itemised; `docs/decisions.md` and git history cover it.
+
+## When to stop and rethink the method
+
+Set on 2026-12-29, because the best methods so far (scripted props, the shared body) came only after the user cleared the context and asked for fresh eyes. The orchestrator checks these rules after every merge and says in chat when one fires.
+
+**Pilot before batch.** The first of any new kind of thing (prop family, character type, garment, level theme) is made alone. No second one starts until the user has seen it in the game beside something they already like: the crypt room and `line_soldier` for looks. If they wouldn't ship it, don't make more of it.
+
+**Stop making content that way and open a `spike` when any of these happens:**
+
+| Sign | Why it matters |
+|---|---|
+| The same fault survives three fix rounds | More rounds won't fix it |
+| The user dislikes the same thing twice | The method misses the bar, not the piece |
+| The second of a kind costs about as much as the first | The method isn't scaling |
+| A check needs an exception for a second asset | Either the check or the method is wrong |
+| A new model, tool or free asset pack could remove the current worst bottleneck | What we ruled out may work now |
+
+**How a spike runs:**
+- One question, one small piece, a time limit set in advance, against today's method with the same brief.
+- A fresh agent does it. Its brief gives the goal, the bar and the constraints, not our earlier conclusions or favourite.
+- The user picks from unlabelled photos or by playing.
+- It ends in a decision: adopt, drop, or retry when a named thing changes. An adopted method goes into the skill, and into a code check where one can enforce it, in the same PR. The old method is marked as the fallback or removed.
+
+**Fresh-eyes review.** After each playable milestone (a finished level or slice), and when a new frontier model arrives, a fresh agent looks at the current photos, the last items' time and fix rounds, and what other developers are doing now. It names the worst bottleneck and at most two experiments. The user picks.
+
+**Balance.** One spike at a time beside content work, and no spike without a named bottleneck. Two spikes in a row with nothing new in the game means it's time to ship something.

@@ -1,0 +1,32 @@
+---
+id: spike-garment-two-ways
+title: "Spike: one long garment, by script and by live Blender"
+status: ready
+kind: spike
+targets: []
+after: [keeper-idrenna-character, spike-helmet-two-ways]
+phase: C
+branch: null
+pr: null
+updated: 2026-12-29
+---
+## Goal
+
+Find out whether AI tooling can grow the wardrobe beyond the two free outfits, before every NPC looks related. Approved by the user on 2026-12-29.
+
+## Scope
+
+- One shawl or robe for Idrenna, from one brief, fitted to her body.
+- **Route 1:** a headless script. **Route 2:** Claude live in Blender, then written down as a script. A fresh agent each, same brief and time limit, neither sees the other's work.
+- Look for a free CC0 garment first and photograph it as the baseline.
+- No paid calls. If neither is good enough, ask the user before trying a Tripo garment.
+
+## Acceptance
+
+- Both pass `outfit_stretch_p99_ratio` in her idle and a walk, or the report says why not
+- Time, tokens and rounds recorded
+- The user picks from unlabelled photos; the winner goes into the asset-pipeline skill
+
+## Serves
+
+The wardrobe for NPCs and human enemies; `player-gambeson-skirt`.

@@ -1,14 +1,14 @@
 ---
 id: shared-body-production
 title: "Build the shared body and a first artist-made outfit as pipeline assets"
-status: in-review
+status: done
 kind: asset
 targets: []
 after: [decide-shared-body, decide-shared-body-triangles]
 phase: C
 branch: asset/shared-body-player
 pr: 82
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 ## Goal
 
@@ -37,4 +37,4 @@ Character 1 from `docs/trials/shared-base-body.md` becomes the player, built fro
 
 ## Outcome
 
-In PR #82, waiting on the user (`decide-player-detail-and-stance`, `decide-outfit-edge-stretch`). Shipped `line_soldier` (14,758 triangles) through a new `source: shared_body` pipeline route. Clothing stretch is at most 1.03 times the artist's; every replay value equals main's. Left open: concept A's knee-length gambeson (`player-gambeson-skirt`), the trial's files (`retire-shared-body-trial`), and player contrast in the crypt room, 1.18 against 1.3 (`player-contrast-b2`).
+Merged in PR #82 on 2026-12-29. The player is `line_soldier` (14,758 triangles), built by the `source: shared_body` route. Clothing stretch is at most 1.03 times the artist's, and every replay value equals the previous player's. Left open: the knee-length gambeson (`player-gambeson-skirt`), the trial's files (`retire-shared-body-trial`), and player contrast in the crypt room, 1.18 against 1.3 (`player-contrast-b2`).
