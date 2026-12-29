@@ -1,0 +1,55 @@
+{
+  "verdict": "escalate",
+  "summary": "Budget, texture, stretch and rig checks all pass and most of the brief is present, but the shoulder layer is cut through by the robe and sleeves, and none of the available revise actions fits a scripted shared-body mesh with no concept.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "major",
+      "observation": "The robe body cuts through the shoulder layer. At the back, the layer's lower edge breaks off in an irregular wavy line across the middle, and its stitched border vanishes there, surviving only toward the two sides. At the front, the robe's chest stands in front of the layer, so only a thin strip at the neckline and two side flaps show.",
+      "evidence": "08_closeup_back.png (lower edge of the shoulder layer, centre), 03_back.png, 07_closeup_front.png, 01_front.png, 05_clay_front.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "major",
+      "observation": "Both sleeves end in a straight vertical cut at the shoulder. The square sleeve end shows against the shoulder layer instead of running under it or into an armhole, so the arms look like separate tubes butted against the torso. This is seen in the T-pose; no arms-down view is in the packet.",
+      "evidence": "07_closeup_front.png and 08_closeup_back.png (both shoulders), also 01_front.png and 03_back.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "Small pale, flat, angular fragments show inside the hood beside the hair, one on the image-left side at eye level and one on the image-right side at about nose to mouth level. They look like hair pieces cut off by the hood.",
+      "evidence": "07_closeup_front.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The hood's lower rim sits just above the shoulder layer as a separate shell, with thin slivers of background visible between them at the back.",
+      "evidence": "08_closeup_back.png (below the hood rim, left and right of centre), 02_right.png"
+    },
+    {
+      "check": "missing",
+      "severity": "minor",
+      "observation": "Only one of the brief's two stitched patches can be confirmed: the dark square on the back of the skirt, seen from the back and the right. No second patch is identifiable in any supplied view. It may be on the character's other side, which has no view.",
+      "evidence": "02_right.png, 03_back.png, 01_front.png"
+    }
+  ],
+  "escalation_reason": "The two major findings are fit problems between assembled garment parts (robe through shoulder layer, sleeve ends at the shoulder). They need changes to the shared-body outfit build. There is no concept to refine, reroll covers only multiview and model stages, and library_change covers only motion, so no revise action applies. Open points for the user or builder: (1) refit the shoulder layer so it lies outside the robe front and back, and tuck the sleeve ends beneath it, or accept them if they are hidden with the arms down, which needs a posed view; (2) confirm the second patch with a view of the unshown side; (3) decide whether the robe, which renders much darker than Barrow Oak, is the intended worn oak-brown, since the packet has no color assertion or texture measurement to settle it.",
+  "questions_answered": [
+    "No concept, and the brief's prompt is null, so judged against the brief text. Present: lined, hollow-cheeked face; long grey hair; raised peat-black hood; heavy brown over-robe in folds to about mid-shin; front wrap edge; knotted cord; frayed, darkened hem; dark sleeves; fingerless gloves; boots. No armour, buckles or amber on the clothes. Changed: the shoulder layer has its stitched edge and is slightly lighter than the hood, but the robe interrupts it front and back. Patches: one confirmed, the second not visible in the supplied views.",
+    "Malformed: the robe breaks through the shoulder layer, the sleeves end in square cuts at the shoulders, there are small pale fragments inside the hood, and thin gaps under the hood rim at the back. No fused limbs or extra props seen. The 122 open loops are noted as cuffs, hems and collars; no bare skin shows through the clothes. The long thin lines beside the head in 06_wireframe_front.png have no counterpart in the clay or textured views, so they are not counted as spikes.",
+    "Yes. 14,766 of 15,000 triangles and one 1024 x 1024 texture both pass. Size has no assertion, but the metric reads 1.801 m against a 1.8 m target.",
+    "The packet has no color assertions. By eye, Peat Black reads on the hood, sleeves and gloves. The robe reads brown but much darker than Barrow Oak #8C5933 in these renders, which can't be separated from the lighting. No large area is in a color the brief doesn't ask for.",
+    "Yes. humanoid_mappable is true, missing_required is empty, and hand_l and hand_r both resolve. Warnings remain about several spine bones resembling Spine, and about idle and walk coming from the shared library.",
+    "Eyes: clearly present. Nose: clearly present. Mouth: clearly present (07_closeup_front.png)."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/mesh-6/01_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-6/02_right.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-6/03_back.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-6/04_top.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-6/05_clay_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-6/06_wireframe_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-6/07_closeup_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-6/08_closeup_back.png"
+  ]
+}
