@@ -1,0 +1,341 @@
+{
+  "asset_id": "crypt_brazier_a",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:28+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:28+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:28+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:55:48+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_brazier_a.yaml",
+          "sha256": "4dabf2316698b56547c63fc15840df6687bbb725511d06778463b297715897f9"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/brazier.py",
+          "sha256": "3b00cafa4fb086d9028e7146c2dbd8308f8b715177de92ef9058190dff9bc8f1"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/crypt_brazier_a.glb",
+          "sha256": "49d17fd22534073fde34c3d2a1ced1cd0d3f5a16683a3a38ddd50b54040e8d21"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/crypt_brazier_a.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "brazier",
+        "variant": "plain",
+        "seed": 5,
+        "atlas": "clutter"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 1226,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "1226 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "0.865 x 1.266 x 0.919 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y 0.0000 to 1.266, centre x 0.006 z -0.025"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 33 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "33 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 109 px/m, 5-95% 59 to 408"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:38+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_brazier_a.yaml",
+          "sha256": "4dabf2316698b56547c63fc15840df6687bbb725511d06778463b297715897f9"
+        },
+        {
+          "path": "assets/meshes/crypt_brazier_a.glb",
+          "sha256": "49d17fd22534073fde34c3d2a1ced1cd0d3f5a16683a3a38ddd50b54040e8d21"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/crypt_brazier_a/front.png",
+          "sha256": "970b6a808e81db4b998a792313016ac5880bae6e414007030ad788caf45b3378"
+        },
+        {
+          "path": "assets/manifests/crypt_brazier_a/right.png",
+          "sha256": "f609d67f21d6a9fe03fdd0b9316893c6932b24487ec61c0cf3c46fd7ed850cc1"
+        },
+        {
+          "path": "assets/manifests/crypt_brazier_a/back.png",
+          "sha256": "e20ff94a096962081bb0bf36f1414a6b7aae74eaeccf17c16a45c101adaadcb4"
+        },
+        {
+          "path": "assets/manifests/crypt_brazier_a/top.png",
+          "sha256": "00b5365b1ecc1fb0943f12f851fa167e1621cdf40b41ecf36228d6456d2a49e6"
+        },
+        {
+          "path": "assets/manifests/crypt_brazier_a/clay_front.png",
+          "sha256": "72921e87aa77634ede17d53229d2fb3d6c69dab0c50823e4424035b4207041db"
+        },
+        {
+          "path": "assets/manifests/crypt_brazier_a/wireframe_front.png",
+          "sha256": "cec538c763cdaff5daff7b6a0f29342d46a8df5b9742946e052a16835e284024"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "crypt_brazier_a",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "base",
+        "palette": [
+          "Blackened Iron",
+          "Torch Amber"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 1226
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "crypt_brazier_a",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 1226.0,
+          "budget": 1320,
+          "count": 1226
+        },
+        "vertex_metrics": {
+          "gpu_count": 1907,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_a/front.png",
+              "coverage": 0.2807
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_a/right.png",
+              "coverage": 0.2575
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_a/back.png",
+              "coverage": 0.2807
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_a/top.png",
+              "coverage": 0.5565
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_a/clay_front.png",
+              "coverage": 0.2807
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_brazier_a/wireframe_front.png",
+              "coverage": 0.1413
+            }
+          },
+          "errors": [],
+          "triangles": 1226,
+          "pieces_welded": 33
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/crypt_brazier_a.yaml",
+    "sha256": "4dabf2316698b56547c63fc15840df6687bbb725511d06778463b297715897f9"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-23T20:55:49+00:00"
+}

@@ -1,0 +1,342 @@
+{
+  "asset_id": "crypt_crate_a",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:38+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:39+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:39+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: scripted asset (source: scripted); the clean stage builds it",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:55:51+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_crate_a.yaml",
+          "sha256": "5d865ded426f8ac46758b353d5f30dce3b02fe815b24c7078a62dd93be4ef0d4"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "549c07505467a7b4ebab62d3c50f92ad73950d843d9eb894ce67afe32f6749a4"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "ba32d56120513a3d28cf7bf4bf2a6e23272a55d270840861704894e384c5560e"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/crate.py",
+          "sha256": "37c9898e976da4dfe5617f455fbd2732157c12a327f8de5d021df81bd03b62e7"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/crypt_crate_a.glb",
+          "sha256": "33640dc95372cb53daf87b66bf87002574d520de3da7257a5faee1695337f9c6"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/crypt_crate_a.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "crate",
+        "variant": "plain",
+        "seed": 11,
+        "atlas": "clutter"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 796,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "796 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "1.018 x 0.989 x 1.062 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y 0.0000 to 0.989, centre x 0.010 z -0.031"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 33 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "33 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 110 px/m, 5-95% 79 to 181"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-23T20:44:49+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/crypt_crate_a.yaml",
+          "sha256": "5d865ded426f8ac46758b353d5f30dce3b02fe815b24c7078a62dd93be4ef0d4"
+        },
+        {
+          "path": "assets/meshes/crypt_crate_a.glb",
+          "sha256": "33640dc95372cb53daf87b66bf87002574d520de3da7257a5faee1695337f9c6"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/crypt_crate_a/front.png",
+          "sha256": "a611a003014f6a83dfb60ab9dc543070d434b4d6649fff2333ca221d3d34bf85"
+        },
+        {
+          "path": "assets/manifests/crypt_crate_a/right.png",
+          "sha256": "dc3fccde6827e213a9ed64778c7ed3963b9ef51369f0fc51fd7ffbf3c78a0173"
+        },
+        {
+          "path": "assets/manifests/crypt_crate_a/back.png",
+          "sha256": "8517788b199bfeb98ea21315f0a7271a0c4d3079af20cb687e04e71f897446f7"
+        },
+        {
+          "path": "assets/manifests/crypt_crate_a/top.png",
+          "sha256": "16e3f70e6a698c1fa5ebb0c940e4cc443a6eb5d8ad518c3d58f411bc7fa8741d"
+        },
+        {
+          "path": "assets/manifests/crypt_crate_a/clay_front.png",
+          "sha256": "3430116446b054d2a7993bdb1cf537a51d3978a67567e57d5c609d9572e7910e"
+        },
+        {
+          "path": "assets/manifests/crypt_crate_a/wireframe_front.png",
+          "sha256": "afe9ae80b29c3f2c289642c62e0dd4efe664754c8deb1763972eb6df602f6685"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "crypt_crate_a",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "base",
+        "palette": [
+          "Barrow Oak",
+          "Saddle Leather",
+          "Blackened Iron"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 796
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "crypt_crate_a",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 796.0,
+          "budget": 1320,
+          "count": 796
+        },
+        "vertex_metrics": {
+          "gpu_count": 1324,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_crate_a/front.png",
+              "coverage": 0.7403
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_crate_a/right.png",
+              "coverage": 0.7005
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_crate_a/back.png",
+              "coverage": 0.7403
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_crate_a/top.png",
+              "coverage": 0.7445
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_crate_a/clay_front.png",
+              "coverage": 0.7403
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-crypt/assets/manifests/crypt_crate_a/wireframe_front.png",
+              "coverage": 0.2864
+            }
+          },
+          "errors": [],
+          "triangles": 796,
+          "pieces_welded": 33
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/crypt_crate_a.yaml",
+    "sha256": "5d865ded426f8ac46758b353d5f30dce3b02fe815b24c7078a62dd93be4ef0d4"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-23T20:55:51+00:00"
+}

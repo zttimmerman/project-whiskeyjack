@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_doorway.glb" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="JambL"]
+size = Vector3(0.8, 2.92, 0.8)
+
+[sub_resource type="BoxShape3D" id="JambR"]
+size = Vector3(0.8, 2.92, 0.8)
+
+[sub_resource type="BoxShape3D" id="Lintel"]
+size = Vector3(4, 1.08, 0.96)
+
+[node name="CryptDoorway" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="JambL" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.46, 0)
+shape = SubResource("JambL")
+
+[node name="JambR" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.46, 0)
+shape = SubResource("JambR")
+
+[node name="Lintel" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.46, 0)
+shape = SubResource("Lintel")

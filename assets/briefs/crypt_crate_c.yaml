@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_crate_c
+type: prop
+source: scripted
+generator: crate
+variant: plain
+seed: 47
+brief: "An iron-bound crate with a skewed lid and a broken board."
+triangle_budget: 1320
+texture_size: 256
+atlas: clutter
+size_m: [1.0, 1.0, 1.0]
+size_tolerance_m: 0.08
+pivot: base
+palette: [Barrow Oak, Saddle Leather, Blackened Iron]

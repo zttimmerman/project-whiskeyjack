@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_ledge_b.glb" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="Body"]
+size = Vector3(4, 1, 0.38)
+
+[node name="CryptLedgeB" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Body" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.19)
+shape = SubResource("Body")

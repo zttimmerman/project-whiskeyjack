@@ -1,0 +1,17 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_wall_d
+type: prop
+source: scripted
+generator: wall
+variant: breach
+seed: 104
+brief: "A 4 m bay of coursed crypt wall, with stones fallen out of the face, finished on both faces."
+triangle_budget: 1320
+texture_size: 256
+atlas: stone
+size_m: [4.41, 4.0, 1.0]
+size_tolerance_m: 0.06
+pivot: base
+palette: [Wet Slate, Rain Stone, Peat Black]
+joins_x_m: 4.0
+join_family: wall

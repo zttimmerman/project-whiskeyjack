@@ -1,5 +1,7 @@
 # Trial: scripted clutter (2026-12-23)
 
+**Superseded:** the full set is `docs/trials/scripted-crypt-set.md`. The tools moved to `scripts/scripted_props/`, and the trial's meshes and scenes were removed with that move, so the paths and commands below only work at commit `812a0d1`.
+
 **Question:** can committed, seeded Blender scripts give us good dark-fantasy clutter with few loops and little human checking? (`spike-scripted-clutter`.) Free, no generation calls. A trial-only exception to CLAUDE.md's rule against hand-coding complex meshes.
 
 **Answer: yes for hard surfaces, by a wide margin over the KayKit pieces.** Four assets and two variants took at most three fix rounds. Every one passes the numeric checks and rebuilds byte for byte. Looking at renders was still needed in every round: the scripts passed an upside-down tomb relief. The user judges the look.

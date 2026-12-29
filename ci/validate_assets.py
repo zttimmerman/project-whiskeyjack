@@ -10,6 +10,8 @@ never writes the manifest: CI checks the committed assets, it doesn't re-record 
 Sourced assets (brief `source: download`) must also pass the sources check: an assets/sources.json entry
 with an allowed licence (CC0 only) and provenance matching the brief; with no ids given, the whole
 manifest is checked too (entries without a brief, pack licences, committed shared atlases).
+Scripted assets (brief `source: scripted`) must also pass their numeric checks (scripts/scripted_props/check.py)
+and match the generator, brief and atlas painter they were built from.
 Exit code: 0 all pass, 2 any validate failure, 1 usage or tool error.
 """
 
@@ -46,7 +48,8 @@ def validate(asset_id, tmp):
         raise pipeline.PipelineError(f"{asset_id}: godot_validate.gd wrote no report (exit {proc.returncode})")
     report = json.loads(report_path.read_text())
     # Same rule as the pipeline's validate stage: a sourced asset needs a CC0 sources.json entry
-    src_errs = pipeline.source_errors(brief, check_files=False)
+    # A scripted one must pass its numeric checks and be built from the committed generator
+    src_errs = pipeline.scripted_errors(brief, m) if pipeline.is_scripted(brief) else pipeline.source_errors(brief, check_files=False)
     report.setdefault("errors", []).extend(src_errs)
     passed = report.get("status") == "pass" and not src_errs
     for w in report.get("warnings", []):

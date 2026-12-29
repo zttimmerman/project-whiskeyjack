@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: crypt_brazier_b
+type: prop
+source: scripted
+generator: brazier
+variant: plain
+seed: 9
+brief: "A standing iron brazier in a cage of bent spikes."
+triangle_budget: 1320
+texture_size: 256
+atlas: clutter
+size_m: [0.9, 1.25, 0.9]
+size_tolerance_m: 0.12
+pivot: base
+palette: [Blackened Iron, Torch Amber]

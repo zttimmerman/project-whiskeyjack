@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/crypt_stairs.glb" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="Ramp"]
+size = Vector3(4, 0.1, 2.1361)
+
+[sub_resource type="BoxShape3D" id="Mass"]
+size = Vector3(4, 0.55, 0.9)
+
+[node name="CryptStairs" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_mesh")]
+
+[node name="Ramp" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8944, -0.4472, 0, 0.4472, 0.8944, 0, 0.4653, -0.0224)
+shape = SubResource("Ramp")
+
+[node name="Mass" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, -0.55)
+shape = SubResource("Mass")

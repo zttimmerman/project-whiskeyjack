@@ -20,6 +20,9 @@ Sourced assets (brief `source: download`, CC0 kit pieces; scripts/tools/import_p
 skip concept, multiview and rig; the model stage checks the downloaded file against assets/sources.json,
 and clean corrects toward the palette (no concept), through a shared atlas when the brief names one.
 
+Scripted assets (brief `source: scripted`, hard-surface props and level pieces) skip them too: the clean stage builds
+the mesh from its generator, variant and seed (scripts/scripted_props/), and validate adds their numeric checks.
+
 This script never runs a paid Tripo command. When a stage's output is missing, it prints the
 exact `tripo` command; the agent runs that command through the tripo skill
 (.claude/skills/tripo/), which owns spend gating. Re-running the stage then ingests the
@@ -52,6 +55,7 @@ MANIFESTS = ROOT / "assets" / "manifests"
 MESHES = ROOT / "assets" / "meshes"
 TRIPO_OUT = ROOT / ".tripo-out"
 ART_BIBLE = ROOT / "docs" / "art-bible.md"
+SCRIPTED = ROOT / "scripts" / "scripted_props"
 BLENDER_SCRIPT = ROOT / "scripts" / "blender_cleanup.py"
 GODOT_SCRIPT = ROOT / "scripts" / "godot_validate.gd"
 VIEWS_SCRIPT = ROOT / "scripts" / "blender_views.py"
@@ -210,6 +214,59 @@ def is_sourced(brief):
     return brief.get("source") == "download"
 
 
+def is_scripted(brief):
+    """Built by a committed, seeded Blender generator (scripts/scripted_props/), not generated or downloaded."""
+    return brief.get("source") == "scripted"
+
+
+def scripted_brief_errors(b):
+    """A scripted asset's brief: its generator, variant and seed instead of a prompt or a download, and an exact size."""
+    errors = []
+    generators = sorted(p.stem for p in (SCRIPTED / "generators").glob("*.py") if p.stem != "masonry")
+    checks = {
+        "generator": (lambda v: v in generators, f"one of {generators}"),
+        "variant": (lambda v: isinstance(v, str), "a variant name the generator knows"),
+        "seed": (lambda v: isinstance(v, int) and not isinstance(v, bool), "an integer"),
+        "atlas": (lambda v: v in ("stone", "clutter"), "stone or clutter (scripts/scripted_props/atlas.py)"),
+        "size_m": (lambda v: isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) for x in v),
+                   "three numbers: width, height and depth in Godot's axes"),
+        "size_tolerance_m": (lambda v: isinstance(v, float) and v > 0, "a positive number"),
+        "pivot": (lambda v: v in ("base", "edge", "surface"), "base, edge (its back on the tile edge) or surface (a floor)"),
+    }
+    for key, (ok, desc) in checks.items():
+        if key not in b:
+            errors.append(f"missing '{key}'")
+        elif not ok(b[key]):
+            errors.append(f"'{key}' must be {desc} (got {b[key]!r})")
+    if b.get("type") != "prop":
+        errors.append("scripted assets are props and level pieces; characters are never scripted")
+    errors += [f"'{k}' is for generated or sourced assets" for k in
+               ("prompt", "face_limit", "tripo_model", "target_size_m", "source_file", "source_url", "source_glb", "license") if k in b]
+    return errors
+
+
+def scripted_errors(brief, manifest):
+    """Why a scripted asset may not ship: a numeric check fails (scripts/scripted_props/check.py), or its generator,
+    atlas painter or brief changed after the mesh was built."""
+    sys.path.insert(0, str(SCRIPTED))
+    import check
+    if not (MESHES / f"{brief['asset_id']}.glb").exists():
+        return [f"{brief['asset_id']}: no mesh yet; run --stage clean"]
+    errs = [f"{r['check']}: {r['detail']}" for r in check.check_brief(brief) if not r["ok"]]
+    built = manifest["stages"].get("clean", {})
+    now_at = {rel(p): sha256(p) for p in scripted_inputs(brief) + [MESHES / f"{brief['asset_id']}.glb"]}
+    stale = [r["path"] for r in built.get("inputs", []) + built.get("outputs", []) if now_at.get(r["path"]) != r["sha256"]]
+    if not built or stale:
+        errs.append(f"stale: {', '.join(stale) or 'never built'} changed since the mesh was built; run --stage all")
+    return errs
+
+
+def scripted_inputs(brief):
+    return [brief["_path"], SCRIPTED / "atlas.py", SCRIPTED / "builder.py", SCRIPTED / "build.py", BLENDER_SCRIPT,
+            SCRIPTED / "generators" / f"{brief['generator']}.py"] + (
+                [SCRIPTED / "generators" / "masonry.py"] if brief["generator"] in ("wall", "steps") else [])
+
+
 def source_file_ok(brief):
     """A sourced asset's file is a download under .downloads/, or, for a derived asset (brief
     `derived_from`: a sourced asset a vendor reworked, such as Tripo rigging a CC0 creature), the vendor's
@@ -344,16 +401,20 @@ def load_brief(asset_id):
     is_pos_int = lambda v: isinstance(v, int) and not isinstance(v, bool) and v > 0
     is_pos_num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
     sourced = is_sourced(b)
-    if "source" in b and b["source"] != "download":
-        errors.append(f"'source' must be download (or absent for generated assets); got {b['source']!r}")
+    scripted = is_scripted(b)
+    if "source" in b and b["source"] not in ("download", "scripted"):
+        errors.append(f"'source' must be download or scripted (or absent for generated assets); got {b['source']!r}")
     need("asset_id", lambda v: v == asset_id, f"'{asset_id}' (the file name)")
     need("type", lambda v: v in ("character", "prop"), "character or prop")
     need("brief", lambda v: isinstance(v, str) and v.strip(), "non-empty text")
-    need("prompt", lambda v: isinstance(v, str) and v.strip(), "non-empty text")
+    if not scripted:
+        need("prompt", lambda v: isinstance(v, str) and v.strip(), "non-empty text")
     need("triangle_budget", is_pos_int, "a positive integer (from docs/art-bible.md)")
     need("texture_size", lambda v: is_pos_int(v) and v & (v - 1) == 0, "a power of two")
     need("palette", lambda v: isinstance(v, list) and v, "a non-empty list")
-    if sourced:
+    if scripted:
+        errors.extend(scripted_brief_errors(b))
+    elif sourced:
         # Downloaded kit pieces (the asset-pipeline skill -> Sourced assets): no Tripo fields; provenance
         # instead. The licence itself is checked against assets/sources.json by source_errors().
         need("pack", lambda v: isinstance(v, str) and re.fullmatch(r"[a-z0-9_]+", v), "a pack id (lowercase, underscores)")
@@ -389,7 +450,7 @@ def load_brief(asset_id):
                 errors.append(f"'{k}' applies to sourced assets (source: download) only")
     if "orientation" in b and b["orientation"] not in ("source", "principal_axis"):
         errors.append("'orientation' must be source (keep the kit's axes) or principal_axis")
-    if b.get("type") == "prop" and orientation(b) == "principal_axis":
+    if b.get("type") == "prop" and orientation(b) == "principal_axis" and not scripted:
         need("tip_end", lambda v: v in ("top", "bottom", "symmetric"),
              "top, bottom or symmetric (where the prop's thinner end sits after placement)")
     if isinstance(b.get("palette"), list):
@@ -751,7 +812,7 @@ def model_on_disk(brief):
 
 def stage_concept(brief, m, args):
     """Stops the pipeline until the user approves a concept: iteration belongs at the image stage."""
-    if is_sourced(brief):
+    if is_sourced(brief) or is_scripted(brief):
         return stage_not_needed(brief, m, args, "concept")
     aid = brief["asset_id"]
     attempts = tripo_attempts(aid, "concept", IMAGE_PATTERNS)
@@ -826,8 +887,9 @@ def current_sheet(brief, m):
 
 
 def stage_not_needed(brief, m, args, stage):
-    """Sourced assets skip the generation stages: nothing is generated, so there's nothing to spend on."""
-    msg = "not needed: sourced asset (source: download); no concept, colour correction uses the palette"
+    """Sourced and scripted assets skip the generation stages: nothing is generated, so there's nothing to spend on."""
+    msg = ("not needed: scripted asset (source: scripted); the clean stage builds it" if is_scripted(brief) else
+           "not needed: sourced asset (source: download); no concept, colour correction uses the palette")
     if m["stages"].get(stage, {}).get("message") != msg:
         print(f"{stage}: {msg}")
         if not args.dry_run:
@@ -838,7 +900,7 @@ def stage_not_needed(brief, m, args, stage):
 
 
 def stage_multiview(brief, m, args):
-    if is_sourced(brief):
+    if is_sourced(brief) or is_scripted(brief):
         return stage_not_needed(brief, m, args, "multiview")
     aid = brief["asset_id"]
     approved, why = approved_concept(brief, m)
@@ -916,6 +978,8 @@ def stage_model_sourced(brief, m, args):
 
 
 def stage_model(brief, m, args):
+    if is_scripted(brief):
+        return stage_not_needed(brief, m, args, "model")
     if is_sourced(brief):
         return stage_model_sourced(brief, m, args)
     aid = brief["asset_id"]
@@ -1127,7 +1191,33 @@ def ensure_atlas(brief, dry_run=False, force=False):
     return atlas
 
 
+def stage_build_scripted(brief, m, args):
+    """Scripted assets' clean stage: the generator builds the mesh to its brief, so there's nothing to clean."""
+    sys.path.insert(0, str(SCRIPTED))
+    import build
+    import check
+    out = MESHES / f"{brief['asset_id']}.glb"
+    inputs = scripted_inputs(brief)
+    if not args.force and up_to_date(m["stages"].get("clean"), inputs, [out]):
+        print("clean: up to date")
+        return EXIT_OK
+    print(f"clean: scripted_props/generators/{brief['generator']}.py, variant {brief['variant']}, seed {brief['seed']}")
+    if args.dry_run:
+        return EXIT_OK
+    build.run_blender([brief], MESHES, build.ATLASES)
+    results = check.check_brief(brief)
+    errs = [f"{r['check']}: {r['detail']}" for r in results if not r["ok"]]
+    count = int(next(r["detail"] for r in results if r["check"] == "triangles").split()[0])
+    msg = "; ".join(errs) or f"built {rel(out)}"
+    print(f"clean: {'FAIL' if errs else 'PASS'}: {msg}")
+    record(m, "clean", "failed" if errs else "ok", inputs, [out], msg, params={k: brief[k] for k in ("generator", "variant", "seed", "atlas")},
+           report={"status": "fail" if errs else "pass", "triangle_count": count, "checks": results})
+    return EXIT_CHECK_FAILED if errs else EXIT_OK
+
+
 def stage_clean(brief, m, args):
+    if is_scripted(brief):
+        return stage_build_scripted(brief, m, args)
     dry_run, force = args.dry_run, args.force
     aid = brief["asset_id"]
     model = clean_input(brief)
@@ -1220,7 +1310,7 @@ def stage_validate(brief, m, args):
         return EXIT_OK
     report["views"] = views
     # Sourced assets: provenance and licence are part of validity (CC0 only; a missing entry fails too)
-    src_errs = source_errors(brief)
+    src_errs = scripted_errors(brief, m) if is_scripted(brief) else source_errors(brief)
     if src_errs:
         report["errors"] = report.get("errors", []) + src_errs
         report["status"] = "fail"
@@ -1271,6 +1361,8 @@ JUDGE_AFTER = {("concept", EXIT_AWAITING_APPROVAL): "concept", ("multiview", EXI
 
 def judge_hint(brief, stage, code, args):
     judge_stage = JUDGE_AFTER.get((stage, code))
+    if is_scripted(brief):  # no concept to judge against: the photo sheet is looked at instead (scripted_props/shots.gd)
+        return
     shipped_base = brief.get("source_glb") or is_sourced(brief)  # nothing generated to judge before the mesh
     if judge_stage and not args.dry_run and not (judge_stage in ("multiview", "model") and model_on_disk(brief) and shipped_base):
         print(f"judge: python3 scripts/judge.py packet {brief['asset_id']} --stage {judge_stage}")
