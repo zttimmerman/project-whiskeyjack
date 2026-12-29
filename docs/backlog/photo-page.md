@@ -1,7 +1,7 @@
 ---
 id: photo-page
 title: "Make the side-by-side photo page the standard human check for looks"
-status: in-review
+status: done
 kind: chore
 targets: []
 after: []
@@ -26,3 +26,7 @@ The user approves looks the same way every time. Asked for on 2026-12-29: the pr
 ## Serves
 
 Fewer and quicker checks by the user.
+
+## Outcome
+
+Shipped in PR #86 as `scripts/review/photo_page.py`. First used for the helmet test, then for Keeper Idrenna's approval.

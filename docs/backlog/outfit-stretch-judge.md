@@ -1,7 +1,7 @@
 ---
 id: outfit-stretch-judge
 title: "Judge shared-body clothes by the artist-relative stretch, not the single worst edge"
-status: in-review
+status: done
 kind: chore
 targets: []
 after: [decide-outfit-edge-stretch]

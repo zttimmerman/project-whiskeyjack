@@ -1,7 +1,7 @@
 ---
 id: motion-review-mesh-hash
 title: "Refuse to judge a motion review made from an older mesh"
-status: in-review
+status: done
 kind: chore
 targets: []
 after: []
