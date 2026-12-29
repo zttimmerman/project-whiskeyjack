@@ -1,13 +1,13 @@
 ---
 id: keeper-posture
 title: "Give Keeper Idrenna an old woman's posture"
-status: in-progress
+status: in-review
 kind: asset
 targets: []
 after: [keeper-idrenna-character]
 phase: C
 branch: asset/keeper-posture
-pr: null
+pr: 93
 updated: 2026-12-29
 ---
 ## Goal
