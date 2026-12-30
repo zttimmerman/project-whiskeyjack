@@ -76,6 +76,7 @@ CANON = {
         {"name": "the Kept", "status": "proposed"},
         {"name": "Empty Throne", "status": "banned"},
         {"name": "chosen one", "status": "banned", "any_case": True},
+        {"name": "older age", "status": "canon", "any_case": True, "reveal": "act-1"},
     ],
 }
 WORDS = {"iron", "sword", "walk", "nobody", "the", "that's", "of", "tread"}
@@ -113,6 +114,11 @@ class WorldNames(unittest.TestCase):
 
     def test_unapproved_name_fails(self):
         self.assertIn("not approved", names("Nobody fights the Kept.")[0])
+
+    def test_spoiler_fails_until_the_reveal(self):
+        self.assertIn("gives away", names("nobody walks to an older age.")[0])
+        canon = lore_names.Canon(CANON)
+        self.assertEqual(lore_names.check_text("nobody walks to an older age.", canon, WORDS, revealed=True), [])
 
     def test_unknown_name_in_a_sentence_fails(self):
         self.assertIn("Varneth", names("Walk to Varneth.")[0])
@@ -172,6 +178,12 @@ class CanonFile(unittest.TestCase):
     def test_canon_name_missing_from_its_source_fails(self):
         self.assertTrue(self.problems({"name": "Varneth", "status": "canon", "source": "06-glossary.md"}))
         self.assertEqual(self.problems({"name": "Tethrane", "status": "canon", "source": "06-glossary.md"}), [])
+
+    def test_unknown_reveal_or_missing_file_fails(self):
+        entry = {"name": "Tethrane", "status": "canon", "source": "06-glossary.md", "reveal": "someday"}
+        self.assertTrue(self.problems(entry))
+        data = {"ordinary": [], "names": [], "after_reveal": ["data/quests/no_such.json"]}
+        self.assertTrue(lore_names.check_canon(data, glossary=None))
 
     def test_glossary_over_its_cap_fails(self):
         text = "# Glossary (cap: 1 entries)\n1. **Tethrane**: a\n2. **Oskett**: b\n"
