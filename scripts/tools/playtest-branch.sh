@@ -59,16 +59,27 @@ esac
 REF=$1; MODE=${2:---play}
 case "$MODE" in --play|--editor|--no-launch) ;; *) die "unknown mode $MODE" ;; esac
 
-# 1. Fetch and resolve the ref (prefer origin/<branch>).
+# 1. Fetch and resolve the ref: origin/<branch>, or the local branch while it only has commits still to push
+# (a push runs the tests first, and the user once played the build before the one they were told about).
 git_main fetch --quiet origin 2>/dev/null || echo "playtest: fetch failed (offline?), using local refs"
 if git_main rev-parse --verify --quiet "refs/remotes/origin/$REF^{commit}" >/dev/null; then
   TARGET="origin/$REF"
+  if git_main rev-parse --verify --quiet "refs/heads/$REF^{commit}" >/dev/null &&
+    [ "$(git_main rev-parse "refs/heads/$REF")" != "$(git_main rev-parse "refs/remotes/origin/$REF")" ]; then
+    if git_main merge-base --is-ancestor "refs/remotes/origin/$REF" "refs/heads/$REF"; then
+      TARGET="refs/heads/$REF"
+      echo "playtest: the local $REF is ahead of origin, so using it"
+    else
+      echo "playtest: the local $REF differs from origin's; using origin's (pass a sha for the other)"
+    fi
+  fi
 elif git_main rev-parse --verify --quiet "$REF^{commit}" >/dev/null; then
   TARGET="$REF"
 else
   die "no such branch or ref: $REF"
 fi
 SHA=$(git_main rev-parse "$TARGET^{commit}")
+TARGET=${TARGET#refs/heads/}
 
 if review_registered && [ -d "$REVIEW" ]; then
   discard=$( { git -C "$REVIEW" status --porcelain --untracked-files=no; git -C "$REVIEW" clean -ndx -e .godot -e override.cfg; } )
