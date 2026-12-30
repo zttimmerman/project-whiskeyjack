@@ -20,21 +20,33 @@ func _ready() -> void:
 	QuestManager.quest_completed.connect(_on_quest_completed)
 
 
+func interact_prompt() -> String:
+	return "Talk to %s" % npc_name if not npc_name.is_empty() else "Talk"
+
+
+func can_interact() -> bool:
+	return _can_hand_in() or not _dialogue_now().is_empty()
+
+
 func interact() -> void:
-	var active_dialogue := dialogue_id
-	if (
+	if _can_hand_in():
+		QuestManager.complete_quest(completion_quest_id)
+	var active_dialogue := _dialogue_now()
+	if not active_dialogue.is_empty():
+		DialogueRunner.start(active_dialogue)
+
+
+func _can_hand_in() -> bool:
+	return (
 		not return_stage_id.is_empty()
 		and not completion_quest_id.is_empty()
 		and QuestManager.get_quest_stage(completion_quest_id) == return_stage_id
-	):
-		QuestManager.complete_quest(completion_quest_id)
-	if not completion_quest_id.is_empty() and QuestManager.is_quest_complete(completion_quest_id):
-		if not completion_dialogue_id.is_empty():
-			active_dialogue = completion_dialogue_id
+	)
 
-	if active_dialogue.is_empty():
-		return
-	DialogueRunner.start(active_dialogue)
+
+func _dialogue_now() -> String:
+	var finished := not completion_quest_id.is_empty() and QuestManager.is_quest_complete(completion_quest_id)
+	return completion_dialogue_id if finished and not completion_dialogue_id.is_empty() else dialogue_id
 
 
 # The reward lands when the quest completes, whether interact() or a dialogue mutation completed

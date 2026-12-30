@@ -5,6 +5,7 @@ signal inventory_toggled
 
 const HeldProps := preload("res://scripts/combat/HeldProps.gd")
 const WorldRay := preload("res://scripts/combat/WorldRay.gd")
+const InteractFinder := preload("res://scripts/interaction/InteractFinder.gd")
 const SIGHT_HEIGHT := 0.8  # lock-on sight runs between both bodies at this height, as EventLog.line_of_sight
 const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull mask (value 2 = layer 2)
 
@@ -27,6 +28,10 @@ const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull m
 @export var lock_on_range: float = 15.0
 @export var lock_lost_sight_time: float = 1.0  # hidden by world geometry this long, the lock ends (user, 2026-10-01)
 @export var lock_on_pitch: float = -0.2  # the arm's tilt locked on a target level with him (as free look starts)
+## Interact reaches this far, from his middle to a thing's surface. Reach and angle were measured on 59 walks at an
+## NPC (backlog: talk-and-dialogue): they take in 82% of the moments she's on screen nearby and none when she isn't
+@export var interact_reach: float = 2.2
+@export var interact_angle_deg: float = 60.0  # to each side of where the camera or the body faces
 @export var combo_window: float = 0.6  # seconds before light combo resets
 @export var attack_active_time: float = 0.2  # light hitbox active duration (seconds)
 @export var heavy_active_time: float = 0.35  # heavy hitbox active duration (seconds)
@@ -52,6 +57,8 @@ var _lock_on_target: Node3D = null
 var _lock_on_candidates: Array[Node3D] = []
 var _lock_on_index: int = 0
 var _lock_hidden_time: float = 0.0
+var _interact_finder := InteractFinder.new()
+var _interact_target: Node3D = null
 var _sight_query := WorldRay.make_query()
 
 # Stored separately so lock-on can drive them independently of input
@@ -105,10 +112,10 @@ func _populate_starting_items() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	# Mouse look — only when not locked on
+	# Mouse look — only when not locked on. In screen pixels: the window's scaling would slow it on a big window
 	if event is InputEventMouseMotion and not _lock_on_target:
-		_cam_yaw -= event.relative.x * camera_sensitivity
-		_cam_pitch -= event.relative.y * camera_sensitivity
+		_cam_yaw -= event.screen_relative.x * camera_sensitivity
+		_cam_pitch -= event.screen_relative.y * camera_sensitivity
 		_cam_pitch = clamp(_cam_pitch, camera_pitch_min, camera_pitch_max)
 
 	if event.is_action_pressed("ui_cancel"):
@@ -122,13 +129,17 @@ func _input(event: InputEvent) -> void:
 # input (the Godot MCP's frame-timed input_sequence, used by automated playtests) only reaches
 # Input polling, never _input, and polling also lands each press on a known physics frame.
 func _poll_gameplay_actions() -> void:
+	# The press that ends a conversation (F, Space, a click) is the dialogue box's, not also a roll or a swing
+	if not DialogueRunner.accepts_interact():
+		return
+
 	if Input.is_action_just_pressed("lock_on"):
 		_toggle_lock_on()
 
 	if Input.is_action_just_pressed("dodge") and _can_act() and _attack_timer <= 0.0:
 		_dodge()
 
-	if Input.is_action_just_pressed("interact") and DialogueRunner.accepts_interact():
+	if Input.is_action_just_pressed("interact"):
 		interact()
 
 	if Input.is_action_just_pressed("attack_light") and _can_act() and _attack_timer <= 0.0:
@@ -155,6 +166,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	# After moving, so the camera frames where he is this frame
 	_update_camera(delta)
+	_interact_target = _find_interact_target()
 	_update_locomotion_anim()
 	_tick_footsteps(delta)
 
@@ -431,17 +443,19 @@ func _find_lock_on_target() -> Node3D:
 
 
 func interact() -> void:
-	# Short forward raycast; interactables must implement interact()
-	var space := get_world_3d().direct_space_state
-	var origin := global_position + Vector3.UP * 0.8
-	var forward := -global_transform.basis.z
-	forward.y = 0.0
-	forward = forward.normalized()
-	var query := PhysicsRayQueryParameters3D.create(origin, origin + forward * 2.0)
-	query.exclude = [get_rid()]
-	var result := space.intersect_ray(query)
-	if result and result.collider.has_method("interact"):
-		result.collider.interact()
+	var thing := _find_interact_target()
+	if thing:
+		thing.call("interact")
+
+
+# What the interact key would use now, or null (the prompt reads it)
+func get_interact_target() -> Node3D:
+	return _interact_target if is_instance_valid(_interact_target) else null
+
+
+func _find_interact_target() -> Node3D:
+	var facings: Array[Vector3] = [-camera_rig.global_basis.z, -global_basis.z]
+	return _interact_finder.find(self, facings, interact_reach, interact_angle_deg)
 
 
 func _toggle_inventory() -> void:
@@ -605,6 +619,7 @@ func die() -> void:
 	if EventLog.enabled:
 		EventLog.log_event("death", {"actor": EventLog.label(self)})
 	emit_signal("died")
+	_interact_target = null
 	set_physics_process(false)
 	set_process_input(false)
 	velocity = Vector3.ZERO
