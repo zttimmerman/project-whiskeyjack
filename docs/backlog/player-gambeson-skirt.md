@@ -4,7 +4,7 @@ title: "Give the player concept A's knee-length gambeson"
 status: proposed
 kind: asset
 targets: []
-after: [shared-body-production]
+after: [shared-body-production, spike-swappable-gear]
 phase: C
 branch: null
 pr: null
