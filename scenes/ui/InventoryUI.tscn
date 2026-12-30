@@ -19,177 +19,277 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0, 0, 0, 0.75)
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Halves" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = 14.0
-offset_right = -14.0
-offset_bottom = -14.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+theme_override_constants/separation = 10
 
-[node name="VBox" type="VBoxContainer" parent="Panel"]
+[node name="Pack" type="PanelContainer" parent="Halves"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Halves/Pack"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Header" type="HBoxContainer" parent="Panel/VBox"]
+[node name="Header" type="HBoxContainer" parent="Halves/Pack/VBox"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Panel/VBox/Header"]
+[node name="Title" type="Label" parent="Halves/Pack/VBox/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Heading"
-text = "Inventory"
+text = "Pack"
 
-[node name="Count" type="Label" parent="Panel/VBox/Header"]
+[node name="Count" type="Label" parent="Halves/Pack/VBox/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Hint"
 
-[node name="Columns" type="HBoxContainer" parent="Panel/VBox"]
+[node name="Filters" type="HBoxContainer" parent="Halves/Pack/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Body" type="BoxContainer" parent="Halves/Pack/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 20
+theme_override_constants/separation = 10
 
-[node name="Carried" type="PanelContainer" parent="Panel/VBox/Columns"]
+[node name="Carried" type="PanelContainer" parent="Halves/Pack/VBox/Body"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.15
+size_flags_vertical = 3
 theme_type_variation = &"Well"
 
-[node name="Scroll" type="ScrollContainer" parent="Panel/VBox/Columns/Carried"]
+[node name="Scroll" type="ScrollContainer" parent="Halves/Pack/VBox/Body/Carried"]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="Rows" type="VBoxContainer" parent="Panel/VBox/Columns/Carried/Scroll"]
+[node name="Rows" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Carried/Scroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 1
 
-[node name="Middle" type="Control" parent="Panel/VBox/Columns"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 1
-
-[node name="Detail" type="VBoxContainer" parent="Panel/VBox/Columns/Middle"]
+[node name="Card" type="PanelContainer" parent="Halves/Pack/VBox/Body"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+layout_mode = 2
+theme_type_variation = &"Well"
+
+[node name="VBox" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Card"]
+layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="ItemName" type="Label" parent="Panel/VBox/Columns/Middle/Detail"]
+[node name="CardParts" type="BoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="Marked" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = -2
+
+[node name="ItemName" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/Marked"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Heading"
 theme_override_constants/line_spacing = -6
 autowrap_mode = 3
 
-[node name="ItemKind" type="Label" parent="Panel/VBox/Columns/Middle/Detail"]
+[node name="ItemKind" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/Marked"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Hint"
 
-[node name="Description" type="RichTextLabel" parent="Panel/VBox/Columns/Middle/Detail"]
+[node name="Description" type="RichTextLabel" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/Marked"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"SmallText"
+theme_override_font_sizes/normal_font_size = 18
 
-[node name="Changes" type="HFlowContainer" parent="Panel/VBox/Columns/Middle/Detail"]
+[node name="WornCard" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+theme_override_constants/separation = -2
+
+[node name="WornTitle" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/WornCard"]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Worn now"
+
+[node name="WornName" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/WornCard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Fact"
+autowrap_mode = 3
+
+[node name="WornText" type="RichTextLabel" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/WornCard"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"SmallText"
+theme_override_font_sizes/normal_font_size = 18
+
+[node name="Changes" type="HFlowContainer" parent="Halves/Pack/VBox/Body/Card/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 18
 theme_override_constants/v_separation = 0
 
-[node name="Note" type="Label" parent="Panel/VBox/Columns/Middle/Detail"]
+[node name="Note" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Hint"
 text_overrun_behavior = 3
 
-[node name="Buttons" type="HBoxContainer" parent="Panel/VBox/Columns/Middle/Detail"]
+[node name="Buttons" type="HBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="MainAction" type="Button" parent="Panel/VBox/Columns/Middle/Detail/Buttons"]
+[node name="MainAction" type="Button" parent="Halves/Pack/VBox/Body/Card/VBox/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("2_keybutton")
 action = &"interact"
 
-[node name="DropAction" type="Button" parent="Panel/VBox/Columns/Middle/Detail/Buttons"]
+[node name="DropAction" type="Button" parent="Halves/Pack/VBox/Body/Card/VBox/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("2_keybutton")
 action = &"drop_item"
 caption = "Drop"
 
-[node name="Worn" type="VBoxContainer" parent="Panel/VBox/Columns"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.95
-theme_override_constants/separation = 6
-
-[node name="SlotsTitle" type="Label" parent="Panel/VBox/Columns/Worn"]
-layout_mode = 2
-theme_type_variation = &"Section"
-text = "Equipped"
-
-[node name="Slots" type="VBoxContainer" parent="Panel/VBox/Columns/Worn"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 0
-
-[node name="Space" type="Control" parent="Panel/VBox/Columns/Worn"]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-
-[node name="Stats" type="GridContainer" parent="Panel/VBox/Columns/Worn"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/v_separation = -2
-columns = 2
-
-[node name="Hero" type="TextureRect" parent="Panel/VBox/Columns"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(170, 0)
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("3_hero")
-
-[node name="Footer" type="HBoxContainer" parent="Panel/VBox"]
+[node name="Footer" type="HBoxContainer" parent="Halves/Pack/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="UpKey" type="Label" parent="Panel/VBox/Footer"]
+[node name="UpKey" type="Label" parent="Halves/Pack/VBox/Footer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"KeyCap"
 text = "W"
 
-[node name="DownKey" type="Label" parent="Panel/VBox/Footer"]
+[node name="DownKey" type="Label" parent="Halves/Pack/VBox/Footer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"KeyCap"
 text = "S"
 
-[node name="ChooseHint" type="Label" parent="Panel/VBox/Footer"]
+[node name="ChooseHint" type="Label" parent="Halves/Pack/VBox/Footer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Hint"
-text = "Choose, or click"
+text = "Choose"
 
-[node name="CloseAction" type="Button" parent="Panel/VBox/Footer"]
+[node name="RightKey" type="Label" parent="Halves/Pack/VBox/Footer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyCap"
+text = "D"
+
+[node name="RightHint" type="Label" parent="Halves/Pack/VBox/Footer"]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "What he wears"
+
+[node name="Man" type="PanelContainer" parent="Halves"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Halves/Man"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Halves/Man/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Halves/Man/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+text = "Equipped"
+
+[node name="Level" type="Label" parent="Halves/Man/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Hint"
+
+[node name="Figure" type="HBoxContainer" parent="Halves/Man/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="SlotsLeft" type="VBoxContainer" parent="Halves/Man/VBox/Figure"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Hero" type="TextureRect" parent="Halves/Man/VBox/Figure"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("3_hero")
+
+[node name="SlotsRight" type="VBoxContainer" parent="Halves/Man/VBox/Figure"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Stats" type="HBoxContainer" parent="Halves/Man/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Halves/Man/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ManHint" type="HBoxContainer" parent="Halves/Man/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="Halves/Man/VBox/Footer/ManHint"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyCap"
+text = "F"
+
+[node name="Text" type="Label" parent="Halves/Man/VBox/Footer/ManHint"]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Show what fits here"
+
+[node name="Space" type="Control" parent="Halves/Man/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CloseAction" type="Button" parent="Halves/Man/VBox/Footer"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("2_keybutton")
