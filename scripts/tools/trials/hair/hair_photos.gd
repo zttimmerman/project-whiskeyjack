@@ -127,12 +127,12 @@ func _cost(id: String, mesh: MeshInstance3D) -> void:
 	var bytes := 0
 	for i in mesh.mesh.get_surface_count():
 		var material := mesh.mesh.surface_get_material(i) as BaseMaterial3D
-		kinds.append("%d:%s" % [mesh.mesh.surface_get_array_index_len(i) / 3, material.transparency])
+		kinds.append("%d:%s" % [roundi(mesh.mesh.surface_get_array_index_len(i) / 3.0), material.transparency])
 		bytes = maxi(bytes, material.albedo_texture.get_image().get_data_size())
 	print(
 		(
 			"COST %s surfaces (triangles:transparency) %s draw calls %d texture %d KB"
-			% [id, kinds, before - without, bytes / 1024]
+			% [id, kinds, before - without, floori(bytes / 1024.0)]
 		)
 	)
 
