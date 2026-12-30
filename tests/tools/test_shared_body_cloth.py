@@ -328,7 +328,7 @@ class Cloak(unittest.TestCase):
 
     def test_every_setting_at_zero_is_the_live_shape(self):
         cut = cloak.Cut({}, "female")
-        self.assertEqual((cut.hem, cut.drop, cut.folds, cut.fold_deep), (0.83, cloak.DROP, 11, 0.034))
+        self.assertEqual((cut.hem, cut.drop, cut.folds, cut.fold_deep), (0.83, cloak.DROP, 14, 0.040))
         zeros = cloak.Cut({"length": 0, "width": 0, "folds": 0}, "female")
         np.testing.assert_array_equal(cut.edge(self.SHOULDERS), zeros.edge(self.SHOULDERS))
 
@@ -366,6 +366,23 @@ class Cloak(unittest.TestCase):
                 self.assertEqual(len(found), 1)
                 self.assertIn(said, found[0])
                 self.assertIn("walk", found[0])
+
+    def test_the_build_refuses_a_back_like_a_shell_and_cloth_through_itself(self):
+        good = {"hem_to_shoulders": 0.98, "cuts_itself_cm": {"idle": 0.0, "walk": 0.0}}
+        self.assertEqual(cloak.through_errors({"cloak": good}), [])
+        self.assertIn("shell", cloak.through_errors({"cloak": good | {"hem_to_shoulders": 0.62}})[0])
+        cut = clothes.fit_errors({"cloak": good | {"cuts_itself_cm": {"idle": 0.0, "walk": 2.1}}}, [])
+        self.assertIn("itself", cut[0])
+
+    def test_a_back_is_as_wide_at_the_hem_as_at_the_shoulders(self):
+        rows, cols = 15, cloak.COLS
+        across = np.interp(np.arange(cols), [0, cols - 1], [0.26, -0.26])
+        plumb = np.stack([np.broadcast_to(across, (rows, cols)), np.zeros((rows, cols)),
+                          np.linspace(1.4, 0.8, rows)[:, None] * np.ones(cols)], axis=-1)
+        shell = plumb.copy()
+        shell[..., 0] *= np.interp(np.linspace(0, 1, rows), [0, 0.4, 1], [0.8, 1.1, 0.6])[:, None]
+        self.assertAlmostEqual(cloak.hem_to_shoulders(plumb), 1.0, 2)
+        self.assertLess(cloak.hem_to_shoulders(shell), 0.7)
 
     def test_wear_muddies_the_hem_and_not_the_shoulders(self):
         def light(wear, above):
