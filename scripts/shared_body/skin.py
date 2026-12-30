@@ -12,7 +12,7 @@ import aging
 import numpy as np
 from aging import blob, smooth
 
-YEARS = (20, 80)  # what the brief's `age` 0 and 1 are
+YEARS = (20, 80)  # how old the brief's `age` 0 and 1 make the skin; hair and build add to what people see
 AGED = (0.04, 0.50)  # the ages between which the old share below takes over: hardly at 25, three quarters at 40
 
 # (points on their left side, half width, strength at twenty, strength once aged): what is always darker on a face, and what
@@ -48,6 +48,8 @@ HOLLOW = {"plain": 0.7, "round": 0.15, "square": 0.7, "long": 1.0, "wedge": 0.7,
 LIPS = ((0.0, 0.007, 0.016, 0.027), (1.5925, 1.5935, 1.5905, 1.5850), (1.5745, 1.5750, 1.5775, 1.5840))  # x, upper edge, lower edge
 LIP_COLOUR = np.array([1.00, 0.70, 0.69])  # of the skin's own, and how much of it the young have
 LIP_AMOUNT = {"male": 0.22, "female": 0.55}
+CALM = 0.60  # how much of the mottling and grime a young forehead goes without: on so broad and smooth a place they read as sunspots
+HOODED = 0.55  # how much of the dark in the eye sockets a hood takes away: the hood shades them already, and black ones read as a skull
 FRECKLES = {"pale": 1.0, "fair": 0.7}  # by skin tone, gone by forty
 LASH_LINE = (((0.0195, 1.6535), (0.028, 1.6580), (0.039, 1.6590), (0.0490, 1.6560)), 0.0016, {"male": 0.25, "female": 0.50})
 CLOSED = 0.48  # how dark a fully closed-in spot goes
@@ -58,7 +60,7 @@ BEARD_SHADOW = {False: (0.13, 0.38), True: (0.80, 1.0)}  # a shaven man's and a 
 
 
 def age_at(years):
-    """The brief's `age` for somebody of these years."""
+    """The brief's `age` for skin of these years."""
     return float(np.clip((years - YEARS[0]) / (YEARS[1] - YEARS[0]), 0, 1))
 
 
@@ -105,6 +107,14 @@ def closed_in(px, openness, young=0.0):
     return px * (1 - shut * (np.array([0.90, 1.0, 1.04]) - young * np.array([0.22, 0.0, 0.0])))
 
 
+def calm_forehead(z, front, face):
+    return CALM * (1 - aged(face)) * front * smooth(z, 1.680, 1.694)
+
+
+def sockets(x, y, z):
+    return blob(x, z, 0.033, 1.656, 0.020, 0.013) * (y < -0.03)
+
+
 def broken_colour(px, noise, x, y, z, front, face):
     """No two patches of skin are one colour: blood near the surface and pores at any age; with the years less blood,
     sallow and cool hollows, blotches."""
@@ -118,7 +128,9 @@ def broken_colour(px, noise, x, y, z, front, face):
     px = px * (1 - 0.14 * old) + grey * 0.14 * old
     px = px * (1 + warm[:, None] * np.array([0.04, -0.07, -0.08])) * (1 - cool[:, None] * np.array([0.14, 0.09, 0.03]))
     blotch = np.clip((noise[:, 1] - 0.57) / 0.12, 0, 1)[:, None] * 0.11 * old
-    px = px * (1 + (0.26 + 0.12 * old) * mid + (0.46 - 0.10 * old) * fine)[:, None] * (1 - blotch * np.array([0.6, 1.0, 1.1]))
+    calm = calm_forehead(z, front, face)
+    px = px * (1 + (mid * calm)[:, None] * np.array([0.30, 0.0, -0.30]))  # warm and cool there instead of light and dark
+    px = px * (1 + ((0.26 + 0.12 * old) * mid + (0.46 - 0.10 * old) * fine) * (1 - calm))[:, None] * (1 - blotch * np.array([0.6, 1.0, 1.1]))
     where = np.where(front, blob(x, z, 0.0, 1.632, 0.050, 0.014) + 0.35 * blob(x, z, 0.0, 1.700, 0.050, 0.020), 0)
     spots = np.clip((noise[:, 2] - 0.565) / 0.05, 0, 1) * np.clip(where, 0, 1) * freckled(face)
     return px * (1 - spots[:, None] * np.array([0.20, 0.34, 0.42]))
@@ -148,7 +160,7 @@ def strands(px, painted, openness):
     return closed_in(px * (0.45 + 0.55 * locks ** 1.4)[:, None], openness)
 
 
-def ground(px, noise, where, openness, body, face, is_head):
+def ground(px, noise, where, openness, body, face, is_head, hooded=False):
     """`where` is on the female head. Hands and arms get everything but the face."""
     x, y, z = np.abs(where[:, 0]), where[:, 1], where[:, 2]
     head = np.full(len(px), is_head)
@@ -161,5 +173,7 @@ def ground(px, noise, where, openness, body, face, is_head):
         points, half, depth = LASH_LINE
         px = px * (1 - depth[body] * soft_stroke(x, z, points, half) * (y < -0.03))[:, None]
         # a young lid is smooth in its socket: only the crease itself is dark
-        openness = openness + (1 - openness) * 0.55 * young * blob(x, z, 0.033, 1.656, 0.020, 0.013) * (y < -0.03)
-    return dirt(closed_in(px, openness, young), noise, x, y, z, head)
+        openness = openness + (1 - openness) * max(0.55 * young, HOODED * hooded) * sockets(x, y, z)
+    px = closed_in(px, openness, young)
+    clean = calm_forehead(z, front, face)[:, None]
+    return px * clean + dirt(px, noise, x, y, z, head) * (1 - clean)

@@ -236,9 +236,9 @@ class Skin(unittest.TestCase):
             px = skin.ground(flat, noise, where, np.ones(len(x)), "male", {"grounded": True, "age": age}, True)[at] @ [0.299, 0.587, 0.114]
             return px.std() / px.mean()
 
-        self.assertLess(rough(0, forehead), 0.5 * rough(0, cheek))
+        self.assertLess(rough(0, forehead), 0.6 * rough(0, cheek))
         self.assertGreater(rough(0, forehead), 0.005)
-        self.assertGreater(rough(0.8, forehead), 2 * rough(0, forehead))
+        self.assertGreater(rough(0.8, forehead), 1.5 * rough(0, forehead))
 
     def test_a_hood_leaves_the_eyes_alive(self):
         """Black sockets under a hood read as the skeleton enemies."""

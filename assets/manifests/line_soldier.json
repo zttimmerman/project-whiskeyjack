@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-30T02:01:30+00:00",
+      "timestamp": "2026-12-30T02:40:53+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier.yaml",
@@ -145,7 +145,7 @@
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "4b4e3f6eb3028dba8917b6046a9b9dda825aa040d6d6fcf80344c3275ab886b0"
+          "sha256": "7a1b5d8b5e039c0fa6ae17f79554dfd709e83e5aaa198a65c2476dda4b2351c4"
         },
         {
           "path": "scripts/shared_body/proportions.py",
@@ -161,7 +161,7 @@
         },
         {
           "path": "scripts/shared_body/skin.py",
-          "sha256": "dc30bfcc9fb33090ec6aae31f26ccd8033af685bbb654c11951d97b227ffa2f8"
+          "sha256": "b0a641b4e52a1498a8548bd5bb9542a487d3a442a7ab4e68026e712558837e77"
         },
         {
           "path": "scripts/shared_body/wool_sleeves.py",
@@ -179,7 +179,7 @@
       "outputs": [
         {
           "path": "assets/meshes/line_soldier.glb",
-          "sha256": "35526bb41e5dfdf2883afcb46be8ec1a53ee0219298c1fcad09f03152f702a40"
+          "sha256": "4db011dfc14626b7e3d693e4049dca6eeb03f2aff408fa0e60e2eae1d1ad0a9e"
         }
       ],
       "tool_versions": {
@@ -3983,7 +3983,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-30T02:01:37+00:00",
+      "timestamp": "2026-12-30T02:41:01+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier.yaml",
@@ -3991,7 +3991,7 @@
         },
         {
           "path": "assets/meshes/line_soldier.glb",
-          "sha256": "35526bb41e5dfdf2883afcb46be8ec1a53ee0219298c1fcad09f03152f702a40"
+          "sha256": "4db011dfc14626b7e3d693e4049dca6eeb03f2aff408fa0e60e2eae1d1ad0a9e"
         },
         {
           "path": "scripts/godot_validate.gd",
@@ -4013,27 +4013,27 @@
       "outputs": [
         {
           "path": "assets/manifests/line_soldier/front.png",
-          "sha256": "87ccb86f06dc1889247b7c859e8e9f6c3f67c524801b8f167d71014370e4ff2b"
+          "sha256": "519a49d0f8aeaddf94593a15dc0673af2a409bcb2b1c6ceba7c9324183b87583"
         },
         {
           "path": "assets/manifests/line_soldier/right.png",
-          "sha256": "cf360ed5408997a40489a17985943c9d0b13af198a050e5385bebedc5826f953"
+          "sha256": "d56b6f2a278eff37c95b3bd085b2534c30816deb023b7c22d4b9856b08d9f390"
         },
         {
           "path": "assets/manifests/line_soldier/back.png",
-          "sha256": "216f833b40ee9a56168892d65a6c5531c70f0db9d92aa262fc0e5df3f0190a5a"
+          "sha256": "79d3ec45dae154684f96052a1249964bb8356366ff6453c1bd596f0817ac0668"
         },
         {
           "path": "assets/manifests/line_soldier/top.png",
-          "sha256": "a66bb17aa24f324f8e00d2b22cd3f1a5eefccce3d0958b7b37ea62ea19d895b4"
+          "sha256": "c5e29b86dc312251687ead7926c57d7e5701c28965f7720923dc2e9362851391"
         },
         {
           "path": "assets/manifests/line_soldier/clay_front.png",
-          "sha256": "4aa6e25aa14e1bf47d67939843d6c7b13ca205bb153abff949c14293a8b7b483"
+          "sha256": "8dad47fbb9454e0bb216965b009c3da69c82009a11ec78db74c083f289c044c7"
         },
         {
           "path": "assets/manifests/line_soldier/wireframe_front.png",
-          "sha256": "f7f640cfe16328cb61e504644ad578b3d7ad139caee0162005bfe678f57b805f"
+          "sha256": "99e37d8084dd479e28ac2024d3a360ae2442268de8b9bbf4dcf5793f9857ef6e"
         }
       ],
       "tool_versions": {
@@ -4428,7 +4428,7 @@
     "sha256": "f5942e1183448924f23828eb76be3b7a12647dbd5c262d4ea9467d6e2abb6d69"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T02:06:32+00:00",
+  "updated_at": "2026-12-30T02:41:01+00:00",
   "judgments": [
     {
       "kind": "verdict",
