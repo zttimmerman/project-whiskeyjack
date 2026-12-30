@@ -104,7 +104,8 @@ def clean():
 
 
 def photos(names):
-    measured = [n for n in names if (MESHES / n / "report.json").exists()]
+    reports = {n: MESHES / n / "report.json" for n in names}
+    measured = [n for n in names if reports[n].exists() and any("hair" in p for p in json.loads(reports[n].read_text())["parts"])]
     for name in measured:
         subprocess.run([NUMPY, "-B", SPECKLE, "mask", MESHES / f"{name}.glb", MESHES / name / "report.json", MESHES / name / "hair.png"], check=True)
     clean()  # Godot keeps a texture's old import settings otherwise

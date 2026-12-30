@@ -279,6 +279,8 @@ def part_errors(parts, skeleton):
             errors.append(f"{name}: keep must be a share from 0 to 1 (got {keep!r})")
         errors += [f"{name}: {k} dye {p[k]!r} isn't one of {sorted(DYES)}" for k in DYE_KEYS if k in p and p[k] not in DYES]
         errors += [f"{name}: {k} must be true or false" for k in FLAGS if k in p and not isinstance(p[k], bool)]
+    if "f_hair_buns" in seen and any("hood" in str(n) for n in seen):
+        errors.append("f_hair_buns: the buns stick out through a hood; use f_hair_up, the same style without them")
     return errors
 
 
