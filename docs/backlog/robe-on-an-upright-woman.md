@@ -1,13 +1,13 @@
 ---
 id: robe-on-an-upright-woman
 title: "Fit the robe's shoulder layer to a woman who stands upright"
-status: in-progress
+status: in-review
 kind: fix
 targets: []
 after: [people-variety]
 phase: C
 branch: feature/clothing-kit
-pr: null
+pr: 100
 updated: 2026-12-30
 ---
 ## Goal
