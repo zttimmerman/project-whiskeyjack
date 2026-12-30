@@ -28,7 +28,18 @@ const STYLES := [
 	"KeyButton",
 	"Well",
 	"SmallText",
-	"VScrollBar"
+	"VScrollBar",
+	"MenuPanel",
+	"Plate",
+	"Inset",
+	"HeadingQuiet",
+	"BetterBig",
+	"WorseBig",
+	"Chip",
+	"ChipCurrent",
+	"SlotCell",
+	"SlotCurrent",
+	"SlotTarget"
 ]
 # Every 16:9 window lays the box out at the project's own size (window/stretch); the raw sizes are the harder case
 const SIZES: Array[Vector2i] = [WINDOW, Vector2i(1280, 720), Vector2i(1920, 1080)]
