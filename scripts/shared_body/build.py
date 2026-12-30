@@ -29,6 +29,7 @@ import faces  # noqa: E402
 import measure  # noqa: E402
 import meshkit as mk  # noqa: E402
 import paint  # noqa: E402
+import proportions  # noqa: E402
 
 FILL = 0.985  # aim a little under the budget: the reducer overshoots by a few triangles
 SUPERSAMPLE = 2  # the atlas is baked at this multiple of its size
@@ -153,6 +154,8 @@ def shape_person(parts, face, build, body):
     for name, o in parts.items():
         kind, v = catalog.PARTS[name]["kind"], mk.positions(o)
         if kind in ("skin", "hair", "eyes"):
+            if face.get("grounded") and "brows" in name:
+                v = faces.thin_brows(v, body)
             ages = name in catalog.HEADS or "brows" in name or name == "beard"
             out, shift = faces.apply(v, face, body, ages)
             if build and kind == "skin":
@@ -184,9 +187,9 @@ def assemble(src, wanted, poses):
         plain_tunic(parts["f_loose_tunic"])
     if "peasant_tunic" in parts:
         mk.drop_small_pieces(parts["peasant_tunic"], BUCKLE_SIZE)
-    if "f_brows" in parts and face.get("age", 0) >= aging.LASHES_UNTIL:
+    if "f_brows" in parts and not aging.lashes(face):
         mk.cut(parts["f_brows"], [((0, 0, aging.LASHES_BELOW), (0, 0, -1))])
-    if "f_brows" in parts and face.get("age", 0) < aging.LASHES_UNTIL:
+    if "f_brows" in parts and aging.lashes(face):
         trim_lashes(parts["f_brows"])
     if "f_hair_up" in parts:
         mk.drop_pieces_past(parts["f_hair_up"], BUN_SIZE)
@@ -290,6 +293,13 @@ def export(parts, src, out, albedo):
 
 def run(args, report):
     params = json.loads(args.params.read_text())
+    body = catalog.body_of(params["skeleton"])
+    if params.get("grounded", True):  # the people approved before it keep their look
+        params["face"] = {**(params.get("face") or {}), "grounded": True}
+    report["proportions"] = {k: round(float(x), 3) for k, x in proportions.measure(params.get("face") or {}, body).items()}
+    report["errors"] += proportions.errors(params.get("face") or {}, body)
+    if report["errors"]:
+        return
     recipe = {p["part"]: p for p in params["parts"]}
     bpy.ops.wm.read_factory_settings(use_empty=True)
     src = Sources(params)
@@ -307,7 +317,7 @@ def run(args, report):
         mk.shade(o, paint.sharp_angle(o.name))
     size = params["texture_size"]
     bk.pack(parts, {o.name: catalog.PARTS[o.name].get("importance", 1.0) for o in parts})
-    px = paint.bake(parts, recipe, src.texture, size * SUPERSAMPLE, params.get("face"), catalog.body_of(params["skeleton"]),
+    px = paint.bake(parts, recipe, src.texture, size * SUPERSAMPLE, params.get("face"), body,
                     any("shift" in o.data.attributes for o in parts))
     albedo = args.report.parent / "albedo.png"
     bk.save(bk.halve(px, SUPERSAMPLE // 2), albedo)
@@ -315,14 +325,14 @@ def run(args, report):
     by_name = {o.name: o for o in parts}  # reducing moves the surfaces a little, so seat them again
     seat_sleeves(by_name, src.names)
     seat_neck(by_name, src.names)
-    seat_hair(by_name, catalog.body_of(params["skeleton"]))
-    body = export(parts, src, args.output, albedo)
-    v = mk.positions(body)
-    report["triangle_count"] = len(mk.triangles(body))
+    seat_hair(by_name, body)
+    shown = export(parts, src, args.output, albedo)
+    v = mk.positions(shown)
+    report["triangle_count"] = len(mk.triangles(shown))
     report["textures"] = [{"name": "albedo", "size_after": [size, size]}]
     report["transform"] = {"true_dims_m": [round(float(d), 3) for d in v.max(axis=0) - v.min(axis=0)]}
-    report["mesh_health"] = blender_cleanup.mesh_health([body])
-    bpy.data.objects.remove(body)
+    report["mesh_health"] = blender_cleanup.mesh_health([shown])
+    bpy.data.objects.remove(shown)
     report["joint_gaps"] = src.gaps
     soft = measure.soft(parts)
     artist = {o.name: o for p in soft if catalog.PARTS[p.name].get("shape") != "collar" for o in src.artist(p.name)}

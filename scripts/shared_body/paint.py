@@ -7,6 +7,7 @@ import bakekit as bk
 import catalog
 import faces
 import numpy as np
+import skin as skins
 
 SLEEVE_HEM = 0.40  # metres from the middle: the short quilted sleeve ends here
 SKIRT_TOP = 1.035  # the vest's leather flaps start below this height
@@ -83,16 +84,22 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
         where = where - (baker.run("EMIT", shift) - 2)
     hair = next((p.get("dye", "dark_hair") for n, p in recipe.items() if "hair_" in n), None)
     hooded = any("hood" in n for n in recipe)
+    grounded = bool((face or {}).get("grounded"))
+    openness = baker.occlusion(skins.REACH, skins.SAMPLES) if grounded else np.ones(px.shape[:2])
     out = np.zeros_like(px)
     for name, i in ids.items():
         m = which == i
         if catalog.PARTS[name]["kind"] == "skin":
-            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, hair, hooded)
+            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, hair, hooded, openness[m])
         elif catalog.PARTS[name]["kind"] == "eyes":
             out[m] = eyes(px[m], (face or {}).get("eye_color"))
+            if grounded:
+                out[m] = skins.closed_in(out[m], openness[m])
         else:
             out[m] = paint(name, recipe[name], px[m], noise[m], where[m], quilt[m])
-            if name == "f_brows" and (face or {}).get("age", 0) < aging.LASHES_UNTIL:  # her lashes are on the brow mesh
+            if grounded and catalog.PARTS[name]["kind"] == "hair":
+                out[m] = skins.strands(out[m], px[m] @ np.array([0.299, 0.587, 0.114]), openness[m])
+            if name == "f_brows" and aging.lashes(face or {}):  # her lashes are on the brow mesh
                 lashes = m.copy()
                 lashes[m] = where[m][:, 2] < aging.LASHES_BELOW
                 out[lashes] = LASHES
@@ -141,7 +148,7 @@ def eyes(px, color):
     return px * 0.8
 
 
-def skin(name, spec, px, noise, where, face, body, hair, hooded):
+def skin(name, spec, px, noise, where, face, body, hair, hooded, openness):
     """Their own skin: tone, age, scar, stubble, and the hair's colour on the scalp under it (`hair`, a dye or None)."""
     px = (px * 0.62 + luma(px)[:, None] * 0.38) * np.array([0.84, 0.84, 0.87])
     if "skin" in face:
@@ -152,6 +159,10 @@ def skin(name, spec, px, noise, where, face, body, hair, hooded):
     if bare_skull and name in catalog.HEADS:
         px = aging.plain_skull(px, noise, on_reference)
     age = face.get("age", 0)
+    if name == "f_head" and face and age < aging.LASHES_UNTIL and not face.get("eyeshadow"):  # the age paint covers it later
+        px = aging.bare_lids(px, on_reference)
+    if face.get("grounded"):
+        px = skins.ground(px, noise, on_reference, openness, body, face, name in catalog.HEADS)
     if age:
         old = aging.paint(px, noise, on_reference, fade=bare_skull)
         px = old if age == 1 else px + (old - px) * age
@@ -161,6 +172,8 @@ def skin(name, spec, px, noise, where, face, body, hair, hooded):
         px = aging.scar(px, noise, on_reference, face["scar"])
     if spec.get("stubble"):
         px = stubble(px, noise, where)
+    elif face.get("grounded") and body == "male":
+        px = stubble(px, noise, where, skins.SHAVEN)
     if hair and body == "female":
         px = aging.scalp(px, noise, on_reference, np.array(catalog.DYES[hair]))
     elif hair:
@@ -203,11 +216,11 @@ def band(x, middle, half):
     return np.clip(1 - np.abs(x - middle) / half, 0, 1)
 
 
-def stubble(px, noise, where):
+def stubble(px, noise, where, share=1.0):
     """A few days' beard: the jaw, chin and upper lip, fading into the cheeks, darker and greyer, with grain."""
     x, y, z = np.abs(where[:, 0]), where[:, 1], where[:, 2]
     jaw = (1 - smooth(z, 1.615 + 0.45 * x, 1.645 + 0.45 * x)) * smooth(z, 1.555, 1.58) * (1 - smooth(y, 0.02, 0.05))
-    amount = jaw * (0.6 + 0.8 * (noise[:, 2] - 0.5))
+    amount = share * jaw * (0.6 + 0.8 * (noise[:, 2] - 0.5))
     return px * (1 - amount[:, None]) + np.array([0.17, 0.16, 0.155]) * amount[:, None]
 
 

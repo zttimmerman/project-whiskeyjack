@@ -1,12 +1,15 @@
 """Shared body: one person's own head and build, from the brief's `face` and `build` (names and limits: catalog.py).
 
 Every setting is a list of soft pushes and stretches placed once, on the female head. A man's head is read through its
-landmarks (`to_reference`), so both heads share the tables here and in aging.py. Everything on the head is moved by the same
+landmarks (`to_reference`), so both heads share the tables here and in aging.py. The kinds of head and the settings in
+catalog.OWN_SHAPES come from heads.py instead, which has each body's own. Everything on the head is moved by the same
 field, so eyes stay in their lids, and hair and beard follow.
 
 Axes are the build's: x across (her left is +), -y out of the face, z up, metres in the rest pose.
 """
 import aging
+import catalog
+import heads
 import numpy as np
 
 # (y, z) down the middle of each head; the eye's are its front, off to the side
@@ -73,6 +76,13 @@ LEGS = {
 UPPER_ARM, FOREARM, THIGH, CALF, NECK_GROWS = 0.30, 0.20, 0.20, 0.12, 0.20
 INNER_THIGH = 0.4  # legs grow this much of it towards each other, so they don't meet
 
+# The packs' eyes are a cartoon's: they show 1.7 times as much as MakeHuman's average man's, and 1.5 times her size for size. A grounded
+# person's are this much smaller, lids and all, and their brows are thinner
+SMALLER_EYES = {"male": 0.11, "female": 0.16}
+EYE_MIDDLE, EYE_ROUND, EYE_FADE = (0.0345, -0.064, EYE), (0.018, 0.035, 0.015), (0.7, 1.5)  # nothing past the socket moves
+BROWS_THINNER = 0.62
+BROWS_SUNK = {"male": 0.0012, "female": 0.0}  # metres closer to the skin, or his stand out as a shelf; hers would go under it
+
 
 def smooth(x, low, high):
     t = np.clip((x - low) / (high - low), 0, 1)
@@ -93,7 +103,10 @@ def to_reference(v, body):
 
 
 def shapes(face):
-    return {k: face[k] for k in ("length", *SHAPES) if face.get(k)}
+    out = {k: face[k] for k in ("length", *SHAPES, *catalog.OWN_SHAPES, "grounded") if face.get(k)}
+    if face.get("head", "plain") != "plain":
+        out["head"] = face["head"]
+    return out
 
 
 def move(v, face, body):
@@ -110,10 +123,16 @@ def move(v, face, body):
                 away = r - np.array(centre) * mirror
                 near = np.exp(-((away / spread) ** 2).sum(axis=1) / 2)[:, None]
                 out += amount * near * np.array(change) * (mirror if kind == PUSH else away)
+    if "grounded" in chosen:
+        for side in (1, -1):
+            away = r - np.array(EYE_MIDDLE) * [side, 1, 1]
+            near = 1 - smooth(np.linalg.norm(away / EYE_ROUND, axis=1), *EYE_FADE)[:, None]
+            out -= SMALLER_EYES[body] * near * away * [1, 0, 1]
     if "length" in chosen:
         up = r[:, 2] - EYE
         out[:, 2] += chosen["length"] * up * np.where(up < 0, LENGTH_BELOW, LENGTH_ABOVE)
         out[:, 0] += chosen["length"] * r[:, 0] * LENGTH_WIDTH
+    out += heads.move(v, chosen, body, catalog.OWN_SHAPES)
     fade = smooth(r[:, 2], *NECK) * (1 - smooth(np.abs(r[:, 0]), *HEAD_HALF))
     return out * fade[:, None]
 
@@ -127,6 +146,17 @@ def apply(v, face, body, ages):
         out = aged if r is v else v + (aged - r)
     shift = move(v, face, body)
     return out + shift if shapes(face) else out, shift
+
+
+def thin_brows(v, body):
+    """The brow mesh drawn in towards its own middle line, which takes most of its ragged edge with it."""
+    out = np.array(v, dtype=float)
+    for side in (v[:, 0] > 0, v[:, 0] < 0):
+        x, z = v[side, 0], v[side, 2]
+        middle = np.polyval(np.polyfit(x, z, 2), x)
+        out[side, 2] = middle + (z - middle) * BROWS_THINNER
+    out[:, 1] += BROWS_SUNK[body]
+    return out
 
 
 def limb(v, joints, along, upper, lower):

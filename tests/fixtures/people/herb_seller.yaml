@@ -1,0 +1,33 @@
+# The herb seller of Oskett, assembled on the shared body (scripts/shared_body/, the asset-pipeline skill -> Shared-body characters).
+# Budget from docs/art-bible.md, its only source.
+asset_id: herb_seller
+type: character
+source: shared_body
+brief: |
+  A young Hessane woman, about twenty, who gathers herbs on the terraces and sells them in Oskett. Lean and quick, with
+  red-brown hair pinned up off her neck, a broad nose and a narrow chin; bareheaded, where Keeper Idrenna is hooded. A
+  loose moss-dark tunic and sleeves with an oak-brown belt and trim, oak-brown trousers and worn peat-dark boots. No armour, no buckles, and no amber:
+  the art bible keeps it for a lamp.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+skeleton: assets/shared_body/female_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_woman_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {length: -0.3, jaw: -0.5, cheeks: 0.4, brow: -1, nose: -0.3, nose_width: 0.7, eyes: 0.2, skin: fair}
+build: -0.6
+# Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
+# The pack paints most of the trousers as leather, so their `leather` dye is their colour.
+parts:
+  - {part: f_head}
+  - {part: f_hands, keep: 0.7}
+  - {part: f_hair_up, keep: 0.6, dye: red_hair}
+  - {part: f_brows, keep: 0.3, dye: red_hair}
+  - {part: f_eyes, keep: 0.5}
+  - {part: f_sleeves, keep: 0.85, cloth: olive, leather: olive}
+  - {part: f_loose_tunic, cloth: olive, leather: oak, metal: olive}
+  - {part: f_loose_trousers, cloth: oak, leather: oak}
+  - {part: f_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}

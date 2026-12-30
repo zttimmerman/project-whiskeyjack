@@ -1,0 +1,178 @@
+{
+ "herb_seller": {
+  "body": "female",
+  "measured": {
+   "face_length": 0.752,
+   "forehead_width": 0.6698,
+   "jaw_width": 0.6364,
+   "jowls": 0.7229,
+   "cheek": 0.8819,
+   "skull": 0.7352,
+   "chin_width": 0.1322,
+   "chin_height": 0.4077,
+   "nose_length": 0.4342,
+   "nose_width": 0.2347,
+   "nose_depth": 0.1731,
+   "mouth_width": 0.2887,
+   "eye_spacing": 0.4424,
+   "eye_length": 0.2082,
+   "eye_opening": 0.3651,
+   "ear_height": 0.562,
+   "ear_spread": 1.1821
+  }
+ },
+ "test_alewife": {
+  "body": "female",
+  "measured": {
+   "face_length": 0.8017,
+   "forehead_width": 0.7321,
+   "jaw_width": 0.7168,
+   "jowls": 0.8359,
+   "cheek": 0.9298,
+   "skull": 0.8016,
+   "chin_width": 0.3323,
+   "chin_height": 0.3842,
+   "nose_length": 0.4457,
+   "nose_width": 0.2851,
+   "nose_depth": 0.1658,
+   "mouth_width": 0.4252,
+   "eye_spacing": 0.4907,
+   "eye_length": 0.2169,
+   "eye_opening": 0.3569,
+   "ear_height": 0.5422,
+   "ear_spread": 1.2108
+  }
+ },
+ "test_carter": {
+  "body": "male",
+  "measured": {
+   "face_length": 0.7845,
+   "forehead_width": 0.7295,
+   "jaw_width": 0.7796,
+   "jowls": 0.7793,
+   "cheek": 0.9339,
+   "skull": 0.6755,
+   "chin_width": 0.2584,
+   "chin_height": 0.415,
+   "nose_length": 0.4833,
+   "nose_width": 0.2635,
+   "nose_depth": 0.3135,
+   "mouth_width": 0.4334,
+   "eye_spacing": 0.4613,
+   "eye_length": 0.1974,
+   "eye_opening": 0.3681,
+   "ear_height": 0.553,
+   "ear_spread": 1.2427
+  }
+ },
+ "test_ploughman": {
+  "body": "male",
+  "measured": {
+   "face_length": 1.0885,
+   "forehead_width": 0.7512,
+   "jaw_width": 0.8428,
+   "jowls": 0.8672,
+   "cheek": 0.9241,
+   "skull": 0.8673,
+   "chin_width": 0.2583,
+   "chin_height": 0.4332,
+   "nose_length": 0.4504,
+   "nose_width": 0.2617,
+   "nose_depth": 0.1703,
+   "mouth_width": 0.3866,
+   "eye_spacing": 0.4754,
+   "eye_length": 0.2008,
+   "eye_opening": 0.4314,
+   "ear_height": 0.5689,
+   "ear_spread": 1.3828
+  }
+ },
+ "test_shepherd": {
+  "body": "female",
+  "measured": {
+   "face_length": 0.6394,
+   "forehead_width": 0.6588,
+   "jaw_width": 0.7243,
+   "jowls": 0.8592,
+   "cheek": 0.9711,
+   "skull": 0.6886,
+   "chin_width": 0.2474,
+   "chin_height": 0.3703,
+   "nose_length": 0.439,
+   "nose_width": 0.2216,
+   "nose_depth": 0.1647,
+   "mouth_width": 0.3187,
+   "eye_spacing": 0.4519,
+   "eye_length": 0.1934,
+   "eye_opening": 0.3416,
+   "ear_height": 0.5747,
+   "ear_spread": 1.1779
+  }
+ },
+ "test_smith": {
+  "body": "male",
+  "measured": {
+   "face_length": 0.8411,
+   "forehead_width": 0.7491,
+   "jaw_width": 0.8135,
+   "jowls": 0.9105,
+   "cheek": 0.9577,
+   "skull": 0.8628,
+   "chin_width": 0.3492,
+   "chin_height": 0.3988,
+   "nose_length": 0.4689,
+   "nose_width": 0.2788,
+   "nose_depth": 0.1959,
+   "mouth_width": 0.387,
+   "eye_spacing": 0.4829,
+   "eye_length": 0.1948,
+   "eye_opening": 0.3578,
+   "ear_height": 0.4889,
+   "ear_spread": 1.2004
+  }
+ },
+ "test_weaver": {
+  "body": "female",
+  "measured": {
+   "face_length": 0.8829,
+   "forehead_width": 0.7056,
+   "jaw_width": 0.6824,
+   "jowls": 0.7768,
+   "cheek": 0.9535,
+   "skull": 0.6093,
+   "chin_width": 0.2782,
+   "chin_height": 0.4279,
+   "nose_length": 0.4473,
+   "nose_width": 0.2564,
+   "nose_depth": 0.2351,
+   "mouth_width": 0.3584,
+   "eye_spacing": 0.4518,
+   "eye_length": 0.217,
+   "eye_opening": 0.3853,
+   "ear_height": 0.5396,
+   "ear_spread": 1.2222
+  }
+ },
+ "village_miller": {
+  "body": "male",
+  "measured": {
+   "face_length": 0.788,
+   "forehead_width": 0.7029,
+   "jaw_width": 0.8366,
+   "jowls": 1.0502,
+   "cheek": 1.0503,
+   "skull": 0.6533,
+   "chin_width": 0.2584,
+   "chin_height": 0.3846,
+   "nose_length": 0.4718,
+   "nose_width": 0.2819,
+   "nose_depth": 0.1836,
+   "mouth_width": 0.4145,
+   "eye_spacing": 0.4344,
+   "eye_length": 0.1939,
+   "eye_opening": 0.369,
+   "ear_height": 0.6267,
+   "ear_spread": 1.3323
+  }
+ }
+}

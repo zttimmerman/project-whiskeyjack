@@ -2,6 +2,7 @@
 """Tests for the shape settings of shared-body characters (scripts/shared_body/faces.py, aging.py): what they may move,
 how far, and that both heads are read through their landmarks. Needs numpy (apt python3-numpy, or Blender's Python):
 python3 tests/tools/test_shared_body_faces.py"""
+import itertools
 import sys
 import unittest
 from pathlib import Path
@@ -13,9 +14,19 @@ sys.path.insert(0, str(ROOT / "scripts" / "shared_body"))
 import aging  # noqa: E402
 import catalog  # noqa: E402
 import faces  # noqa: E402
+import heads  # noqa: E402
+import make_heads  # noqa: E402
+import skin  # noqa: E402
 
 FURTHEST = 0.016  # metres: past this a face stops looking like one
+KIND_FURTHEST = 0.030  # a whole other head may go further
+KINDS_APART = 0.0010  # and any two differ by this much, averaged over the face. More of her wedge broke the proportions check
 EYES = np.array([[0.0345, -0.075, 1.656], [-0.0345, -0.075, 1.656]])
+
+
+def some(name, v):
+    """Fewer points for the shapes read from heads.npz, which are slow and smooth."""
+    return v[::29] if name in catalog.OWN_SHAPES or name in catalog.KINDS else v
 
 
 def head(body):
@@ -35,15 +46,67 @@ class Faces(unittest.TestCase):
             for name in catalog.FACE_SHAPES:
                 for value in (-1, 1):
                     with self.subTest(body=body, setting=name, value=value):
-                        far = np.linalg.norm(faces.move(head(body), {name: value}, body), axis=1).max()
+                        far = np.linalg.norm(faces.move(some(name, head(body)), {name: value}, body), axis=1).max()
                         self.assertGreater(far, 0.002)
                         self.assertLess(far, FURTHEST)
 
     def test_both_sides_move_alike(self):
-        v = head("male")
-        for name in catalog.FACE_SHAPES:
+        for name in sorted(set(catalog.FACE_SHAPES) - {"broken_nose", "uneven"}):
+            v = some(name, head("male"))
             here, there = faces.move(v, {name: 1}, "male"), faces.move(v * [-1, 1, 1], {name: 1}, "male")
-            np.testing.assert_allclose(here * [-1, 1, 1], there, atol=1e-9)
+            np.testing.assert_allclose(here * [-1, 1, 1], there, atol=1e-3 if name in catalog.OWN_SHAPES else 1e-9)
+
+    def test_a_kind_of_head_is_another_head(self):
+        for body in catalog.SKELETONS:
+            v = head(body)
+            front = v[(v[:, 1] < -0.02) & (v[:, 2] > faces.LANDMARKS[body]["chin"][1])][::7]
+            moves = {kind: faces.move(front, {"head": kind}, body) for kind in catalog.KINDS}
+            self.assertEqual(np.abs(moves["plain"]).max(), 0)
+            for one, other in itertools.combinations(moves, 2):
+                with self.subTest(body=body, one=one, other=other):
+                    self.assertGreater(np.linalg.norm(moves[one] - moves[other], axis=1).mean(), KINDS_APART)
+            for kind in moves:
+                self.assertLess(np.linalg.norm(moves[kind], axis=1).max(), KIND_FURTHEST, kind)
+
+    def test_the_neck_stays_under_every_head(self):
+        for body in catalog.SKELETONS:
+            drop = faces.LANDMARKS["female"]["chin"][1] - faces.LANDMARKS[body]["chin"][1]
+            neck = np.array([[0.05, 0.0, faces.NECK[0] - drop], [0.0, 0.05, faces.NECK[0] - drop - 0.05]])
+            for kind in catalog.KINDS:
+                self.assertLess(np.abs(faces.move(neck, {"head": kind}, body)).max(), 1e-9)
+
+    def test_the_heads_on_disk_are_the_ones_described(self):
+        """Rerun scripts/shared_body/make_heads.py after changing what a head is made of."""
+        with np.load(heads.FILE) as f:
+            self.assertEqual(str(f["recipe"]), make_heads.recipe())
+        self.assertEqual(set(catalog.KINDS), {"plain", *make_heads.KINDS})
+        self.assertEqual(set(catalog.OWN_SHAPES), set(make_heads.SETTINGS))
+
+    def test_a_grounded_persons_eyes_are_smaller_and_the_rest_stays(self):
+        for body in catalog.SKELETONS:
+            marks = faces.LANDMARKS[body]
+            z = marks["eye"][1]
+            corners = np.array([[0.020, -0.068, z], [0.049, -0.066, z], [0.034, -0.078, z + 0.006], [0.034, -0.078, z - 0.006]])
+            moved = corners + faces.move(corners, {"grounded": True}, body)
+            for a, b in ((0, 1), (2, 3)):
+                share = np.linalg.norm(moved[a] - moved[b]) / np.linalg.norm(corners[a] - corners[b])
+                self.assertLess(share, 0.95)
+                self.assertGreater(share, 0.80)
+            others = np.array([[0, *marks[k]] for k in ("nose", "mouth", "chin", "crown")])
+            self.assertLess(np.linalg.norm(faces.move(others, {"grounded": True}, body), axis=1).max(), 0.001)
+
+    def test_thinner_brows_keep_their_line(self):
+        x = np.linspace(0.01, 0.06, 40)
+        brow = np.concatenate([np.stack([side * x, 0 * x - 0.08, 1.70 - 3 * (x - 0.035) ** 2 + up], axis=1) for side in (1, -1) for up in (-0.005, 0.005)])
+        thin = faces.thin_brows(brow, "female")
+        self.assertAlmostEqual(np.ptp(thin[[0, 40], 2]), 0.010 * faces.BROWS_THINNER, places=4)
+        self.assertAlmostEqual(thin[:, 2].mean(), brow[:, 2].mean(), places=6)
+
+    def test_heavy_lashes_are_only_for_the_made_up(self):
+        self.assertFalse(aging.lashes({"grounded": True}))
+        self.assertTrue(aging.lashes({"grounded": True, "eyeshadow": True}))
+        self.assertTrue(aging.lashes({}))
+        self.assertFalse(aging.lashes({"age": 1}))
 
     def test_the_male_landmarks_land_on_the_female_ones(self):
         for name, (y, z) in faces.LANDMARKS["male"].items():
@@ -89,6 +152,37 @@ class Faces(unittest.TestCase):
                 with self.subTest(body=body, place=place):
                     self.assertGreater(faces.build(np.array([point]), 1, body)[0] @ out, 0.007)
                     self.assertLess(faces.build(np.array([point]), -1, body)[0] @ out, -0.004)
+
+
+class Skin(unittest.TestCase):
+    """Painted form: it must read without a light behind it."""
+
+    def painted(self, face, body="female", mirror=False):
+        x, z = (g.ravel() for g in np.meshgrid(np.linspace(-0.07, 0.07, 141), np.linspace(1.54, 1.72, 181)))
+        where = np.stack([-x if mirror else x, np.full(len(x), -0.08), z], axis=1)
+        flat = np.full((len(x), 3), 0.5) * [1.0, 0.8, 0.7]
+        return flat, skin.ground(flat, np.full((len(x), 3), 0.5), where, np.ones(len(x)), body, face, True)
+
+    def test_form_is_the_same_on_both_sides(self):
+        _, here = self.painted({})
+        _, there = self.painted({}, mirror=True)
+        np.testing.assert_allclose(here, there)
+
+    def test_form_has_contrast_and_keeps_the_tone(self):
+        for body in catalog.SKELETONS:
+            flat, out = self.painted({"head": "craggy", "age": 0.5}, body)
+            self.assertGreater(np.std(out[:, 1] / flat[:, 1]), 0.06)
+            self.assertLess(abs(np.median(out) / np.median(flat) - 1), 0.12)
+
+    def test_a_young_woman_is_painted_softer_than_an_old_one(self):
+        young, old = (np.std(self.painted(face)[1][:, 1]) for face in ({}, {"age": 0.8}))
+        self.assertLess(young, 0.8 * old)
+
+    def test_a_full_face_has_no_hollow_under_the_cheekbone(self):
+        flat, full = self.painted({"head": "round"}, "male")
+        _, lean = self.painted({"head": "craggy"}, "male")
+        spot = 141 * 69 + 126  # beside the mouth's corner, under the cheekbone
+        self.assertGreater(full[spot].mean(), lean[spot].mean() * 1.1)
 
 
 if __name__ == "__main__":

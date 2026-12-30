@@ -1,7 +1,7 @@
 ---
 id: shared-body-people
 title: "Make any new man or woman from a brief: faces, ages, builds and a recipe"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [keeper-idrenna-character, keeper-posture]
@@ -53,4 +53,4 @@ A brief can now hold `face: {...}` and `build:`, and the recipe is in the asset-
 - **The fresh-agent test:** both agents worked from the skill and one sentence, a miller in 2 fix rounds and a herb seller in 1, with no code added to `scripts/shared_body/`.
 - **Fixed from what they found** (2 look rounds): muted hair dyes; no hard edge on a bald or cropped head; `build` now thickens or thins the arms, legs and neck too; `cloth` is the main colour of every garment; `eye_color`; a clear error for a comment after an inline part; `people_photos` refuses a mesh older than its brief. The recipe says how each dye looks in torchlight, what `escalate` means without a concept, and where height goes.
 - **Open:** may Hessane villagers wear olive and linen (`decide-hessane-commoner-dyes`); trades can't be shown until there are aprons and things to carry.
-- **Not done yet:** the user's photo page.
+- **The user's look (2026-12-29),** on https://claude.ai/artifact/AvH5xQzros3zeaAFLG5Zsy: tools approved and merged. The faces are still too similar (the smith and miller read as one man with different hair) and everyone of a sex is the same height: `people-variety`.

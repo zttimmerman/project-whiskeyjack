@@ -1,0 +1,27 @@
+asset_id: test_shepherd
+type: character
+source: shared_body
+brief: |
+  A young shepherd woman: small and sturdy, a round face with a short turned-up nose and wide-set eyes, fair hair worn loose.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.54
+skeleton: assets/shared_body/female_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_woman_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: round, eye_spacing: 0.3, nose_hook: -0.5, nose: -0.2, brow: -0.4, lips: 0.2, skin: pale, eye_color: green}
+build: 0.4
+parts:
+  - {part: f_head}
+  - {part: f_hands, keep: 0.7}
+  - {part: f_hair_long, keep: 0.6, dye: fair_hair}
+  - {part: f_brows, keep: 0.4, dye: fair_hair}
+  - {part: f_eyes, keep: 0.5}
+  - {part: f_sleeves, keep: 0.85, cloth: leather, leather: leather}
+  - {part: f_loose_tunic, cloth: leather, leather: peat, metal: leather}
+  - {part: f_loose_trousers, cloth: peat, leather: peat}
+  - {part: f_boots, keep: 0.6, cloth: leather, leather: leather, metal: leather}

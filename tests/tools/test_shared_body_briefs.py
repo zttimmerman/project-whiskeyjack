@@ -25,6 +25,7 @@ socket_map: data/rigs/player_sockets.tres
 library: data/animations/player_library.tres
 animations: [idle, run]
 palette: [Garrison Teal]
+height: 1.8
 parts:
   - {part: head, keep: 0.9}
   - {part: ranger_vest, keep: 0.9, cloth: teal}
@@ -96,11 +97,13 @@ class SharedBodyBriefs(unittest.TestCase):
         self.assert_rejects(GOOD + "  - {part: f_robe}\n", "f_robe")
 
     def test_a_face_loads(self):
-        text = GOOD + "face: {age: 0.5, jaw: 1, nose: -1, skin: fair, scar: cheek_left}\nbuild: -0.5\n"
+        text = GOOD + "face: {head: craggy, age: 0.5, jaw: 1, nose: -1, skin: fair, scar: cheek_left}\nbuild: -0.5\n"
         self.assertEqual(self.load(text)["face"]["age"], 0.5)
 
     def test_face_settings_are_known(self):
-        self.assert_rejects(GOOD + "face: {ears: 0.5}\n", "ears")
+        self.assert_rejects(GOOD + "face: {teeth: 0.5}\n", "teeth")
+        self.assert_rejects(GOOD + "face: {head: melon}\n", "melon")
+        self.assert_rejects(GOOD + "face: {eyeshadow: heavy}\n", "eyeshadow")
         self.assert_rejects(GOOD + "face: {skin: green}\n", "green")
         self.assert_rejects(GOOD + "face: {scar: knee}\n", "knee")
 
@@ -115,6 +118,27 @@ class SharedBodyBriefs(unittest.TestCase):
     def test_build_is_bounded(self):
         for value in ("1.5", "-1.5", "heavy"):
             self.assert_rejects(GOOD + f"build: {value}\n", "build")
+
+    def test_grounded_is_a_switch(self):
+        self.assertIs(self.load(GOOD + "grounded: false\n")["grounded"], False)
+        self.assert_rejects(GOOD + "grounded: a bit\n", "grounded")
+
+    def test_the_people_approved_before_it_are_not_grounded(self):
+        for name in ("line_soldier", "line_soldier_detail", "keeper_idrenna"):
+            self.assertIs(P.load_brief(name)["grounded"], False, name)
+
+    def test_a_height_is_needed_and_bounded_by_body(self):
+        self.assert_rejects(GOOD.replace("height: 1.8\n", ""), "height")
+        for value in ("1.5", "2.1", "tall"):
+            self.assert_rejects(GOOD.replace("height: 1.8", f"height: {value}"), "height")
+
+    def test_linen_is_for_the_living(self):
+        """Decided 2026-12-29: a pale shape under a hood, or on the old, reads as a skeleton from a distance."""
+        tunic = GOOD.replace("part: ranger_vest, keep: 0.9, cloth: teal", "part: peasant_tunic, cloth: linen")
+        self.load(tunic + "face: {age: 0.5}\n")
+        self.assert_rejects(tunic + "face: {age: 0.7}\n", "skeleton")
+        self.assert_rejects(tunic + "  - {part: ranger_hood, cloth: peat, leather: peat}\n", "skeleton")
+        self.assert_rejects(GOOD + "  - {part: ranger_hood, cloth: linen, leather: peat}\n", "skeleton")
 
     def test_a_face_needs_a_head(self):
         self.assert_rejects(GOOD.replace("part: head", "part: hands") + "face: {jaw: 1}\n", "head")

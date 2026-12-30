@@ -1,0 +1,26 @@
+asset_id: village_miller
+type: character
+source: shared_body
+brief: |
+  The miller of Oskett, in his late forties: short, big-bellied and bald, clean-shaven, small eyes set close in a heavy, jowly face.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.68
+skeleton: assets/shared_body/male_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_man_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: pear, age: 0.45, ears: 0.3, eye_spacing: -0.3, nose_width: 0.4, cheeks: 0.3, brow: 0.3, uneven: 0.3, skin: fair}
+build: 1
+parts:
+  - {part: head}
+  - {part: bare_arms, keep: 0.7}
+  - {part: brows, keep: 0.4, dye: fair_hair}
+  - {part: eyes, keep: 0.5}
+  - {part: peasant_tunic, cloth: peat, leather: leather}
+  - {part: peasant_cuffs, keep: 0.7, cloth: leather, leather: leather}
+  - {part: peasant_trousers, cloth: oak, leather: oak}
+  - {part: peasant_boots, keep: 0.6, cloth: leather, leather: leather, metal: leather}

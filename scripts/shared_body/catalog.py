@@ -9,11 +9,11 @@ cloth, leather, metal   dyes. On a garment `cloth` is its main colour and `leath
 
 and may give the person their own face and build (limits below; what each does: the asset-pipeline skill):
 
-    face: {age: 0.5, jaw: 0.6, nose: -0.4, skin: fair, scar: cheek_left}
-    build: 0.5
+    face: {head: <kind>, age: <0 to 1>, <shape>: <-1 to 1>, skin: <tone>, scar: <where>}
+    build: <-1 to 1>
 """
 
-# Each runs from -1 to 1, 0 being the pack's own head. The numbers behind them: faces.py
+# Each runs from -1 to 1, 0 being the pack's own head. The numbers behind them: faces.py, make_heads.py
 FACE_SHAPES = {
     "length": "short and broad .. long and narrow",
     "jaw": "narrow, small chin .. wide, strong chin",
@@ -23,6 +23,26 @@ FACE_SHAPES = {
     "brow": "high and soft .. low and heavy",
     "eyes": "narrow .. large",
     "lips": "thin .. full",
+    "eye_spacing": "close together .. far apart",
+    "forehead": "low, sloping back .. high, upright",
+    "chin": "weak, set back .. long, jutting",
+    "ears": "small, flat .. large, sticking out",
+    "nose_hook": "dished, tip up .. humped, tip down",
+    "mouth": "small .. wide",
+    "broken_nose": "bent to their right .. to their left",
+    "uneven": "jaw askew and one brow higher: their left .. their right",
+}
+# The settings whose shapes are in heads.npz with the kinds of head (make_heads.py), not in faces.py's tables
+OWN_SHAPES = ("eye_spacing", "forehead", "chin", "ears", "nose_hook", "mouth", "broken_nose", "uneven")
+# Whole heads to start from (`head`); the settings above then adjust them
+KINDS = {
+    "plain": "the pack's own: even, oval",
+    "round": "wide, full and short-chinned",
+    "square": "straight-sided, with a broad flat chin",
+    "long": "tall and narrow, flat-cheeked, long nose",
+    "wedge": "wide at the brow, down to a small pointed chin",
+    "pear": "narrow at the top, heavy in the jowls, short chin",
+    "craggy": "high wide cheekbones over hollows, humped nose, strong chin",
 }
 # Skin tones: what the packs' dark skin is multiplied by, on head and hands alike
 SKINS = {
@@ -47,6 +67,11 @@ _SKIN = "Base Characters/Textures"
 
 # The locked rest skeletons: same bone names, different joints, so a part fits only the one its file is listed for
 SKELETONS = {"male": "assets/shared_body/male_skeleton.glb", "female": "assets/shared_body/female_skeleton.glb"}
+
+# How tall each body stands as built, to the crown, and how tall a person on it may be (metres). Their height is the scale
+# their model is shown at (scripts/tools/cast.py), so the mesh and its clips stay as they are
+STANDS = {"male": 1.81, "female": 1.767}
+HEIGHTS = {"male": (1.62, 1.98), "female": (1.48, 1.84)}
 
 # file id -> (pack, model, refit, skeleton): refit moves a model whose rest skeleton differs onto the locked one. That
 # also puts one body's clothes on the other (the men's loose tunic on her).
@@ -141,6 +166,7 @@ DYES = {
     "red_hair": (0.185, 0.118, 0.092),
     "fair_hair": (0.32, 0.265, 0.20),
 }
+LINEN_UNTIL = 0.7  # the age from which nobody wears it
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")
 FLAGS = ("quilt", "stubble")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
@@ -186,6 +212,10 @@ def person_errors(face, build, parts):
     for name, value in face.items():
         if name in FACE_SHAPES:
             errors += [] if in_range(value, -1, 1) else [f"face {name} must be from -1 to 1: {FACE_SHAPES[name]} (got {value!r})"]
+        elif name == "head":
+            errors += [] if value in KINDS else [f"face head {value!r} isn't one of {sorted(KINDS)}"]
+        elif name == "eyeshadow":
+            errors += [] if isinstance(value, bool) else [f"face eyeshadow must be true or false (got {value!r})"]
         elif name == "age":
             errors += [] if in_range(value, 0, 1) else [f"face age must be from 0 (young) to 1 (very old) (got {value!r})"]
         elif name == "skin":
@@ -195,8 +225,24 @@ def person_errors(face, build, parts):
         elif name == "scar":
             errors += [] if value in SCARS else [f"face scar {value!r} isn't one of {list(SCARS)}"]
         else:
-            errors.append(f"face setting {name!r} isn't one of {[*FACE_SHAPES, 'age', 'skin', 'eye_color', 'scar']}")
+            errors.append(f"face setting {name!r} isn't one of {['head', *FACE_SHAPES, 'age', 'skin', 'eye_color', 'scar', 'eyeshadow']}")
     return errors
+
+
+def linen_errors(face, parts):
+    """Linen is for the living (art bible -> Faction color groupings): never on the old or the hooded."""
+    parts = [p for p in parts or [] if isinstance(p, dict)]
+    age = face.get("age", 0) if isinstance(face, dict) else 0
+    old = in_range(age, LINEN_UNTIL, 1)
+    if not (old or any("hood" in str(p.get("part")) for p in parts)):
+        return []
+    return [f"{p.get('part')}: no linen on the old or the hooded: a pale shape reads as a skeleton from a distance (use peat, oak or olive)"
+            for p in parts if "linen" in [p.get(k) for k in DYE_KEYS]]
+
+
+def height_errors(height, skeleton):
+    low, high = HEIGHTS.get(body_of(skeleton), (1.48, 1.98))
+    return [] if in_range(height, low, high) else [f"height must be from {low} to {high}, in metres (got {height!r})"]
 
 
 def part_errors(parts, skeleton):

@@ -1,0 +1,28 @@
+asset_id: test_carter
+type: character
+source: shared_body
+brief: |
+  An old carter, past sixty: small and wiry, long grey hair and a beard, high cheekbones and a great hooked nose.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.66
+skeleton: assets/shared_body/male_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_man_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: craggy, age: 0.8, nose_hook: 0.9, nose: 0.4, mouth: 0.6, forehead: -0.6, uneven: 0.6, skin: brown}
+build: -0.5
+parts:
+  - {part: head}
+  - {part: bare_arms, keep: 0.7}
+  - {part: hair_long, keep: 0.7, dye: grey_hair}
+  - {part: beard, keep: 0.7, dye: grey_hair}
+  - {part: brows, keep: 0.4, dye: grey_hair}
+  - {part: eyes, keep: 0.5}
+  - {part: peasant_tunic, cloth: oak, leather: peat}
+  - {part: peasant_cuffs, keep: 0.7, cloth: peat, leather: peat}
+  - {part: peasant_trousers, cloth: olive, leather: olive}
+  - {part: peasant_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}

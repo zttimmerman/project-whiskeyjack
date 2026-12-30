@@ -62,6 +62,7 @@ ART_BIBLE = ROOT / "docs" / "art-bible.md"
 SCRIPTED = ROOT / "scripts" / "scripted_props"
 SHARED_BODY = ROOT / "scripts" / "shared_body"
 sys.path.insert(0, str(SHARED_BODY))
+import cast  # noqa: E402  (tells shared-body people apart)
 import catalog as shared_body_catalog  # noqa: E402  (the parts and dyes a shared-body brief may name)
 import seed_import  # noqa: E402
 sys.path.remove(str(SHARED_BODY))  # its build.py mustn't shadow scripted_props/build.py
@@ -296,6 +297,10 @@ def shared_body_brief_errors(b):
     """A shared-body character's brief: a skeleton, an animation library and a parts list instead of a prompt."""
     errors = shared_body_catalog.part_errors(b.get("parts"), b.get("skeleton"))
     errors += shared_body_catalog.person_errors(b.get("face"), b.get("build"), b.get("parts"))
+    errors += shared_body_catalog.linen_errors(b.get("face"), b.get("parts"))
+    errors += shared_body_catalog.height_errors(b.get("height"), b.get("skeleton"))
+    if not isinstance(b.get("grounded", True), bool):
+        errors.append(f"grounded must be true or false (got {b['grounded']!r})")
     if b.get("type") != "character":
         errors.append("shared_body assets are characters")
     for key in ("skeleton", "bone_map", "socket_map", "library"):
@@ -310,7 +315,8 @@ def shared_body_brief_errors(b):
 
 
 def shared_body_scripts():
-    return sorted(SHARED_BODY.glob("*.py")) + sorted(SHARED_BODY.glob("*.gd"))
+    """Every script, and the shapes of the heads they read."""
+    return sorted(SHARED_BODY.glob("*.py")) + sorted(SHARED_BODY.glob("*.gd")) + [ROOT / "assets" / "shared_body" / "heads.npz"]
 
 
 def shared_body_packs(brief):
@@ -367,7 +373,7 @@ def shared_body_errors(brief, manifest):
     stale = sorted(p for p, h in now_at.items() if was.get(p) != h)
     errs = [f"stale: {', '.join(stale)} changed since the mesh was built; run --stage all"] if stale else []
     return (errs + shared_body_stretch_errors(built.get("report") or {}, brief["animations"])
-            + shared_body_source_errors(brief, check_files=False))
+            + shared_body_source_errors(brief, check_files=False) + cast.errors(brief, cast.committed()) + cast.scene_errors(brief))
 
 
 def source_file_ok(brief):
@@ -1351,14 +1357,15 @@ def stage_build_shared_body(brief, m, args):
     if not args.force and up_to_date(m["stages"].get("clean"), inputs, [out]):
         print("clean: up to date")
         return EXIT_OK
-    errs = shared_body_source_errors(brief)
+    errs = shared_body_source_errors(brief) + cast.errors(brief, cast.committed())
     if errs:
         print("clean: FAIL: " + "; ".join(errs))
         return EXIT_CHECK_FAILED
     wd = work_dir(aid)
     params_path, report_path, poses = wd / "clean-params.json", wd / "clean-report.json", wd / "poses.json"
     params = {k: brief[k] for k in ("asset_id", "parts", "skeleton", "bone_map", "texture_size", "triangle_budget")}
-    params.update({k: brief[k] for k in ("face", "build") if k in brief})
+    params.update({k: brief[k] for k in ("face", "build", "grounded") if k in brief})
+    params["shown_at_scale"] = round(cast.scale(brief), 4)  # read by people_photos.gd
     dump = [GODOT, "--headless", "--path", ROOT, "-s", SHARED_BODY / "dump_poses.gd", "--",
             f"res://{brief['skeleton']}", f"res://{brief['library']}", poses]
     print("clean: " + " ".join(str(c) for c in dump))

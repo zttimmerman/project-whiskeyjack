@@ -45,11 +45,11 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T21:42:19+00:00",
+      "timestamp": "2026-12-29T23:42:50+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier_detail.yaml",
-          "sha256": "8413b5758f40fe7913a207a0ceb46d7bf98b461a994178c424cebb29529ba164"
+          "sha256": "d2e6168b1adcfdcb5e66cec94c3fbd16af763c0793ddc9f8295213e3fe0e3570"
         },
         {
           "path": "assets/shared_body/male_skeleton.glb",
@@ -97,19 +97,19 @@
         },
         {
           "path": "scripts/shared_body/aging.py",
-          "sha256": "f8907f86a16ad750cea5f55127f6fc02f6166c69e083cfc6f3f93e2d31b8fe09"
+          "sha256": "b3fede06ab0137b6ed6f67cb4d1ef7f8309e7b8d2d810fc15591991b9135cba8"
         },
         {
           "path": "scripts/shared_body/bakekit.py",
-          "sha256": "9522b3e7fb0dcdf2bb4001bc60b207ffc80f986cfc59d12b6f01e2384582726b"
+          "sha256": "1ef6c504b504d6179d1afcc3629e26ec2456ddf88b845c706e75656276260fcc"
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "243d505e1549a5b746628e7c54e648c6d788f58bab4d715bf27184310b167e83"
+          "sha256": "8d9af35d23fb835057a959581827db67b84cae57a2e23cf6c9d9e06a10ff7705"
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "f46273f3114109cfdaa35e6e2e58c1836a466359e402166e240909af2b5a6262"
+          "sha256": "01ea33b81609702d2425fcee2ec857541fd47218a011023546f8e279832b6951"
         },
         {
           "path": "scripts/shared_body/cloth.py",
@@ -117,7 +117,11 @@
         },
         {
           "path": "scripts/shared_body/faces.py",
-          "sha256": "ef6546401ef22e01cc297503aba8f67b3f6a5130bb282ed64ddbac738837a980"
+          "sha256": "543fc360dfab4023f2a65cc2a222e79dcb1cd8d61be2369c6a53a7e19073fc16"
+        },
+        {
+          "path": "scripts/shared_body/heads.py",
+          "sha256": "2bb699b05b57380d38e3c7c44c03cb472cda4015a056b71d473629ea080c1cb8"
         },
         {
           "path": "scripts/shared_body/keeper_robe.py",
@@ -126,6 +130,10 @@
         {
           "path": "scripts/shared_body/lock_skeleton.py",
           "sha256": "beaf216d85693e7135b9e2a76b8a03551e46abff230495424b41192d773cfe25"
+        },
+        {
+          "path": "scripts/shared_body/make_heads.py",
+          "sha256": "64e168f5c151671d2da0d7722bbcd2ed75b9c665c733d5323e5f769bef5fa0ef"
         },
         {
           "path": "scripts/shared_body/measure.py",
@@ -137,7 +145,11 @@
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "8992e484824bb9aa58279e8f5ea96eea6c3745ad59ee398fca1cc41a8c5a11e5"
+          "sha256": "36133533ad56808aae7650305ee0632b4f3f8fd1b5df872be4c1f3771d84b0ec"
+        },
+        {
+          "path": "scripts/shared_body/proportions.py",
+          "sha256": "48ec0bedbefb570617ceb743ce457a5ab16bfc12c085134580e9babedd6a2556"
         },
         {
           "path": "scripts/shared_body/record_sources.py",
@@ -148,12 +160,20 @@
           "sha256": "b4de4c0d0534a8782a739276f58f23a51afdd2a25a269f56dbd3116d51583850"
         },
         {
+          "path": "scripts/shared_body/skin.py",
+          "sha256": "eb2397cdb8f4b5bebaccaf0fe82e8f2426fcfb114168fc872ba48e41d22c4426"
+        },
+        {
           "path": "scripts/shared_body/wool_sleeves.py",
           "sha256": "93694b83100bc14b28769b1f5f16a0919caff6631f4aaf88a6a57efe45a58384"
         },
         {
           "path": "scripts/shared_body/dump_poses.gd",
           "sha256": "d3819add4792f581171729c219eb7b6d1039ce8fc8660f4dcff2a734e95c6a3d"
+        },
+        {
+          "path": "assets/shared_body/heads.npz",
+          "sha256": "ae0915595da85fa869dd96213dc79aa41fbf41a15d543fdb69838d58b2e9119d"
         }
       ],
       "outputs": [
@@ -253,11 +273,32 @@
         "skeleton": "assets/shared_body/male_skeleton.glb",
         "bone_map": "data/rigs/quaternius_bone_map.tres",
         "texture_size": 1024,
-        "triangle_budget": 28000
+        "triangle_budget": 28000,
+        "grounded": false,
+        "shown_at_scale": 1.0
       },
       "report": {
         "errors": [],
         "warnings": [],
+        "proportions": {
+          "face_length": 0.818,
+          "forehead_width": 0.737,
+          "jaw_width": 0.798,
+          "jowls": 0.84,
+          "cheek": 0.937,
+          "skull": 0.857,
+          "chin_width": 0.256,
+          "chin_height": 0.399,
+          "nose_length": 0.462,
+          "nose_width": 0.254,
+          "nose_depth": 0.185,
+          "mouth_width": 0.385,
+          "eye_spacing": 0.47,
+          "eye_length": 0.197,
+          "eye_opening": 0.366,
+          "ear_height": 0.529,
+          "ear_spread": 1.246
+        },
         "source_triangles": {
           "head": 2916,
           "hands": 1880,
@@ -3920,11 +3961,11 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T21:22:05+00:00",
+      "timestamp": "2026-12-29T23:42:57+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier_detail.yaml",
-          "sha256": "8413b5758f40fe7913a207a0ceb46d7bf98b461a994178c424cebb29529ba164"
+          "sha256": "d2e6168b1adcfdcb5e66cec94c3fbd16af763c0793ddc9f8295213e3fe0e3570"
         },
         {
           "path": "assets/meshes/line_soldier_detail.glb",
@@ -3950,27 +3991,27 @@
       "outputs": [
         {
           "path": "assets/manifests/line_soldier_detail/front.png",
-          "sha256": "a6fe96efdd870af611b62d4738c4ab21aefcb58bc72a7a514cdddc030af56f83"
+          "sha256": "cb571f25ce1ee722f28ddb14c5d232c6bcdad79138e561867a78878e5eeabda0"
         },
         {
           "path": "assets/manifests/line_soldier_detail/right.png",
-          "sha256": "a139ce7b3ce0e8e1da28f6863d054ce8e6362d89878bef65017d57422fca5cff"
+          "sha256": "499a037096ddbd7f5177bd5de266256170b07a8e77091b69b945b81c48d587cb"
         },
         {
           "path": "assets/manifests/line_soldier_detail/back.png",
-          "sha256": "4d46b9194b783686f02d220b47f89b3c1c102b609a46ac4c86e8d01768f8b5b2"
+          "sha256": "289c2ca6be076c37adc7680faa16160fcfbe757c7e7e4c44250cfd743fc222e4"
         },
         {
           "path": "assets/manifests/line_soldier_detail/top.png",
-          "sha256": "4199a2b7d918ac0512f0dbfc94effea51245c6d72fb6e57e36dd04453d8e1477"
+          "sha256": "c31031c49f8c7708561a6c11da7296ceee8a1ce97fe6ce678394a01bdd2c1308"
         },
         {
           "path": "assets/manifests/line_soldier_detail/clay_front.png",
-          "sha256": "a80ae5b5f9ff91e61b06ecb2cbf09df63ed750e7b51eb58de229bdbfa393f0dd"
+          "sha256": "10cb3ed75288c431a73a6ce882e3f0fa1c17c2c0dc49734238147a5c807218bf"
         },
         {
           "path": "assets/manifests/line_soldier_detail/wireframe_front.png",
-          "sha256": "b9646faabc943abbf08fd2660aa2b84b403cb3e13e2f9a11ffd97c248615d0c1"
+          "sha256": "eeecb415b87f135bf48166d8c7da867f551b6ca72720bd58aa6fde5645baece4"
         }
       ],
       "tool_versions": {
@@ -4326,27 +4367,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier_detail/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/line_soldier_detail/front.png",
               "coverage": 0.1611
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier_detail/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/line_soldier_detail/right.png",
               "coverage": 0.095
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier_detail/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/line_soldier_detail/back.png",
               "coverage": 0.1611
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier_detail/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/line_soldier_detail/top.png",
               "coverage": 0.0697
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier_detail/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/line_soldier_detail/clay_front.png",
               "coverage": 0.1611
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier_detail/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-people/assets/manifests/line_soldier_detail/wireframe_front.png",
               "coverage": 0.161
             }
           },
@@ -4362,8 +4403,8 @@
   },
   "brief": {
     "path": "assets/briefs/line_soldier_detail.yaml",
-    "sha256": "8413b5758f40fe7913a207a0ceb46d7bf98b461a994178c424cebb29529ba164"
+    "sha256": "d2e6168b1adcfdcb5e66cec94c3fbd16af763c0793ddc9f8295213e3fe0e3570"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T21:42:20+00:00"
+  "updated_at": "2026-12-29T23:42:57+00:00"
 }

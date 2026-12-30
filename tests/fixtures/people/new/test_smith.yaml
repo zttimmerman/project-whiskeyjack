@@ -1,0 +1,28 @@
+asset_id: test_smith
+type: character
+source: shared_body
+brief: |
+  The village smith, in his fifties: thick-armed and square-headed, a nose broken long ago, a brown beard and cropped hair.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.79
+skeleton: assets/shared_body/male_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_man_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: square, age: 0.5, brow: 0.7, broken_nose: 0.9, nose_width: 0.5, ears: -0.4, skin: tan, eye_color: grey, scar: brow_right}
+build: 0.7
+parts:
+  - {part: head}
+  - {part: bare_arms, keep: 0.7}
+  - {part: hair_buzzed, keep: 0.7, dye: brown_hair}
+  - {part: beard, keep: 0.7, dye: brown_hair}
+  - {part: brows, keep: 0.4, dye: brown_hair}
+  - {part: eyes, keep: 0.5}
+  - {part: peasant_tunic, cloth: linen, leather: leather}
+  - {part: peasant_cuffs, keep: 0.7, cloth: leather, leather: leather}
+  - {part: peasant_trousers, cloth: peat, leather: peat}
+  - {part: peasant_boots, keep: 0.6, cloth: leather, leather: leather, metal: leather}
