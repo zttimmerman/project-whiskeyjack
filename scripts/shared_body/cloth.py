@@ -168,6 +168,92 @@ def stands_out(p, near=3):
     return down_blur(r - round_blur(r, near), 1.2)
 
 
+def finer(p, times=3):
+    """A grid with `times` as many points each way, on its faces (its last row and column stay the last)."""
+    for axis in (0, 1):
+        n = p.shape[axis]
+        at_ = np.linspace(0, n - 1, (n - 1) * times + 1)
+        i = np.minimum(at_.astype(int), n - 2)
+        t = (at_ - i).reshape([-1 if k == axis else 1 for k in range(p.ndim)])
+        p = np.take(p, i, axis) * (1 - t) + np.take(p, i + 1, axis) * t
+    return p
+
+
+def laid_open(p, centre, least=0.55, close=False):
+    """A panel (or with `close`, a tube) whose folds don't double back: seen from `centre`, one for all rows or one each, its
+    columns keep their order, at least `least` of the usual step apart. How far out they lie stays, so a fold that lapped over
+    itself becomes one with a steep side."""
+    centre, cols = np.asarray(centre, float), p.shape[1]
+    away = p[..., :2] - centre
+    a, r = np.unwrap(np.arctan2(away[..., 0], -away[..., 1]), axis=1), np.linalg.norm(away, axis=-1)
+    step = TURN / cols if close else (a[:, -1] - a[:, 0]).mean() / (cols - 1)
+    if close:  # its neighbours past the seam are the other end's
+        a = np.concatenate([a - TURN, a, a + TURN], axis=1)
+    gap = least * step * np.arange(a.shape[1])
+    first = np.array([_in_order(row) for row in a - gap]) + gap
+    if np.abs(first - a).max() < 1e-12:
+        return p
+    # The rows above and below give way too, or the fold would step sideways from one row to the next
+    new = np.array([_in_order(row) for row in a + down_blur(first - a, 1.0) - gap]) + gap
+    new = new[:, cols:2 * cols] if close else new
+    return np.stack([centre[..., 0] + r * np.sin(new), centre[..., 1] - r * np.cos(new), p[..., 2]], axis=-1)
+
+
+def no_shelf(p, least=0.6):
+    """Hanging cloth whose rows all lie below one another, at least `least` of the usual drop apart: a shelf right under the
+    tie tips over when a thigh lifts it."""
+    z = p[..., 2].copy()
+    drop = least * float((z[0] - z[-1]).mean()) / (len(z) - 1)
+    for k in range(1, len(z)):
+        z[k] = np.minimum(z[k], z[k - 1] - drop)
+    return np.concatenate([p[..., :2], z[..., None]], axis=-1)
+
+
+def _in_order(row):
+    """The nearest numbers to `row` that never go down (each run that does becomes its mean)."""
+    runs = []
+    for x in row:
+        runs.append([x, 1])
+        while len(runs) > 1 and runs[-2][0] > runs[-1][0]:
+            (a, n), (b, m) = runs[-2:]
+            runs[-2:] = [[(a * n + b * m) / (n + m), n + m]]
+    return np.concatenate([np.full(n, x) for x, n in runs])
+
+
+def cuts_itself(p, close=False, least=0.005):
+    """How far down a grid cuts through itself, in metres: the rows where an edge goes through a face it doesn't belong to, and
+    comes out at least `least` beyond it on both sides. Less is a crease nobody sees."""
+    rows, cols = p.shape[:2]
+    n = np.arange(rows * cols).reshape(rows, cols)
+    if close:
+        n = np.concatenate([n, n[:, :1]], axis=1)
+    a, b, c, d = (k.ravel() for k in (n[:-1, :-1], n[1:, :-1], n[1:, 1:], n[:-1, 1:]))
+    tris = np.concatenate([np.stack([a, b, c], axis=1), np.stack([a, c, d], axis=1)])
+    edges = np.concatenate([np.stack([n[:, :-1].ravel(), n[:, 1:].ravel()], axis=1), np.stack([a, b], axis=1), np.stack([a, c], axis=1)])
+    v = p.reshape(-1, 3)
+    p0, e1, e2 = v[tris[:, 0]], v[tris[:, 1]] - v[tris[:, 0]], v[tris[:, 2]] - v[tris[:, 0]]
+    low, high = v[tris].min(axis=1), v[tris].max(axis=1)
+    hit = set()
+    for i, j in edges:
+        start, way = v[i], v[j] - v[i]
+        near = np.nonzero(((low <= np.maximum(v[i], v[j])) & (high >= np.minimum(v[i], v[j]))).all(axis=1)
+                          & ~np.isin(tris, (i, j)).any(axis=1))[0]
+        if not len(near):
+            continue
+        h = np.cross(way, e2[near])
+        det = (e1[near] * h).sum(axis=1)
+        flat = np.abs(det) < 1e-14
+        det[flat] = 1
+        s = start - p0[near]
+        u, q = (s * h).sum(axis=1) / det, np.cross(s, e1[near])
+        w, t = (q @ way) / det, (e2[near] * q).sum(axis=1) / det
+        # `det` is the edge against the face's normal, twice its area long
+        deep = np.abs(det) / np.maximum(np.linalg.norm(np.cross(e1[near], e2[near]), axis=1), 1e-12) * np.minimum(t, 1 - t)
+        if (~flat & (deep >= least) & (u >= 0) & (w >= 0) & (u + w <= 1) & (t >= 0) & (t <= 1)).any():
+            hit.add(i // cols)
+    return len(hit) * float(np.linalg.norm(np.diff(p, axis=0), axis=-1).mean())
+
+
 def iron(p, row, col, rows, cols):
     """Take the folds out round one place, as a patch sewn on does. Sizes are half extents, in rows and columns."""
     n = p.shape[1]
@@ -302,12 +388,12 @@ def leg_weights(names, a, depth, thigh=(0.8, 0.8), shin=(0.25, 0.25), full=0.75,
     return out
 
 
-def through(bvh, p, way, amount, clear):
+def through(bvh, p, way, amount, clear, reach=REACH):
     """How far each point has to move along `way` to leave the body and clear it. `way` is one unit vector per point."""
     need = np.zeros(p.shape[:2])
     for i, j in zip(*np.nonzero(amount > 0.05)):
         q, d = Vector(p[i, j]), Vector(way[i, j])
-        far = last_hit(bvh, q, d, REACH)
+        far = last_hit(bvh, q, d, reach)
         if far:
             need[i, j] = far + clear
         else:
@@ -409,13 +495,14 @@ def unposed(p, w, mats):
 # ---------- clearing the legs ----------
 
 
-def make_room(body, bind, w, pieces, radial, radius, amount, clear=0.012, rounds=6, above=True, flared=1.0):
+def make_room(body, bind, w, pieces, radial, radius, amount, clear=0.012, rounds=6, above=True, flared=1.0, settle=False):
     """Push the cloth out wherever a frame of a clip brings the body through it. Returns the grid in the rest pose.
 
     Each point only moves straight out from the axis (`radial`, in the fitting pose; along the normals it would crumple),
     by one height, and the heights are spread to the cloth round about (and `above`, or only beside and below, so it hangs
     straight from its top row to there), so folds ride on it unchanged. `flared` is `tent`'s, `radius` the
-    cloth's without its folds, `amount` fades the push (0 at the belt)."""
+    cloth's without its folds, `amount` fades the push (0 at the belt). With `settle` it stops once a round gains nothing:
+    near the belt only part of a push is made, and each further round would only spread the rest wider."""
     out_way = np.einsum("...ij,...j->...i", np.linalg.inv(_blend(w, body.fit)[0]), radial)
     trees = [(m, body.bvh(pieces, m)) for m in body.frames]
     height, worst = np.zeros(bind.shape[:-1]), []
@@ -429,7 +516,7 @@ def make_room(body, bind, w, pieces, radial, radius, amount, clear=0.012, rounds
             d /= scale[..., None]
             need = np.maximum(need, through(bvh, p, d, amount, clear) / scale)
         worst.append(round(float(need.max()), 3))
-        if need.max() < 0.003:
+        if need.max() < 0.003 or (settle and len(worst) > 1 and worst[-1] >= worst[-2]):
             break
         height = np.minimum(np.maximum(height, spread_height(height + need, above) * amount), MOST_ROOM)
     top = np.unravel_index(height.argmax(), height.shape)

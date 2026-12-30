@@ -39,8 +39,13 @@ CREASE = 0.08  # metres a skirt may turn between two rows in any frame before it
 OFF_HIPS, FLARE, WIDER = 0.006, 0.045, 0.030  # metres; WIDER is what `width` adds to the flare
 HIPS = 0.25  # metres below the tie where a skirt that stands off reads as a bulge
 OFF_HIPS_MOST = 0.055  # and how far it may
+# Over any of these the build fails. The bib's turned sides lie 0.6 cm behind it, so they may touch the tunic
+THROUGH_MOST = {"leg_through_cm": (0.0, "a leg comes {} cm through it"), "tunic_through_cm": (0.5, "the tunic comes {} cm through it"),
+                "trousers_through_tunic_cm": (0.0, "the trousers come {} cm through the tunic beside it"),
+                "cuts_itself_cm": (0.0, "it cuts through itself for {} cm")}
 FLARED = 1.6  # it opens lower down, and so does the room a heel needs at the hem: neither fills it out at the hips
 ROOM_BY = 0.20  # how far down an apron makes all the room the legs need: close to the hips, their crease comes through sooner
+UNDER_TAIL = 0.015  # metres the trousers give way under the tail of a tunic that's pressed onto them
 FLATTER = 0.35  # the share of its folds' depth it loses where it's drawn in furthest
 HEM_GROWS = 0.5  # a heavy person's hem spreads this much of what their hips do
 
@@ -229,6 +234,16 @@ def stand_off(p, body, centre, on=None):
     return {"hips": float(off[z > z[0] - HIPS].max()), "hem": float(off[-1])}
 
 
+def opened(p, on):
+    """The skirt with no fold lapped over itself: the simulation leaves some, and drawing it in or shaping it laps more. Seen
+    from the middle of each row, which is where make_room pushes from, so that can't lap them again."""
+    middle, p = p[..., :2].mean(axis=1, keepdims=True), p.copy()
+    if on is None:
+        return cloth.laid_open(p, middle, close=True)
+    p[:, on] = cloth.no_shelf(cloth.laid_open(p[:, on], middle))
+    return p
+
+
 def drawn_in(p, body, centre, flare, on=None):
     """The skirt `p`, where it stands further off the hips than it should, drawn in to them with its folds. The pattern is one
     shape that only grows and shrinks a little with a wearer, and falls from a lean waist like a bell."""
@@ -245,8 +260,12 @@ def fit_errors(measured, parts):
     """Garments that stand too far off the hips, in words: `measured` is what the build says of each, `parts` the brief's."""
     loose = {p["part"] for p in parts if p.get("loose")}
     found = {n: m["stands_off_cm"]["hips"] for n, m in measured.items() if "stands_off_cm" in m and n not in loose}
-    return [f"{n} stands {cm} cm off the hips, over {100 * OFF_HIPS_MOST:.1f}: it hangs like a bell"
-            for n, cm in found.items() if cm > 100 * OFF_HIPS_MOST]
+    errors = [f"{n} stands {cm} cm off the hips, over {100 * OFF_HIPS_MOST:.1f}: it hangs like a bell"
+              for n, cm in found.items() if cm > 100 * OFF_HIPS_MOST]
+    for n, m in measured.items():
+        for what, (most, said) in THROUGH_MOST.items():
+            errors += [f"{n}: {said.format(cm)} in {clip}" for clip, cm in m.get(what, {}).items() if cm > most]
+    return errors
 
 
 def hung(who, cut, top, a0, thigh, shin, full, hold, low=None, shape=None, panel=None, apart=1.0, legs_from=None):
@@ -268,7 +287,7 @@ def hung(who, cut, top, a0, thigh, shin, full, hold, low=None, shape=None, panel
     under = [(who.trousers, []), (who.boots, []), (who.tunic, body.bones("upperarm", "lowerarm", "hand", "clavicle"))]
     from_hips, centre = hips(who, low, under)
     if not cut.loose:
-        low = drawn_in(low, from_hips, centre, cut.flare, panel)
+        low = opened(drawn_in(low, from_hips, centre, cut.flare, panel), panel)  # or `shape` misses how deep its folds go
     fit = np.concatenate([top[:-1], low])
     depth = np.broadcast_to(np.r_[np.zeros(k), s[:, 0]][:, None], fit.shape[:2])
     for p in cut.patches:  # cloth under a patch lies flat
@@ -276,6 +295,9 @@ def hung(who, cut, top, a0, thigh, shin, full, hold, low=None, shape=None, panel
                          p.half[1] / (cut.waist - cut.hem) * cut.rows, p.half[0] / SPACE / TURN * COLS)
     fit = shape(fit, depth) if shape else fit
     middle = fit[..., :2].mean(axis=1, keepdims=True)
+    if not cut.loose:
+        fit[k:] = opened(fit[k:], panel)
+        from_hips, centre = hips(who, fit[k:], under)  # where its columns are now
     away = fit[..., :2] - middle
     a = np.arctan2(away[..., 0], -away[..., 1])
     w = cloth.nearest(body, [(who.tunic, [])], fit)
@@ -302,11 +324,61 @@ def hung(who, cut, top, a0, thigh, shin, full, hold, low=None, shape=None, panel
         v, t, tw = body.data[who.trousers]
         body.data[who.trousers] = (v, t[v[t][..., 2].max(axis=1) < legs_from], tw)
     bind[k:] = cloth.make_room(body, bind[k:], w[k:], under, radial[k:], cloth.round_blur(r[k:], 5), room[k:],
-                               above=cut.loose and panel is None, flared=1.0 if cut.loose else FLARED)
+                               above=cut.loose and panel is None, flared=1.0 if cut.loose else FLARED, settle=not cut.loose)
     fit = cloth.posed(bind, w, body.fit)
     report = cloth.skirt_report(body, fit[k:], bind[k:], w[k:], under[:2], radial[k:], room[k:])
+    cloth_ = slice(None) if panel is None else panel
+    report["cuts_itself_cm"] = worst(body, lambda mats: cloth.cuts_itself(cloth.posed(bind[k:], w[k:], mats)[:, cloth_]))
     off = stand_off(fit[k:], from_hips, centre, panel)
     return fit, bind, w, depth, report | {"stands_off_cm": {n: round(100 * x, 1) for n, x in off.items()}}
+
+
+REACH_TAIL = 0.03  # metres: further out than this it's the leg's other side
+
+
+def worst(body, measure):
+    """The most `measure(frame's matrices)` says in each clip, metres in and cm out."""
+    found, k = {}, 0
+    for clip, count in body.clips.items():
+        found[clip] = round(100 * float(max(measure(mats) for mats in body.frames[k:k + count])), 1)
+        k += count
+    return found
+
+
+def comes_through(body, pieces, bind, w, middle, on):
+    """How deep `pieces` come through a grid (rest pose) in each clip, cm: straight out from `middle`, only where it's `on`."""
+    on = cloth.finer(on * np.ones(bind.shape[:2])) > 0.99  # a belt comes through between the grid's points
+
+    def measure(mats):
+        p = cloth.finer(cloth.posed(bind, w, mats))
+        out = p[..., :2] - middle
+        out = np.concatenate([out / np.linalg.norm(out, axis=-1, keepdims=True), np.zeros((*p.shape[:2], 1))], axis=-1)
+        return cloth.through(body.bvh(pieces, mats), p, out, on, 0.0).max()
+    return worst(body, measure)
+
+
+def tail_through(who, waist, beside):
+    """How deep the trousers come through the tunic's tail below `waist`, where nothing covers it: more than `beside` radians
+    round from the front. In each clip, cm."""
+    body = who.body
+    v, t, w = body.data[who.tunic]
+    at = body.soup([(who.tunic, [])], body.fit)[0][t].mean(axis=1)
+    arms = body.bones("upperarm", "lowerarm", "hand", "clavicle")
+    outside = np.hypot(at[:, 0], at[:, 1] - 0.03) > 0.08  # not the turned hem between the legs
+    uncovered = (at[:, 2] < waist - 0.03) & (np.abs(np.arctan2(at[:, 0], -(at[:, 1] - 0.03))) > beside)
+    tail = t[outside & uncovered & (w[t][:, :, arms].sum(axis=2).max(axis=1) < 0.5)]
+    if not len(tail):
+        return {clip: 0.0 for clip in body.clips}
+
+    def measure(mats):
+        q = body.soup([(who.tunic, [])], mats)[0][tail]
+        p, n = q.mean(axis=1), np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+        out = p[:, :2] - [0, 0.03]
+        n *= np.sign((n[:, :2] * out).sum(axis=1))[:, None] / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+        facing = np.hypot(n[:, 0], n[:, 1]) > 0.5  # not the turned hem
+        legs = body.bvh([(who.trousers, [])], mats)
+        return cloth.through(legs, p[facing][None], n[facing][None], np.ones((1, facing.sum())), 0.0, REACH_TAIL).max()
+    return worst(body, measure)
 
 
 def lap_out(col):
@@ -584,6 +656,25 @@ def tuck(parts, kind, waist, wraps):
         over = max(r - (float(cloth.hull_reach(near, centre, a)) + 0.004), 0)
         v[i, :2] -= away / r * over * float(smooth(waist - v[i, 2], 0.0, 0.03) * (1 - smooth(abs(a), wraps - 0.35, wraps)))
     mk.set_positions(o, v)
+    # What's under the tail gives way, or its big faces let the trousers through beside the apron
+    o, low = parts[WORN[kind]["trousers"]], v[tail, 2].min() + 0.02
+    ring = np.nonzero(legs[:, 2] > low)[0]
+    middle = (legs[ring, :2].min(axis=0) + legs[ring, :2].max(axis=0)) / 2
+    away = legs[ring, :2] - middle
+    r = np.linalg.norm(away, axis=1, keepdims=True)
+    legs[ring, :2] -= away / r * np.minimum(UNDER_TAIL * smooth(legs[ring, 2:], low, low + 0.03), r / 2)
+    mk.set_positions(o, legs)
+
+
+def belt_off(who):
+    """Take the tunic's own belt off from under a bib and its ties, once they're fitted over it: it isn't level with them, and
+    the bib's turned sides would sink into it."""
+    o = who.parts[who.tunic]
+    piece, at = np.array(mk.pieces(o)), mk.positions(o)[mk.triangles(o)]
+    tall = {k: np.ptp(at[piece == k][..., 2]) for k in set(piece)}
+    round_ = {k: np.ptp(at[piece == k][..., 0]) for k in set(piece)}
+    mk.keep_faces(o, [not (tall[k] < 0.12 and round_[k] > 0.2) for k in piece])
+    who.body.data[who.tunic] = (mk.positions(o), mk.triangles(o), mk.weights(o, who.body.names))
 
 
 def slim_under(parts, kind, share, hem):

@@ -2,6 +2,7 @@
 """Tests for the cloth steps generated garments are made of (scripts/shared_body/cloth.py): the parts that are plain
 arithmetic. Blender's modules are stand-ins here; the build itself measures the finished garment.
 Needs numpy: python3 tests/tools/test_shared_body_cloth.py"""
+import json
 import sys
 import types
 import unittest
@@ -196,6 +197,79 @@ class Hips(unittest.TestCase):
         self.assertGreater(np.linalg.norm(near[9, :, :2], axis=-1).std(), 0.005)
         close = tube_at(body + 0.003 + folds * 0.1, self.HEIGHTS)
         np.testing.assert_allclose(clothes.drawn_in(close, body, (0, 0), 0.04), close, atol=0.002)
+
+
+class Clipping(unittest.TestCase):
+    """Cloth that cuts into itself, and what comes through it (docs/backlog/apron-clipping.md, skirt-leg-room-checks.md)."""
+
+    # The skirts of the first two slim aprons as they stood in the first idle frame, millimetres
+    TODAY = {k: np.array(v) / 1000 for k, v in json.loads((ROOT / "tests/fixtures/cloth/aprons_that_cut_themselves.json").read_text()).items()}
+
+    def test_folds_that_only_stand_out_do_not_cut(self):
+        self.assertEqual(cloth.cuts_itself(tube(0.25 + 0.03 * np.sin(11 * ANGLES))[:, :40]), 0)
+        self.assertEqual(cloth.cuts_itself(tube(0.25 + 0.03 * np.sin(11 * ANGLES)), close=True), 0)
+
+    def test_a_loop_in_the_cloth_is_measured_down_its_length(self):
+        p = tube(0.25)[:, :40]
+        p[5:10, 20:22] = p[5:10, [21, 20]] + [0, 0.03, 0]  # two columns swapped: the cloth crosses there and back
+        self.assertAlmostEqual(cloth.cuts_itself(p), 5 * 0.7 / 18, delta=2 * 0.7 / 18)
+
+    def test_both_slim_aprons_cut_themselves(self):
+        for name, p in self.TODAY.items():
+            with self.subTest(name):
+                self.assertGreater(cloth.cuts_itself(p), 0.10)
+
+    def test_cloth_laid_open_no_longer_cuts_and_hardly_moves(self):
+        for name, p in self.TODAY.items():
+            with self.subTest(name):
+                near = cloth.laid_open(p, (0, 0.03))
+                self.assertEqual(cloth.cuts_itself(near), 0)
+                np.testing.assert_allclose(np.linalg.norm(near[..., :2] - [0, 0.03], axis=-1), np.linalg.norm(p[..., :2] - [0, 0.03], axis=-1))
+                self.assertLess(np.median(np.linalg.norm(near - p, axis=-1)), 0.004)
+
+    def test_a_shelf_under_the_tie_is_let_down(self):
+        p = tube(0.25)
+        step = 0.7 / 18
+        p[2, 10:20, 2] += 0.9 * step
+        let = cloth.no_shelf(p)
+        self.assertGreater((-np.diff(let[..., 2], axis=0)).min(), 0.59 * step)
+        np.testing.assert_array_equal(let[[0, 1]], p[[0, 1]])
+        np.testing.assert_array_equal(cloth.no_shelf(tube(0.25)), tube(0.25))
+
+    def test_cloth_that_lies_open_is_left_alone(self):
+        p = tube(0.25 + 0.02 * np.sin(8 * ANGLES))[:, :40]
+        np.testing.assert_allclose(cloth.laid_open(p, (0, 0)), p, atol=1e-9)
+
+    def test_the_build_refuses_what_comes_through(self):
+        fine = {"leg_through_cm": {"idle": 0.0, "walk": 0.0}, "tunic_through_cm": {"idle": 0.0, "walk": 0.0}, "cuts_itself_cm": {"idle": 0.0, "walk": 0.0}}
+        self.assertEqual(clothes.fit_errors({"apron": fine}, [{"part": "apron"}]), [])
+        for what, said in (("leg_through_cm", "leg"), ("tunic_through_cm", "tunic"), ("cuts_itself_cm", "itself")):
+            with self.subTest(what):
+                found = clothes.fit_errors({"apron": fine | {what: {"idle": 0.0, "walk": 0.7}}}, [{"part": "apron", "loose": True}])
+                self.assertEqual(len(found), 1)  # whether it's loose or not
+                self.assertIn(said, found[0])
+                self.assertIn("walk", found[0])
+
+    def test_room_stops_growing_when_a_round_gains_nothing(self):
+        """Near the tie only part of a push is made, so something is always left; pushing on only widened the skirt."""
+        p, amount = tube(0.25), np.ones((ROWS, COLS))
+        amount[3, 20] = 0.5
+        radial = np.stack([np.sin(ANGLES), -np.cos(ANGLES), 0 * ANGLES], axis=-1) * np.ones((ROWS, 1, 1))
+        body = types.SimpleNamespace(frames=[np.eye(3, 4)[None]], fit=np.eye(3, 4)[None], bvh=lambda pieces, mats: None)
+        calls = []
+
+        def through(bvh, q, way, amount, clear):
+            calls.append(1)
+            need = np.zeros((ROWS, COLS))
+            need[3, 20] = max(0, 0.29 - np.linalg.norm(q[3, 20, :2]))
+            return need
+
+        real, cloth.through = cloth.through, through
+        try:
+            cloth.make_room(body, p, np.ones((ROWS, COLS, 1)), [], radial, np.full((ROWS, COLS), 0.25), amount, settle=True)
+        finally:
+            cloth.through = real
+        self.assertLess(len(calls), 6)
 
 
 def tube_at(r, heights):
