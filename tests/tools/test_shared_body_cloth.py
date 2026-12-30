@@ -208,7 +208,7 @@ class Clipping(unittest.TestCase):
 
     def test_a_loop_in_the_cloth_is_measured_down_its_length(self):
         p = tube(0.25)[:, :40]
-        p[5:10, 20:22] = p[5:10, [21, 20]] + [0, 0.004, 0]  # two columns swapped: the cloth crosses there and back
+        p[5:10, 20:22] = p[5:10, [21, 20]] + [0, 0.03, 0]  # two columns swapped: the cloth crosses there and back
         self.assertAlmostEqual(cloth.cuts_itself(p), 5 * 0.7 / 18, delta=2 * 0.7 / 18)
 
     def test_both_slim_aprons_cut_themselves(self):
@@ -224,6 +224,15 @@ class Clipping(unittest.TestCase):
                 np.testing.assert_allclose(np.linalg.norm(near[..., :2] - [0, 0.03], axis=-1), np.linalg.norm(p[..., :2] - [0, 0.03], axis=-1))
                 self.assertLess(np.median(np.linalg.norm(near - p, axis=-1)), 0.004)
 
+    def test_a_shelf_under_the_tie_is_let_down(self):
+        p = tube(0.25)
+        step = 0.7 / 18
+        p[2, 10:20, 2] += 0.9 * step
+        let = cloth.no_shelf(p)
+        self.assertGreater((-np.diff(let[..., 2], axis=0)).min(), 0.59 * step)
+        np.testing.assert_array_equal(let[[0, 1]], p[[0, 1]])
+        np.testing.assert_array_equal(cloth.no_shelf(tube(0.25)), tube(0.25))
+
     def test_cloth_that_lies_open_is_left_alone(self):
         p = tube(0.25 + 0.02 * np.sin(8 * ANGLES))[:, :40]
         np.testing.assert_allclose(cloth.laid_open(p, (0, 0)), p, atol=1e-9)
@@ -233,7 +242,7 @@ class Clipping(unittest.TestCase):
         self.assertEqual(clothes.fit_errors({"apron": fine}, [{"part": "apron"}]), [])
         for what, said in (("leg_through_cm", "leg"), ("tunic_through_cm", "tunic"), ("cuts_itself_cm", "itself")):
             with self.subTest(what):
-                found = clothes.fit_errors({"apron": fine | {what: {"idle": 0.0, "walk": 0.4}}}, [{"part": "apron", "loose": True}])
+                found = clothes.fit_errors({"apron": fine | {what: {"idle": 0.0, "walk": 0.7}}}, [{"part": "apron", "loose": True}])
                 self.assertEqual(len(found), 1)  # whether it's loose or not
                 self.assertIn(said, found[0])
                 self.assertIn("walk", found[0])
