@@ -1,7 +1,7 @@
 ---
 id: younger-faces
 title: "Crisp young skin, the hero's new face, and noses that part the lookalikes"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [people-variety]
@@ -53,3 +53,4 @@ Built 2026-12-29. The user saw the page the same day: the eight "look fantastic"
   - **The hero's forehead** had "almost what look like sunspots". Cause: the fine noise (lumps of 2 to 3 mm on so smooth a place), greyed by the dirt. A young forehead now has 40% of the mottling and grime, and varies between warm and cool instead of light and dark.
   - **Stated ages follow the look:** the miller is about sixty and the weaver about seventy. Their faces and settings didn't change.
   - **Idrenna is grounded.** The user: "i kinda like the more sinister/older idrenna". Under a hood the eye sockets are painted lighter (`skin.HOODED`), so her eyes show at talking distance in Level 1 beside a Barrow-levy. Below the head her skeleton, shape and weights are identical (every changed triangle is above 1.6 m); her hands get the same skin paint, and the clothes' colours moved by 0.004 at the median from repacking the texture. Her clips measure the same as before. The judge escalated her (mesh-5) on two things its T-pose views can't show, both unchanged from the approved mesh: photos show the second patch on her right side, and the mantle over the sleeve ends in her idle.
+- **Approved by the user from photos, 2026-12-29:** the hero's forehead and Idrenna's final face ("Looks great!"), and her sleeve ends as they are until `cape-over-hanging-arms`.

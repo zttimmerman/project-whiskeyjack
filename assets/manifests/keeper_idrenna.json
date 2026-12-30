@@ -3522,7 +3522,7 @@
     "sha256": "f5eb6b259e506a2a57ac740c20fba9cdc0d72c81a71943b1e13c4f8c94a2e03e"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T02:48:49+00:00",
+  "updated_at": "2026-12-30T02:57:31+00:00",
   "judgments": [
     {
       "kind": "verdict",
@@ -5033,6 +5033,12 @@
       "escalation_reason": "Missing views leave two questions open, and no single allowed edit applies because this is a scripted shared-body mesh with no concept to refine. (1) Is the second stitched patch on her right side? A view of that side settles it. (2) With the arms down in idle and walk, does the shoulder layer cover the cut sleeve ends? A posed front and back closeup settles it. If the ends still show, the sleeves need to extend under the shoulder layer.",
       "summary": "Every assertion passes and nearly all the brief's elements are present, but the packet can't confirm the second stitched patch, or whether the sleeves' visible cut ends at the shoulders are covered once the arms are down.",
       "next": "surface to the user: the escalation reason and findings"
+    },
+    {
+      "kind": "resolution",
+      "stage": "mesh",
+      "recorded_at": "2026-12-30T02:57:31+00:00",
+      "decision": "Accepted by the user, 2026-12-29 ('Looks great!'), on photos of the final face. The cut sleeve ends show in T-pose only, are unchanged from the approved robe, and her cape covers them in idle. Her walk is unchecked: added to cape-over-hanging-arms, which must be done before she walks. The second patch is on her right side."
     }
   ]
 }
