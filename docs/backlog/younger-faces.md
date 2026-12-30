@@ -1,13 +1,13 @@
 ---
 id: younger-faces
 title: "Crisp young skin, the hero's new face, and noses that part the lookalikes"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: [people-variety]
 phase: C
 branch: feature/younger-faces
-pr: null
+pr: 99
 updated: 2026-12-29
 ---
 ## Goal
