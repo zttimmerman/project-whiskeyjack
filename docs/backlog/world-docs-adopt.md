@@ -20,7 +20,8 @@ Once the user approves the draft (`decide-world-draft`), it becomes canon and th
 - Move `the-ages.md` to `docs/world/08-ages.md`, without its daggers. Move the draft's diagrams beside it, and never edit the user's frozen copy, `docs/world/diagrams/ages-and-reaches.html`
 - In `docs/world/canon.json`, turn each `pending` status into the real one and update the sources. The check then fails on every leftover "Elder"
 - Make the Longsteps' height agree: the docs say both chest-high and taller than a person
-- Remove the draft notes from the lore skill
+- Remove the draft notes from the lore skill, but keep "Before the twist" and point it at the new file
+- Start checking "Death" as a name, and find a rule for the ordinary word
 - Add the tone rule to `00-tone.md` as written there
 
 ## Acceptance
