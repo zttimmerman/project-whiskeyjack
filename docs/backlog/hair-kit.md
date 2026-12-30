@@ -57,3 +57,26 @@ Speckle is the average brightness step between neighbouring pixels inside the ha
 - 4x MSAA takes `locks` only to 16.2% / 22.1%, so missing anti-aliasing was not the cause. It does clean up outlines: `character-edge-msaa`.
 
 **What still looks wrong in `broad`:** he has a loose lock end over the ear, and a pale patch of thin painted hair below it; his hair is lighter than the pack's from behind; her two side locks look like flat blades from the side; her fringe leaves a bare triangle at the parting. Beards aren't made yet.
+
+## Last comparison (2026-12-29)
+
+The user, on pack, `locks` and `broad`: "fine hair looks better at first on men, at least on a short hairstyle like that. But wide looks better on women, but wide looks almost paint like compared to the current hair's thick nappy pieces." Two answers, both with no alpha, one draw call and 682 KB of texture:
+
+- **`broad2`** (`hair_masses.py`): big modelled shapes, with ridges lighter and closed-in spots darker and warmer (baked), and strands only in the paint. His top is six locks swept from a side parting over close-cut sides. Hers is thick locks drawn to the knot, a fringe that closes at the parting, and round locks at the temples.
+- **`pack2`**: the pack's own hair, its shape unchanged, with the same paint, our brows, and an edge that breaks up into strands.
+
+| Man / woman | pack | `pack2` | `locks` | `broad` | `broad2` |
+|---|---|---|---|---|---|
+| Speckle at the talk camera | 8.5% / 14.2% | 8.2% / 15.9% | 18.7% / 25.9% | 11.5% / 9.0% | 9.2% / **17.7%** |
+| Near-black pixels in the hair | 1.9% / 1.2% | 1.0% / 1.8% | 4.1% / 1.8% | 1.2% / 0.2% | 0.5% / 2.7% |
+| Hair triangles (the pack's with brows) | 1,509 / 1,866 | 1,118 / 1,749 | 3,472 / 2,672 | 2,983 / 2,962 | 1,009 / 2,711 |
+
+The aim was 12% for the man and 14% for the woman. **The woman misses it both ways;** the pack's own hair is at 14.2%.
+
+| Best | At talking distance | Close up |
+|---|---|---|
+| Man | `pack2`: the one clear wave, without the pack's floating brows. `broad2` looks like a cap with a hard front edge | `locks` still looks most like short hair; `broad2` next, then `pack2`, whose strands look like wood grain on the back |
+| Woman | `pack2`, nearly level with the pack. `broad2`'s crown is lumpy and busy | `pack2` from the front and side; `broad2` from behind, where the pack's strands run in patches |
+
+- Single strands are 1 to 2 mm of paint. Less than 4.5% of their contrast is left over one game pixel (a test holds it), and the photos' textures have mipmaps, as shipped characters' do.
+- **What a kit needs.** `pack2`: repaint the shapes the pack has, which are parted, buzzed and long for men, and pinned up, long, buns and buzzed for women, plus one beard. Four for women; three for men, with a mirrored parting as the fourth. Variety beyond that is only colour, mirroring and trimming. `broad2`: any style, but each needs its own shaping rounds, and the women's crown needs fixing first.

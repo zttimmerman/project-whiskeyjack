@@ -1,6 +1,6 @@
 ---
 id: decide-hair-way
-title: "Which way of making hair, and may it use a cut-out edge?"
+title: "Which way of making hair: the pack's shapes repainted, or our own?"
 status: needs-user
 kind: decision
 targets: []
@@ -12,19 +12,19 @@ updated: 2026-12-29
 ---
 ## Question
 
-`hair-kit` stops here for a choice. Should our own hair replace the pack's, and made which way? Two of the ways cut the hair's edge out of the texture with alpha, which the art bible doesn't mention: it allows albedo only.
+`hair-kit` stops here for a choice. Which hair do our people get? None of these options needs alpha.
 
 ## Options
 
-- **A. `broad`:** wide solid locks over a smooth layer, softly painted. No alpha. Holds together at talking distance, where the other three break up into dots.
-- **B. Keep the pack's hair** and take only the painted hairline and brows from the pilot. The least work; three styles per sex, repeating.
-- **C. `locks`, `mix` or `strips`:** finer strands. Good close up, speckled in the game. `mix` and `strips` also cost a second draw call, twice the texture memory and a new line in the art bible.
+- **A. `pack2`:** the pack's own hair with our paint, brows and hairline. Best at talking distance on both. Limited to the pack's shapes: three for men, four for women, one beard, plus mirroring and trimming.
+- **B. `broad2`:** our own big shapes with the same paint. Any style we like, but on both people it's still behind `pack2` at talking distance, and every style needs its own shaping.
+- **C. A now, B later:** repaint the pack's shapes for everyone, and shape our own only for people who need hair the pack doesn't have.
 
-Photos: `.replay-out/hair/<way>/` (local), same cameras for all. Judge the `talk` ones first. Numbers: `hair-kit`.
+Photos: `.replay-out/hair/{pack,pack2,locks,broad2}/` (local), same cameras for all. Judge the `talk` ones first. Numbers: `hair-kit`.
 
 ## Recommendation
 
-A. The woman is level with the pack at talking distance or slightly better, and both are better close up. The man's shape is not yet as clear as the pack's, so his first style in the kit should be fewer, larger masses.
+C. It's the best look today for the least work. What it can't do alone is stop hair from repeating: there are only seven shapes.
 
 ## Serves
 
