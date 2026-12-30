@@ -173,7 +173,7 @@ LINEN_UNTIL = 0.7  # the age from which nobody wears it
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")
 FLAGS = ("quilt", "stubble")
 GROWN = ("hair", "f_hair")  # these also take a `style` and a `way` of making it
-HAIR_STYLES, HAIR_WAYS = ("swept", "pinned"), ("locks", "strips", "mix")
+HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_full", "framed"), ("locks", "strips", "mix", "broad")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
 
 

@@ -34,6 +34,12 @@ STYLES = {
                   width=0.016, spacing=0.0165, seed=4),
     "pinned": dict(top=0.20, sides=0.20, back=0.20, volume=0.011, sweep=0, side=0.5, tie=(180, 20), knot=0.030, fringe=(46, 0.072, 0.45), wisps=2,
                    mess=0.22, width=0.017, spacing=0.0160, seed=7),
+    # For broad locks. lift: how far the hair stands off the skull, at the top and at the sides. sizes: (width, apart, length
+    # against the style's own) from the masses that carry the outline to a few small ones. scalp: how light the paint is
+    "swept_full": dict(top=0.085, sides=0.060, back=0.062, lift=(0.020, 0.0015), sweep=30, side=0.95, tie=None, mess=0.22,
+                       sizes=((0.036, 0.034, 1.0), (0.022, 0.050, 0.9)), edge=(0.027, 0.021, 1.0), scalp=1.04, seed=4),
+    "framed": dict(top=0.20, sides=0.20, back=0.20, lift=(0.016, 0.008), sweep=0, side=0.5, tie=(180, 20), knot=0.034, mess=0.12,
+                   sizes=((0.038, 0.034, 1.0), (0.022, 0.060, 1.0)), edge=None, parting=(6, 8, 0.024), frame=(0.026, 0.165), scalp=1.04, seed=7),
 }
 # How the locks are made: rows along each, which have their edge cut out of the texture instead of modelled (`edges`: those that
 # start or end at the hairline), and how wide and how far apart they are against the style's own numbers
@@ -41,10 +47,22 @@ WAYS = {
     "locks": dict(rows=5, cut="none", wide=1.0, apart=1.0),
     "strips": dict(rows=4, cut="all", wide=2.0, apart=1.30),
     "mix": dict(rows=5, cut="edges", wide=1.15, apart=1.12),
+    "broad": dict(rows=6, cut="none", wide=1.0, apart=1.0),
 }
+TALK_PIXEL = 0.0048  # metres of head behind one game pixel when talking to them (hair_photos.gd prints it)
+THINNEST = 3 * TALK_PIXEL  # a broad lock is never narrower than this until its tip: thinner ones break up into dots
+TIP = 0.72  # how far along a lock its tip starts
+CURVE = 0.095  # metres: broad locks bend round the head this tightly
 EDGE = 0.013  # metres behind the hairline that count as at it
 SHORTEST, WISP = 0.024, 0.095  # metres long
-VARIANTS = 6  # painted strand patterns, shared by all the locks
+VARIANTS = 6  # painted strand patterns, shared by all the locks: the solid ones, then the cut-out ones
+SOFT = 2 * VARIANTS  # then the broad ones, painted softly
+BASE = SOFT + VARIANTS  # and the layer under those
+ROUND, UP = 48, 9  # that layer's points round the head, and from the hairline to the crown
+
+
+def is_cut(code):
+    return (code >= VARIANTS) & (code < SOFT)
 
 
 def smooth(x, low, high):
@@ -175,6 +193,176 @@ def scattered(apart, rng):
 # ---------- how it lies ----------
 
 
+class Raised(Skull):
+    """The skull with the hair's own height on it, rising from nothing at the hairline: what broad locks lie on."""
+
+    def __init__(self, skull, style):
+        self.centre, self.depth, self.az, self.el = skull.centre, skull.depth, np.arange(AZ) * 360 / AZ, np.linspace(LOWEST, 90, EL)
+        d = direction(*np.meshgrid(self.az, self.el))
+        high, low = style["lift"]
+        self.tied = style["tie"] is not None
+        top = smooth(d[..., 2] - 0.45 * np.minimum(d[..., 1], 0), 0.30, 0.80)
+        self.reach = skull.reach + (low + (high - low) * top) * smooth(skull.depth, 0.0, 0.026)
+
+
+def shell(raised):
+    """A smooth cap from the hairline up, under broad locks, so a gap between them shows hair. (points, normals, triangles,
+    corner coordinates); its first ROUND points are the hairline."""
+    az = np.arange(ROUND) * 360 / ROUND
+    el = np.linspace(LOWEST, 85, 400)
+    start = el[(raised.behind(direction(*np.meshgrid(az, el))) > 0.001).argmax(axis=0)]
+    if not raised.tied:  # short hair: the sideburns are only paint, and it stops above the ear
+        side = np.abs((az + 180) % 360 - 180)
+        start = np.maximum(start, np.where((side > 50) & (side < 84), 3, np.where((side >= 84) & (side < 118), -6, LOWEST)))
+    up = np.linspace(0, 1, UP)[:, None] ** 1.3
+    d = direction(np.broadcast_to(az, (UP, ROUND)), start + (89.9 - start) * up).reshape(-1, 3)
+    t, coords = [], []
+    for i in range(UP - 1):
+        for j in range(ROUND):
+            a, b = i * ROUND + j, i * ROUND + (j + 1) % ROUND
+            t += [[a, b, b + ROUND], [a, b + ROUND, a + ROUND]]
+            coords += [[(0.1, 0.1, BASE), (0.9, 0.1, BASE), (0.9, 0.9, BASE)], [(0.1, 0.1, BASE), (0.9, 0.9, BASE), (0.1, 0.9, BASE)]]
+    return raised.on(d, 0.0006), raised.normal(d), t, coords
+
+
+def broad_lock(path, out, rows, width, cols, thick=0.10, stands=0.0):
+    """(rows + 1, cols) points and normals of a wide flat lock bent round the head, full width until its tip, which is rounded.
+    `stands`: how far each point of the path is off what it lies on, so its edges can go down into that: an open edge shows its
+    underside, which no light reaches, as dark dots at a distance."""
+    far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
+    t = np.linspace(0, 1, rows + 1)
+    p = np.stack([np.interp(t * far[-1], far, path[:, k]) for k in range(3)], axis=1)
+    n = np.stack([np.interp(t * far[-1], far, out[:, k]) for k in range(3)], axis=1)
+    along = unit(np.gradient(p, axis=0))
+    n = unit(n - along * (n * along).sum(axis=1, keepdims=True))
+    across = np.cross(along, n)
+    half = width / 2 * (0.72 + 0.28 * smooth(t, 0, 0.3)) * (1 - 0.90 * np.clip((t - 0.55) / 0.45, 0, 1) ** 2.0)
+    half = np.where(t <= TIP, np.maximum(half, THINNEST / 2 * 1.02), half)[:, None, None]
+    u = np.linspace(-1, 1, cols)[None, :, None]
+    high = 0.0022 + thick * half
+    sunk = np.interp(t * far[-1], far, np.broadcast_to(stands, far.shape))[:, None, None]
+    down = (u * half) ** 2 / (2 * CURVE) + (sunk + 0.0008) * u**4 * (sunk > 0)
+    grid = p[:, None] + across[:, None] * u * half + n[:, None] * (high * (1 - u**2) - down)
+    return grid, unit(n[:, None] + across[:, None] * u * 0.32), t
+
+
+def broad_locks(raised, style):
+    """Every broad lock of a style: (path, normals, width, how thick against half that)."""
+    rng, out = np.random.default_rng(style["seed"]), []
+    tie = None if style["tie"] is None else direction(*style["tie"])
+    small = style["edge"]
+    # where they start, width, length, how high they lie, and how deep their roots go under the layer
+    sets = [(scattered(apart, rng), width, share, 0.0010 + 0.0022 * k, 0.0015) for k, (width, apart, share) in enumerate(style["sizes"])]
+    sets = [(d[raised.behind(d) > 0.016], *rest) for d, *rest in sets]
+    if small:
+        sets.append((edge_row(raised, small[1], rng), small[0], small[2], 0.0008, 0.0))
+    else:
+        sets.append((edge_row(raised, style["sizes"][0][1] * 0.8, rng), style["sizes"][0][0], 1.0, 0.0012, 0.0))
+    for spots, width, share, base, sink in sets:
+        for d in spots:
+            dice = rng.random(4)
+            az, el = angles(d)
+            top, behind = on_top(d), smooth(d[1], 0.35, 0.85)
+            by_ear = 60 < abs(az) < 118 and tie is None
+            if tie is None and ((50 < abs(az) < 82 and el < 6) or (82 <= abs(az) < 118 and el < -5)):
+                continue  # sideburns are painted; and a lock from behind the ear would go through it
+            wide = width if tie is not None else width * (0.68 + 0.32 * max(top, behind))  # finer at the sides
+            length = (style["top"] * top + (1 - top) * (style["sides"] * (1 - behind) + style["back"] * behind)) * share
+            length *= 0.85 + 0.3 * dice[0]
+            if tie is not None:
+                length = np.arccos(np.clip(d @ tie, -1, 1)) * RADIUS * 1.12
+                if length < 0.035:
+                    continue
+            stray, high = style["mess"] * (dice[1] - 0.5), base + 0.0016 * dice[2]
+
+            def go(p, d, n, t, stray=stray, by_ear=by_ear):
+                want = comb(style, d, n)
+                if by_ear:
+                    want = along_hairline(raised, d, want)
+                return want * np.cos(stray) + np.cross(n, want) * np.sin(stray), False
+
+            def rise(t, high=high, sink=sink):
+                return high + 0.0035 * np.sin(np.pi * min(t, 1)) - (high + sink) * (1 - smooth(t, 0, 0.22))
+
+            path, normals = walk(raised, d, go, length, rise)
+            if tie is None:
+                path, normals = trimmed(raised, path, normals, 0.008 if abs(az) > 115 else 0.001)
+                if np.linalg.norm(np.diff(path, axis=0), axis=1).sum() < max(SHORTEST, 0.8 * wide):
+                    continue
+            out.append((path, normals, max(wide * (0.85 + 0.3 * dice[3]), THINNEST * 1.05), 0.10))
+    if "parting" in style:
+        out += parted_fringe(raised, style, rng) + side_locks(raised, style, rng)
+    if tie is not None:
+        out += [(path, normals, 2 * half, 0.25) for path, normals, half, *_ in knot(raised, style, None, rng, locks=7)]
+    return out
+
+
+def parted_fringe(raised, style, rng):
+    """Pieces falling from a parting over the forehead, longer towards the temples, ending above the eyes."""
+    parted, pieces, width = style["parting"]
+    out = []
+    for az in np.linspace(-46, 46, pieces):
+        lean = (0.30 + 0.45 * abs(az - parted) / 46) * np.sign(az - parted)
+        line = np.interp(abs(az), *np.array(HAIRLINES["female"]).T)
+        stop = np.interp(abs(az), (0, 25, 46), (1, -2, -10)) + rng.uniform(-2, 3)
+
+        def go(p, d, n, t, lean=lean):
+            down = np.array([0, 0, -1.0]) + n * n[2]
+            return unit(unit(down) + np.cross(n, unit(down)) * lean), False
+
+        start = direction(az * 0.72 + parted * 0.28, line + 17 + rng.uniform(-2, 2))
+        path, normals = walk(raised, start, go, 0.085, lambda t: 0.0035 + 0.0045 * np.sin(np.pi * min(t * 1.1, 1)), steps=20)
+        low = angles(raised.off(path)[1])[1] < stop
+        end = max(int(low.argmax()), 6) if low.any() else len(path)
+        out.append((path[:end + 1], normals[:end + 1], width * rng.uniform(0.9, 1.15), 0.22))
+    return out
+
+
+def side_locks(raised, style, rng):
+    """Two locks each side hanging from the temple past the jaw, in front of the ear."""
+    width, length = style["frame"]
+    out = []
+    for side in (1, -1):
+        for az, el, share in ((47, 20, 1.0), (61, 17, 0.86)):
+            d = direction(side * az, el + rng.uniform(-1.5, 1.5))
+
+            def go(p, d, n, t):
+                down = np.array([0, 0.05, -1.0])
+                return unit(down - n * (down @ n) * (1 - t) - n * 0.10 * t), True
+
+            path, normals = walk(raised, d, go, length * share * rng.uniform(0.95, 1.08), lambda t: 0.003 + 0.005 * smooth(t, 0, 0.3), steps=22)
+            out.append((path, normals, width * share * rng.uniform(0.95, 1.1), 0.7))
+    return out
+
+
+def broad_mesh(skull, style):
+    raised = Raised(skull, style)
+    v, n, t, coords = shell(raised)
+    out = {"v": [v], "n": [n], "t": t, "coords": coords, "count": 0, "locks": []}
+    start = len(v)
+    for i, (path, normals, width, thick) in enumerate(broad_locks(raised, style)):
+        long = np.linalg.norm(np.diff(path, axis=0), axis=1).sum()
+        rows, cols = max(4, min(9, round(long / 0.011))), 5 if width > 0.030 else 4 if width > 0.018 else 3
+        lies = thick < 0.2  # the fringe, the side locks and the knot hang free
+        stands = np.maximum(raised.off(path)[0], 1e-5) if lies else 0.0
+        p, lit, along = broad_lock(path, normals, rows, width, cols, thick, stands)
+        code = SOFT + int((i * 0.618) % 1 * VARIANTS)
+        u = np.linspace(0, 1, cols)
+        for a in range(rows):
+            for b in range(cols - 1):
+                quad = [(a, b), (a, b + 1), (a + 1, b + 1), (a + 1, b)]
+                for tri in (quad[:3], [quad[0], quad[2], quad[3]]):
+                    out["t"].append([start + r * cols + c for r, c in tri])
+                    out["coords"].append([(u[c], along[r], code) for r, c in tri])
+        out["v"].append(p.reshape(-1, 3))
+        out["n"].append(lit.reshape(-1, 3))
+        out["locks"].append((start, rows + 1, cols, along))
+        start += (rows + 1) * cols
+        out["count"] += 1
+    out["v"], out["n"] = np.vstack(out["v"]), np.vstack(out["n"])
+    return out
+
+
 def on_top(d):
     """0 at the sides and back, 1 for the hair that's combed with the top: all of it over the forehead."""
     return float(smooth(d[2] - 0.45 * min(d[1], 0), 0.42, 0.74))
@@ -191,6 +379,8 @@ def comb(style, d, n):
         down = np.array([0, back, back - 1.15])
         nape = np.array([0, 0.05, -1.0])
         top, behind = on_top(d), smooth(d[1], 0.35, 0.85)
+        if "lift" in style:  # brushed up off the forehead, not along it
+            over = over + np.array([0, 0, 1.3]) * max(-n[1], 0)
         want = over * top + (1 - top) * (down * (1 - behind) + nape * behind)
     return unit(want - n * (want @ n))
 
@@ -365,6 +555,8 @@ def tone(stands, style):
 
 def mesh(skull, style, way):
     """The style on this skull: points, normals, triangles, and per corner what the painter reads (across, along, pattern)."""
+    if way == "broad":
+        return broad_mesh(skull, style)
     out, start, shape = {"v": [], "n": [], "t": [], "coords": [], "count": 0}, 0, WAYS[way]
     for i, (path, normals, half, taper, inside) in enumerate(style_locks(skull, style, way)):
         ends = float(skull.behind(skull.off(path[-1])[1][None])[0])
@@ -397,6 +589,8 @@ def mesh(skull, style, way):
 
 # ---------- paint ----------
 
+SOFT_GAIN = 1.48  # brings the dye to the pack's hair colour
+
 
 def ripple(x, seed):
     """An uneven wave from 0 to 1 along x, the same every time: value noise with a knot at every whole number."""
@@ -424,6 +618,16 @@ def strands(u, v, variant):
     return light * (0.80 + 0.30 * (np.asarray(variant) % VARIANTS) / (VARIANTS - 1))  # the later patterns lie on top
 
 
+def soft_strands(u, v, code):
+    """Broad locks' paint, from about 0.8 to 1.15: soft enough to even out at a distance instead of sparkling."""
+    k = np.asarray(code) - SOFT
+    wander = u + 0.06 * (ripple(v * 2.0, k + 71) - 0.5)
+    light = 1 + 0.16 * (ripple(wander * 4, k + 73) - 0.5) + 0.12 * (ripple(wander * 10, k + 79) - 0.5)
+    light = light * (0.90 + 0.10 * smooth(v, 0.0, 0.4)) * (0.88 + 0.12 * smooth(1 - np.abs(2 * u - 1), 0.0, 0.3))
+    light = light * (0.95 + 0.10 * (k % VARIANTS) / (VARIANTS - 1))
+    return np.where(np.asarray(code) >= BASE, 0.84, light)
+
+
 def cut_out(u, v, variant):
     """How solid a strip is at (u, v): 0.5 is its edge. It frays into strands along its sides and more towards its tip."""
     side = 1 - np.abs(2 * u - 1)
@@ -437,7 +641,7 @@ def cut_out(u, v, variant):
 def solid(coords):
     """The atlas's alpha: 1 but on the strips, where it falls through 0.5 at their edge."""
     code = np.rint(coords[:, 2])
-    return np.where(code < VARIANTS, 1, np.clip(cut_out(coords[:, 0], coords[:, 1], code), 0, 1))
+    return np.where(~is_cut(code), 1, np.clip(cut_out(coords[:, 0], coords[:, 1], code), 0, 1))
 
 
 def paint(spec, noise, coords, dyes):
@@ -448,6 +652,8 @@ def paint(spec, noise, coords, dyes):
     edge = smooth(1 - np.abs(2 * u - 1), 0.0, 0.34)
     light = light * np.where(solid, 0.52 + 0.48 * edge, 1)
     dye = np.array(dyes[spec.get("dye", "dark_hair")])
+    if (code >= SOFT).all():
+        return np.clip(dye * (SOFT_GAIN * soft_strands(u, v, code))[:, None], 0.02, 1)
     grey = dye.mean() * 0.15 + dye * 0.85  # weathered: the light strands are duller than the dye
     light = light * 1.42
     out = np.where(light[:, None] > 1, dye + (grey - dye) * np.clip((light[:, None] - 1) * 1.5, 0, 1), dye)
@@ -482,11 +688,12 @@ def brow_cover(where, body):
 
 def on_skin(px, noise, where, body, dye, style):
     """The head's own paint with hair growing out of it: scalp, hairline and brows. `dye`: sRGB."""
-    fringe = 0.006 if STYLES[style]["fringe"] else 0.0
+    fringe = 0.006 if STYLES[style].get("fringe") else 0.0
     az, _ = angles(unit(where - np.array(CENTRE["female"])))
     ear = 0.012 * smooth(np.abs(az), 70, 80) * (1 - smooth(np.abs(az), 112, 122)) * (np.abs(where[:, 0]) < 0.074)  # no locks there
     further = fringe * (where[:, 1] < -0.03) + (0 if STYLES[style]["tie"] else ear)
-    dark = np.array(dye) * (0.62 + 0.45 * noise[:, 2:3])
+    light = STYLES[style].get("scalp", 0.62)
+    dark = np.array(dye) * (light + (0.45 if light < 0.7 else 0.25) * noise[:, 2:3])
     cover = np.clip(scalp_cover(where, noise, body, further), 0, 1)[:, None]
     px = px * (1 - cover) + dark * cover
     cover = np.clip(brow_cover(where, body), 0, 0.92)[:, None]
@@ -501,7 +708,7 @@ class Grown:
 
     def __init__(self, made):
         self.made = made
-        cut = sum(corners[0][2] >= VARIANTS for corners in made["coords"])
+        cut = sum(is_cut(corners[0][2]) for corners in made["coords"])
         self.measured = {"locks": made["count"], "triangles_grown": len(made["t"]), "triangles_cut_out": cut}
 
     def build(self, name, names):
@@ -518,7 +725,7 @@ class Grown:
         src = np.stack([flat[:, 0] * PATTERN[0] + flat[:, 2], flat[:, 1] * PATTERN[1]], axis=1)  # patterns side by side
         me.uv_layers.new(name="src").data.foreach_set("uv", src.astype(np.float32).ravel())
         me.attributes.new("quilt", "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", flat.ravel())
-        me.attributes.new(CUT, "FLOAT", "FACE").data.foreach_set("value", (coords[:, 0, 2] >= VARIANTS).astype(np.float32))
+        me.attributes.new(CUT, "FLOAT", "FACE").data.foreach_set("value", is_cut(coords[:, 0, 2]).astype(np.float32))
         me.attributes.new(cloth.NORMAL, "FLOAT_VECTOR", "POINT").data.foreach_set("vector", self.made["n"].astype(np.float32).ravel())
         w = np.zeros((len(me.vertices), len(names)))
         w[:, names.index(BONE)] = 1

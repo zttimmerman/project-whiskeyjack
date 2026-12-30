@@ -105,7 +105,7 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
                 lashes = m.copy()
                 lashes[m] = where[m][:, 2] < aging.LASHES_BELOW
                 out[lashes] = LASHES
-    if any(p.get("way", "locks") != "locks" for p in recipe.values()):
+    if any(p.get("way") in ("strips", "mix") for p in recipe.values()):
         solid = np.ones(px.shape[:2])
         m = np.isin(which, [ids[n] for n in catalog.GROWN if n in ids])
         solid[m] = grown_hair.solid(quilt[m])
