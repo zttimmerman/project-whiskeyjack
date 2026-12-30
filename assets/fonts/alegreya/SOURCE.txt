@@ -3,4 +3,4 @@ Licence: SIL Open Font License 1.1 (OFL.txt here). No reserved font name. Unmodi
 Source: https://github.com/google/fonts/tree/8a393fd49a71695db96d9ba4df0f897605f9b673/ofl/alegreya (Alegreya[wght].ttf)
 Downloaded: 2026-12-30
 SHA-256: ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12  Alegreya.ttf
-Used only by the proposed UI looks B and C (docs/backlog/decide-ui-look.md). If the user picks look A, delete this folder.
+Used by both UI themes (scripts/ui/UiTheme.gd).

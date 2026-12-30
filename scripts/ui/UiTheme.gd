@@ -4,14 +4,16 @@ extends RefCounted
 ## Its named styles: Heading (speaker, title), BodyText, Hint, KeyCap, Option and OptionCurrent (a choice, and the
 ## marked one), Prompt (the small panel over the game).
 ##
-## Looks B and C wait for the user's pick (docs/backlog/decide-ui-look.md): WHISKEYJACK_UI_THEME=b (or c) shows one.
-## Once decided, keep one resource as SHIPPED and delete the others and OVERRIDE_ENV.
+## The user's rule (docs/backlog/decide-ui-look.md): iron and leather for every screen, parchment only for things that
+## are paper in the world: the quest log, letters, maps, notes.
 
-const SHIPPED := "res://scenes/ui/themes/ui_theme_a.tres"
-const OVERRIDE_ENV := "WHISKEYJACK_UI_THEME"
+const IRON := "res://scenes/ui/themes/ui_theme_iron.tres"
+const PAPER := "res://scenes/ui/themes/ui_theme_paper.tres"
 
 
 static func current() -> Theme:
-	var look := OS.get_environment(OVERRIDE_ENV)
-	var path := "res://scenes/ui/themes/ui_theme_%s.tres" % look
-	return load(path if not look.is_empty() and ResourceLoader.exists(path) else SHIPPED)
+	return load(IRON)
+
+
+static func paper() -> Theme:
+	return load(PAPER)

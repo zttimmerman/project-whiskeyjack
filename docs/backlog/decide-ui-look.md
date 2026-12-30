@@ -1,27 +1,21 @@
 ---
 id: decide-ui-look
 title: "Pick the UI's look: plain panels, iron and leather, or parchment"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: []
 phase: gameplay-2
 branch: null
-pr: null
+pr: 107
 updated: 2026-12-30
 ---
-## Question
+## Goal
 
-Which look should the dialogue box, the prompt and every later menu have? All three share one layout and differ only in the theme (`scenes/ui/themes/`). B and C use small textures and a serif font, which goes beyond the rule "chunky bordered panels, Godot's default font".
+Pick the look the dialogue box, the prompt and every later menu share: plain panels, iron and leather, or parchment.
 
-## Options
+## Outcome
 
-- **A, plain** (shipped until you choose): dark navy, the HUD's blue border, Godot's font
-- **B, iron and leather:** a worn iron edge with corner plates and a stitched strip, a dark quiet middle, bone text, gold names
-- **C, parchment:** an aged sheet with browned edges and dark ink
+**Iron and leather** (the user, 2026-12-30), from photos of all three in the crypt. Parchment is only for things that are paper in the world: the quest log, letters, maps and notes. On ordinary screens it was the brightest thing in a dark room.
 
-To play one: start the game with `WHISKEYJACK_UI_THEME=b` (or `c`) in the environment.
-
-## Recommendation
-
-See PR #107 for the photos. After the choice: keep one theme as `SHIPPED` in `scripts/ui/UiTheme.gd`, and delete the other two and the override. If A wins, also delete `assets/fonts/alegreya/`, `assets/textures/ui/`, `scripts/tools/make_ui_textures.py` and its CI step. If B or C wins, the art bible's and CLAUDE.md's font and panel rules change with it.
+`UiTheme.current()` is iron and leather, `UiTheme.paper()` is parchment, and the plain look is gone. The HUD and the old menus change with `inventory-menu`.

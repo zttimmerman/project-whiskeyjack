@@ -1,10 +1,10 @@
 extends Node
 
 # Review photos of the interact prompt and the dialogue box in Level 1, beside Keeper Idrenna. Windowed, one
-# launch per window size and look:
-#   WHISKEYJACK_UI_THEME=<a|b|c> scripts/tools/quiet_godot.sh <godot> --path . --resolution 1280x720 \
-#       res://scripts/review/talk_photos.tscn -- --save-slot=photos <out dir> <a|b|c> <720|1080>
-# Writes <look>_<shot>_<size>.png: the prompt at talking distance, a line without choices, the line with the
+# launch per window size:
+#   scripts/tools/quiet_godot.sh <godot> --path . --resolution 1280x720 \
+#       res://scripts/review/talk_photos.tscn -- --save-slot=photos <out dir> <720|1080>
+# Writes <shot>_<size>.png: the prompt at talking distance, a line without choices, the line with the
 # most choices, the longest line in the data, then the choices again close to a lit candle bank and in the darkest
 # spot measured in the level.
 
@@ -17,15 +17,13 @@ const SETTLE := 60  # physics frames for the camera to come to rest
 const TYPED := 4.0  # seconds: longer than the longest line takes to type out
 
 var _out := ""
-var _look := ""
 var _size := ""
 
 
 func _ready() -> void:
 	var args: Array = Array(OS.get_cmdline_user_args()).filter(func(a: String) -> bool: return not a.begins_with("--"))
 	_out = args[0]
-	_look = args[1]
-	_size = args[2]
+	_size = args[1]
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	DirAccess.make_dir_recursive_absolute(_out)
 	var level := (load(LEVEL) as PackedScene).instantiate()
@@ -92,5 +90,5 @@ func _typed() -> void:
 
 func _save(shot: String) -> void:
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(_out.path_join("%s_%s_%s.png" % [_look, shot, _size]))
+	get_viewport().get_texture().get_image().save_png(_out.path_join("%s_%s.png" % [shot, _size]))
 	print("SAVED ", shot)

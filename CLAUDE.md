@@ -28,7 +28,7 @@ This is a 3D open-world RPG built in Godot 4. **Gameplay** follows the Elder Scr
 - Depth fog and filmic tonemapping are allowed; no bloom, SSAO or screen-space reflections
 - **Silhouettes matter:** characters should read clearly from the gameplay camera distance. Proportions are naturalistic and adult, slightly heroic (broad shoulders, long legs); the silhouette is carried by costume masses (helms, mantles, pauldrons, the skirt line), not by enlarged heads
 - Camera: Third-person, behind the player, with optional lock-on targeting for combat
-- UI: chunky bordered panels, limited color palette, Godot's default font
+- UI: iron and leather panels, bone text and gold names in Alegreya; parchment only for things that are paper in the world (quest log, letters, maps, notes); bars in play stay thin and plain
 - **Post-MVP — do not implement unless explicitly asked:** palette quantization, vertex-snapping or affine-texture-warp shaders, pixel fonts
 
 ---

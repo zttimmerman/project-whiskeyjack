@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The 9-slice panel textures of UI looks B (iron and leather) and C (parchment), drawn from the art bible's palette.
+"""The 9-slice panel textures of the UI themes, iron and leather and parchment, drawn from the art bible's palette.
 
     python3 scripts/tools/make_ui_textures.py            # write assets/textures/ui/*.png
     python3 scripts/tools/make_ui_textures.py --check    # the committed ones match this script (CI, validate job)
