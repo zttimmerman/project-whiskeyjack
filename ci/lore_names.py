@@ -9,12 +9,14 @@ canon.json is the only list of the world's names and their status:
   retired   replaced ("use" says by what)
   banned    another setting's name, or a phrase docs/world/00-tone.md rules out
 "pending" is the status a name takes once the user approves the draft. It isn't enforced.
+"reveal": "act-1" marks a name or phrase that gives away the twist near the end of Act I. It fails in every
+file except those listed in "after_reveal", which the player can only reach once the twist is out.
 "check": false marks ordinary words (Touch, Walk) that are listed for writers but can't be checked.
 
 Player-facing text: data/dialogues (speakers, lines, choices), data/quests (titles, descriptions,
 objectives), data/items (names, descriptions) and the text set in scenes/**/*.tscn.
 
-Not judged: whether a name is used truthfully, text that scripts put together, a new name made only of
+Not judged: whether a name is used truthfully, a spoiler put in other words, text that scripts put together, a new name made only of
 ordinary words that opens a sentence or sits in a title ("Reeve says..."), a new name on a menu or sign
 in a scene, and tone. Read the lore skill.
 """
@@ -29,7 +31,7 @@ WORLD = ROOT / "docs" / "world"
 CANON = WORLD / "canon.json"
 GLOSSARY = "06-glossary.md"
 STATUSES = ("canon", "proposed", "author", "retired", "banned")
-KEYS = {"name", "also", "status", "pending", "kind", "source", "use", "note", "any_case", "check"}
+KEYS = {"name", "also", "status", "pending", "kind", "source", "use", "note", "any_case", "check", "reveal"}
 
 TOKEN = re.compile(r"[^\W\d_][\w'’-]*")
 OPENS = re.compile(r"(^|[.!?…:]|\n)[\s\"'“‘”’()\[\]—–-]*$")
@@ -63,7 +65,7 @@ class Canon:
             yield match, self.entries[match.group(1).lower()]
 
 
-def check_text(text, canon, words, title=False):
+def check_text(text, canon, words, title=False, revealed=False):
     """Problems with the names in one piece of text. `words` are ordinary words; `title` capitalises them.
     A title of None is a menu label: only the names in canon.json are looked for."""
     problems = []
@@ -71,7 +73,9 @@ def check_text(text, canon, words, title=False):
     for match, entry in canon.find(text):
         name, status = entry["name"], entry["status"]
         masked = masked[: match.start()] + "0" * len(match.group(0)) + masked[match.end() :]
-        if status == "retired":
+        if entry.get("reveal") and status != "banned" and not revealed:
+            problems.append(f"'{match.group(0)}' gives away the twist at the end of Act I")
+        elif status == "retired":
             problems.append(f"'{name}' is retired" + (f"; use {entry['use']}" if entry.get("use") else ""))
         elif status == "banned":
             problems.append(f"'{name}' is banned" + (f": {entry['note']}" if entry.get("note") else ""))
@@ -163,6 +167,8 @@ def check_canon(data, glossary):
         for status in (entry.get("status"), entry.get("pending", "canon")):
             if status not in STATUSES:
                 problems.append(f"'{name}': status {status!r} isn't one of {', '.join(STATUSES)}")
+        if entry.get("reveal", "act-1") != "act-1":
+            problems.append(f"'{name}': reveal {entry['reveal']!r} isn't 'act-1'")
         for form in [name, *entry.get("also", [])]:
             if form.lower() in seen:
                 problems.append(f"'{form}' is listed twice")
@@ -173,6 +179,9 @@ def check_canon(data, glossary):
                 problems.append(f"'{name}': no source file docs/world/{entry.get('source', '')}")
             elif name.removeprefix("the ") not in source.read_text():
                 problems.append(f"'{name}' isn't in its source, docs/world/{entry['source']}")
+    for path in data.get("after_reveal", []):
+        if not (ROOT / path).is_file():
+            problems.append(f"after_reveal: no file {path}")
     if glossary is not None:
         cap = re.search(r"cap: (\d+) entries", glossary)
         terms = re.findall(r"^\d+\. \*\*(.+?)\*\*", glossary, re.M)
@@ -210,8 +219,10 @@ def lint():
             texts = list(player_text(path))
         except (json.JSONDecodeError, UnicodeDecodeError, AttributeError, TypeError):
             continue  # data_lint's structure checks report a broken file
+        name = str(path.relative_to(ROOT))
+        revealed = name in data.get("after_reveal", [])
         for at, text, title in texts:
-            problems += [f"{path.relative_to(ROOT)}, {at}: {p}" for p in check_text(text, canon, words, title)]
+            problems += [f"{name}, {at}: {p}" for p in check_text(text, canon, words, title, revealed)]
     return problems
 
 
