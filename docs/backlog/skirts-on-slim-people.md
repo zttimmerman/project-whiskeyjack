@@ -1,7 +1,7 @@
 ---
 id: skirts-on-slim-people
 title: "Aprons and robes hang close on slim and athletic people"
-status: in-review
+status: done
 kind: fix
 targets: []
 after: [keeper-robe]
@@ -46,7 +46,7 @@ A skirt now follows the wearer's own hips (`clothes.drawn_in`, `tuck`, `slim_und
 | slim woman, robe | 11.1 | 2.6 |
 | miller's body at `build` 0 / -1 | 7.6 / 7.4 | 3.5 / 4.0 |
 
-Every other fit at 0 and -1, on both bodies, is 2.5 to 4.3 cm, and no leg comes through in idle or walk. Idrenna keeps her approved shape with `loose: true` in her brief. What's left: `slim-skirts-look` (the user's eye) and `skirt-leg-room-checks`.
+Every other fit at 0 and -1, on both bodies, is 2.5 to 4.3 cm, and no leg comes through in idle or walk. Idrenna keeps her approved shape with `loose: true` in her brief. The user approved the fit (`slim-skirts-look`). What's left: `apron-clipping` and `skirt-leg-room-checks`.
 
 ## Serves
 
