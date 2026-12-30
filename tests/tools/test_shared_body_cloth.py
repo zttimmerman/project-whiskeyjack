@@ -71,6 +71,13 @@ class Cloth(unittest.TestCase):
         self.assertGreater(w[-1, left, 1], 0.5)
         self.assertLess(w[-1, left, 2], 1e-9)
 
+    def test_the_lesser_shin_is_handed_to_the_thighs(self):
+        names = ["pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r"]
+        w = np.array([[[0.2, 0.1, 0.4, 0.1, 0.2]] * 2])
+        cloth.lesser_shin(names, w, np.array([1.0, 0.0]))
+        np.testing.assert_allclose(w[0, 0], [0.2, 0.2, 0.5, 0.0, 0.1])
+        np.testing.assert_allclose(w[0, 1], [0.2, 0.1, 0.4, 0.1, 0.2])
+
     def test_a_pose_undoes(self):
         turn = np.array([[0, -1, 0, 0.1], [1, 0, 0, 0.2], [0, 0, 1, 0.3]], float)
         mats, p = np.stack([np.eye(3, 4), turn]), tube(0.2)
@@ -121,7 +128,7 @@ class Kit(unittest.TestCase):
         self.assertGreater(robe.Cut({}, "male", 0).waist, 1.02)
 
     def test_the_neck_opening_follows_the_hood(self):
-        stooped, upright = clothes.opening(1.472, 1.388), clothes.opening(1.464, 1.452)
+        stooped, upright = clothes.opening(1.468, 1.388), clothes.opening(1.460, 1.452)
         self.assertEqual(stooped, (1.54, 0.13))  # Idrenna's, exactly
         for (top, dip), front in ((stooped, 1.388), (upright, 1.452)):
             self.assertGreaterEqual(top - dip, front + 0.018)  # in front too it starts above the hood's edge
