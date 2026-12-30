@@ -249,7 +249,7 @@ See the file itself: one `~ start` cue branching on quest state and world flags,
 
 ### What stays out of git
 - **Never commit** `.godot/` (editor and shader cache), `.DS_Store`, `.tripo-out/` (raw downloads and scratch), `.downloads/` (CC0 packs; `assets/sources.json` records their SHA-256), or `.replay-out/` and `reports/` (replay captures and test reports). All are gitignored.
-- **Commit finished assets, not their working artifacts.** `assets/meshes/`, `assets/overlays/`, briefs and manifest JSON are committed. Pipeline evidence images under `assets/manifests/` (review renders, judge packet copies, replays, animation sheets) stay local and gitignored; the committed JSON records each image's SHA-256.
+- **Commit finished assets, not their working artifacts,** and each finished model once: git keeps every version forever. `ci/repo_weight.py` (in the hooks) refuses a model without a brief, a file over 5 MB, and a push carrying over 1 MB of discarded models or pictures. `assets/meshes/`, `assets/overlays/`, briefs and manifest JSON are committed. Pipeline evidence images under `assets/manifests/` (review renders, judge packet copies, replays, animation sheets) stay local and gitignored; the committed JSON records each image's SHA-256.
 - **Secrets never go in the repo or the remote URL.** GitHub access goes through `gh` (`gh auth login`, `gh auth setup-git`), and `origin` is the bare `https://github.com/...` URL. Check new commits for tokens before a first push.
 - **Never rewrite pushed history.** To drop files, make a removal commit (`git rm --cached` plus a `.gitignore` rule), not a rewrite.
 
