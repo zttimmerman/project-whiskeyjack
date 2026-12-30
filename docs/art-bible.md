@@ -23,10 +23,10 @@ Hex values are either set exactly in a scene or script, or sampled from a shippe
 | Peat Black | `#2E2926` | very dark brown-black | Floor albedo `Color(0.18, 0.16, 0.15)` | Peat, soot, deep shadow areas |
 | Blackened Iron | `#242424` | near-black charcoal | Torch iron (`prop_torch_material_diffuse.png`, sampled) | Iron, helms, fittings |
 | Torch Amber | `#FFCC80` | pale warm amber | Torch light `Color(1.0, 0.8, 0.5)` (Level scenes) | Firelight, warmth, the player's realm |
-| Signal Red | `#C71F14` | vivid scarlet red | HP bar fill (`HUD.gd:52`) | Blood, danger, rare accents |
+| Signal Red | `#C71F14` | vivid scarlet red | HP bar fill (`HUD.gd`) | Blood, danger, rare accents |
 | Tarnished Gold | `#9C7A2E` | dull dark antique gold | Target-look worn brass (`docs/trials/target-look.md`, adopted 2026-10-08) | Brass, rank marks, reward accents on assets |
-| XP Gold | `#E6BF1A` | bright golden yellow | XP bar fill (`HUD.gd:55`) | UI only (it was Tarnished Gold's value until 2026-10-08) |
-| Overcast Blue | `#8C8CCC` | muted lavender blue | UI panel border (`HUD.gd:40`), until `inventory-menu` moves the HUD to iron and leather | Cold light, rain, the Sleet |
+| XP Gold | `#E6BF1A` | bright golden yellow | XP bar fill (`HUD.gd`) | UI only (it was Tarnished Gold's value until 2026-10-08) |
+| Overcast Blue | `#8C8CCC` | muted lavender blue | Quest log panel border (`QuestLogUI.gd`), until `quest-log-parchment` | Cold light, rain, the Sleet |
 
 **Balance:** scenes should be mostly the cool, muted colors (Wet Slate, Rain Stone, Peat Black), with Torch Amber marking wherever people live. Save Signal Red and Tarnished Gold for accents.
 

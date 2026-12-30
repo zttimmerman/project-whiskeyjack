@@ -3,6 +3,12 @@ extends RefCounted
 ## The shared look of the game's UI: one Theme resource, set on each UI scene's root, whose children inherit it.
 ## Its named styles: Heading (speaker, title), BodyText, Hint, KeyCap, Option and OptionCurrent (a choice, and the
 ## marked one), Prompt (the small panel over the game).
+## For lists and tables: Section (a small heading), Fact and FactCurrent (a name or number), SmallText, Better and
+## Worse (a change), Row and RowCurrent (a clickable row), KeyButton (scripts/ui/KeyButton.gd), Well (a sunken panel).
+##
+## How a menu works, after DialogueUI and InventoryUI: it marks the current row itself (FOCUS_NONE, or Enter acts
+## twice), polls its keys, and with the mouse marks on a click, not on hover, when its buttons stand outside the list:
+## the way to the button crosses other rows. After the mark moves by itself, acting waits a moment.
 ##
 ## The user's rule (docs/backlog/decide-ui-look.md): iron and leather for every screen, parchment only for things that
 ## are paper in the world: the quest log, letters, maps, notes.

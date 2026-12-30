@@ -66,6 +66,7 @@ CI runs the same checks on every PR; `--no-verify` skips the hooks, never CI.
 | In a conversation: continue, or pick the marked choice | F, Enter or click | Button 3 (Y/Triangle) |
 | In a conversation: mark a choice | Up/Down, W/S or the mouse; 1-9 picks one | Left stick or D-pad |
 | Inventory | I | Select/Back |
+| Drop the marked item (in the inventory) | X | Button 10 (R1/RB) |
 | Quest log | L | L1/LB |
 | Pause | Escape | Start/Options |
 
@@ -100,8 +101,8 @@ CI runs the same checks on every PR; `--no-verify` skips the hooks, never CI.
 
 ### Inventory & Equipment
 - Starting items: Iron Sword (+5 attack) and a Health Potion (restores 30 HP)
-- Open with **I** — click an item to equip/unequip weapons and armor, or use consumables
-- Equipped items are marked `[EQ]` in the list
+- Open with **I**. Up and down (W and S, arrows) or a click show an item and what it would change; **F** equips, unequips or uses it, **X** drops it, **I** or **Esc** closes
+- Worn items say "Equipped" in the list and fill their slot beside it; dropped items lie on the floor and are saved there
 
 ### Dialogue
 - Interact with the **Village Elder** (NPC near origin) using **F**

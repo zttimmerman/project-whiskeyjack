@@ -1,6 +1,8 @@
 extends Control
 
-@onready var panel: Panel = $MainPanel
+const UiTheme := preload("res://scripts/ui/UiTheme.gd")
+
+@onready var panel: PanelContainer = $MainPanel
 @onready var resume_btn: Button = $MainPanel/Margin/VBox/ResumeButton
 @onready var save_btn: Button = $MainPanel/Margin/VBox/SaveButton
 @onready var load_btn: Button = $MainPanel/Margin/VBox/LoadButton
@@ -9,7 +11,11 @@ extends Control
 
 
 func _ready() -> void:
+	theme = UiTheme.current()
 	hide()
+	# One marked choice, by arrow keys or a moving mouse
+	for button: Button in [resume_btn, save_btn, load_btn, quit_btn]:
+		button.mouse_entered.connect(button.grab_focus)
 	resume_btn.pressed.connect(_on_resume_pressed)
 	save_btn.pressed.connect(_on_save_pressed)
 	load_btn.pressed.connect(_on_load_pressed)
@@ -32,6 +38,7 @@ func _do_open() -> void:
 	show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	resume_btn.grab_focus()
 
 
 func _do_resume() -> void:

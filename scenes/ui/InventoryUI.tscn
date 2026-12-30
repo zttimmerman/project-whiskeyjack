@@ -1,62 +1,197 @@
 [gd_scene format=3 uid="uid://w24cv0a7aaii"]
 
 [ext_resource type="Script" uid="uid://bdgt410qv3nq3" path="res://scenes/ui/InventoryUI.gd" id="1_invui"]
+[ext_resource type="Script" path="res://scripts/ui/KeyButton.gd" id="2_keybutton"]
+[ext_resource type="Script" path="res://scenes/ui/HeroView.gd" id="3_hero"]
 
 [node name="InventoryUI" type="Control"]
-script = ExtResource("1_invui")
-anchor_right = 1.0
-anchor_bottom = 1.0
 process_mode = 3
-
-[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.55)
-mouse_filter = 0
+script = ExtResource("1_invui")
 
-[node name="MainPanel" type="Panel" parent="."]
-anchor_left = 0.1
-anchor_top = 0.08
-anchor_right = 0.9
-anchor_bottom = 0.92
-
-[node name="Margin" type="MarginContainer" parent="MainPanel"]
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.75)
 
-[node name="VBox" type="VBoxContainer" parent="MainPanel/Margin"]
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -14.0
 
-[node name="TitleLabel" type="Label" parent="MainPanel/Margin/VBox"]
-text = "INVENTORY"
-horizontal_alignment = 1
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="HSep" type="HSeparator" parent="MainPanel/Margin/VBox"]
+[node name="Header" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
 
-[node name="HBox" type="HBoxContainer" parent="MainPanel/Margin/VBox"]
-size_flags_vertical = 3
-
-[node name="ItemList" type="ItemList" parent="MainPanel/Margin/VBox/HBox"]
-custom_minimum_size = Vector2(220, 0)
+[node name="Title" type="Label" parent="Panel/VBox/Header"]
+layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+text = "Inventory"
+
+[node name="Count" type="Label" parent="Panel/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Hint"
+
+[node name="Columns" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 20
 
-[node name="VSep" type="VSeparator" parent="MainPanel/Margin/VBox/HBox"]
-
-[node name="InfoPanel" type="VBoxContainer" parent="MainPanel/Margin/VBox/HBox"]
+[node name="Carried" type="PanelContainer" parent="Panel/VBox/Columns"]
+layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.15
+theme_type_variation = &"Well"
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/VBox/Columns/Carried"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Panel/VBox/Columns/Carried/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Middle" type="Control" parent="Panel/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="Detail" type="VBoxContainer" parent="Panel/VBox/Columns/Middle"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 4
+
+[node name="ItemName" type="Label" parent="Panel/VBox/Columns/Middle/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/line_spacing = -6
+autowrap_mode = 3
+
+[node name="ItemKind" type="Label" parent="Panel/VBox/Columns/Middle/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Hint"
+
+[node name="Description" type="RichTextLabel" parent="Panel/VBox/Columns/Middle/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
 size_flags_vertical = 3
+theme_type_variation = &"SmallText"
 
-[node name="NameLabel" type="Label" parent="MainPanel/Margin/VBox/HBox/InfoPanel"]
-text = ""
-autowrap_mode = 3
+[node name="Changes" type="HFlowContainer" parent="Panel/VBox/Columns/Middle/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 0
 
-[node name="DescLabel" type="Label" parent="MainPanel/Margin/VBox/HBox/InfoPanel"]
-text = ""
-autowrap_mode = 3
+[node name="Note" type="Label" parent="Panel/VBox/Columns/Middle/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Hint"
+text_overrun_behavior = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/VBox/Columns/Middle/Detail"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MainAction" type="Button" parent="Panel/VBox/Columns/Middle/Detail/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_keybutton")
+action = &"interact"
+
+[node name="DropAction" type="Button" parent="Panel/VBox/Columns/Middle/Detail/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_keybutton")
+action = &"drop_item"
+caption = "Drop"
+
+[node name="Worn" type="VBoxContainer" parent="Panel/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.95
+theme_override_constants/separation = 6
+
+[node name="SlotsTitle" type="Label" parent="Panel/VBox/Columns/Worn"]
+layout_mode = 2
+theme_type_variation = &"Section"
+text = "Equipped"
+
+[node name="Slots" type="VBoxContainer" parent="Panel/VBox/Columns/Worn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Space" type="Control" parent="Panel/VBox/Columns/Worn"]
+layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
-[node name="ActionHint" type="Label" parent="MainPanel/Margin/VBox/HBox/InfoPanel"]
-text = ""
-autowrap_mode = 3
+[node name="Stats" type="GridContainer" parent="Panel/VBox/Columns/Worn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/v_separation = -2
+columns = 2
+
+[node name="Hero" type="TextureRect" parent="Panel/VBox/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("3_hero")
+
+[node name="Footer" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UpKey" type="Label" parent="Panel/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyCap"
+text = "W"
+
+[node name="DownKey" type="Label" parent="Panel/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyCap"
+text = "S"
+
+[node name="ChooseHint" type="Label" parent="Panel/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Hint"
+text = "Choose, or click"
+
+[node name="CloseAction" type="Button" parent="Panel/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_keybutton")
+action = &"open_inventory"
+caption = "Close"
