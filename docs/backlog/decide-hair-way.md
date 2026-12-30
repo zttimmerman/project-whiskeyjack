@@ -1,31 +1,22 @@
 ---
 id: decide-hair-way
 title: "Which way of making hair: the pack's shapes repainted, or our own?"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: []
 phase: C
-branch: null
-pr: null
+branch: feature/hair-kit
+pr: 98
 updated: 2026-12-29
 ---
-## Question
+## Goal
 
-`hair-kit` stops here for a choice. Which hair do our people get? None of these options needs alpha.
+Choose how our people's hair is made: the pack's shapes repainted (`pack2`), our own shapes (`broad2`), or both.
 
-## Options
+## Outcome
 
-- **A. `pack2`:** the pack's own hair with our paint, brows and hairline. Best at talking distance on both. Limited to the pack's shapes: three for men, four for women, one beard, plus mirroring and trimming.
-- **B. `broad2`:** our own big shapes with the same paint. Any style we like, but on both people it's still behind `pack2` at talking distance, and every style needs its own shaping.
-- **C. A now, B later:** repaint the pack's shapes for everyone, and shape our own only for people who need hair the pack doesn't have.
+**The pack's shapes in our paint, for everyone** (the user, 2026-12-29, from photos): "Agreed todays hair upgraded, we should keep these other hair styles in our back pocket tho for future hair style kits and customizations. we may hit a brick wall quick reiterating over the base hair over and over".
 
-Photos: `.replay-out/hair/{pack,pack2,locks,broad2}/` (local), same cameras for all. Judge the `talk` ones first. Numbers: `hair-kit`.
-
-## Recommendation
-
-C. It's the best look today for the least work. What it can't do alone is stop hair from repeating: there are only seven shapes.
-
-## Serves
-
-`hair-kit`, and through it every person in the game.
+- Built in `hair-kit`. `broad2` and `locks` stay as working, tested code (`own_hair.py`); when to reach for them is `hair-styles-own`.
+- **Dropped:** `strips` and `mix` (locks with a cut-out edge). They need alpha, which the art bible doesn't have; a second draw call and twice the texture memory for each person; and they still broke into dots at talking distance (14% to 18%). `broad` went too: `broad2` replaced it.

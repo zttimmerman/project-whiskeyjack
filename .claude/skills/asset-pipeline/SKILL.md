@@ -333,7 +333,7 @@ A character assembled from CC0 body and outfit parts on a locked skeleton. No co
    | `library`, young to middle-aged (`[idle, walk]`) | `data/animations/villager_man_library.tres` | `data/animations/villager_woman_library.tres` |
    | `library`, old | add one with a stoop: copy `old_idle` and `old_walk` with `MAN_RIG` (Postures) | `data/animations/keeper_library.tres` |
    | Skin | `head`, and `bare_arms` (with the peasant tunic) or `hands` (ranger sleeves) | `f_head`, `f_hands` |
-   | Hair, dyed the same as the brows | `hair_parted`, `hair_buzzed`, `hair_long`, `beard`; none for a bald man | `f_hair_long`, `f_hair_up`, `f_hair_buzzed` |
+   | Hair, dyed the same as the brows (Hair, below) | `hair_parted`, `hair_parted_mirrored`, `hair_buzzed`, `hair_long`, `beard`; none for a bald man | `f_hair_long`, `f_hair_up`, `f_hair_buns`, `f_hair_buzzed` |
    | Always | `brows`, `eyes` | `f_brows`, `f_eyes` |
    | Village clothes | `peasant_tunic`, `peasant_cuffs`, `peasant_trousers`, `peasant_boots`; `ranger_hood` | `f_loose_tunic`, `f_sleeves`, `f_loose_trousers`, `f_boots`; `f_hood` |
    | Made by script, listed last, after what they cover | | `f_wool_sleeves` (loose sleeves over the tight ones), `f_robe` (Idrenna's over-robe) |
@@ -404,11 +404,34 @@ build: <-1 to 1>
 
 #### Planning a village
 
-The packs have three hair styles for each sex, bald and one beard, so hair can't carry a village alone. Before the first brief, write one line for each person (height, build, hair, beard, head, main garment and its dye) and check three things:
+The packs have three hair styles for men (and a mirror of one), four for women, bald and one beard, so hair can't carry a village alone. Before the first brief, write one line for each person (height, build, hair, beard, head, main garment and its dye) and check three things:
 
 - Everyone of one sex has their own pair of hair and beard while there are free ones: a man has eight (parted, cropped, long or bald, each with a beard or without). After that, people who share hair differ in height by 8 cm or more, or in build by a full step.
 - A hood is a hair style too, but not with `linen`.
 - Give the strongest looks (bald and heavy, very tall, long and grey) to the people the player talks to.
+
+#### Hair
+
+Everyone's hair is the pack's shape in our own paint, with a painted hairline and painted brows (`hair.py`; the user chose it, `decide-hair-way`). It's on by itself: name the parts and one dye.
+
+| Part | Reads as | Under a hood |
+|---|---|---|
+| `hair_parted` | a wave swept from a side parting; the hero's | fits; the wave is pulled in |
+| `hair_parted_mirrored` | the same, parted on the other side. Not another style: `cast.py` counts it as `hair_parted` | fits |
+| `hair_buzzed`, `f_hair_buzzed` | cropped | fits best |
+| `hair_long`, `f_hair_long` | to the shoulder, parted in the middle | the front locks show, as on Idrenna |
+| `f_hair_up` | pinned up, with a fringe and two loose locks | the fringe and locks show |
+| `f_hair_buns` | the same with two large side buns. It suits another genre: only when a brief wants it | don't: the buns are flattened |
+| `beard` | a full beard; one shape | fits |
+
+- **Settings:** only `dye` and `keep` (0.6 to 0.8). The head part needs nothing. Keep the `brows` or `f_brows` line even on a bald person: its `dye` colours the painted brows.
+- **`painted_hair: false`** (a top-level line) keeps the pack's own paint and brow mesh. Only Idrenna has it, because the user approved her that way.
+- **A new pack hairstyle** needs a line in `PARTS` with `grows`, and maybe an entry in `GROWTH`: where its crown or knot is, and where to trust the direction the artist laid.
+- **Faint is right.** Strands are 10% of the light; broad light and shade carry the form. If it reads as wood, lower `STRENGTH`.
+- **Extra styles** (`own_hair.py`): hair of our own shape, grown on any head. Not the normal route. Use it when a named character needs a style the pack lacks, when two people the player meets in one place would share a shape and colour, or when a pack shape has had two fix rounds without passing (`hair-styles-own`). The part is `hair` or `f_hair`, with `style` and `way`:
+  - `broad2` is good at buns, tied and long hair, and hair seen from behind (`framed_thick`, `swept_over`). Known faults: on short hair the front edge reads as a cap, and the crown is lumpy.
+  - `locks` is good at short men's hair in close-ups (`swept`, `pinned`). Known fault: it breaks up into dots at talking distance.
+- **See them all:** `python3 scripts/tools/trials/hair/styles.py build`, then `photos`, then `clean`. It writes `.replay-out/hair/sheet.png` with every style and both extra ways from the front, turned and behind.
 
 #### Dyes
 
@@ -438,7 +461,7 @@ The packs have three hair styles for each sex, bald and one beard, so hair can't
 - **Hair through the hood.** Hair is pulled inside `f_hood` and `ranger_hood` by itself. A new hood needs a line in `HOODS` (`build.py`).
 - **Boots from the wrong body** sink into the floor: take them from an outfit of the same body.
 - **A tunic darker than its palette colour:** compare dyes in the photos, not as numbers.
-- **`Hair_Buns`** has two large side buns that suit another genre; `f_hair_up` is that style without them.
+- **Hair like wood grain.** Strands painted along the pack's texture ran sideways, met in a seam at the back, and were too even. They now follow a growth direction in space (`GROWTH` in `hair.py`). Judge hair from behind and at true game size first: close-ups passed locks that broke into dots in play.
 
 #### How it works
 
