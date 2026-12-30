@@ -224,6 +224,30 @@ class Skin(unittest.TestCase):
         self.assertGreater(shares[2], 0.5)
         self.assertEqual(shares[3], 1)
 
+    def test_a_young_forehead_is_calm_but_not_flat(self):
+        """The user on the player's: "almost too much going on on his forehead ... almost what look like sunspots"."""
+        x, z = (g.ravel() for g in np.meshgrid(np.linspace(-0.05, 0.05, 101), np.linspace(1.60, 1.715, 116)))
+        where = np.stack([x, np.full(len(x), -0.08), z], axis=1)
+        flat = np.full((len(x), 3), 0.5) * [1.0, 0.8, 0.7]
+        noise = np.random.default_rng(4).normal(0.5, 0.08, (len(x), 3))
+        forehead, cheek = (z > 1.698) & (z < 1.712), (z > 1.62) & (z < 1.634) & (abs(x) > 0.03)
+
+        def rough(age, at):
+            px = skin.ground(flat, noise, where, np.ones(len(x)), "male", {"grounded": True, "age": age}, True)[at] @ [0.299, 0.587, 0.114]
+            return px.std() / px.mean()
+
+        self.assertLess(rough(0, forehead), 0.5 * rough(0, cheek))
+        self.assertGreater(rough(0, forehead), 0.005)
+        self.assertGreater(rough(0.8, forehead), 2 * rough(0, forehead))
+
+    def test_a_hood_leaves_the_eyes_alive(self):
+        """Black sockets under a hood read as the skeleton enemies."""
+        where = np.array([[0.033, -0.07, 1.650], [0.05, -0.05, 1.605]])
+        flat, noise = np.full((2, 3), 0.5), np.full((2, 3), 0.5)
+        open_, hooded = (skin.ground(flat, noise, where, np.array([0.3, 0.3]), "female", {"grounded": True, "age": 1}, True, hood) for hood in (False, True))
+        self.assertGreater(hooded[0].mean(), 1.1 * open_[0].mean())
+        np.testing.assert_allclose(hooded[1], open_[1], rtol=0.02)
+
     def test_young_skin_is_not_greyer_than_the_packs(self):
         flat, out = self.painted({})
         self.assertGreater(np.median(np.ptp(out, axis=1) / out.max(axis=1)), 0.98 * np.ptp(flat[0]) / flat[0].max())
