@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-30T14:46:03+00:00",
+      "timestamp": "2026-12-30T16:28:50+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier_detail.yaml",
@@ -101,7 +101,7 @@
         },
         {
           "path": "scripts/shared_body/apron.py",
-          "sha256": "e1de451d185d8a8e56468b208da6c8cac9ab30aecdee73ac455a7ae18f538033"
+          "sha256": "6c42d59dd826a0fe5a93e81a922955a7ea993e77ebfa43992d3ae243a188dc1e"
         },
         {
           "path": "scripts/shared_body/bakekit.py",
@@ -109,19 +109,19 @@
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "bd266608c489860d960d8b5db9a054b475dc8eba1203278c6925c5a8e8d98a07"
+          "sha256": "1de4b5c72be11bce06b44123eacdb000d4d12021ce4e816b4a978ed6171ca974"
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "a2b9d5bbf40f14e3baa588c5ceb0d33cc167ee2fc191b815aa184bcc1edeb2cb"
+          "sha256": "84946a854b5cf47f92c1dc4a5485a8b08555e1f5bfe2d30acf517b5e0326ad9e"
         },
         {
           "path": "scripts/shared_body/cloth.py",
-          "sha256": "f59818072c149a5846b38f57c2985458e89d3732f1c232782432168a59204471"
+          "sha256": "fd118e4292c7d1dd6c8b430350ed25d959794e5fa2e1a82f09cb6fecac3b7329"
         },
         {
           "path": "scripts/shared_body/clothes.py",
-          "sha256": "7d3b3cae72dace8d12b28fe0474a2fd5e11b1415c4d1c852cf0cfce404aed7cf"
+          "sha256": "7ee8b2c458e63a43052af02a8c4ddac821407f7c05bf92ffa1889f3421fc1ac3"
         },
         {
           "path": "scripts/shared_body/faces.py",
@@ -169,7 +169,7 @@
         },
         {
           "path": "scripts/shared_body/robe.py",
-          "sha256": "5162f39e6b83bfd99e48f46ce7e89562484c7067df738f10fa31928e30147eac"
+          "sha256": "3b035c9b1c22638c644040a7e9479d38190c1de2131894cdb1f2b04f0e6a5808"
         },
         {
           "path": "scripts/shared_body/seed_import.py",
@@ -4338,5 +4338,5 @@
     "sha256": "4f6de3b80935970f1226167ec8d8f7cf738a057d6241faa82c2311c5889dbd40"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T14:46:04+00:00"
+  "updated_at": "2026-12-30T16:28:50+00:00"
 }
