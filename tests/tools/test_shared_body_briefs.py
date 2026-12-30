@@ -106,6 +106,17 @@ class SharedBodyBriefs(unittest.TestCase):
     def robed(self, settings=""):
         return GOOD.split("  - {part: ranger_vest")[0] + self.MANS + f"  - {{part: robe, cloth: oak{settings}}}\n"
 
+    def test_an_apron_goes_over_a_mans_clothes_or_a_womans(self):
+        plain = GOOD.split("  - {part: ranger_vest")[0] + self.MANS
+        apron = self.load(plain + "  - {part: apron, cloth: linen, cord: oak, length: 0.5, folds: 1, flour: 0.7, bib: false}\n")["parts"][-1]
+        self.assertEqual((apron["flour"], apron["bib"]), (0.7, False))
+        self.assertEqual(shared_body_catalog.PARTS["f_apron"]["body"], "female")
+        self.assert_rejects(plain + "  - {part: apron, flour: 2}\n", "flour")
+        self.assert_rejects(plain + "  - {part: apron, bib: 1}\n", "true or false")
+        self.assert_rejects(plain + "  - {part: apron, mantle: peat, patches: [left]}\n", "patches")
+        self.assert_rejects(self.robed(", flour: 0.5"), "flour")
+        self.assert_rejects(GOOD + "  - {part: apron}\n", "peasant_tunic")
+
     def test_a_man_wears_the_robe_too_with_or_without_a_hood(self):
         self.load(self.robed())
         self.load(self.robed().replace("  - {part: wool", "  - {part: ranger_hood, cloth: peat}\n  - {part: wool"))

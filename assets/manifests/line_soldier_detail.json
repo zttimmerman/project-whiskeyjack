@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-30T12:36:55+00:00",
+      "timestamp": "2026-12-30T14:46:03+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier_detail.yaml",
@@ -100,6 +100,10 @@
           "sha256": "b3fede06ab0137b6ed6f67cb4d1ef7f8309e7b8d2d810fc15591991b9135cba8"
         },
         {
+          "path": "scripts/shared_body/apron.py",
+          "sha256": "e1de451d185d8a8e56468b208da6c8cac9ab30aecdee73ac455a7ae18f538033"
+        },
+        {
           "path": "scripts/shared_body/bakekit.py",
           "sha256": "1ef6c504b504d6179d1afcc3629e26ec2456ddf88b845c706e75656276260fcc"
         },
@@ -109,15 +113,15 @@
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "115c88e36d8ec2373f89eede2222262a3f663db0a9f9e71bab6882dc274adb81"
+          "sha256": "a2b9d5bbf40f14e3baa588c5ceb0d33cc167ee2fc191b815aa184bcc1edeb2cb"
         },
         {
           "path": "scripts/shared_body/cloth.py",
-          "sha256": "ac9f17ba992316e2223b86215939a441a4980cd3dc0315811d2f657311278394"
+          "sha256": "f59818072c149a5846b38f57c2985458e89d3732f1c232782432168a59204471"
         },
         {
           "path": "scripts/shared_body/clothes.py",
-          "sha256": "73e7eea3441de195652e20a8b9c0809cd09875fa4f73557a15c071467119cbce"
+          "sha256": "7d3b3cae72dace8d12b28fe0474a2fd5e11b1415c4d1c852cf0cfce404aed7cf"
         },
         {
           "path": "scripts/shared_body/faces.py",
@@ -141,7 +145,7 @@
         },
         {
           "path": "scripts/shared_body/measure.py",
-          "sha256": "22e6f41126ee5dca43c338d40f1ca4a8aa03b36fceb5157d6f19787368812434"
+          "sha256": "7aa67b1de1dff980b0d0cfe2809174db1355f3a7b4660b02c15b3e37a6b93460"
         },
         {
           "path": "scripts/shared_body/meshkit.py",
@@ -4334,5 +4338,5 @@
     "sha256": "4f6de3b80935970f1226167ec8d8f7cf738a057d6241faa82c2311c5889dbd40"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T12:36:55+00:00"
+  "updated_at": "2026-12-30T14:46:04+00:00"
 }

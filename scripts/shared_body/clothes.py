@@ -65,14 +65,15 @@ def raised(table, rise, waist):
 class Cut:
     """A skirt's numbers once the brief's settings are in. `pattern` holds the garment's own: waist, hem, rows, folds,
     fold_deep, cloth and form (tables of ovals), patches {spot: ((metres round from the wrapped edge, height), half size,
-    tilt, lightness)}."""
+    tilt, lightness)}, and `shortest` and `longest`, where the hem hangs then, if those aren't the knee and the ankle."""
 
     def __init__(self, pattern, spec, kind, build):
         length, width, folds = (spec.get(k, 0) for k in ("length", "width", "folds"))
         rise, at = WAIST_RISE[kind], pattern["waist"]
         self.waist = at + rise
         # Metres the hem is higher than the pattern's
-        self.shorter = -length * (KNEE - pattern["hem"] if length < 0 else pattern["hem"] - ANKLE)
+        shortest, longest = pattern.get("shortest", KNEE), pattern.get("longest", ANKLE)
+        self.shorter = -length * (shortest - pattern["hem"] if length < 0 else pattern["hem"] - longest)
         self.hem = pattern["hem"] + self.shorter
         whole = pattern["waist"] - pattern["hem"]
         self.rows = max(8, round(pattern["rows"] * (whole - self.shorter) / whole))
@@ -117,7 +118,7 @@ class Wearer:
         worn = WORN[kind]
         self.tunic, self.trousers, self.boots, self.head = (worn[k] for k in ("tunic", "trousers", "boots", "head"))
         self.hood = worn["hood"] if worn["hood"] in parts else None
-        self.arms = next(n for n in ARMS if n in parts)
+        self.arms = next((n for n in ARMS if n in parts), None)  # a shoulder layer needs one
         self.rise = WAIST_RISE[kind]
         spine, neck, left = (np.array(JOINTS[kind][n]) for n in ("spine_03", "neck_01", "upperarm_l"))
         right = left * [-1, 1, 1]
@@ -189,13 +190,17 @@ def skirt(cut, a0):
     return cloth.hang(p, ovals(cut.form, a[None], z))
 
 
-def hung(who, cut, top, a0, thigh, shin, full, hold):
+def hung(who, cut, top, a0, thigh, shin, full, hold, low=None, shape=None, panel=None, apart=1.0):
     """`top` (a grid ending at the belt) and the skirt below it as one piece, weighted and clear of the legs in every frame.
     `thigh`, `shin` and `full` are cloth.leg_weights'; `hold` is how strongly it keeps to them (cloth.follow).
 
+    Without `low`, a grid that has already hung, it's a `skirt`. `shape(fit, depth)` may still change it before it's weighted.
+    `panel` says which columns are cloth, when it doesn't go all round: only those are kept off the legs. `apart` above 1 makes
+    each side follow its own leg sooner (cloth.leg_weights, `side_blend`).
+
     Returns (grid in the fitting pose, grid in the rest pose, weights, share of the way from belt to hem, measurements)."""
     body, k = who.body, len(top) - 1
-    low = skirt(cut, a0)
+    low = skirt(cut, a0) if low is None else low
     s = np.linspace(0, 1, cut.rows + 1)[:, None]
     low = low + (top[-1] - low[0])[None] * (1 - smooth(s, 0, 0.35))[..., None]
     fit = np.concatenate([top[:-1], low])
@@ -203,6 +208,7 @@ def hung(who, cut, top, a0, thigh, shin, full, hold):
     for p in cut.patches:  # cloth under a patch lies flat
         fit = cloth.iron(fit, k + (cut.waist - p.at[1]) / (cut.waist - cut.hem) * cut.rows, p.at[0] / SPACE / TURN * COLS,
                          p.half[1] / (cut.waist - cut.hem) * cut.rows, p.half[0] / SPACE / TURN * COLS)
+    fit = shape(fit, depth) if shape else fit
     middle = fit[..., :2].mean(axis=1, keepdims=True)
     away = fit[..., :2] - middle
     a = np.arctan2(away[..., 0], -away[..., 1])
@@ -212,9 +218,11 @@ def hung(who, cut, top, a0, thigh, shin, full, hold):
     radial = np.concatenate([away / r[..., None], np.zeros((*r.shape, 1))], axis=-1)
     under = [(who.trousers, []), (who.boots, []), (who.tunic, body.bones("upperarm", "lowerarm", "hand", "clavicle"))]
     room = smooth(depth, 0.05, 0.40)
+    if panel is not None:
+        room = room * panel
     # The shins take less of a hem that ends nearer the knee
     shin = tuple(x - x * min(cut.shorter / (KNEE - cut.hem + cut.shorter), 1) for x in shin)
-    legs = cloth.leg_weights(body.names, a, depth, thigh, shin, full)
+    legs = cloth.leg_weights(body.names, a, depth, thigh, shin, full, apart)
     bones = ("pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r")
     goal = cloth.plumb(body, fit[k:], under, radial[k:], room[k:])
     legs[k:] = cloth.follow(body, fit[k:], legs[k:], goal, bones, under, radial[k:], room[k:], hold, rounds=7, even=6)
@@ -225,7 +233,7 @@ def hung(who, cut, top, a0, thigh, shin, full, hold):
         cloth.lesser_shin(body.names, legs, smooth(np.cos(a), 0.0, 0.6))
         w = cloth.strongest(trunk + legs * t)
     bind = cloth.unposed(fit, w, body.fit)
-    bind[k:] = cloth.make_room(body, bind[k:], w[k:], under, radial[k:], cloth.round_blur(r[k:], 5), room[k:])
+    bind[k:] = cloth.make_room(body, bind[k:], w[k:], under, radial[k:], cloth.round_blur(r[k:], 5), room[k:], above=panel is None)
     fit = cloth.posed(bind, w, body.fit)
     return fit, bind, w, depth, cloth.skirt_report(body, fit[k:], bind[k:], w[k:], under[:2], radial[k:], room[k:])
 
@@ -466,8 +474,9 @@ def cord(sheet, body, fit, w, row, code):
 # ---------- what it hides ----------
 
 
-def slim_legs(parts, kind, share):
-    """Only a slim leg is left inside the boots' tops: a long skirt hides the loose trousers' width."""
+def slim_legs(parts, kind, share, front_to=None):
+    """Only a slim leg is left inside the boots' tops: a long skirt hides the loose trousers' width. With `front_to`, a height,
+    only the front of the thighs above it gets slimmer: that's all an apron hides."""
     o = parts[WORN[kind]["trousers"]]
     v = mk.positions(o)
     for side in (1, -1):
@@ -476,7 +485,11 @@ def slim_legs(parts, kind, share):
             ring = low & (np.round(v[:, 2], 2) == z)
             near = v[low & (np.abs(v[:, 2] - z) < 0.03)][:, :2]
             c = (near.min(axis=0) + near.max(axis=0)) / 2
-            v[ring, :2] = c + (v[ring, :2] - c) * share
+            if front_to is None:
+                v[ring, :2] = c + (v[ring, :2] - c) * share
+            else:
+                ring &= v[:, 1] < c[1]
+                v[ring, 1] = c[1] + (v[ring, 1] - c[1]) * (1 - (1 - share) * float(smooth(z, front_to, front_to + 0.08)))
     mk.set_positions(o, v)
 
 

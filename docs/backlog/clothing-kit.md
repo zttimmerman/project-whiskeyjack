@@ -6,8 +6,8 @@ kind: feature
 targets: []
 after: [keeper-robe]
 phase: C
-branch: feature/clothing-kit
-pr: 100
+branch: feature/miller-apron
+pr: 101
 updated: 2026-12-30
 ---
 ## Goal
@@ -38,7 +38,18 @@ Done, and nothing new ships: `scripts/shared_body/clothes.py` is the kit, `robe.
 - **A short, plain robe is settings only:** `tests/fixtures/people/clothes/plain_robe.yaml`.
 - **Try clothes on scratch people** with `scripts/tools/trials/clothes/people.py`.
 
-**Left:** the apron, a garment for the herb seller, the cloak and the skirt. New designs start live in the user's Blender, so the user is asked first. Then the fresh-agent test and the photo page.
+## Part 2 (2026-12-30): the miller's apron
+
+Heavy undyed linen with a bib, a neck loop and ties in a bow at the back, dusted with flour. A test person wears it (`tests/fixtures/people/clothes/miller_apron.yaml`); nobody who ships changed.
+
+- **Shaped live in the user's Blender first,** in about 3 minutes and 6 looks, then written as `scripts/shared_body/apron.py`, the kit's first open panel. On the posed miller the bib lies on the live shape, and the skirt hangs 1.5 cm from it at the median and 5.6 cm at most, because the walk needs room.
+- **Settings:** length, width, folds, wear, flour, bib or not, and the two dyes. The table is in the asset-pipeline skill.
+- **It fits both bodies** at `build` -1, 0 and the wearer's own, and no leg comes through in the idle or the walk. It rebuilds byte for byte.
+- **A second apron is settings only:** `alewife_apron.yaml`, dark and tied at the waist.
+- **Fixed on the way:** a skirt like a bell (it took more than three small tuning runs), flour that looked like satin, straps that looked like a hose.
+- **Still short of the live shape:** the skirt is fuller, more so on slim wearers, and it bulges over the leading thigh in the walk.
+
+**Left:** the user's word on the apron (photo page), a garment for the herb seller, the cloak and the skirt. New designs start live in the user's Blender, so the user is asked first. Then the fresh-agent test.
 
 ## Serves
 

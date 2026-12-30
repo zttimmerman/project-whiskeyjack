@@ -5,7 +5,7 @@
     python3 scripts/tools/trials/clothes/people.py photos <name ...>   # .replay-out/clothes/<name>/<shot>.png
     python3 scripts/tools/trials/clothes/people.py clean               # take the trial meshes out of assets/meshes
 
-A name is a brief in tests/fixtures/people/clothes/ or assets/briefs/. `@` and settings change it for one trial, such as
+A name is a brief in tests/fixtures/people/ (clothes/ or new/) or assets/briefs/. `@` and settings change it for one trial, such as
 "robed_shepherd@build=-1" or "plain_robe@f_robe.length=1@f_robe.patches=[left, right]". Building needs the packs in .downloads/.
 Photos put the meshes in assets/meshes/ for Godot to import, until `clean`. The stretch limit and the brief's rules are checked
 as they are for a person who ships; the sameness of faces isn't.
@@ -28,14 +28,15 @@ import pipeline  # noqa: E402
 
 OUT = ROOT / ".replay-out" / "clothes"
 MESHES = OUT / "meshes"
-PEOPLE = ROOT / "tests" / "fixtures" / "people" / "clothes"
+FIXTURES = ROOT / "tests" / "fixtures" / "people"
+PLACES = (FIXTURES / "clothes", FIXTURES / "new", ROOT / "assets" / "briefs")
 AT_ONCE = 2  # each uses every core for the baking
 PARAMS = ("asset_id", "parts", "skeleton", "bone_map", "texture_size", "triangle_budget", "face", "build", "grounded", "painted_hair")
 
 
 def brief_of(name):
     who, *changes = name.split("@")
-    path = next(p for p in (PEOPLE / f"{who}.yaml", ROOT / "assets" / "briefs" / f"{who}.yaml") if p.exists())
+    path = next(p for p in (place / f"{who}.yaml" for place in PLACES) if p.exists())
     brief = pipeline.parse_brief_yaml(path.read_text(), path)
     for change in changes:
         key, value = change.split("=")
