@@ -20,6 +20,20 @@ const SHOTS := [
 	["idle", -0.6, "idle", 0.5, 0.95],
 ]
 
+const MARK := """
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+uniform sampler2D hair : filter_nearest;
+uniform sampler2D albedo;
+uniform bool cut;
+void fragment() {
+	if (cut && texture(albedo, UV).a < 0.5) {
+		discard;
+	}
+	ALBEDO = texture(hair, UV).r > 0.5 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+}
+"""
+
 var _out := ""
 var _camera := Camera3D.new()
 
@@ -98,6 +112,17 @@ func _photograph(id: String, room: Node, player: CharacterBody3D) -> void:
 				folder.path_join("%s_%s.png" % [shot[0], who]), player.get_node("CameraRig/Camera3D") as Camera3D, 1.0
 			)
 			_crop(folder.path_join("%s_%s.png" % [shot[0], who]), skeleton, head, player)
+			if shot[0] == "talk":
+				await _speckle(id, "%s_talk_%s.png" % [parts[0], who], mesh, player)
+				if parts[0] in ["pack", "locks", "broad"]:  # how much is only missing anti-aliasing
+					get_viewport().msaa_3d = Viewport.MSAA_4X
+					var smooth := _out.path_join("msaa/talk_%s_%s.png" % [parts[0], who])
+					DirAccess.make_dir_recursive_absolute(smooth.get_base_dir())
+					await _take(smooth, player.get_node("CameraRig/Camera3D") as Camera3D, 1.0)
+					_crop(smooth, skeleton, head, player)
+					await _speckle(id, "msaa_" + smooth.get_file(), mesh, player)
+					get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+				_pixel(skeleton, head, player)
 		await _cost(id, mesh)
 	model.free()
 
@@ -113,6 +138,33 @@ func _crop(path: String, skeleton: Skeleton3D, head: int, player: Node) -> void:
 	image = image.get_region(Rect2i(corner.clamp(Vector2i.ZERO, image.get_size() - size), size))
 	image.resize(960, 960, Image.INTERPOLATE_NEAREST)
 	image.save_png(path.replace(".png", "_near.png"))
+
+
+# The same photo with the hair green and the rest of them red, for speckle.py: <out>/meshes/marked/<name>
+func _speckle(id: String, file: String, mesh: MeshInstance3D, player: Node) -> void:
+	var marked := _out.path_join("meshes/marked")
+	DirAccess.make_dir_recursive_absolute(marked)
+	var where := ImageTexture.create_from_image(Image.load_from_file(_out.path_join("meshes/%s/hair.png" % id)))
+	for i in mesh.mesh.get_surface_count():
+		var material := ShaderMaterial.new()
+		material.shader = Shader.new()
+		material.shader.code = MARK
+		material.set_shader_parameter("hair", where)
+		material.set_shader_parameter("albedo", (mesh.mesh.surface_get_material(i) as BaseMaterial3D).albedo_texture)
+		material.set_shader_parameter("cut", i > 0)
+		mesh.set_surface_override_material(i, material)
+	await _take(marked.path_join(file), player.get_node("CameraRig/Camera3D") as Camera3D, 1.0)
+	for i in mesh.mesh.get_surface_count():
+		mesh.set_surface_override_material(i, null)
+
+
+# How much of the head, in its own metres, one pixel covers at this camera
+func _pixel(skeleton: Skeleton3D, head: int, player: Node) -> void:
+	var camera := player.get_node("CameraRig/Camera3D") as Camera3D
+	var at := skeleton.global_transform * skeleton.get_bone_global_pose(head).origin
+	var side := camera.global_basis.x * 0.1
+	var pixels := camera.unproject_position(at + side).distance_to(camera.unproject_position(at - side))
+	print("PIXEL %.2f mm at the talk camera" % (200.0 / pixels / skeleton.global_basis.get_scale().y))
 
 
 # What it takes to draw them: surfaces, draw calls and triangles with and without them, and their texture's memory

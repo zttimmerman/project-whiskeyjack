@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -21,11 +22,14 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "tools")]
 import godot_timeout  # noqa: E402
 import pipeline  # noqa: E402
 
+SPECKLE = Path(__file__).with_name("speckle.py")
 OUT = ROOT / ".replay-out" / "hair"
 MESHES = OUT / "meshes"
 PEOPLE = {"man": "test_ploughman", "woman": "herb_seller"}
 STYLES = {"man": "swept", "woman": "pinned"}
-WAYS = ("pack", "locks", "strips", "mix")
+BROAD = {"man": "swept_full", "woman": "framed"}  # the same people's styles, for broad locks
+WAYS = ("pack", "locks", "strips", "mix", "broad")
+NUMPY = "/Applications/Blender.app/Contents/Resources/5.0/python/bin/python3.11"
 PACK_HAIR = {"man": ("hair_parted", "brows"), "woman": ("f_hair_up", "f_brows")}
 OURS = {"man": "hair", "woman": "f_hair"}
 HOODS = {"man": "ranger_hood", "woman": "f_hood"}
@@ -39,7 +43,7 @@ def params(way, who, hood=False):
     if way != "pack":
         dye = next(p["dye"] for p in parts if p["part"] == PACK_HAIR[who][0])
         parts = [p for p in parts if p["part"] not in PACK_HAIR[who]]
-        parts.append({"part": OURS[who], "style": STYLES[who], "way": way, "dye": dye})
+        parts.append({"part": OURS[who], "style": (BROAD if way == "broad" else STYLES)[who], "way": way, "dye": dye})
     if hood:
         parts.insert(1, {"part": HOODS[who], "cloth": "peat", "leather": "peat", "metal": "peat"})
     out = {k: brief[k] for k in ("asset_id", "skeleton", "bone_map", "texture_size", "triangle_budget", "face", "build")}
@@ -88,6 +92,8 @@ def clean():
 
 def photos(ways):
     names = [f"{way}_{who}" for way in ways for who in PEOPLE] + [p.stem for w in ways for p in MESHES.glob(f"{w}_*_hood.glb")]
+    for name in names:
+        subprocess.run([NUMPY, "-B", SPECKLE, "mask", MESHES / f"{name}.glb", MESHES / name / "report.json", MESHES / name / "hair.png"], check=True)
     clean()  # Godot keeps a texture's old import settings otherwise
     for name in names:
         shutil.copy(MESHES / f"{name}.glb", trial_mesh(name))
@@ -100,6 +106,9 @@ def photos(ways):
     textures.godot_import(pipeline.GODOT, ROOT)
     godot_timeout.run([ROOT / "scripts/tools/quiet_godot.sh", pipeline.GODOT, "--path", ROOT, "--resolution", "1280x960",
                        "res://scripts/tools/trials/hair/hair_photos.tscn", "--", OUT, *names], "photos", "GODOT_TIMEOUT_RUN", 900, check=True)
+    shots = [OUT / f"{folder}/talk{which}_{who}.png" for w in ways for who in PEOPLE for folder, which in ((w, ""), ("msaa", "_" + w))]
+    pairs = [str(p) for shot in shots if shot.exists() for p in (shot, MESHES / "marked" / f"{shot.parent.name}_{shot.name}")]
+    subprocess.run([NUMPY, "-B", SPECKLE, "measure", *pairs], check=True)
 
 
 def main():

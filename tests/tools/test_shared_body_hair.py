@@ -9,9 +9,10 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "shared_body"))
+sys.path[:0] = [str(ROOT / "scripts" / "shared_body"), str(ROOT / "scripts" / "tools" / "trials" / "hair")]
 import catalog  # noqa: E402
 import hair  # noqa: E402
+import speckle  # noqa: E402
 
 FOREHEAD, CROWN, CHEEK, BACK = (0, -0.092, 1.700), (0, 0.010, 1.767), (0.062, -0.030, 1.620), (0, 0.100, 1.700)
 
@@ -118,6 +119,18 @@ class Broad(unittest.TestCase):
     def test_it_needs_no_alpha(self):
         for made in self.made.values():
             self.assertFalse(hair.is_cut(np.array(made["coords"])[:, 0, 2]).any())
+
+
+class Speckle(unittest.TestCase):
+    def test_it_counts_dots_in_the_hair_and_nothing_at_its_outline(self):
+        hair_ = np.zeros((20, 20), bool)
+        hair_[5:15, 5:15] = True
+        plain = np.where(hair_[..., None], 0.4, 0.9) * np.ones(3)
+        self.assertAlmostEqual(speckle.speckle(plain, hair_)[0], 0)
+        dots = plain.copy()
+        dots[::2, ::2] = np.where(hair_[::2, ::2, None], 0.1, 0.9)
+        self.assertGreater(speckle.speckle(dots, hair_)[0], 0.3)
+        self.assertAlmostEqual(speckle.speckle(dots, hair_)[1], 0.25)
 
 
 class Brief(unittest.TestCase):
