@@ -5,6 +5,7 @@ Needs numpy: python3 tests/tools/test_shared_body_cloth.py"""
 import sys
 import types
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,9 @@ for name in ("bpy", "bmesh", "mathutils", "mathutils.bvhtree"):
 sys.modules["mathutils"].Vector = tuple
 sys.modules["mathutils.bvhtree"].BVHTree = object
 import apron  # noqa: E402
+import belt_goods  # noqa: E402
 import catalog  # noqa: E402
+import cloak  # noqa: E402
 import cloth  # noqa: E402
 import clothes  # noqa: E402
 import robe  # noqa: E402
@@ -242,6 +245,95 @@ class Apron(unittest.TestCase):
             self.assertGreater(light(1, v, piece), light(0, v, piece) * 1.15)
             self.assertGreater(light(1, v, piece), light(0.4, v, piece))
         self.assertLess(light(1, 0.58, apron.SKIRT), light(0, 0.58, apron.SKIRT) * 1.08)
+
+
+class Cloak(unittest.TestCase):
+    """The shoulder cloak's settings and limits (scripts/shared_body/cloak.py). At 0 it's the one shaped live on the herb seller."""
+
+    SHOULDERS = 1.415  # hers, in the pose she stands in
+
+    def test_every_setting_at_zero_is_the_live_shape(self):
+        cut = cloak.Cut({}, "female")
+        self.assertEqual((cut.hem, cut.drop, cut.folds, cut.fold_deep), (0.83, cloak.DROP, 11, 0.034))
+        zeros = cloak.Cut({"length": 0, "width": 0, "folds": 0}, "female")
+        np.testing.assert_array_equal(cut.edge(self.SHOULDERS), zeros.edge(self.SHOULDERS))
+
+    def test_length_runs_from_the_waist_to_the_back_of_the_knee(self):
+        short, long = (cloak.Cut({"length": x}, "female").edge(self.SHOULDERS).min() for x in (-1, 1))
+        self.assertTrue(0.95 < short < 1.05, short)
+        self.assertTrue(0.44 < long < 0.56, long)
+
+    def test_it_is_open_in_front_over_both_arms_at_any_setting(self):
+        for settings in ({}, {"length": 1, "width": 1}, {"length": -1, "width": -1}):
+            with self.subTest(settings):
+                edge = cloak.Cut(settings, "male").edge(self.SHOULDERS)
+                front = cloak.ROUND < np.radians(80)
+                self.assertGreater(edge[front].min(), self.SHOULDERS - 0.16)  # above the elbow and the chest's middle
+                self.assertLess(edge[cloak.ROUND > np.radians(150)].max(), 1.10)
+
+    def test_the_fronts_lie_over_each_other_at_the_pin(self):
+        self.assertLess(cloak.ANGLES[0], 0)
+        self.assertGreater(cloak.ANGLES[-1], cloth.TURN)
+        self.assertTrue((np.diff(cloak.ANGLES) > 0).all())
+
+    def test_points_between_the_grids_are_looked_at_too(self):
+        g = np.arange(12.0).reshape(3, 4)
+        fine = cloak.between(g)
+        self.assertEqual(fine.shape, (5, 7))
+        np.testing.assert_array_equal(fine[::2, ::2], g)
+        self.assertEqual(fine[1, 1], (g[0, 0] + g[1, 0] + g[0, 1] + g[1, 1]) / 4)
+
+    def test_the_build_refuses_what_comes_through(self):
+        fine = {"arm_through_cloak_cm": {"idle": 0.0, "walk": 0.3}, "clothes_through_cloak_cm": {"idle": 0.0, "walk": 0.0}}
+        self.assertEqual(cloak.through_errors({"f_cloak": fine, "apron": {"leg_through_cm": {"walk": 3.0}}}), [])
+        for what, said in (("arm_through_cloak_cm", "arm"), ("clothes_through_cloak_cm", "clothes")):
+            with self.subTest(what):
+                found = cloak.through_errors({"f_cloak": fine | {what: {"idle": 0.0, "walk": 0.9}}})
+                self.assertEqual(len(found), 1)
+                self.assertIn(said, found[0])
+                self.assertIn("walk", found[0])
+
+    def test_wear_muddies_the_hem_and_not_the_shoulders(self):
+        def light(wear, above):
+            n = 400
+            noise = np.random.default_rng(3).uniform(0.3, 0.7, (n, 3))
+            coords = np.stack([np.linspace(0, 0.4, n), np.full(n, above), np.full(n, cloak.CLOTH + 0.45)], axis=-1)
+            return cloak.paint({"cloth": "olive", "wear": wear}, noise, coords, catalog.DYES, "female", 0).mean()
+
+        self.assertLess(light(1, 0.04), light(0, 0.04) * 0.95)
+        self.assertGreater(light(1, 0.40), light(0, 0.40))
+
+
+class BeltGoods(unittest.TestCase):
+    """A pouch and bundles of herbs (scripts/shared_body/belt_goods.py)."""
+
+    def test_the_build_refuses_what_a_thigh_or_a_hand_covers(self):
+        fine = {"buried_cm": {"idle": 0.0, "walk": 0.3}, "in_the_hand_cm": {"idle": 0.0, "walk": 0.0}, "moved_degrees": [3]}
+        self.assertEqual(belt_goods.buried_errors({"f_belt_pouch": fine, "f_cloak": {}}), [])
+        self.assertIn("hand", belt_goods.buried_errors({"f_belt_pouch": fine | {"in_the_hand_cm": {"idle": 2.0, "walk": 0.0}}})[0])
+        self.assertIn("walk", belt_goods.buried_errors({"f_belt_pouch": fine | {"buried_cm": {"idle": 0.0, "walk": 4.5}}})[0])
+
+    def test_a_thing_takes_the_first_place_that_is_clear_and_else_the_best(self):
+        def things(covered):
+            seen = []
+
+            def make(_thing, move, share):
+                seen.append((move, share))
+                return types.SimpleNamespace(covered=lambda: {"buried_cm": {"walk": covered(move, share)}})
+            return make, seen
+
+        make, seen = things(lambda move, share: 0.0 if move == -3 else 2.0)
+        with unittest.mock.patch.object(belt_goods, "Thing", lambda hips: None):
+            self.assertEqual(belt_goods.placed(None, make)[-1], -3)
+            self.assertEqual(seen, [(0, 1), (3, 1), (-3, 1)])
+            make, seen = things(lambda move, share: 2.0 - abs(move) / 10 - (share < 1))
+            self.assertEqual(belt_goods.placed(None, make)[-1], -13)
+        self.assertEqual(len(seen), len(belt_goods.MOVES) * len(belt_goods.SHORTER))
+
+    def test_each_of_them_hangs_on_one_bone(self):
+        for name in ("belt_pouch", "f_belt_pouch", "herb_bundles", "f_herb_bundles"):
+            self.assertTrue(catalog.PARTS[name]["rigid"], name)
+            self.assertEqual(catalog.PARTS[name]["kind"], "hard")
 
 
 if __name__ == "__main__":

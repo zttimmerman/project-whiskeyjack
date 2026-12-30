@@ -118,6 +118,28 @@ class SharedBodyBriefs(unittest.TestCase):
         self.assert_rejects(self.robed(", flour: 0.5"), "flour")
         self.assert_rejects(GOOD + "  - {part: apron}\n", "peasant_tunic")
 
+    def test_a_cloak_and_what_hangs_at_the_belt_go_over_a_mans_clothes_or_a_womans(self):
+        plain = GOOD.split("  - {part: ranger_vest")[0] + self.MANS
+        cloak = "  - {part: cloak, cloth: olive, metal: iron, length: 0.5, width: -1, folds: 1, wear: 0.8}\n"
+        goods = "  - {part: belt_pouch, leather: leather, side: left}\n  - {part: herb_bundles, side: right}\n"
+        self.assertEqual(self.load(plain + cloak + goods)["parts"][-2]["side"], "left")
+        self.load(plain + goods)  # each on its own
+        self.load(plain + cloak)
+        self.load(plain + "  - {part: herb_bundles}\n")
+        for name in ("f_cloak", "f_belt_pouch", "f_herb_bundles"):
+            self.assertEqual(shared_body_catalog.PARTS[name]["body"], "female")
+        self.assert_rejects(plain + "  - {part: cloak, length: 2}\n", "length")
+        self.assert_rejects(plain + "  - {part: cloak, flour: 0.5}\n", "flour")
+        self.assert_rejects(plain + "  - {part: cloak, side: left}\n", "side")
+        self.assert_rejects(plain + "  - {part: belt_pouch, side: front}\n", "side")
+        self.assert_rejects(plain + "  - {part: belt_pouch, side: left}\n  - {part: herb_bundles}\n", "same side")
+        self.assert_rejects(GOOD + "  - {part: cloak}\n", "peasant_tunic")
+
+    def test_a_cloak_never_goes_with_a_robe_or_a_hood(self):
+        self.assert_rejects(self.robed() + "  - {part: cloak}\n", "robe")
+        hooded = self.robed().split("  - {part: robe")[0] + "  - {part: ranger_hood}\n  - {part: cloak}\n"
+        self.assert_rejects(hooded, "hood")
+
     def test_a_man_wears_the_robe_too_with_or_without_a_hood(self):
         self.load(self.robed())
         self.load(self.robed().replace("  - {part: wool", "  - {part: ranger_hood, cloth: peat}\n  - {part: wool"))
