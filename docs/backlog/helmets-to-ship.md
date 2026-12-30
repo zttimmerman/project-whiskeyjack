@@ -4,7 +4,7 @@ title: "Turn both trial helmets into game assets"
 status: proposed
 kind: asset
 targets: []
-after: [spike-helmet-two-ways]
+after: [spike-helmet-two-ways, spike-swappable-gear]
 phase: C
 branch: null
 pr: null

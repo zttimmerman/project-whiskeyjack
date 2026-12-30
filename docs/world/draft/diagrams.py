@@ -1,0 +1,101 @@
+"""Draws the world diagrams page (ages, Reaches, the melt). Usage: diagrams.py <out.html>"""
+import sys
+
+HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Steps and Reaches</title>
+<meta name="claude:search" content="An illustrated explainer of a fantasy world's cosmology, drawn in stone and ember colours. Diagrams show the world as a stepped mountain of past ages, a four-panel storyboard of how an age ends, and the ways down to older steps. Ends with open questions. Also: worldbuilding storyboard, magic system diagram.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&display=swap">
+<style>:root{{color-scheme:dark}}*{{box-sizing:border-box;min-width:0}}body{{margin:0;background:#1a1614;color:#e9dfcd;font:18px/1.5 Alegreya,Georgia,serif;overflow-x:clip}}
+section,header{{padding:clamp(28px,4vw,56px) max(5vw,16px)}}section>*,header>*{{max-width:1120px;margin-inline:auto}}
+section:nth-of-type(odd){{background:#26201c}}h1{{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 auto 10px}}h2{{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 auto 12px}}h3{{font-size:21px;margin:10px 0 2px}}p{{margin:0 0 12px}}section>p,header>p{{max-width:1120px}}section>p>span,header>p>span{{display:block;max-width:68ch}}
+svg{{display:block;width:100%;height:auto;font-family:Alegreya,Georgia,serif}}.scroll{{overflow-x:auto}}.wide{{min-width:720px}}
+ol.story{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}@media(max-width:1100px){{ol.story{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}@media(max-width:520px){{ol.story{{grid-template-columns:minmax(0,1fr)}}}}
+.two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px}}figure{{margin:0}}figcaption{{padding-top:8px}}
+dl{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 34px;margin-block:0}}dl.pair{{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}}dt{{font-weight:700;font-size:20px;color:#ffb25c}}dd{{margin:0}}ul{{padding-left:20px}}li{{margin-bottom:8px}}ol.story li{{margin:0}}small{{font-size:15px;color:#b9ab95}}</style>"""
+STONE=["#6f665c","#5c544c","#4c453f","#3e3833","#322d29"]
+SL,HE,EM,LF="#8c8ccc","#ccb484","#9c7a2e","#ffb25c"
+def t(x,y,s,size=15,a="middle",c="#e9dfcd",w=400,extra=""):
+    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{a}" fill="{c}" font-weight="{w}" {extra}>{s}</text>'
+def house(x,y,s=1):
+    return f'<path d="M{x} {y}v{-11*s}l{9*s} {-9*s}l{9*s} {9*s}v{11*s}z" fill="#a8957c"/><rect x="{x+7*s}" y="{y-7*s}" width="{4*s}" height="{7*s}" fill="{LF}"/>'
+def man(x,y,c="#e9dfcd",s=1):
+    return f'<g stroke="{c}" stroke-width="{2.2*s}" stroke-linecap="round" fill="none"><circle cx="{x}" cy="{y-17*s}" r="{2.6*s}" fill="{c}"/><path d="M{x} {y-14*s}v{7*s}l{-3*s} {7*s}m{3*s} {-7*s}l{3*s} {7*s}M{x-4*s} {y-9*s}l{4*s} {-3*s}l{4*s} {3*s}"/></g>'
+def reach(x,y,rx,ry,c,op=.55,barrier=True):
+    b=f'<ellipse cx="{x}" cy="{y}" rx="{rx+8}" ry="{ry+7}" fill="none" stroke="{c}" stroke-width="1.6" stroke-dasharray="5 5"/>' if barrier else ''
+    return b+f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{c}" opacity="{op}"/><ellipse cx="{x}" cy="{y-ry*.35}" rx="{rx*.62}" ry="{ry*.28}" fill="#fff" opacity=".13"/>'
+def slab(x,y,w,h,c,blobs=()):
+    i=f"c{x}{y}{w}"
+    s=f'<clipPath id="{i}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/><g clip-path="url(#{i})">'
+    for bx,by,rx,ry,bc in blobs: s+=f'<ellipse cx="{bx}" cy="{by}" rx="{rx}" ry="{ry}" fill="{bc}" opacity=".34"/>'
+    return s+f'</g><rect x="{x}" y="{y}" width="{w}" height="4" fill="#fff" opacity=".18"/>'
+def svg(w,h,body,label,cls=""):
+    import re
+    def split(m):
+        d=re.findall(r"M[^M]+",m.group(1)); return "".join(f'<path d="{x}"{m.group(2)}/>' for x in d)
+    body=re.sub(r'<path d="([^"]+)"([^>]*marker-end="url\(#ar\)")/>',split,body)
+    return f'<svg class="{cls}" viewBox="0 0 {w} {h}" role="img" aria-label="{label}"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e9dfcd"/></marker></defs>{body}</svg>'
+GR,RD,BL="#7fa08c","#b0705a","#6d8fa8"
+ICE="#c9dcea"
+flame=lambda x,y,s=1:f'<path d="M{x} {y-36*s}c{10*s} {12*s} {13*s} {20*s} {13*s} {26*s}a{13*s} {13*s} 0 0 1 {-26*s} 0c0 {-8*s} {8*s} {-12*s} {13*s} {-26*s}z" fill="{LF}"/>'
+# hero: every layer runs on underneath all the later ones
+b=""; X=[70,200,330,460]; Y=[440,376,312,248]
+mix=[[(140,475,55,18,GR),(280,472,65,20,RD),(420,475,55,20,SL)],[(265,408,55,20,BL),(400,410,60,20,HE),(575,408,60,20,GR)],[(400,344,60,20,RD),(530,346,50,18,BL),(690,344,70,20,HE)],[(660,282,60,18,GR),(770,280,45,18,BL),(860,282,40,18,RD)]]
+for i in range(4): b+=slab(X[i],Y[i],450,64,STONE[3-i],mix[i])
+b+=f'<rect x="484" y="248" width="12" height="256" fill="{LF}" opacity=".75"/>'+flame(490,248)
+b+=f'<path d="M556 374c-8 -40 4 -92 22 -136c14 34 30 90 20 136z" fill="{ICE}" opacity=".9"/>'
+for x in (640,668,842): b+=house(x,248)
+b+=man(745,248)
+b+=reach(590,110,74,32,SL)+reach(735,70,86,34,EM,.75)+reach(872,120,74,32,HE)
+b+=t(590,115,"The Sleet",17)+t(735,68,"The Empire’s Reach",16)+t(735,86,"its god is waking",14)+t(872,125,"The Hessane’s",16)
+for i,(n) in enumerate(["Older still","Older","The last age"]): b+=t(X[i]+10,Y[i]-10,n,16,"start")
+b+=t(420,206,"The Tread",20,"end",w=700)+t(420,224,"our age, now",15,"end")+'<path d="M428 214H466V242" fill="none" stroke="#e9dfcd" stroke-width="1.4"/>'
+b+=t(794,350,"A Reach that never melted",15,"start",ICE)+f'<path d="M788 345H600" stroke="{ICE}" stroke-width="1.2"/>'
+b+=t(664,480,"Fire, shared by every age",15,"start")+'<path d="M656 475H498" stroke="#e9dfcd" stroke-width="1.2"/>'
+b+='<path d="M70 535H900" stroke="#e9dfcd" stroke-width="2" marker-end="url(#ar)"/>'+t(485,560,"later",16)
+b+='<path d="M34 504V130" stroke="#e9dfcd" stroke-width="2" marker-end="url(#ar)"/>'+t(48,140,"made from what’s below",16,"start")
+hero=svg(960,575,b,"A staircase drawn from the side. Each age is an equal layer, set forward and on top of the one before. Our age, the Tread, is the top layer, with living Reaches floating beside it.","wide")
+def panel(n):
+    b='<rect width="300" height="230" fill="#211c19"/>'
+    old=slab(20,192,260,28,STONE[3],[(80,206,50,11,GR),(210,206,50,11,RD)])
+    world=slab(20,160,260,32,STONE[0] if n<3 else STONE[2])
+    if n==1: b+=old+world+house(70,160)+house(135,160)+house(200,160)+reach(60,72,34,18,SL)+reach(150,48,40,20,EM,.75)+reach(240,72,34,18,HE)
+    if n==2: b+=old+world+house(70,160)+house(200,160)+f'<circle cx="150" cy="66" r="42" fill="{EM}"/><path d="M122 66q28 -26 56 0q-28 26 -56 0z" fill="#211c19"/><circle cx="150" cy="66" r="9" fill="{LF}"/>'+reach(48,92,28,15,SL,.5,False)+reach(252,92,28,15,HE,.5,False)+f'<path d="M72 84L102 74" stroke="{SL}" stroke-width="3" marker-end="url(#ar)"/><path d="M228 84L198 74" stroke="{HE}" stroke-width="3" marker-end="url(#ar)"/>'
+    if n==3:
+        b+=old+world+f'<path d="M20 160V128q30 -26 62 -10t66 -12t66 10t66 2V160z" fill="{EM}"/><path d="M20 160V136q40 -24 84 4t80 20z" fill="{SL}" opacity=".8"/><path d="M280 160V126q-40 -18 -76 10t-60 24z" fill="{HE}" opacity=".8"/>'
+        b+='<path d="M70 182V146M230 182V146" stroke="#e9dfcd" stroke-width="2.4" marker-end="url(#ar)"/><path d="M150 40V84" stroke="#e9dfcd" stroke-width="2.4" marker-end="url(#ar)"/>'.replace("V146M230 182V146","V146M230 182V146")
+        b+=t(150,30,"the Reaches",15)+t(150,181,"the old world",15)
+    if n==4:
+        b+=old+world+slab(20,128,260,32,STONE[0],[(70,146,60,14,SL),(150,142,50,12,EM),(236,146,56,14,HE)])
+        b+=man(118,128)+man(138,128)+man(180,128)+flame(159,128,.7)+reach(236,66,18,10,GR,.5)
+        b+=t(150,181,"the age that ended",15)
+    return svg(300,230,b,f"Storyboard panel {n}")
+P=[("While an age lasts","Each people’s Reach lies beside the Tread, behind its own barrier."),("Near the end","The strongest people’s god wakes and pulls the other Reaches in."),("The melt","The barriers fail. The Reaches run together and draw the substance out of the old world."),("The setting","The mixture sets as new ground: a new Tread. What’s left of the old age lies beneath it.")]
+story="".join(f'<li>{panel(i+1)}<h3>{h}</h3><p>{p}</p></li>' for i,(h,p) in enumerate(P))
+b='<rect width="420" height="230" fill="#211c19"/>'
+b+='<path d="M210 38A74 74 0 1 1 138 94" fill="none" stroke="#e9dfcd" stroke-width="3" marker-end="url(#ar)"/>'+t(210,118,"the same ages",16)+t(210,138,"come round again",16)
+wheel=svg(420,230,b,"A circle that returns to its start")
+b='<rect width="420" height="230" fill="#211c19"/>'
+for i,c in enumerate([GR,SL,RD,LF]): b+=slab(50+50*i,170-38*i,210,38,STONE[3-i],[(50+50*i+60,190-38*i,42,13,c)])
+b+='<path d="M50 118L170 28" stroke="#e9dfcd" stroke-width="3" marker-end="url(#ar)"/>'
+stair=svg(420,230,b,"A staircase where every step has a new colour")
+b='<rect width="960" height="300" fill="#211c19"/>'
+for ox,c,g,n in((0,"#a8957c",STONE[0],"Our age"),(490,"#6f7f8c","#39424a","The last age")):
+    b+=f'<path d="M{ox+20} 250V205q110 -60 220 -18t210 -10V250z" fill="{g}"/>'
+    b+=t(ox+235,285,n,18)
+b+=house(110,186,2.2)+house(190,176,2.2)+house(300,192,2.2)+man(262,192,s=1.6)
+b+=f'<g fill="#7e93a3"><path d="M600 192v-70l14 -20l14 20v70zM680 178v-104l18 -26l18 26v104zM790 192v-62l14 -20l14 20v62z"/></g>'+man(752,192,ICE,1.6)
+b+='<path d="M290 160C400 60 600 60 735 150" fill="none" stroke="#e9dfcd" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>'+t(480,60,"the same hill",17)
+cross=svg(960,300,b,"The same hill in two ages, with a person crossing from one to the other","wide")
+head=HEAD.replace("{{","{").replace("}}","}")
+import re
+head=re.sub(r'content="An illustrated.*?"','content="An illustrated explainer of a fantasy world\'s cosmology in stone and ember colours. Diagrams show ages as steps of a staircase, a four-panel storyboard of realms melting into a new world, and how a person crosses between ages. Ends with weak spots and open questions. Also: worldbuilding storyboard, magic system diagram."',head)
+html=head+f'''</head><body>
+<header><h1>Each age is made from the last</h1><p><span>The staircase is the order things were made in. Nobody can walk down it. <small>Third draft for discussion. Nothing here is final.</small></span></p><div class="scroll">{hero}</div><p><span>Every age is the same size, and each one covers the whole world. They’re drawn fanned out, like cards, so you can see them all.</span></p></header>
+<section><h2>How Reaches become the next step</h2><ol class="story">{story}</ol><p><span>A Reach is one people’s picture of the world. When every picture runs together, what’s left is one picture that everybody shares, and a picture everybody shares is what “real” means here.</span></p></section>
+<section><h2>One age’s magic is the next age’s nature</h2><p><span>Whatever melts in becomes part of how the new world works. These are examples, not decisions.</span></p><dl><div><dt>A people of cold and forgetting</dt><dd>In the next age: winter, and the way old people lose names.</dd></div><div><dt>A people who counted the stars</dt><dd>In the next age: tides and seasons that keep time.</dd></div><div><dt>Our Empire of roads and orders</dt><dd>In the next age: perhaps rivers that run perfectly straight.</dd></div></dl></section>
+<section><h2>Why it isn’t a wheel</h2><div class="two"><figure>{wheel}<figcaption>A wheel comes back to where it began.</figcaption></figure><figure>{stair}<figcaption>A stair repeats the way steps are made, but each is made of different peoples, so no age ever returns.</figcaption></figure></div></section>
+<section><h2>Crossing to an older age</h2><div class="scroll">{cross}</div><p><span>You cross where the layers wear thin, and you stay in the same spot. It’s what remains of that age, not the past itself, so its history can’t be changed.</span></p></section>
+<section><h2>Is this a Reach or an older age?</h2><dl class="pair"><div><dt>An older age: “I know this place”</dt><dd>The same hills and rivers, under someone else’s ruins. A whole world, with weather, distance and decay.</dd></div><div><dt>A Reach: “This isn’t a place”</dt><dd>One people’s obsession, made solid. No map matches it, and one idea rules everything: only cold, only stillness, only fire.</dd></div></dl></section>
+<section><h2>What happens to a Reach’s magic</h2><dl><div><dt>Most of it melts in</dt><dd>It stops being magic and becomes nature in the next age. Nobody can draw on it again.</dd></div><div><dt>Some of it sticks</dt><dd>A Reach that wouldn’t melt keeps its power, frozen, on the older step.</dd></div><div><dt>A little is shared</dt><dd>Fire belongs to every people, so it carries on unchanged.</dd></div></dl></section>
+<section><h2>What this explains</h2><dl><div><dt>Stillreach</dt><dd>A Reach that refused to melt. It stopped its own time to survive, and now sticks up through our age like a stone in a field.</dd></div><div><dt>Lowfire</dt><dd>Every people kept fires, so every age has the same fire in it. It’s the one thing that needs no translation.</dd></div><div><dt>The Empire’s waking god</dt><dd>The start of the next melt. Whoever shapes the mixture shapes the next world.</dd></div></dl></section>
+<section><h2>Weak spots and open questions</h2><ul><li>Why do the hills and rivers survive a melt when so much else changes? Suggested: the land is the slowest thing to forget its shape.</li><li>How do people survive the melt? Suggested: a few shelter around a fire, since fire is in both ages.</li><li>What was the first step made from, when there was nothing below it?</li></ul></section></body></html>'''
+open(sys.argv[1],"w").write(html)
