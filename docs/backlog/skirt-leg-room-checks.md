@@ -1,7 +1,7 @@
 ---
 id: skirt-leg-room-checks
 title: "Fail a build whose leg comes through a skirt, and stop widening it for nothing"
-status: in-review
+status: done
 kind: fix
 targets: []
 after: [skirts-on-slim-people]
