@@ -43,7 +43,8 @@ BODY_TRIANGLES, BODY_TEXTURE = 8200, 1024
 FACE = {"age": 0.08, "grounded": True, "painted_hair": True}
 
 BELT_PIECES = (1408, 112)  # triangles of the tunic's belt and its buckle in the pack
-NECK_LOW, NECK_RADIUS, NECK_AXIS = 1.38, 0.125, (0.0, 0.03)  # the skin an open collar shows
+# The skin an open collar shows: this far round the neck's middle, and down to a line that's low in front and high behind
+NECK_RADIUS, NECK_AXIS, NECK_LINE = 0.125, (0.0, 0.03), ((-0.09, 0.06), (1.41, 1.53))
 CHIN = 1.565  # above, it's his head
 ARM_BLEND = (0.30, 0.44)  # his upper arm takes the sleeves' shape from here to here (metres from the middle)
 ARM_END = 0.455
@@ -52,9 +53,13 @@ NECK_NEAR = (0.10, 0.15)  # wholly this close to the neck's middle, not at all t
 NECK_OFF = 0.007  # how far off the skin it stays
 WAISTBAND = (1.06, 1.20)  # his waist is inside the trousers' top below the first, his own past the second
 SHIN, WRIST, SHOULDER = 0.47, 0.79, 0.19
+FINGERS = 0.0015  # metres off the pack's own bare fingers, after reducing
 BELT_THICK, BELT_EDGE, BELT_FADE = 0.008, 0.008, 0.05  # a chest piece keeps this far under the belt's face (its edges are round), and moves as it likes again this far past it
 BELT_FLARE = 1.2  # and it may widen by this much for each metre above or below the belt
-CORE = 0.025  # the body, this much thinner, stands in for whatever is worn when a piece's hidden faces are dropped
+# The body, this much thinner, stands in for whatever is worn when a piece's hidden faces are dropped. His shoulders are wider
+# than the clothes, so between these (metres from the middle) there's none of it: it hid parts of the sleeves that show
+CORE, CORE_SHOULDER = 0.03, (0.13, 0.30)
+paint.SKIRT_TOP = 1.13  # the gambeson's own waist is cloth down from here: its leather band looked like a second belt
 
 
 def only(o, keep):
@@ -77,11 +82,12 @@ def nude(src):
     elbows(whole, sleeves)
     mk.tuck(whole, trousers, src.names, lambda p: p[2] if p[2] > 0.95 and abs(p[0]) < 0.25 else 9, *WAISTBAND)
     v = centres(whole)
-    top = (v[:, 2] > CHIN) | ((v[:, 2] > NECK_LOW) & (np.hypot(v[:, 0], v[:, 1] - NECK_AXIS[1]) < NECK_RADIUS))
+    top = (v[:, 2] > CHIN) | ((v[:, 2] > np.interp(v[:, 1], *NECK_LINE)) & (np.hypot(v[:, 0], v[:, 1] - NECK_AXIS[1]) < NECK_RADIUS))
     # before the cut, so that a neckline finds skin on both sides of it
-    skin_at = mk.nearest_weights(whole, src.names)
+    neck = only(mk.copy(whole, "neck"), v[:, 2] < CHIN)
+    skin_at = (mk.nearest_weights(neck, src.names), mk.tree(neck))
     parts = {"head": only(mk.copy(whole, "head"), top), "bare_body": only(mk.copy(whole, "bare_body"), ~top & (np.abs(v[:, 0]) < ARM_END))}
-    for o in (whole, sleeves, trousers):
+    for o in (whole, sleeves, trousers, neck):
         bpy.data.objects.remove(o)
     for name in ("bare_arms", "hair_parted", "eyes"):
         parts[name] = src.take(name)
@@ -100,24 +106,25 @@ def elbows(o, sleeves):
 
 def off_neck(o, skin_at, names):
     """Lay a neckline round his neck, which stays as it is: the cloth near it moves as the skin under it does."""
-    v, w = mk.positions(o), mk.weights(o, names)
+    v, w, (nearest, neck) = mk.positions(o), mk.weights(o, names), skin_at
     for i, p in enumerate(v):
         away = np.hypot(p[0], p[1] - NECK_AXIS[1])
         share = float(cloth.smooth(p[2], *NECKLINE) * (1 - cloth.smooth(away, *NECK_NEAR)))
         if share <= 0:
             continue
-        hit, normal, distance, theirs = skin_at(p)
+        _, _, distance, theirs = nearest(p)
         if distance > 0.04:
             continue
         w[i] = w[i] * (1 - share) + theirs * share
-        gap = float((p - hit) @ normal)
-        if gap < NECK_OFF:
-            v[i] = p + normal * (NECK_OFF - gap) * share
+        out = np.array([p[0], p[1] - NECK_AXIS[1], 0]) / max(away, 1e-6)  # level: under the jaw, the skin's own normal points down
+        reach = neck.ray_cast(Vector((*NECK_AXIS, p[2])), Vector(out), 0.2)[3]
+        if reach is not None and away < reach + NECK_OFF:
+            v[i] = p + out * (reach + NECK_OFF - away) * share
     mk.set_positions(o, v)
     mk.set_weights(o, names, w)
 
 
-def region_of(name, at):
+def region_of(name, at, fingers):
     """Which region each face of a body part belongs to, by its middle."""
     x, z = np.abs(at[:, 0]), at[:, 2]
     if name in ("hair_parted",):
@@ -126,8 +133,9 @@ def region_of(name, at):
         return np.full(len(at), "head")
     if name == "head":
         return np.where(z > CHIN, "head", "neck")
-    if name == "bare_arms":
-        return np.where(x > WRIST, "hands", "forearms")
+    if name == "bare_arms":  # the fingers a fingerless glove leaves bare; the rest of the hand is the glove's own shape
+        bare = [fingers.find_nearest(Vector(p))[3] < FINGERS for p in at]
+        return np.where(bare, "fingers", np.where(x > WRIST, "hands", "forearms"))
     return np.select([(x > SHOULDER) & (z > 1.25), z > 1.0, z > SHIN], ["upper_arms", "torso", "legs"], "feet")
 
 
@@ -230,13 +238,16 @@ def thin(parts, names):
     """His body drawn in by CORE: (vertices, triangles, weights). What's never seen past it is never seen past his clothes."""
     v, t, w, start = [], [], [], 0
     for n in ("head", "bare_body", "bare_arms"):
-        o = parts[n]
+        o = mk.copy(parts[n], "core")
+        x = np.abs(centres(o)[:, 0])
+        mk.keep_faces(o, (x < CORE_SHOULDER[0]) | (x > CORE_SHOULDER[1]))
         normals = np.zeros(len(o.data.vertices) * 3)
         o.data.vertices.foreach_get("normal", normals)
         v.append(mk.positions(o) - normals.reshape(-1, 3) * CORE)
         t.append(mk.triangles(o) + start)
         w.append(mk.weights(o, names))
         start += len(v[-1])
+        bpy.data.objects.remove(o)
     return np.vstack(v), np.vstack(t), np.vstack(w)
 
 
@@ -296,7 +307,6 @@ def export(src, meshes, out, albedo):
     tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
     tex.image = bk.image(albedo, "sRGB")
     mat.node_tree.links.new(tex.outputs[0], bsdf.inputs["Base Color"])
-    bpy.ops.object.select_all(action="DESELECT")
     made, counts = [], {}
     for name, sources in meshes.items():
         copies = []
@@ -323,11 +333,12 @@ def export(src, meshes, out, albedo):
         me.polygons.foreach_set("material_index", [0] * len(me.polygons))
         o.parent = src.lock
         o.modifiers.new("Armature", "ARMATURE").object = src.lock
-        o.select_set(True)
         made.append(o)
         counts[name] = len(me.polygons)
     src.lock.name = src.lock.data.name = "Armature"
-    src.lock.select_set(True)
+    bpy.ops.object.select_all(action="DESELECT")  # each join above leaves only its own mesh selected
+    for o in (*made, src.lock):
+        o.select_set(True)
     bpy.context.view_layer.objects.active = src.lock
     bpy.ops.export_scene.gltf(filepath=str(out), export_format="GLB", use_selection=True, export_animations=False, export_yup=True)
     for o in made:
@@ -365,9 +376,9 @@ def run(poses_path, out):
     atlas(src, body, recipe, BODY_TEXTURE, out / "body.png", report["texels_per_m"])
     build.reduce_to(list(body.values()), recipe, BODY_TRIANGLES)
     build.firm_planes(body, "male", skin.between(*skin.FIRMER, FACE))
-    regions, kept = {}, []
+    regions, kept, fingers = {}, [], mk.tree(src.take("hands"))
     for name, o in body.items():
-        where = region_of(name, centres(o))
+        where = region_of(name, centres(o), fingers)
         for r in set(where.tolist()):
             regions.setdefault(r, []).append((o, where == r))
     counts = export(src, {f"region_{r}": regions[r] for r in P.REGIONS}, out / "gear_body.glb", out / "body.png")

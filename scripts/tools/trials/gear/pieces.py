@@ -7,20 +7,20 @@ checked against the lines, and the number of combinations doesn't grow the work.
 """
 from itertools import product
 
-REGIONS = ("head", "hair", "neck", "torso", "upper_arms", "forearms", "hands", "legs", "feet")
+REGIONS = ("head", "hair", "neck", "torso", "upper_arms", "forearms", "hands", "fingers", "legs", "feet")
 SLOTS = ("chest", "legs", "boots", "belt", "gloves")
 
 # hides: body regions switched off. fills: space outside the body that only one piece at a time may take.
 # parts: as a brief's (scripts/shared_body/catalog.py). triangles: with `shows`, the skin only this piece leaves bare,
 # what its slot may cost. texture: its own albedo's side, in pixels.
 PIECES = {
-    "gambeson": dict(slot="chest", hides=("neck", "torso", "upper_arms", "forearms"), fills=(), triangles=5850, texture=1024, parts=[
+    "gambeson": dict(slot="chest", hides=("neck", "torso", "upper_arms", "forearms", "hands"), fills=(), triangles=5850, texture=1024, parts=[
         dict(part="ranger_sleeves", keep=0.85, cloth="olive", leather="leather", short_sleeve="teal"),
         dict(part="ranger_vest", keep=0.85, cloth="teal", leather="leather", metal="iron", quilt=True, skirt="teal", mantle="leather"),
         dict(part="ranger_collar", keep=0.8, cloth="leather", leather="leather"),
         dict(part="ranger_pauldron", keep=0.38, cloth="iron", leather="leather", metal="iron")]),
     "tunic": dict(slot="chest", hides=("torso", "upper_arms"), fills=("forearm",), triangles=4300, texture=1024, parts=[
-        dict(part="peasant_tunic", cloth="linen", leather="leather", metal="linen"),
+        dict(part="peasant_tunic", cloth="oak", leather="leather", metal="oak"),
         dict(part="peasant_cuffs", keep=0.7, cloth="leather", leather="leather")]),
     "trousers": dict(slot="legs", hides=("legs",), fills=(), triangles=1100, texture=512, parts=[
         dict(part="ranger_trousers", cloth="olive")]),

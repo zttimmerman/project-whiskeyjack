@@ -82,9 +82,13 @@ def photos(sets):
     textures.godot_import(pipeline.GODOT, ROOT)
     shots = OUT / "photos"
     shots.mkdir(exist_ok=True)
-    godot_timeout.run([ROOT / "scripts/tools/quiet_godot.sh", pipeline.GODOT, "--path", ROOT, "--resolution", "1280x960",
+    proc = godot_timeout.run([ROOT / "scripts/tools/quiet_godot.sh", pipeline.GODOT, "--path", ROOT, "--resolution", "1280x960",
                        "res://scripts/tools/trials/gear/gear_photos.tscn", "--", shots, OUT / "pieces.json", *sets],
-                      "photos", "GODOT_TIMEOUT_RUN", 1200, check=True)
+                      "photos", "GODOT_TIMEOUT_RUN", 1200, capture_output=True, text=True)
+    said = proc.stdout + proc.stderr
+    print("\n".join(line for line in said.splitlines() if line.startswith(("COST", "MEMORY", "SWAP"))))
+    if proc.returncode or "SCRIPT ERROR" in said:  # Godot exits 0 after one
+        sys.exit(said[-3000:])
 
 
 def main():

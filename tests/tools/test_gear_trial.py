@@ -30,7 +30,7 @@ class GearRules(unittest.TestCase):
         self.assertIn("forearms", P.bare(P.OUTFITS["tunic_low_boots"]))
         self.assertNotIn("forearms", P.bare(P.OUTFITS["gambeson_greaves"]))
         for worn in P.OUTFITS.values():
-            self.assertTrue({"head", "hands"} <= P.bare(worn))
+            self.assertTrue({"head", "fingers"} <= P.bare(worn))
             self.assertFalse({"torso", "legs", "feet"} & P.bare(worn))
 
     def test_every_allowed_set_is_found_once(self):
