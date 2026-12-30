@@ -26,11 +26,12 @@ FORM = ((1.065, 0.143, 0.115, 0.068), (0.90, 0.165, 0.140, 0.060), (0.78, 0.178,
 PATTERN = {"waist": WAIST, "hem": HEM, "shortest": 0.72, "longest": 0.34, "rows": 14, "folds": 8, "fold_deep": 0.058,
            "cloth": SKIRT_CUT, "form": FORM}
 SHALLOWER = 0.012  # metres the folds lose on somebody less heavy than he is, or they stand round a slim leg like a hoop
-THIGH, SHIN, FULL, HOLD = (1.0, 0.80), (0.25, 0.25), 0.5, 0.05  # as robe.py's
+THIGH, SHIN, FULL, HOLD = (1.0, 0.80), (0.25, 0.25), 0.5, 0.4  # as robe.py's, but it keeps to its own leg
 SLIM_BELOW = 0.08
 APART = 1.6
-THIGH_SLIM = 0.6  # the front of the loose trousers under it, which would lift it off his knees
+THIGH_SLIM = 0.2  # the front of the loose trousers under it, which nobody sees: it would lift the apron off the knees
 VALLEY = 0.018  # metres a fold may go in
+THIGH_INNER = 0.3  # and of their inner side
 KNEE = 0.55  # a hem above this takes nothing from the shins
 
 BIB_TOP, BIB_ROWS, BIB_COLS = 1.32, 9, 17  # its top for clothes.SHOULDERS
@@ -286,7 +287,9 @@ def bow(sheet, under, middle, out, w):
 def dress(parts, names, poses, kind, spec, build):
     """The apron over the assembled parts. It takes nothing away: what it covers goes when the build drops hidden faces."""
     cut, on = Cut(spec, kind, build), panel(spec)
-    clothes.slim_legs(parts, kind, THIGH_SLIM, cut.hem - SLIM_BELOW)
+    clothes.slim_legs(parts, kind, THIGH_SLIM, cut.hem - SLIM_BELOW, THIGH_INNER)
+    if not cut.loose:
+        clothes.tuck(parts, kind, cut.waist, np.radians(WRAPS + WRAPS_MORE * spec.get("width", 0)))
     who = clothes.Wearer(parts, names, poses, kind, build)
     under, body = Under(who), who.body
     sheet = cloth.Sheet(body)

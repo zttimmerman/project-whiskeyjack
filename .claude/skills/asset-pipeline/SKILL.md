@@ -490,6 +490,7 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 | `wear` | 0 .. 1 (0.5 without) | a new, stitched hem .. a torn, frayed, muddy one |
 | `patches` | a list of `left`, `right`, `back_left`, `back_right`, `front_left`, `front_right` | square patches with big stitches, in the `mantle` dye, then the `cloth` dye, in turn. None without |
 | `stitched` | `true` (without) or `false` | the row of stitches on the shoulder layer's edge |
+| `loose` | `true` or `false` (without) | hangs in the pattern's own full shape, not close to the wearer's hips. Idrenna's; the build doesn't hold it to the hip limit |
 | `cloth`, `mantle`, `cord` | dyes | the robe, its shoulder layer (mixed with some `cloth`), and the cord with all its stitches |
 
 - **It follows the body:** either sex, any `build`, a stoop or an upright stance, with or without a hood. `robe-on-an-upright-woman` was the shoulder layer's fixed heights; it now reads the hood's edge and the neck in the pose they stand in all day.
@@ -512,6 +513,7 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 | `wear` | 0 .. 1 (0.5 without) | clean, straight hem .. grimy and frayed |
 | `flour` | 0 .. 1 (0 without) | dust on the chest and the lap, and finger streaks where the hands are wiped |
 | `bib` | `true` (without) or `false` | the bib and its neck loop |
+| `loose` | as the robe's | |
 | `cloth`, `cord` | dyes | the apron, and its ties and loop. `linen` only where linen is allowed (Dyes, above) |
 
 **A new garment** is a short file like `robe.py` (a closed tube) or `apron.py` (an open panel): a pattern in plain numbers, a `dress` that puts the kit's pieces together (`clothes.py`: `bodice`, `hung` skirt, `lap_front`, `Layer`, `cord`, `cover`) and a `paint`. A new design is shaped live in Blender first (live-blender skill), so tell the user. Then give it an entry in `PARTS` (`catalog.py`): `made`, what must be listed before it (`needs`), whose stretch it's held to (`instead_of`) and the settings it `takes`; and a line in `LAYERS` (`measure.py`).
@@ -520,7 +522,14 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 - **After a clip or pose change, only rebuild.** The folds are simulated from plain numbers, with no clip or body in them, so they stay. The room for the legs and the weights are worked out again, smoothly. Then look at the walk.
 - **The simulation is repeatable** on one machine and Blender version. Another version may settle the folds a little differently: rebuild and look.
 - **An open panel is still a full ring of columns,** so every kit step works on it: `hung(..., panel=mask)` keeps only the panel's columns off the legs, and only those are put on the sheet. `cloth.hang(close=False)` drops it with free sides.
-- **Room for the legs is what turns a skirt into a bell.** `make_room` moves the cloth by the deepest leg in any frame, and a valley between folds counts from its bottom. So keep the valleys shallow (`VALLEY`), slim what's hidden under it (`slim_legs(front_to=)`), and make the folds shallower on slim wearers. The miller's hem stands 2 to 3 cm further out than the live shape because of the walk.
+- **A skirt that swells below the tie had four causes on slim people** (`skirts-on-slim-people`). In the order to check them:
+  1. **The pattern.** Its ovals are drawn on fuller hips and only shrink a little with `build`, so a lean person's skirt swells before any clip is played. `drawn_in` brings the hung cloth in to a line pulled tight round the wearer's own hips, folds and all.
+  2. **What's under it.** The tunic's flared tail holds an apron out like a hoop; `tuck` presses it flat where it's hidden.
+  3. **Legs nobody sees.** `make_room` pushes the cloth by the deepest leg in any frame. The middle of a skirt hangs between two legs, so no weights can make it follow whichever leads: it's the *inner* side of the leading thigh that comes through, and slimming that saves twice what slimming the front does. Don't make room for legs the garment deletes, but do let them guide the weights (`legs_from`).
+  4. **How the room is spread.** Straight from the tie to the widest point, a heel at the hem fills out the hips. `FLARED` opens it lower down.
+  Then check just below the tie: `ROOM_BY` fades the room in there, and once an apron hung close, a slow fade let the hip crease through by 0.4 cm. **The build reports a leg coming through but doesn't fail it**, so read `leg_through_cm`.
+- **The build measures it:** `stands_off_cm` in the garment report, at the hips and the hem, folds left out. Over `OFF_HIPS_MOST` it fails, unless the brief says `loose: true`. Idrenna's does: her robe was approved with that shape. Look from the front as well as the side; the number is the worst point all round.
+- **Columns aren't angles.** The robe's grid starts in front and the apron's behind, so column 36 is the back of one and the front of the other.
 - **Pale dust needs edges.** Flour painted as soft light on the folds looked like satin; broken patches in a flat colour read as flour. Warming the linen made it a leather apron at play distance.
 - **A strap is a flat tape without a back** (`cloth.tape`). Closed all round, smooth shading rounded it into a hose.
 - **Look at the live shape and the script's side by side,** on the same posed body, and measure the distance between them. A strap sewn to one corner and mirrored stood off the other: folds aren't the same on both sides.

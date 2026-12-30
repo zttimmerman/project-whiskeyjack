@@ -113,7 +113,7 @@ SETTINGS = {
 }
 PATCHES = ("back_left", "back_right", "front_left", "front_right", "left", "right")  # their own left and right
 GARMENT_DYES = {"cloth": "oak", "mantle": "peat", "cord": "oak"}  # what a garment made by script is without the brief's
-SHAPE_TAKES = ("length", "width", "folds", "wear")
+SHAPE_TAKES = ("length", "width", "folds", "wear", "loose")
 ROBE_TAKES = (*SHAPE_TAKES, "patches", "stitched", "mantle", "cord")
 APRON_TAKES = (*SHAPE_TAKES, "flour", "bib", "cord")
 
@@ -196,11 +196,11 @@ DYES = {
 }
 LINEN_UNTIL = 0.7  # the age from which nobody wears it
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "cord", "dye")
-FLAGS = ("quilt", "stubble", "stitched", "bib")
+FLAGS = ("quilt", "stubble", "stitched", "bib", "loose")
 GROWN = ("hair", "f_hair")  # these also take a `style` and a `way` of making it
 HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_over", "framed_thick"), ("locks", "broad2")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
-KIT_ONLY = (*SETTINGS, "patches", "stitched", "bib", "cord")  # keys only a garment made by script has
+KIT_ONLY = (*SETTINGS, "patches", "stitched", "bib", "loose", "cord")  # keys only a garment made by script has
 
 
 def dye_order(name, area):

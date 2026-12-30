@@ -33,4 +33,4 @@ parts:
   - {part: f_loose_trousers, keep: 0.4, cloth: peat, leather: peat}
   - {part: f_boots, keep: 0.4, cloth: peat, leather: peat, metal: peat}
   - {part: f_wool_sleeves, cloth: peat}
-  - {part: f_robe, cloth: oak, mantle: peat, patches: [back_left, right], wear: 1}
+  - {part: f_robe, cloth: oak, mantle: peat, patches: [back_left, right], wear: 1, loose: true}

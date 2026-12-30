@@ -159,18 +159,18 @@ class Hips(unittest.TestCase):
         return tube_at(r, self.HEIGHTS)
 
     def body(self):
-        return cloth.plumb_off(np.broadcast_to(self.BODY[:, None], (15, COLS)))
+        return cloth.never_narrower(np.broadcast_to(self.BODY[:, None], (15, COLS)))
 
     def test_skirt_stands_off_slim_hips(self):
-        self.assertGreater(clothes.stand_off(self.grid(self.TODAY), self.body(), (0, 0), self.HEIGHTS)["hips"], clothes.OFF_HIPS_MOST)
+        self.assertGreater(clothes.stand_off(self.grid(self.TODAY), self.body(), (0, 0))["hips"], clothes.OFF_HIPS_MOST)
 
     def test_a_skirt_that_falls_from_the_hips_passes(self):
         falls = self.body()[:, 0] + np.linspace(0.006, 0.05, 15)
-        self.assertLess(clothes.stand_off(self.grid(falls), self.body(), (0, 0), self.HEIGHTS)["hips"], clothes.OFF_HIPS_MOST)
+        self.assertLess(clothes.stand_off(self.grid(falls), self.body(), (0, 0))["hips"], clothes.OFF_HIPS_MOST)
 
     def test_folds_do_not_count(self):
         falls, folds = self.body() + 0.02, 0.02 * np.sin(12 * ANGLES)
-        smooth_, folded = (clothes.stand_off(tube_at(falls + k, self.HEIGHTS), self.body(), (0, 0), self.HEIGHTS)["hips"] for k in (0, folds))
+        smooth_, folded = (clothes.stand_off(tube_at(falls + k, self.HEIGHTS), self.body(), (0, 0))["hips"] for k in (0, folds))
         self.assertAlmostEqual(smooth_, folded, delta=0.006)
 
     def test_the_build_refuses_a_skirt_that_stands_off(self):
@@ -189,7 +189,7 @@ class Hips(unittest.TestCase):
         folds, body = 0.015 * np.sin(11 * ANGLES), self.body()
         puffed = tube_at(self.TODAY[:, None] + folds, self.HEIGHTS)
         near = clothes.drawn_in(puffed, body, (0, 0), 0.04)
-        self.assertLess(clothes.stand_off(near, body, (0, 0), self.HEIGHTS)["hips"], clothes.OFF_HIPS_MOST)
+        self.assertLess(clothes.stand_off(near, body, (0, 0))["hips"], clothes.OFF_HIPS_MOST)
         self.assertGreater(np.linalg.norm(near[9, :, :2], axis=-1).std(), 0.005)
         close = tube_at(body + 0.003 + folds * 0.1, self.HEIGHTS)
         np.testing.assert_allclose(clothes.drawn_in(close, body, (0, 0), 0.04), close, atol=0.002)
