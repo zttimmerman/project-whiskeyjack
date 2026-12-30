@@ -1,0 +1,42 @@
+{
+  "verdict": "pass",
+  "summary": "Every element the brief names is present, all 8 assertions pass, and only minor close-up findings remain.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The leather mantle's outer corner on the character's right shoulder (the side without the iron plate) ends in a sharp point that stands clear of the sleeve instead of lying on it. It is small at full-body distance.",
+      "evidence": "assets/manifests/line_soldier/judge/mesh-3/07_closeup_front.png (left of image, upper mantle edge); assets/manifests/line_soldier/judge/mesh-3/08_closeup_back.png (right of image); assets/manifests/line_soldier/judge/mesh-3/05_clay_front.png"
+    },
+    {
+      "check": "concept_match",
+      "severity": "minor",
+      "observation": "The stubble the brief names is faint: it shows only as a slight darkening of the jaw and upper lip in the closeup, and can't be made out in the full-body view.",
+      "evidence": "assets/manifests/line_soldier/judge/mesh-3/07_closeup_front.png; assets/manifests/line_soldier/judge/mesh-3/01_front.png"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "Thin stray lines radiate from the head, hands, one forearm and the boots in the wireframe view only. The clay and textured front views show no matching geometry, so they look like artifacts of the wireframe render rather than spikes in the mesh.",
+      "evidence": "assets/manifests/line_soldier/judge/mesh-3/06_wireframe_front.png, compared with assets/manifests/line_soldier/judge/mesh-3/05_clay_front.png and assets/manifests/line_soldier/judge/mesh-3/01_front.png"
+    }
+  ],
+  "questions_answered": [
+    "No concept, so judged against the brief text. Present: quilted teal gambeson, sleeves ending around the elbow, leather mantle (with a tall collar), iron bracers on both forearms, iron plate on the left shoulder, olive undersleeves (a narrow band between sleeve and bracer), olive trousers, tall leather boots, short dark hair. Stubble: present but faint. Absent: none. Changed: none.",
+    "Nothing is missing. No visible holes, exposed skin gaps, fused limbs, floating fragments or extra props; fingers are separate. The 241 open boundary loops are consistent with the packet's note about cuffs, hems and collars, and none shows as a gap in these views. The only malformed spot is the minor pointed mantle corner on the right shoulder. The wireframe's stray lines have no counterpart in the clay view.",
+    "Yes. 14,761 of 15,000 triangles, and one 1024x1024 albedo. There is no size assertion, but the metrics give a height of 1.843 m against the 1.8 m target (about 2% over). All seven clothing-stretch assertions and the validate assertion also pass.",
+    "The packet has no color assertions, so this is by eye only, and the renders are dark. All three palette colors are present: deep dark teal on the gambeson, dark reddish-brown on the mantle, belts and boots, and near-black charcoal on the bracers and shoulder plate. Olive on the trousers and undersleeves is asked for by the brief. No large area is in an unrequested color.",
+    "Yes. humanoid_mappable is true and missing_required is empty; hand_l and hand_r both resolve. The Spine warnings are name ambiguities, not missing bones, and the missing clips come from the shared library.",
+    "Eyes: clearly present. Nose: clearly present. Mouth: clearly present, in a muted tone."
+  ],
+  "images_seen": [
+    "assets/manifests/line_soldier/judge/mesh-3/01_front.png",
+    "assets/manifests/line_soldier/judge/mesh-3/02_right.png",
+    "assets/manifests/line_soldier/judge/mesh-3/03_back.png",
+    "assets/manifests/line_soldier/judge/mesh-3/04_top.png",
+    "assets/manifests/line_soldier/judge/mesh-3/05_clay_front.png",
+    "assets/manifests/line_soldier/judge/mesh-3/06_wireframe_front.png",
+    "assets/manifests/line_soldier/judge/mesh-3/07_closeup_front.png",
+    "assets/manifests/line_soldier/judge/mesh-3/08_closeup_back.png"
+  ]
+}

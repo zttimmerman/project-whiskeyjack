@@ -3,7 +3,7 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T23:43:59+00:00",
+      "timestamp": "2026-12-30T02:04:24+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
@@ -43,11 +43,11 @@
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "8d9af35d23fb835057a959581827db67b84cae57a2e23cf6c9d9e06a10ff7705"
+          "sha256": "c1cde1d98c4710c445547e64069ae6b8ac3d39ceb04464dc2adf1eb0ea4bc982"
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "01ea33b81609702d2425fcee2ec857541fd47218a011023546f8e279832b6951"
+          "sha256": "47c29bf828ba5dd434032c78f9a7b16de4916f8ff255aa5b6fc6afe8cc7f8ff6"
         },
         {
           "path": "scripts/shared_body/cloth.py",
@@ -55,7 +55,7 @@
         },
         {
           "path": "scripts/shared_body/faces.py",
-          "sha256": "543fc360dfab4023f2a65cc2a222e79dcb1cd8d61be2369c6a53a7e19073fc16"
+          "sha256": "c6422c41fb292889d2e11c47fab3449ea0165577acca0c561b1d705e9b5f4386"
         },
         {
           "path": "scripts/shared_body/heads.py",
@@ -83,11 +83,11 @@
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "36133533ad56808aae7650305ee0632b4f3f8fd1b5df872be4c1f3771d84b0ec"
+          "sha256": "4b4e3f6eb3028dba8917b6046a9b9dda825aa040d6d6fcf80344c3275ab886b0"
         },
         {
           "path": "scripts/shared_body/proportions.py",
-          "sha256": "48ec0bedbefb570617ceb743ce457a5ab16bfc12c085134580e9babedd6a2556"
+          "sha256": "264a5ade51ef2eebe8b489f3b5803f86b9f71af9924d1a48b2f54e0b6256e38e"
         },
         {
           "path": "scripts/shared_body/record_sources.py",
@@ -99,7 +99,7 @@
         },
         {
           "path": "scripts/shared_body/skin.py",
-          "sha256": "eb2397cdb8f4b5bebaccaf0fe82e8f2426fcfb114168fc872ba48e41d22c4426"
+          "sha256": "dc30bfcc9fb33090ec6aae31f26ccd8033af685bbb654c11951d97b227ffa2f8"
         },
         {
           "path": "scripts/shared_body/wool_sleeves.py",
@@ -3523,7 +3523,7 @@
     "sha256": "c60e0cafe1980e8fe9c01f922990748a1afd13a6375b76c515aeeafe2eb18bf3"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T23:44:06+00:00",
+  "updated_at": "2026-12-30T02:04:56+00:00",
   "judgments": [
     {
       "kind": "verdict",
