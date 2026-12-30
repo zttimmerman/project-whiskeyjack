@@ -328,7 +328,7 @@ class Cloak(unittest.TestCase):
 
     def test_every_setting_at_zero_is_the_live_shape(self):
         cut = cloak.Cut({}, "female")
-        self.assertEqual((cut.hem, cut.drop, cut.folds, cut.fold_deep), (0.83, cloak.DROP, 14, 0.040))
+        self.assertEqual((cut.hem, cut.drop, cut.folds, cut.fold_deep), (0.83, cloak.DROP, 15, 0.040))
         zeros = cloak.Cut({"length": 0, "width": 0, "folds": 0}, "female")
         np.testing.assert_array_equal(cut.edge(self.SHOULDERS), zeros.edge(self.SHOULDERS))
 
@@ -420,7 +420,7 @@ class BeltGoods(unittest.TestCase):
             self.assertEqual(belt_goods.placed(None, make)[-1], 0)
             self.assertEqual(seen, [(0, 1)])
             make, seen = things(lambda move, share: 5.0 - abs(move) / 5)
-            self.assertEqual(belt_goods.placed(None, make)[-1], belt_goods.MOVES[-1])
+            self.assertEqual(abs(belt_goods.placed(None, make)[-1]), max(belt_goods.MOVES))
         self.assertEqual(len(seen), len(belt_goods.MOVES) * len(belt_goods.SHORTER))
 
     def test_each_of_them_hangs_on_one_bone(self):

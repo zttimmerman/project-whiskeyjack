@@ -24,9 +24,9 @@ SIDES = 10
 # Down a bundle: (share of its length, half width as a share of the whole): cut stalks, the tie, leaves
 TUFT = ((0.0, 0.26), (0.09, 0.22), (0.16, 0.15), (0.24, 0.28), (0.42, 0.72), (0.64, 1.0), (0.84, 0.80), (1.0, 0.26))
 FLAT = 0.62  # as deep as this share of its width
-AT, POUCH_WIDE, POUCH_HIGH, POUCH_DEEP = -23, 0.100, 0.104, 0.042  # degrees and metres
+AT, POUCH_WIDE, POUCH_HIGH, POUCH_DEEP = -42, 0.100, 0.104, 0.042  # degrees and metres
 UNDER = 0.022  # the pouch's top under the belt's middle
-MOVES = (0, 3, -3, 6, -6, 9, -9, -13, -17)  # degrees a thing may move round to keep clear of legs and hands: the first that does
+MOVES = (0, 3, -3, 6, -6, 9, -9, 13, -13, 17, -17)  # degrees a thing may move round to keep clear of legs and hands: the first that does
 SHORTER = (1, 0.85, 0.7)  # and then how much shorter a bundle may be
 A_DEGREE, ALL_OF_IT = 0.05, 2.0  # what those cost, in cm of thigh or hand coming over it
 HANDS = ("f_wool_sleeves", "wool_sleeves", "f_sleeves", "ranger_sleeves", "f_hands", "hands", "bare_arms")

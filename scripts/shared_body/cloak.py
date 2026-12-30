@@ -2,7 +2,10 @@
 shoulders, its lower edge climbs from behind each arm to the pin, and the back hangs in folds behind the elbows. Shaped live
 on the herb seller (docs/backlog/clothing-kit.md); every setting at 0 is hers. On either body, any build, over a loose tunic.
 
-Settings in the brief (limits: catalog.py): length, width (how far the back reaches round), folds, wear, and the dyes cloth
+The back falls from the shoulders' points, plumb and as wide as they are, and lies over the backs of the arms: the elbows show
+past its sides. Laid outwards round the arms instead, it bulged over them and narrowed to the hem like a beetle's shell.
+
+Settings in the brief (limits: catalog.py): length, width (how wide the back is beside the shoulders), folds, wear, and the dyes cloth
 and metal (the pin).
 
 Everything over the shoulders is laid on the body, in every frame of every clip, and the weights are the ones that come
@@ -29,17 +32,22 @@ ROUND = np.minimum(np.abs(ANGLES), np.abs(TURN - ANGLES))  # how far round from 
 
 BEHIND_NECK = 0.045  # metres the axis it's laid round stands behind the neck's joint
 NECKLINE = (-0.017, 0.034)  # its upper edge in front, from the neck's joint, and how much higher that is behind
-NECK_WIDE = 0.115  # no further out than this at the neckline
+NECK_WIDE = 0.097  # no further out than this at the neckline
 FRONT, OVER_ARM, ARM = -0.043, 0.030, 0.058  # the edge at the pin, for the shoulders' height, and how it falls to the arm
-DROP, WRAPS = (1.80, 2.10), 0.16  # radians from the front between which it falls to the hem, and what `width` moves them
+DROP = (1.80, 2.10)  # radians from the front between which its edge falls to the hem
 HEM, SHORTEST, LONGEST = 0.83, 1.00, 0.62  # below the seat; at the waist; mid-thigh: any lower, and a heel swings it out behind
-CORNER = 0.035  # the hem climbs this much to its corners
+CORNER = 0.045  # the hem climbs this much to its corners
 SKIN_FROM = 0.115  # metres under the shoulders where the arms stop holding it out sideways
 EASE = (2.4, 3.0)  # columns and rows a push eases off over
+STAYS = 0.95  # share of a push the row below keeps, where it hangs
 OFF = 0.011  # metres it lies off what's under it
-NARROWER, WIDER = 0.24, 0.12  # share of its width the back loses below the shoulders, and what `width` gives back
-FOLDS, MORE = 11, 4
-FOLD_DEEP, DEEPER = 0.034, 0.014
+WIDE, WIDER = 0.94, 0.06  # the back's width as a share of the shoulders', and what `width` adds
+FLARE = 0.05  # and the share it gains to the hem
+ACROSS = ((1.70, 1.10), (1.80, 1.05), (2.10, 0.93), (np.pi, 0.0))  # where a column hangs: radians round, share of half that width
+FOLDS, MORE = 15, 1
+FOLD_DEEP, DEEPER = 0.040, 0.005
+SHELL = 0.93  # least the hem may be of the widest part above: the first cloak, which looked like a shell, was 0.81 to 0.87
+LAP = 0.014  # metres one front lies over the other
 PULLED = 0.009  # the creases that run up from the pin over the shoulders
 BEHIND = 0.012  # metres it hangs clear of the arms and the seat
 HOLD = 0.08  # how alike neighbouring points' weights are kept
@@ -59,20 +67,20 @@ class Cut:
         length, width, folds = (spec.get(k, 0) for k in ("length", "width", "folds"))
         self.rise = clothes.WAIST_RISE[kind]
         self.hem = HEM + self.rise + length * (HEM - SHORTEST if length < 0 else LONGEST - HEM)
-        self.drop = tuple(x - WRAPS * width for x in DROP)
-        self.narrower = NARROWER - WIDER * width
+        self.drop = DROP
+        self.wide = WIDE + WIDER * width
         self.folds, self.fold_deep = FOLDS + round(MORE * folds), FOLD_DEEP + DEEPER * folds
         self.wear = spec.get("wear", 0.5)
 
     @property
     def hangs(self):
         """0 where it lies over a shoulder or the chest, 1 where it hangs behind, for each column."""
-        return smooth(ROUND, self.drop[0] - 0.05, self.drop[1] - 0.02)
+        return smooth(ROUND, self.drop[0] - 0.18, self.drop[1] + 0.02)
 
     def edge(self, shoulders):
         """The height of its lower edge at each column, for shoulder joints at `shoulders`."""
         front = shoulders + FRONT - OVER_ARM * smooth(ROUND, 0.1, 0.8) - ARM * smooth(ROUND, 0.7, 1.45)
-        hem = self.hem + CORNER * (1 - smooth(ROUND, 2.0, 2.75))
+        hem = self.hem + CORNER * (1 - smooth(ROUND, 2.0, 2.7))
         return front + (np.minimum(hem, front) - front) * smooth(ROUND, *self.drop) + 0.010 * wave(ANGLES, 2.3)
 
 
@@ -98,6 +106,7 @@ class Fitted:
         self.arms, self.clothes = arms, [(who.tunic, []), (who.trousers, []), (who.boots, [])]
         self.neck, self.shoulders = clothes.JOINTS[who.kind]["neck_01"], clothes.JOINTS[who.kind]["upperarm_l"]
         self.hangs = np.broadcast_to(cut.hangs, (ROWS, COLS))
+        self.wide = self._shoulders(self.square(body.fit)[0]) * cut.wide
 
     def square(self, mats):
         """The bone moves of a frame as seen with their chest square to the front and the axis at 0, 0: (moves, way back).
@@ -116,6 +125,11 @@ class Fitted:
         two = [(mats[names.index("upperarm_" + s)] @ [x * m, y, z, 1])[2] for s, m in (("l", 1), ("r", -1))]
         return step((mats[names.index("neck_01")] @ [*self.neck, 1])[2]), step(sum(two) / 2)
 
+    def _shoulders(self, mats):
+        """Half the width of the shoulders' points, sleeves and all."""
+        bvh, (_, z) = self.body.bvh(self.over, mats), self.heights(mats)
+        return np.mean([cloth.last_hit(bvh, (0, 0.02, z - down), (side, 0, 0), 0.45) for side in (1, -1) for down in (0, 0.02, 0.04)])
+
     def lay(self, mats):
         """Laid on one frame (`square`): (grid, metres down each column from the neckline)."""
         neck, shoulders = self.heights(mats)
@@ -126,14 +140,39 @@ class Fitted:
         begin = self._neckline(raw, fine, begin)
         out = self._drape(raw, fine, begin)
         p, down = np.zeros((ROWS, COLS, 3)), np.zeros((ROWS, COLS))
+        xs, back = self._back(mats, fine)
+        side = np.interp(ROUND, *zip(*ACROSS)) * np.where(ANGLES > np.pi, -1, 1) * self.wide
         for j, a in enumerate(ANGLES):
             z = np.r_[begin[j], fine[(fine < begin[j]) & (fine > end[j])], end[j]]
             r = np.interp(-z, -fine, out[:, j])
-            far = np.r_[0, np.cumsum(np.hypot(np.diff(z), np.diff(r)))]
+            x, y = r * np.sin(a), -r * np.cos(a)
+            low, hang = begin[j] - z, self.cut.hangs[j]
+            if hang > 0:  # from over the shoulder it turns plumb, and lies on whatever is behind there
+                k = hang * smooth(low, 0.02, 0.15)
+                x = x * (1 - k) + side[j] * (1 + FLARE * smooth(low, 0.10, 0.55)) * k
+                rows = np.interp(-z, -fine, np.arange(len(fine)))
+                behind = np.array([np.interp(q, xs, back[int(i)] + (back[min(int(i) + 1, len(fine) - 1)] - back[int(i)]) * (i % 1))
+                                   for q, i in zip(x, rows)])
+                k = hang * smooth(low, 0.01, 0.09)
+                y = y * (1 - k) + behind * k
+            line = np.stack([x, y, z], axis=-1)
+            far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
             down[:, j] = np.linspace(0, far[-1], ROWS)
-            z, r = np.interp(down[:, j], far, z), np.interp(down[:, j], far, r)
-            p[:, j] = np.stack([r * np.sin(a), -r * np.cos(a), z], axis=-1)
+            p[:, j] = np.stack([np.interp(down[:, j], far, line[:, k]) for k in range(3)], axis=-1)
+        turning = (smooth(ROUND, 1.35, 1.65) * (1 - smooth(ROUND, 2.15, 2.45)) * smooth(down, 0.0, 0.03))[..., None]
+        even = np.stack([smoothed(p[..., k], 1.4, 1.2) for k in range(3)], axis=-1)
+        even[-1] = np.stack([smoothed(p[-1:, :, k], 1.4)[0] for k in range(3)], axis=-1)
+        p = p + (even - p) * turning  # its columns turn from out over the arm to straight down there, and may cross
         return self._behind(self._folded(p, down), mats), down
+
+    def _back(self, mats, fine):
+        """A cloth hung down behind them, over the backs of the arms too: (places across, how far back it is at each height)."""
+        bvh, xs = self.body.bvh(self.trunk + self.arms, mats), np.linspace(-1.3, 1.3, 43) * self.wide
+        y = np.array([[cloth.last_hit(bvh, (x, -0.02, z), (0, 1, 0), 0.45) - 0.02 for x in xs] for z in fine])
+        y = cloth.never_narrower(y)
+        for _ in range(2):
+            y = np.maximum(y, cloth.down_blur(_level(y, 2.0), 2.5))
+        return xs, cloth.never_narrower(y) + BEHIND
 
     def _reach(self, mats, fine, arms_to):
         """How far out the body reaches at each height and column: with the upper arms down to `arms_to`, below that without."""
@@ -162,6 +201,7 @@ class Fitted:
         r = cloth.never_narrower(smoothed(r, 1.0)) + OFF
         chest = 1 - smooth(ROUND, 0.25, 0.8)  # close to the chest under the pin, or it juts out there
         r = r * (1 - chest) + (cloth.never_narrower(smoothed(least, 2.0)) + OFF) * chest
+        r = both_fronts(r)
         near = np.array([np.interp(-begin[j], -fine, least[:, j]) for j in range(COLS)])
         near = np.minimum(smoothed(np.maximum(near, smoothed(near[None], 1.5)[0])[None], 1.0)[0] + 0.012, NECK_WIDE)
         below = np.maximum(begin - fine[:, None], 0)
@@ -169,24 +209,41 @@ class Fitted:
         return np.where(below > 0.02, np.maximum(r, least + 0.008), r)
 
     def _folded(self, p, down):
-        """The back drawn in below the shoulders and in folds that deepen to the hem; creases from the pin over the shoulders."""
+        """The back's folds, no two alike, from the shoulders and deeper all the way down; creases from the pin over the
+        shoulders."""
         p = p.copy()
-        p[..., 0] *= 1 - self.cut.narrower * smooth(down, 0.10, 0.40) * self.hangs
-        phase = self.cut.folds * ANGLES + 1.5 * wave(ANGLES, 0.7)
-        fold = (1.27 - 2 * np.abs(np.sin(phase / 2))) * (0.95 + 0.30 * wave(ANGLES, 1.9))
-        out = self.cut.fold_deep * fold * smooth(down, 0.03, 0.45) * self.hangs
+        phase = self.cut.folds * ANGLES + 1.3 * np.sin(3 * ANGLES + 2.6) + 0.9 * np.sin(5 * ANGLES + 2.0) + 0.25 * np.sin(15 * down)
+        fold = (1 - np.abs(np.sin(phase / 2)) ** 0.8) * (1 + 0.65 * np.sin(4 * ANGLES + 1.1) * np.sin(7 * ANGLES + 0.4))
+        deep = (0.007 * smooth(down, 0.03, 0.12) + self.cut.fold_deep * smooth(down, 0.10, 0.62)) * smooth(ROUND, 1.85, 2.2)
+        p[..., 1] += deep * fold * 1.25
+        p[..., 0] += deep * 0.18 * np.cos(phase) * (1 - smooth(np.abs(p[..., 0]) / self.wide, 0.8, 1.0))
         pull = np.sin(17 * down + 4.2 * ROUND + 0.6 * np.sign(np.sin(ANGLES)))
-        out = out + PULLED * pull * smooth(down, 0.03, 0.10) * smooth(ROUND, 0.12, 0.4) * (1 - smooth(ROUND, 1.3, 1.8))
-        out = out + 0.007 * (1 - smooth(np.arange(COLS), 0, 3))  # one front over the other
+        out = PULLED * pull * smooth(down, 0.03, 0.10) * smooth(ROUND, 0.12, 0.4) * (1 - smooth(ROUND, 1.3, 1.8))
+        out = out + LAP * (1 - smooth(np.arange(COLS), 1, 5))  # one front over the other
         p[..., 0] += out * np.sin(ANGLES)
         p[..., 1] -= out * np.cos(ANGLES)
         return p
 
     def _behind(self, p, mats):
-        """The hanging part pushed back clear of the arms and the seat, with the cloth round about."""
-        way = np.broadcast_to([0.0, 1.0, 0.0], p.shape)
-        need = through(self.body.bvh(self.trunk + self.arms, mats), p, way, self.hangs, BEHIND)
-        return p + way * (cloth.spread_height(need) * self.hangs)[..., None]
+        """Pushed clear of the arms and the seat: out where it lies on a shoulder, turning to straight back where it hangs."""
+        bvh, way = self.body.bvh(self.trunk + self.arms, mats), self.away()
+        for _ in range(2):
+            p = p + way * self.plumb(eased(through(bvh, p, way, self.hangs, BEHIND)))[..., None]
+        return p
+
+    def plumb(self, push):
+        """What hangs below an elbow stays nearly as far out as the elbow holds it, and doesn't swing back in under it."""
+        push = push.copy()
+        for i in range(1, ROWS):
+            push[i] = np.maximum(push[i], push[i - 1] * STAYS * self.hangs[i])
+        return push
+
+    def away(self):
+        """The way each point is pushed, seen square to the chest."""
+        out = np.stack([np.sin(ANGLES), -np.cos(ANGLES), 0 * ANGLES], axis=-1)
+        back = smooth(ROUND, 1.60, 2.00)[None, :, None] * np.ones((ROWS, 1, 1))  # sooner than it hangs, or a corner juts out at the elbow
+        way = out * (1 - back) + np.array([0, 1.0, 0]) * back
+        return way / np.linalg.norm(way, axis=-1, keepdims=True)
 
     # ---------- weights ----------
 
@@ -215,13 +272,8 @@ class Fitted:
         """Pushed out wherever a frame still brings an arm or the clothes through: back where it hangs, outwards where it lies."""
         body = self.body
         pieces = self.clothes + self.arms
-        seen, back = self.square(body.fit)
-        p = cloth.posed(bind, w, body.fit)
-        flat = moved(p, cloth.inverse(back))
-        out = np.stack([flat[..., 0], flat[..., 1], 0 * flat[..., 0]], axis=-1)
-        out /= np.linalg.norm(out, axis=-1, keepdims=True)
-        way = out * (1 - self.hangs[..., None]) + np.array([0, 1.0, 0]) * self.hangs[..., None]
-        way = way / np.linalg.norm(way, axis=-1, keepdims=True) @ back[:, :3].T
+        _, back = self.square(body.fit)
+        way = self.away() @ back[:, :3].T
         rest_way = np.einsum("...ij,...j->...i", np.linalg.inv(cloth._blend(w, body.fit)[0]), way)
         trees = [(m, body.bvh(pieces, m)) for m in body.frames]
         amount = np.ones(bind.shape[:2])
@@ -236,7 +288,7 @@ class Fitted:
             worst.append(round(float(need.max()), 3))
             if need.max() < 0.002:
                 break
-            height = np.maximum(height, eased(np.where(need > 0, height + need, 0)))
+            height = np.maximum(height, both_fronts(self.plumb(eased(np.where(need > 0, height + need, 0)))))
         print("cloak: worst push each round", worst, "highest", round(float(height.max()), 3))
         return bind + rest_way * height[..., None]
 
@@ -255,7 +307,24 @@ class Fitted:
                     deepest = max(deepest, sunk(self.body.bvh(pieces, mats), p, outward(p)))
                 found[what][clip] = round(100 * deepest, 1)
                 k += count
+        found["cuts_itself_cm"] = clothes.worst(self.body, lambda mats: cloth.cuts_itself(cloth.posed(bind, w, mats)))
+        seen, back = self.square(self.body.fit)
+        found["hem_to_shoulders"] = round(hem_to_shoulders(moved(cloth.posed(bind, w, self.body.fit), cloth.inverse(back))), 2)
         return found
+
+
+def hem_to_shoulders(p):
+    """How wide the back is at the hem, as a share of its widest: seen square from behind."""
+    behind = p[:, ROUND >= DROP[1] - 1e-6]
+    wide = behind[..., 0].max(axis=1) - behind[..., 0].min(axis=1)
+    return float(wide[-2:].min() / wide.max())
+
+
+def _level(y, across):
+    """Blurred along the rows, with free ends."""
+    n = np.arange(y.shape[1])
+    near = np.exp(-(((n[:, None] - n) / across) ** 2) / 2)
+    return y @ (near / near.sum(axis=1, keepdims=True)).T
 
 
 def moved(p, m):
@@ -291,6 +360,12 @@ def eased(h):
     return h
 
 
+def both_fronts(h):
+    """The same on both fronts near the pin, the larger of the two: they lie over each other, and one mustn't come through."""
+    alike = 1 - smooth(ROUND, 0.4, 0.8)
+    return h + (np.maximum(h, h[:, ::-1]) - h) * alike
+
+
 def tiles(rows, cols):
     """The triangles of an open grid."""
     n = np.arange(rows * cols).reshape(rows, cols)
@@ -316,9 +391,11 @@ def sunk(bvh, p, way, reach=0.10):
 
 
 def through_errors(measured):
-    """Cloaks that something comes through, in words: `measured` is what the build says of each garment."""
+    """Cloaks that something comes through, or that look like a shell, in words: `measured` is what the build says of each garment."""
     said = {"arm_through_cloak_cm": "an arm comes", "clothes_through_cloak_cm": "the clothes under it come"}
-    return [f"{name}: {words} {cm} cm through it in {clip}, over {THROUGH_MOST}" for name, m in measured.items()
+    shells = [f"{name}: its hem is {m['hem_to_shoulders']} of its width above, under {SHELL}: it looks like a shell"
+              for name, m in measured.items() if m.get("hem_to_shoulders", 1) < SHELL]
+    return shells + [f"{name}: {words} {cm} cm through it in {clip}, over {THROUGH_MOST}" for name, m in measured.items()
             for what, words in said.items() for clip, cm in m.get(what, {}).items() if cm > THROUGH_MOST]
 
 
