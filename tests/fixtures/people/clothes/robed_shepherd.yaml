@@ -1,0 +1,31 @@
+# The scratch woman robe-on-an-upright-woman was seen on: Idrenna's robe on somebody who stands up straight. Not in the game.
+asset_id: robed_shepherd
+type: character
+source: shared_body
+brief: |
+  A young woman, small and sturdy, in a keeper's hooded robe.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.54
+skeleton: assets/shared_body/female_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_woman_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: round, eye_spacing: 0.3, nose_hook: -0.5, nose: -0.2, brow: -0.4, lips: 0.2, skin: pale, eye_color: green}
+build: 0.4
+parts:
+  - {part: f_head}
+  - {part: f_hands, keep: 0.6}
+  - {part: f_hair_long, keep: 0.6, dye: fair_hair}
+  - {part: f_brows, keep: 0.4, dye: fair_hair}
+  - {part: f_eyes, keep: 0.5}
+  - {part: f_hood, cloth: peat, leather: oak}
+  - {part: f_sleeves, keep: 0.45, cloth: peat, leather: peat}
+  - {part: f_loose_tunic, cloth: oak, leather: peat, metal: oak}
+  - {part: f_loose_trousers, keep: 0.4, cloth: peat, leather: peat}
+  - {part: f_boots, keep: 0.4, cloth: peat, leather: peat, metal: peat}
+  - {part: f_wool_sleeves, cloth: peat}
+  - {part: f_robe, cloth: oak, mantle: peat}
