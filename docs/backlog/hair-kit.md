@@ -32,3 +32,23 @@ Hair stops looking like a solid cap and stops repeating. The user, 2026-12-29: "
 ## Serves
 
 Every NPC, human enemy, and the player.
+
+## Pilot results (2026-12-29)
+
+`scripts/shared_body/hair.py` grows hair on any of our heads from a list of numbers: it finds the hairline, combs locks over the skull and paints their strands. `scripts/tools/trials/hair/pilot.py` builds and photographs the ways (`build`, `photos`, `clean`); photos are local, in `.replay-out/hair/<way>/`. The choice is `decide-hair-way`.
+
+| | Pack's (today) | `locks` | `strips` | `mix` |
+|---|---|---|---|---|
+| Hair triangles, man / woman | 1,509 / 1,866 (with brows) | 3,472 / 2,672 | 2,376 / 3,504 | 3,381 / 3,219 |
+| Whole person | 14,767 / 14,769 | 14,767 / 14,769 | 14,769 / 14,767 | 14,767 / 14,768 |
+| Under a hood | not built | 807 / 1,286 | 2,384 / 3,504 | 1,800 / 2,269 |
+| Draw calls | 1 | 1 | 2 | 2 |
+| Texture in memory | 682 KB | 682 KB | 1,365 KB | 1,365 KB |
+
+- The person stays at the same total because the rest of them is reduced to make room: 800 to 2,000 triangles come out of clothes and body.
+- All three ways share the painted hairline and brows, which are the biggest single gain and need no alpha.
+- Alpha also costs a little colour in the rest of the atlas: the compressed cloth is blotchier up close in `strips` and `mix`.
+- Edges are clean in all three at play distance, where the ways can't be told apart.
+- Built twice, each is byte for byte the same.
+
+**What still looks wrong:** strands read as carved or wiry close up, most in `locks`; the men's crown shows the ends of strips as square steps in `strips`; the woman's temple is bare between fringe and ear, and a dark band shows where the fringe starts; `mix` hangs its fringe over her eye; the tied hair is darker than the pack's at the back. Beards aren't made yet.
