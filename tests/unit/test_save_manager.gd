@@ -10,6 +10,7 @@ extends GdUnitTestSuite
 # untouched.
 
 const SLOT := "gdunit"
+const SWORD := "res://data/items/sword_iron.tres"
 const FakePlayer := preload("res://tests/doubles/fake_player.gd")
 const SCENE := "res://scenes/world/Level1.tscn"
 const OTHER_SCENE := "res://scenes/world/Level2.tscn"
@@ -88,7 +89,7 @@ func test_round_trip_restores_player_quests_and_kills() -> void:
 	# State to save: position, view, stats, an equipped sword, a quest mid-way, one kill
 	player.position = Vector3(3.0, 1.0, -2.0)
 	player.apply_view_state({"facing": 1.1, "camera_yaw": 2.3, "camera_pitch": -0.1})
-	var sword: Item = load("res://data/items/sword_iron.tres")
+	var sword: Item = load(SWORD)
 	player.inventory.add_item(sword)
 	player.inventory.add_item(load("res://data/items/potion_health.tres"))
 	player.inventory.equip_item(sword, player.stats)
@@ -200,6 +201,39 @@ func test_save_without_taken_pickups_keeps_every_pickup() -> void:
 	_write_save(data)
 	saves.load_game()
 	assert_bool(pickup.is_queued_for_deletion()).is_false()
+
+
+func test_a_dropped_item_lies_there_again_after_load() -> void:
+	var dropped := _dropped_items()
+	assert_array(dropped).is_empty()
+	load("res://scenes/items/DroppedItem.gd").place(load(SWORD), world, Vector3(2, 0, -3))
+	saves.save_game()
+	# Loading twice never doubles it
+	saves.load_game()
+	saves.load_game()
+	dropped = _dropped_items()
+	assert_int(dropped.size()).is_equal(1)
+	assert_str(dropped[0].item.id).is_equal("sword_iron")
+	assert_vector(dropped[0].global_position).is_equal_approx(Vector3(2, 0, -3), Vector3.ONE * 0.001)
+
+
+func test_save_without_dropped_items_still_loads() -> void:
+	# Saves from before items could be dropped have no "dropped_items" key
+	player.stats.attack = 17
+	saves.save_game()
+	var data := _read_save()
+	data.world.erase("dropped_items")
+	_write_save(data)
+	player.stats.attack = 1
+	saves.load_game()
+	assert_int(player.stats.attack).is_equal(17)
+	assert_array(_dropped_items()).is_empty()
+
+
+func _dropped_items() -> Array:
+	return get_tree().get_nodes_in_group("dropped_item").filter(
+		func(node: Node) -> bool: return world.is_ancestor_of(node) and not node.is_queued_for_deletion()
+	)
 
 
 func _add_pickup(pickup_name: String) -> Node3D:

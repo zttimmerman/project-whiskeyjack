@@ -9,7 +9,27 @@ const MAX_WAIT_FRAMES := 240
 const GUARD_FRAMES := 24  # longer than the box ignores a pick after showing its choices
 const WINDOW := Vector2i(1152, 648)
 # scripts/ui/UiTheme.gd lists them
-const STYLES := ["Heading", "BodyText", "Hint", "KeyCap", "Option", "OptionCurrent", "Prompt", "PanelContainer"]
+const STYLES := [
+	"Heading",
+	"BodyText",
+	"Hint",
+	"KeyCap",
+	"Option",
+	"OptionCurrent",
+	"Prompt",
+	"PanelContainer",
+	"Section",
+	"Fact",
+	"FactCurrent",
+	"Better",
+	"Worse",
+	"Row",
+	"RowCurrent",
+	"KeyButton",
+	"Well",
+	"SmallText",
+	"VScrollBar"
+]
 # Every 16:9 window lays the box out at the project's own size (window/stretch); the raw sizes are the harder case
 const SIZES: Array[Vector2i] = [WINDOW, Vector2i(1280, 720), Vector2i(1920, 1080)]
 
