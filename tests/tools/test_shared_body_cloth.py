@@ -16,6 +16,8 @@ for name in ("bpy", "bmesh", "mathutils", "mathutils.bvhtree"):
 sys.modules["mathutils"].Vector = tuple
 sys.modules["mathutils.bvhtree"].BVHTree = object
 import cloth  # noqa: E402
+import clothes  # noqa: E402
+import robe  # noqa: E402
 
 ROWS, COLS = 19, 72
 ANGLES = np.arange(COLS) * cloth.TURN / COLS
@@ -75,6 +77,64 @@ class Cloth(unittest.TestCase):
         w = np.broadcast_to([0.7, 0.3], (ROWS, COLS, 2))
         np.testing.assert_allclose(cloth.posed(cloth.unposed(p, w, mats), w, mats), p, atol=1e-9)
         np.testing.assert_allclose(cloth.after(cloth.inverse(turn), turn), np.eye(3, 4), atol=1e-12)
+
+
+class Kit(unittest.TestCase):
+    """What a garment's settings change (scripts/shared_body/clothes.py). At 0 every number must be exactly the approved
+    robe's, not nearly: the cloth simulation jumps with the smallest change."""
+
+    HERS = {"patches": ["back_left", "right"], "wear": 1}
+
+    def test_the_approved_robe_is_every_setting_at_zero(self):
+        cut = robe.Cut(self.HERS, "female", 0)
+        self.assertEqual((cut.waist, cut.hem, cut.rows, cut.folds, cut.fold_deep), (1.005, 0.27, 17, 11, 0.036))
+        self.assertEqual(cut.cloth, robe.SKIRT_CUT)
+        self.assertEqual(cut.form, robe.FORM)
+        self.assertEqual([(p.at, p.half) for p in cut.patches], [((0.62, 0.66), (0.062, 0.075)), ((1.17, 0.47), (0.050, 0.055))])
+
+    def test_length_and_width_do_what_they_say(self):
+        short, long = (robe.Cut({"length": x}, "female", 0) for x in (-1, 1))
+        self.assertTrue(0.45 < short.hem < 0.60, short.hem)  # the knee is at 0.53
+        self.assertTrue(0.10 < long.hem < 0.15, long.hem)  # over the boots, and off the floor
+        self.assertLess(short.rows, 17)
+        self.assertGreater(long.rows, 17)
+        narrow, wide = (robe.Cut({"width": x}, "female", 0).cloth for x in (-1, 1))
+        self.assertLess(narrow[-1][1], robe.SKIRT_CUT[-1][1])
+        self.assertGreater(wide[-1][1], robe.SKIRT_CUT[-1][1])
+        self.assertEqual(narrow[0], wide[0])  # the waist is the wearer's
+
+    def test_patches_stay_on_a_short_robe(self):
+        for name in robe.PATCHES:
+            for length in (-1, 0, 1):
+                cut = robe.Cut({"length": length, "patches": [name]}, "male", 0)
+                p = cut.patches[0]
+                self.assertGreater(p.at[1] - p.half[1], cut.hem + 0.02, (name, length))
+                self.assertLess(p.at[1] + p.half[1], cut.waist - 0.05, (name, length))
+
+    def test_the_cut_grows_with_the_wearer(self):
+        lean, heavy = (clothes.grown(robe.FORM, x, "female") for x in (-1, 1))
+        self.assertIs(clothes.grown(robe.FORM, 0, "female"), robe.FORM)
+        self.assertLess(lean[0][1], robe.FORM[0][1] - 0.02)
+        self.assertGreater(heavy[0][1], robe.FORM[0][1] + 0.02)
+        front = [y - deep for _, _, deep, y in (robe.FORM[0], heavy[0])]
+        self.assertLess(front[1], front[0] - 0.05)  # a belly
+        self.assertGreater(robe.Cut({}, "male", 0).waist, 1.02)
+
+    def test_the_neck_opening_follows_the_hood(self):
+        stooped, upright = clothes.opening(1.472, 1.388), clothes.opening(1.464, 1.452)
+        self.assertEqual(stooped, (1.54, 0.13))  # Idrenna's, exactly
+        for (top, dip), front in ((stooped, 1.388), (upright, 1.452)):
+            self.assertGreaterEqual(top - dip, front + 0.018)  # in front too it starts above the hood's edge
+
+    def test_the_layer_stands_round_the_neck_of_who_stands_upright(self):
+        self.assertEqual(clothes.neck_axis((-0.0024, 0.0136), (-0.0063, -0.0716)), (-0.005, -0.015))
+        self.assertGreater(clothes.neck_axis((-0.002, 0.055), (-0.006, 0.029))[1], 0.03)
+
+    def test_a_collar_goes_round_a_neck_it_has_inside_it(self):
+        limit, inside, beside = np.full((2, 8), 0.02), np.full((2, 8), 0.05), np.full((2, 8), 0.05)
+        beside[:, 0] = 0.0  # the axis is outside the neck there: she stoops, and it's left as it was
+        np.testing.assert_allclose(clothes.round_neck(limit, inside), 0.05 + clothes.COLLAR_OFF)
+        np.testing.assert_array_equal(clothes.round_neck(limit, beside), limit)
 
 
 if __name__ == "__main__":
