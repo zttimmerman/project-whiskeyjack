@@ -1,13 +1,13 @@
 ---
 id: talk-and-dialogue
 title: "Easy to start a conversation, and a dialogue box that looks good and works by keys"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: []
 phase: gameplay-2
 branch: feature/talk-and-dialogue
-pr: null
+pr: 107
 updated: 2026-12-30
 ---
 ## Goal

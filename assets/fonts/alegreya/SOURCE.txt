@@ -1,0 +1,6 @@
+Alegreya (variable, wght 400-900), by Juan Pablo del Peral / The Alegreya Project Authors.
+Licence: SIL Open Font License 1.1 (OFL.txt here). No reserved font name. Unmodified.
+Source: https://github.com/google/fonts/tree/8a393fd49a71695db96d9ba4df0f897605f9b673/ofl/alegreya (Alegreya[wght].ttf)
+Downloaded: 2026-12-30
+SHA-256: ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12  Alegreya.ttf
+Used by both UI themes (scripts/ui/UiTheme.gd).

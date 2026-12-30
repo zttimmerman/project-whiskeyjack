@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://btv2toyis7ve1" path="res://scenes/ui/HUD.gd" id="1_hud"]
 [ext_resource type="AudioStream" path="res://assets/audio/sting_you_died.ogg" id="2_sting"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LockOnReticle.tscn" id="3_reticle"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InteractPrompt.tscn" id="4_prompt"]
 
 [node name="HUD" type="Control"]
 script = ExtResource("1_hud")
@@ -42,6 +43,9 @@ show_percentage = false
 
 [node name="LevelLabel" type="Label" parent="HPPanel/MarginContainer/VBoxContainer"]
 text = "LV 1"
+
+[node name="InteractPrompt" parent="." instance=ExtResource("4_prompt")]
+layout_mode = 1
 
 [node name="DeathOverlay" type="ColorRect" parent="."]
 anchor_right = 1.0

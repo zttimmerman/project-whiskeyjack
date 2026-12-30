@@ -27,6 +27,7 @@ extends Node
 ##   disengaged      actor, distance          (enemy leashed back to idle)
 ##   lost_sight      actor, distance          (a chasing enemy lost sight and starts searching)
 ##   search_end      actor, outcome (regained | gave_up)   (regained: a detected event follows)
+##   dialogue        kind (started, with dialogue_id | line, with speaker, text and choices | ended)
 ##   quest           kind (started | updated | completed), quest_id, stage
 ## The replay runner adds scenario_start, input and scenario_end, and with cam_* checks one "camera" event
 ## per frame (fields in scripts/review/camera_probe.gd, plus target, camera_position and player_position).
@@ -78,6 +79,7 @@ func open(log_path: String) -> bool:
 	path = log_path
 	enabled = true
 	_connect_quests(true)
+	_connect_dialogue(true)
 	return true
 
 
@@ -87,6 +89,7 @@ func close() -> void:
 		_file = null
 	if enabled:
 		_connect_quests(false)
+		_connect_dialogue(false)
 	enabled = false
 
 
@@ -139,22 +142,47 @@ func line_of_sight(from: Node3D, to: Node3D) -> bool:
 
 
 func _connect_quests(on: bool) -> void:
-	if not is_inside_tree():
-		return
-	var quests := get_node_or_null("/root/QuestManager")
-	if quests == null:
-		return
 	var handlers := {
 		"quest_started": _on_quest_started,
 		"quest_updated": _on_quest_updated,
 		"quest_completed": _on_quest_completed,
 	}
+	_connect_autoload("QuestManager", handlers, on)
+
+
+func _connect_dialogue(on: bool) -> void:
+	var handlers := {
+		"dialogue_started": _on_dialogue_started,
+		"line_ready": _on_line_ready,
+		"dialogue_ended": _on_dialogue_ended,
+	}
+	_connect_autoload("DialogueRunner", handlers, on)
+
+
+func _connect_autoload(autoload: String, handlers: Dictionary, on: bool) -> void:
+	if not is_inside_tree():
+		return
+	var source := get_node_or_null("/root/" + autoload)
+	if source == null:
+		return
 	for sig: String in handlers:
 		var handler: Callable = handlers[sig]
-		if on and not quests.is_connected(sig, handler):
-			quests.connect(sig, handler)
-		elif not on and quests.is_connected(sig, handler):
-			quests.disconnect(sig, handler)
+		if on and not source.is_connected(sig, handler):
+			source.connect(sig, handler)
+		elif not on and source.is_connected(sig, handler):
+			source.disconnect(sig, handler)
+
+
+func _on_dialogue_started(dialogue_id: String) -> void:
+	log_event("dialogue", {"kind": "started", "dialogue_id": dialogue_id})
+
+
+func _on_line_ready(speaker: String, text: String, choices: Array) -> void:
+	log_event("dialogue", {"kind": "line", "speaker": speaker, "text": text, "choices": choices.size()})
+
+
+func _on_dialogue_ended() -> void:
+	log_event("dialogue", {"kind": "ended"})
 
 
 func _on_quest_started(quest_id: String) -> void:

@@ -1,0 +1,126 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/ui/panel_parchment.png" id="1_panel"]
+[ext_resource type="FontFile" path="res://assets/fonts/alegreya/Alegreya.ttf" id="2_font"]
+
+[sub_resource type="FontVariation" id="font_text"]
+base_font = ExtResource("2_font")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="FontVariation" id="font_strong"]
+base_font = ExtResource("2_font")
+variation_opentype = {
+2003265652: 700
+}
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+content_margin_left = 48.0
+content_margin_top = 28.0
+content_margin_right = 48.0
+content_margin_bottom = 28.0
+texture = ExtResource("1_panel")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxFlat" id="prompt"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.7373, 0.651, 0.4784, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2902, 0.1647, 0.06275, 1)
+anti_aliasing = false
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="key"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 2.0
+bg_color = Color(0.2902, 0.1647, 0.06275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="option"]
+content_margin_left = 20.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(0.549, 0.349, 0.2, 0)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="option_current"]
+content_margin_left = 20.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(0.549, 0.349, 0.2, 0.38)
+border_width_left = 5
+border_color = Color(0.7804, 0.1216, 0.07843, 1)
+anti_aliasing = false
+
+[resource]
+default_font = SubResource("font_text")
+default_font_size = 23
+BodyText/base_type = &"RichTextLabel"
+BodyText/colors/default_color = Color(0.1804, 0.1608, 0.149, 1)
+BodyText/font_sizes/normal_font_size = 23
+BodyText/constants/line_separation = 2
+BodyText/fonts/normal_font = SubResource("font_text")
+Button/colors/font_color = Color(0.1804, 0.1608, 0.149, 1)
+Button/colors/font_hover_color = Color(0.1804, 0.1608, 0.149, 1)
+Button/colors/font_pressed_color = Color(0.1804, 0.1608, 0.149, 1)
+Button/colors/font_hover_pressed_color = Color(0.1804, 0.1608, 0.149, 1)
+Button/styles/normal = SubResource("option")
+Button/styles/hover = SubResource("option")
+Button/styles/pressed = SubResource("option")
+Button/styles/hover_pressed = SubResource("option")
+Button/styles/disabled = SubResource("option")
+Heading/base_type = &"Label"
+Heading/colors/font_color = Color(0.2902, 0.1647, 0.06275, 1)
+Heading/font_sizes/font_size = 26
+Heading/fonts/font = SubResource("font_strong")
+Hint/base_type = &"Label"
+Hint/colors/font_color = Color(0.2902, 0.1647, 0.06275, 1)
+Hint/font_sizes/font_size = 18
+KeyCap/base_type = &"Label"
+KeyCap/colors/font_color = Color(0.8, 0.7059, 0.5176, 1)
+KeyCap/font_sizes/font_size = 18
+KeyCap/styles/normal = SubResource("key")
+KeyCap/fonts/font = SubResource("font_strong")
+Label/colors/font_color = Color(0.1804, 0.1608, 0.149, 1)
+Option/base_type = &"Button"
+Option/colors/font_color = Color(0.1804, 0.1608, 0.149, 1)
+Option/colors/font_hover_color = Color(0.1804, 0.1608, 0.149, 1)
+Option/colors/font_pressed_color = Color(0.1804, 0.1608, 0.149, 1)
+Option/colors/font_hover_pressed_color = Color(0.1804, 0.1608, 0.149, 1)
+Option/styles/normal = SubResource("option")
+Option/styles/hover = SubResource("option")
+Option/styles/pressed = SubResource("option")
+Option/styles/hover_pressed = SubResource("option")
+Option/styles/disabled = SubResource("option")
+OptionCurrent/base_type = &"Button"
+OptionCurrent/colors/font_color = Color(0.1098, 0.08627, 0.07843, 1)
+OptionCurrent/colors/font_hover_color = Color(0.1098, 0.08627, 0.07843, 1)
+OptionCurrent/colors/font_pressed_color = Color(0.1098, 0.08627, 0.07843, 1)
+OptionCurrent/colors/font_hover_pressed_color = Color(0.1098, 0.08627, 0.07843, 1)
+OptionCurrent/styles/normal = SubResource("option_current")
+OptionCurrent/styles/hover = SubResource("option_current")
+OptionCurrent/styles/pressed = SubResource("option_current")
+OptionCurrent/styles/hover_pressed = SubResource("option_current")
+OptionCurrent/styles/disabled = SubResource("option_current")
+OptionCurrent/fonts/font = SubResource("font_strong")
+Panel/styles/panel = SubResource("panel")
+PanelContainer/styles/panel = SubResource("panel")
+Prompt/base_type = &"PanelContainer"
+Prompt/styles/panel = SubResource("prompt")

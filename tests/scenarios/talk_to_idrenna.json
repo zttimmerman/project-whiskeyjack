@@ -1,0 +1,42 @@
+{
+  "name": "talk_to_idrenna",
+  "description": "Walk up to Keeper Idrenna in Level 1's start room with ordinary movement, not lined up with her, and talk through her whole first conversation by keys alone. The walk passes 0.7 m to her side and stops 2.1 m away, where the old 2 m ray from his chest missed her. The corridor levy is removed, since it sees him from the start spot. The first interact is out of reach and must do nothing. After that she must start once, say three lines, end once and give the quest: a press that restarted her, or that picked a choice while ending a line, changes the counts. Interacts at 80 and 88 end the typing and at once try to pick, which must be ignored. Back then forward moves the marked choice and returns it before the second pick.",
+  "scene": "res://scenes/world/Level1.tscn",
+  "seed": 1,
+  "player": {"position": [1.3, 1, -0.3], "yaw_deg": 135, "pitch": -0.1},
+  "remove": ["EnemyCorridorA"],
+  "duration_frames": 320,
+  "steps": [
+    {"frame": 4, "action": "interact", "pressed": true},
+    {"frame": 6, "action": "interact", "pressed": false},
+    {"frame": 10, "action": "move_forward", "pressed": true},
+    {"frame": 34, "action": "move_forward", "pressed": false},
+    {"frame": 60, "action": "interact", "pressed": true},
+    {"frame": 62, "action": "interact", "pressed": false},
+    {"frame": 80, "action": "interact", "pressed": true},
+    {"frame": 82, "action": "interact", "pressed": false},
+    {"frame": 88, "action": "interact", "pressed": true},
+    {"frame": 90, "action": "interact", "pressed": false},
+    {"frame": 130, "action": "interact", "pressed": true},
+    {"frame": 132, "action": "interact", "pressed": false},
+    {"frame": 150, "action": "interact", "pressed": true},
+    {"frame": 152, "action": "interact", "pressed": false},
+    {"frame": 190, "action": "move_backward", "pressed": true},
+    {"frame": 192, "action": "move_backward", "pressed": false},
+    {"frame": 200, "action": "move_forward", "pressed": true},
+    {"frame": 202, "action": "move_forward", "pressed": false},
+    {"frame": 210, "action": "interact", "pressed": true},
+    {"frame": 212, "action": "interact", "pressed": false},
+    {"frame": 230, "action": "interact", "pressed": true},
+    {"frame": 232, "action": "interact", "pressed": false},
+    {"frame": 260, "action": "interact", "pressed": true},
+    {"frame": 262, "action": "interact", "pressed": false}
+  ],
+  "checks": [
+    {
+      "id": "dialogue_counts",
+      "target": {"started": [1, 1], "lines": [3, 3], "ended": [1, 1], "quests": [1, 1]}
+    },
+    {"id": "cam_player_in_frame", "target": [1.0, null]}
+  ]
+}

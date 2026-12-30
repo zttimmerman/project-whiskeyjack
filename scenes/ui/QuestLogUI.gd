@@ -51,8 +51,10 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("open_quest_log"):
 		if visible:
 			_close()
-		else:
+		elif not get_tree().paused:  # another menu or a conversation is open
 			_open()
+		else:
+			return
 		get_viewport().set_input_as_handled()
 	elif visible and event.is_action_pressed("pause"):
 		_close()

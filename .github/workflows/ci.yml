@@ -120,6 +120,8 @@ jobs:
       - name: Check the generated surface textures against their graphs, ramps and manifest (scripts/tools/make_textures.py --check)
         # Verify only: regenerating needs Material Maker on a Mac. Fails on hand-edited or stale textures.
         run: python3 scripts/tools/make_textures.py --check
+      - name: Check the UI panel textures against their generator (scripts/tools/make_ui_textures.py --check)
+        run: python3 scripts/tools/make_ui_textures.py --check
 
   data-lint:
     name: data-lint (dialogues, quests and the backlog)
