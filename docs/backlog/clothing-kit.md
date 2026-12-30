@@ -58,7 +58,7 @@ A short, worn cloak in dark olive, pinned under the throat, open over both arms,
 - **The build refuses clipping:** more than 0.5 cm of arm, sleeve, tunic or trousers through the cloak, any cloth through itself, or 1 cm of thigh or hand over a pouch or a bundle, in any frame of the wearer's clips. On nine bodies, both sexes, slim to heavy, the cloak measures 0.0 at seven combinations of its settings.
 - **The back was made twice.** The first bulged over the arms and narrowed to the hem like a beetle's shell. Shaped live again on the slim man and the herb seller in their idle, it now hangs plumb from the shoulders in folds, and the build refuses a back that narrows (`hem_to_shoulders`).
 - **Slim and heavy men wear it by settings only:** `slim_man_cloak.yaml`, `heavy_man_cloak.yaml`.
-- **The arms show past its sides,** because the idle holds the elbows out and back.
+- **What's left on the men:** the left side rounds out over the elbow, which the idle holds up and back. Changing that takes a cloak that ends above the elbow, an idle with quieter arms, or a simulated back. And the collar still stands a little off a man's neck, where it lies on the tunic and the slope of the shoulders.
 - **The user's word on it:** `decide-herb-sellers-cloak`.
 
 **Left:** the skirt, and then the fresh-agent test. New designs start live in the user's Blender, so the user is asked first.
