@@ -1,168 +1,183 @@
-# The ages (draft)
+# The ages (third draft)
 
-**Not canon until the user approves it.** This is the author's truth: what's really so, for whoever writes the quests. Nobody in the world knows all of it.
+**Not canon until the user approves it.** This is the author's truth, for whoever writes the quests. Almost nobody in the world knows it, and section 9 says who may hint at it, and when.
 
-**A dagger marks what the user hasn't agreed to.** † at the end of a sentence covers that sentence. In a table it covers its own cell. Everything else is settled.
+**A dagger marks what the user hasn't agreed to.** † at the end of a sentence covers that sentence. In a table it covers its own cell.
 
 ---
 
 ## 1. The world
 
-The world has ended several times. Each time almost everyone died, and each time the few who lived came to believe theirs was the only world there had ever been.
+The world has ended several times, and each time almost everyone died. Ordinary people have forgotten. Gods and the most powerful of the Kept remember, but they have died, fled the world, or been mocked into silence.
 
-**The staircase is a picture of time, not a place.** Each step is an age, made from the one before. Nobody walks up or down it. A person can still **cross**, at a thin spot, into what remains of an older age (section 3).
+**The ages are steps on a stair,** each made from the one below. Every step is a real place, the same size as this one, and it still exists, living or dead. **The Tread** is the top step, where we live. Everyone calls the world that, and nobody asks why it's named after one step of a stair.†
 
-**The Tread** is the top step: the age we live in. Every age is a whole world, the same size as this one. None of them returns.
+**A Reach** is what a people makes by doing one thing together for centuries: marching, singing, keeping a fire. The deed gets a place of its own beside the world, behind a barrier. It can outlive its makers, and others can use it. "Reach" is the Empire's soldier word. A reach is a stretch of river, and the first one they met they called *the still reach*.† Other peoples and other ages have their own words.
 
-**A Reach** is what a people makes, without meaning to, by doing one thing together for centuries: singing, marching, keeping a fire. In time the deed has a place of its own, beside the Tread, behind a barrier. There are many. Some beings can break the barriers. A reach is a stretch of river; soldiers called the first one they met *the still reach*, and the word stuck to all the others.†
+## 2. Going to an older step
 
-A Reach is one people's picture of the world. A picture that everybody shares is what we call real.
+You can travel to an older step. You can't go back in time: it's that place as it is now, after its end. You cross where the barriers are thin, or along a Reach that runs through both ages, which is also a road between them.
 
-## 2. How an age ends
+**An example. You cross at the well in Oskett.** The well is the same: the same stones, the same worn lip. You look up for the low hill above the village, and it's a mountain. You listen for the river, and there's a dry bed. No one has lived here for thousands of years.†
 
-1. One people grows stronger than the rest, and its god wakes.
-2. The god pulls the other Reaches in. The barriers fail.
-3. The Reaches run together and draw the substance out of the old world. This is **the melt**.
-4. The mixture sets. That is new ground, a new Tread. What's left of the old world is the step below.
+The two maps only partly match:
 
-**The cost.** Whole peoples are exterminated, and their languages with them. Gods die. Mortals who had almost reached a seat are struck down, and no one is left to say their names. A few people live, enough to fill the world again and not enough to remember it. Books burn, and the songs lose their singers. Within a few lifetimes the last age is a story, and then it isn't told.†
+- **Lost regions** are on the old step and not on ours. Nothing lies above them, so you must walk back to cross home.
+- **New regions** are on ours and match nothing older. They have no barrows and no old magic.
 
-So every age believes it's the first. The few who know better are long dead, or fled into godhood, or are laughed at.
+No ordinary people live on a dead step. There are echoes, some of the Kept, creatures that never crossed, and the god who ended it, starving.
 
-An age lasts a few thousand years, never the same number twice. The god who ends it gains nothing: the people whose belief fed it are gone.† It stays on the old step, and it starves.
+**An older step** feels like a place you know: a whole world, with weather and distance. **A Reach** doesn't feel like a place at all: one ruling colour, one strange law, no map.
 
-### What becomes of a Reach
+## 3. How an age ends
 
-- **Shared.** Fire, and healing at a price. Every people has had them since the first, so they're in every age, unchanged.
-- **Standing.** A few refuse the melt. They begin in one age and run up through every later one, like a shaft through the steps. Stillreach is the one we know. There's a handful of others, rare enough that finding one matters. Each melt has to be refused again, so the oldest still standing are the fewest and the strongest.†
-- **Melted.** All the rest. Their magic becomes nature, and nobody can draw on it again.
+Most ages have ended the same way, though they needn't.
 
-**Some things come back, but never the same Reach.** Every people meets cold, death, the sky and the sea, so most ages have a Reach of each. But each people makes its own, from its own life. The Sleet is this age's cold. The last age had another, made by other hands, at another cost, and it's gone. There's no fixed list. Scholars argue over whether one thing lies underneath them all. Nobody has proved it.
+1. One people grows stronger than the rest, and their belief wakes a god.
+2. The god pulls the other Reaches in, and the barriers fail.
+3. The Reaches run together and draw the substance out of the old world. This is **the melt.**
+4. The mixture sets as new ground: a new step.
 
-## 3. Crossing to an older age
+Whole peoples are exterminated, and gods with them. Mortals who had almost reached a seat are struck down, and no one is left to say their names. The few who live can fill the world again. They can't remember it. Within a few lifetimes their children believe there was never another.
 
-You cross where the layers wear thin, or through something both ages share, such as a hearth fire. You arrive in the same spot. It's what remains of that age, not its past, so its history can't be changed.
+**Why gods do it.** A god is its people's belief that theirs is the only world. Each one thought it was building the last step.†
 
-**It should be familiar, and wrong.** The hill above the village is a mountain. The bog is a white plain. You know where the river ought to be, and you find its bed. The ground half remembers its shape.†
+### What becomes of the Reaches
 
-To build one, give the player three things: **one that's the same, one that's the wrong size, and one that's missing.**†
+- **Most melt,** and become nature. Nature can still be drawn on, by shamans, who ask and don't command.†
+- **Some are held.** Someone inside refuses the melt. Stillreach is held by one man.
+- **Some are too old for a god to touch.** Lowfire is one, and so are healing and Death.
 
-The two maps don't line up at the edges:
+Reaches that last run through every later age, like a shaft through the steps. Anything built outlives its age only where one of them holds it.
 
-- **Lost regions** are in the old age and not in ours. With nothing above them, there's no crossing home from there. You walk back to where the maps overlap.
-- **New regions** are in ours and match nothing older. They have no barrows, no old magic and no thin spots.
-- What's lost makes room for what's new, so every age is still the same size.†
+Cold, sky and sea return in most ages as a new Reach, made by a new people. Scholars argue over whether one thing lies beneath each. Nobody has proved it.
 
-There are no living mortals. There are echoes, some of the Kept, and the starving god.
+## 4. Peoples
 
-**Why anyone goes:** for a dead age's magic, to learn how the last one ended, or to reach the first age, where some believe whoever began it all could make them divine. Only the shared and standing Reaches still have magic to give there.†
+Races belong to ages, and a new age can bring a new one. Big creatures rarely live through a melt. Dragons are nearly gone from the Tread, and most that live are on older steps. A race can survive by sheltering in a Reach that lasts.
 
-| | An older age | A Reach |
-|---|---|---|
-| It feels like | "I know this place" | "This isn't a place" |
-| You see | a whole world, with weather, distance and decay | one people's obsession, made solid |
-| Colour | all of them, faded† | one |
-| Rules | ours, mostly† | one strange law |
-| Map | nearly yours | none |
+**Humans** began in the last age, as a minor people.† This is the first age they have ruled.†
 
-## 4. Magic
+**Giants** cut the **Longsteps,** real stairs of giant black stone that still stand in the east of the March. They sheltered in their own Reach, the Understair,† and came out smaller. They are the dwarves. The stairs kept their size. That's the hidden truth, and in the game it competes with other theories: that the giants all died, that dwarves only found the stairs, that everything in that world was simply bigger.
 
-Drawing on a Reach costs you something of its nature. There are three depths:
+**The elder race** never reached the Tread (section 6).
 
-- **Touch:** you borrow a little, and pay at once. A squad mage lives here.†
-- **Carry:** it comes when you call, and it never stops taking.†
-- **Walk:** you go in. You earn your place there by force, by bargain or by sacrifice.
+## 5. Magic
 
-| Reach | Who made it | What it costs | Its seat |
+There are three depths. **Touch:** you borrow. **Carry:** it comes when you call. **Walk:** you go inside, and you earn your place by force, bargain or sacrifice.
+
+Ordinary spells have ordinary game limits, such as cooldowns, and cost nothing of yourself. Only the deepest forms do.
+
+**Each school has one job, and no two share it.**†
+
+| School | Its one word | What it does | Its deepest cost |
 |---|---|---|---|
-| **Lowfire** (shared) | every people | your own warmth | empty |
-| **Stillreach** (standing) | the terrace-builders, who never ended a watch | time: a wound that won't close, a month you can't account for† | taken |
-| **Understair** (standing)† | whoever cut the Longsteps† | unknown | unknown |
-| **the Sleet** | a people who forgot their god, and then that they were a people† | memory, small things first† | its god is forgotten |
-| **the Empire's** (the Throne denies it exists)† | Tethrane, by roads and orders | the will to ask why† | waking |
-| **the Hessane's** (unnamed) | the Hessane, by singing the dead down† | sleep† | empty† |
+| **Lowfire** | burns† | fire and heat | your warmth |
+| **Death** | ends† | heavy damage, finishing blows, draining, fear; never minions† | someone you love forgets you lived† |
+| **Stillreach** | keeps† | necromancy: raise a fallen enemy, refuse a killing blow, fight on while wounded† | you stop healing, and can't die† |
+| **the Sleet** | slows† | cold, ice, fog† | your memory† |
+| **Understair** | weighs† | stone and weight† | unknown |
+| **Healing** | mends† | closes wounds, cures sickness† | you take the wound† |
+| **Shamanism** | asks† | weather, beasts, growing things† | unknown |
 
-**The Kept.** Go deep enough and a Reach keeps you. You stop ageing. You may draw on several Reaches, but only one can keep you, and their claims fight. Some of the Kept have never cast anything: they're fighters, and carry the power in the body.
+### Death and Stillreach
 
-A Kept can be killed by another Kept, by being cut off from their Reach, or through its weakness. Mortals flee, kneel, or come in numbers with tools that cut them off. A lit ward-stone is one: inside its circle, Stillreach can't hear its own.† Most of those who carry the stone in don't come back.†
+In the first ages nothing could die. One people, worn past bearing, begged for an end, and made one.† That is Death: ancient, eldritch, grim, and not cruel. It runs through every age since. Those who came before it, and can't die, are still down there.†
 
-Any Kept you meet in an older age belongs to a shared or a standing Reach. When the others melted, their Kept died with them.†
+**Stillreach is the refusal of Death.** It doesn't stop time. It stops dying.† Its dead aren't called back from anywhere, because they were never let go.†
 
-**The hero** is a soldier with a company number and no powers. Kindle is his first Touch, and he has to earn it.† He may end as one of the Kept, very late.
+In play, one keeps bodies in the fight and the other takes them out. Death puts Stillreach's dead down for good, and they don't rise again.† Lowfire and a lit ward-stone still do that too, as today.
 
-## 5. Gods
+### Stillreach and the Understair
 
-Every Reach has a seat. It's in one of three states:
+| | Stillreach | Understair |
+|---|---|---|
+| Made by | humans, by keeping watch | giants, by building† |
+| Looks like | turf, barrows, pale bone | black stone, gold seams |
+| Held by | the commander | no one knows† |
+| In play | the dead who won't lie down | the ground moves† |
 
-- **Empty.** No one has ever sat there, or no one is left who does.†
-- **Woken.** A people believed for long enough that something answered.
-- **Claimed.** A mortal took it.
+### The Kept, and gods
 
-Gods are rare, and mostly rumour.
+**Go deep enough and a Reach keeps you.** You stop ageing. You may use several Reaches, but only one can keep you. Some of the Kept are fighters who never cast a spell. A Kept can be killed by another, by being cut off from their Reach, or through its weakness. Mortals flee, kneel, or come in numbers with tools such as a lit ward-stone.
 
-**Peoples peak and fall.** A waking god gives its people power, and they lean on it. In time they stop doing the thing that made them strong,† and they stagnate or collapse.
+**Every Reach has a seat:** empty, woken (a people's belief sits there) or claimed (a mortal took it). A people with a waking god grows strong, leans on it, and stagnates.
 
-The Empire is there now. Its strength runs inward to feed the god, and the frontier starves.† The capital has been silent for two years. Its people are alive. They want only what the god wants, and they have nothing left to write.†
+**The hero** is a soldier with no powers. Kindle is his first Touch. He may end as one of the Kept, very late. He may learn to raise the fallen,† but **nobody, ever, commands the commander's soldiers.**
 
-The god isn't cruel. It will unmake every people on the Tread, and it has no word for them.†
+## 6. The steps so far
 
-## 6. The ages so far
+Nobody in the world has this list.
 
-**The first age.** Undecided. In the world there are only theories (section 7).
+1. **The first step.** Undecided. There are theories, and none is proved.
+2. **The early ages.** Death was made in one of them.
+3. **The giants' age.** They cut the Longsteps.
+4. **The dropped step.** The melt that ended the giants' age† began to set. It set far enough for a people to be born: the elder race. Then it slid off the stair, unfinished, into the space between the steps, **the Drop.**† The melt drew on the old world a second time, and what set then became the next step. So the stair has a gap, and the step below it was drained twice.
+5. **The last age.** Humans built terraces in turf and stone beside the Longsteps. They kept watch for so many centuries that it became a Reach. What they watched was the gap.† They buried their dead soldiers standing, in file, so the watch would never end.
 
-**A much older age.** An unknown people cut **the Longsteps:** real stairs of giant black stone, which still stand in the east of the March. They aren't the staircase of ages. They stand in our age because the Understair, that people's Reach, refused every melt since and held them up.† That's the rule for anything built: it outlasts its age only where a standing Reach holds it.†
+   Then another people's god woke, and the melt came. The last commander gave the only order left to him: hold. He walked into Stillreach, took its seat, and never stood his soldiers down. Humans lived because they sheltered behind him.†
+6. **The Tread.** The Hessane are the children of those who came out beside the terraces.† They kept the words and lost the meaning. Their rites are half a drill order, *stand easy*, sung towards the commander in the east. The word that dismisses is lost.
 
-**The last age.** The terrace-builders found the Longsteps already ancient, and copied them in turf and stone.† They weren't the strongest people of their age.† They were the ones who kept watch, for so many centuries that it made a Reach. They buried their soldiers standing, in file, with their kit, so that the watch would never end.
+## 7. What's different about this age
 
-Then another people's god woke, and came for everyone.† The last commander gave the only order left to him: hold. He went into Stillreach, took its seat, and never stood them down. Everything he was guarding died.† Stillreach held.
+**Tethrane is the first people to build a god on purpose.** In every age before, it happened to them.
 
-He has kept that order for thousands of years. No one has come to relieve him.†
+**The Empire** has one language, one law, one plan for roads, and one oath. Other faiths are banned, and non-humans are driven out. Most who enforce this think it's only government. The heads of the Empire know better. They mean to stop the cycle and make the last age: ordered, human and permanent. For that they need Stillreach, the Reach that refused to end. That's why the Eastern Road was cut, and why the rites that quiet its dead were banned.
 
-**The Tread.** A few came out of the melt beside those terraces, and the Hessane are their children.† They kept the words and lost the meaning. The rites are half of a drill order, *stand easy*, in a dead people's language, sung towards the east, where the commander is. It lets the dead rest where they stand. The word that would dismiss them is lost.
+The garrison was needed only to cut the road. The Lantern Charter's writ is the Empire's real tool now, and most of the Charter doesn't know it.† The capital fell silent two years ago because the god began to answer.†
 
-Then came Tethrane and its roads. Fort Dremmel's stone says *"To secure the Eastern Road."* At its end is a Reach that has refused one god already.† The Empire's god wants it, and no one who cut that road was told.† Banning the rites served the god, too.†
+**The Drop** is chaos, and nothing in it is finished. Its people have been falling since the day they were born. Most of them believe they're going home.† Only their great powers know that their step would bring everything down.† One of those powers taught the Empire how to build a god,† because a forced melt opens the gap.†
 
-**The ending is about the commander's seat.** Take up his watch, leave him to it, or give the order he never gave. Taking it must never give anyone command of the dead.
+**Neither side is one thing.** The Empire has honest judges, and the Drop has kind monsters. The heads of the Empire are lawful evil. The great powers of the Drop are chaotic evil. Everyone else falls somewhere between.
 
-## 7. What people believe
+## 8. Where it could end
 
-**The first area says three things aloud,** none of them about ages:
+A direction, not a decision.
 
-1. **The dead were soldiers.** They come in ranks, with the same kit.
-2. **The Hessane sang them down, and the Empire stopped it.** Idrenna lets it slip.
-3. **The road let them out.** The cut mounds show it.
+1. **The Empire wins.** The cycle stops. Non-humans are gone for good, and magic drains out of the land. What's left is a world very like ours.
+2. **The Empire forces the melt and loses control of it.** The Tread ends, and a new age sets that no one chose.
+3. **The dropped step wins.** It doesn't replace a step. The stair can't bear its weight, and every age, living and dead, crumbles into the Drop.
+4. **Both fail, and the cycle goes on.** Then the commander's Reach is the hero's to decide, and whether it lasts into the next age:
+   - **Take his watch.** The gap stays guarded, and the hero never leaves.†
+   - **Leave him to it.** He holds, alone, until someone else comes for him.†
+   - **Release him to Death.** He and his soldiers rest at last, and nothing guards the gap.†
 
-`04-history.md` allows one wrong guess per area. Oskett's is Idrenna's:
+## 9. Who knows, and when the player does
+
+**The twist comes near the end of Act I:** there are other steps, and this age may end soon. Until then the player should believe what everyone believes.
+
+- **Ordinary people** think the Tread is all that ever was or will be, and the Empire teaches it. Speak of an older age, and they think you mean the past, or a Reach.
+- **Those who know** are a few eldritch beings, survivors of many ages, and half-mad scholars. They do talk, but never before commoners or mortal kings.
+
+| Before the twist | |
+|---|---|
+| **May be shown, never explained** | the Longsteps' size; levies in ranks; the name "the Tread"; rites in a dead language, sung facing east |
+| **May be said, and misread** | "before", "the old people", "the builders", which everyone takes to mean the past |
+| **Never** | another step or age, the melt, the Drop, the dropped people, a built god, what dwarves were, why the road goes east |
+
+Everyone in Act I is human, so the first non-human the player meets is proof that the world is larger than they were told.†
+
+**In Oskett,** the player learns that the dead were soldiers, that the Hessane sang them down until the Empire stopped it, and that the road let them out. Idrenna makes the area's one wrong guess:
 
 > *Idrenna:* "They aren't wicked. They're waiting for one of us to finish the song."†
 
-They are waiting, but not for the Hessane.
+After the twist, the beginning of it all is argued over and never settled. One scholar says the first step was a grave.† An eldritch thing says the stair has no bottom, and that it has looked.†
 
-**Later places get one belief each.** All are guesses, and nothing in the game proves any of them. The last column is there for players to argue over.
+## 10. Close neighbours
 
-| Who | About the world | What's wrong with it | About the beginning |
-|---|---|---|---|
-| The Hessane | It's a stair. The Longsteps are the part you can see.† | the Longsteps gave them the idea, and they're only stone | Whoever cut it is waiting on the first step.† |
-| The Line | There's always an older road under the road.† | it leads nowhere | "A grave. Everything else we've dug up was."† |
-| Charter scholars | It's a ladder, and older things are worth more.† | none of it can be owned | One Reach, that all the others broke from.† |
-| The few who remember | This has happened before.† | nothing, and they're laughed at | There was no first age.† |
-| The Throne | There is one world, and it is ordered.† | it's one of many | The Throne began it.† |
+A quick search, not a legal check. The names had no well-known owner, except that "the Drop" is also a small video game about a hole in the sea. Many settings have a void between worlds.
 
-**Never said aloud:** the Tread, the melt, or how many ages there have been.†
+| Setting | What it shares | What keeps ours apart |
+|---|---|---|
+| **Malazan** | elder races, a realm of dragons and chaos, undead bound to a purpose, realms of ice, fire and dark | Our races belong to steps, not to realms. Reaches are made by deeds. The levies were given an order, and nobody can command them |
+| **Elden Ring** | death taken out of the world, and people who can't truly die | There, someone removed death. Here, someone invented it, and one man refuses it |
+| **Dark Souls** | an age ending, fire, lands falling together | No ending is about Lowfire. The third ending leaves nothing, not a heap of ruins |
+| **Warcraft** | stone people cursed into dwarves | No curse and no makers: giants hid, and lived |
+| **Warhammer** | chaos powers, old races, a world destroyed by chaos | The Drop is a people who were never finished, not a hell. No emperor on a throne |
+| **Moorcock** | law and chaos, each ruinous if it wins | No cosmic balance, and no champion born to restore it |
+| **Mage: The Ascension** | belief makes reality | No one wins by believing |
+| **Godbound** | gods built by people | Ours is built from obedience, not from stolen relics |
 
-## 8. Too close to somebody else's
+## 11. Left open
 
-A quick search, not a legal check, found no well-known setting using the Tread, the Kept, Lowfire, Stillreach or Understair. The ideas have neighbours:
-
-- **Malazan:** whoever takes the First Throne commands an undead army, made by a fire ritual. Ours were given an order, and nobody can command them. Malazan also has older and younger forms of the same realms. **Ours are made by what a people does.** They aren't inherited, and none descends from another.
-- **Dark Souls:** the hero links the fire or lets it die, and lands are dragged together as the age ends. So no ending is about Lowfire, and we never show a melt as a heap of ruined places.
-- **Mage: The Ascension:** shared belief is reality. Here it's only the author's reason. No one wins by believing.
-- **Tolkien:** the oathbreakers fight for Aragorn and are released. Ours broke no oath, and never fight for us.
-- **Numenera:** eight dead civilisations lie under the present. We never count ours.
-- **Warhammer 40,000:** a silent god-emperor on a throne. The Empire's god is never a person in a chair.
-
-## 9. Left open
-
-- **What the Choir is counting, and what the Choir-warden is,** stay unanswered.
-- **The other standing Reaches** are unnamed. Name one only when a place needs it.
-- **Is the waking god the threat behind the whole story?** Stillreach has to refuse a second melt.† If the commander is dismissed, does it still stand?†
+What the Choir is counting, what the Choir-warden is, what sits at the first step, and the elder race's own name.
