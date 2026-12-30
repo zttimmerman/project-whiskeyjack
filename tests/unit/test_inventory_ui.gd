@@ -40,7 +40,9 @@ func before_test() -> void:
 	add_child(player)
 	ui = auto_free((load(UI_SCENE) as PackedScene).instantiate())
 	add_child(ui)
-	await _frames(3)
+	# Drawn frames, since the menu connects on one: a slow start runs many physics frames in each
+	for _i in 2:
+		await get_tree().process_frame
 
 
 func after_test() -> void:
@@ -113,6 +115,10 @@ func _state() -> Array:
 
 func _text(node: String) -> String:
 	return (ui.get_node(node) as Control).get("text")
+
+
+func _caption(node: String) -> String:
+	return ui.get_node(node).get("caption")
 
 
 # ── Opening and closing ───────────────────────────────────────────────────────
@@ -196,11 +202,11 @@ func test_a_click_on_a_worn_slot_shows_its_item() -> void:
 func test_the_interact_key_equips_and_unequips() -> void:
 	_carry([sword])
 	await _open()
-	assert_str(_text("%MainAction")).contains("Equip")
+	assert_str(_caption("%MainAction")).contains("Equip")
 	await _press(KEY_F)
 	assert_int(stats.attack).is_equal(15)
 	assert_object(ui.get_current_item()).is_same(sword)
-	assert_str(_text("%MainAction")).contains("Unequip")
+	assert_str(_caption("%MainAction")).contains("Unequip")
 	await _press(KEY_ENTER)
 	assert_int(stats.attack).is_equal(10)
 
@@ -306,9 +312,12 @@ func test_a_full_inventory_with_long_text_fits() -> void:
 		i += 1
 	for slot: String in inventory.equipment:
 		inventory.equipment[slot] = inventory.items[0]
+	# The most a piece can say: every number changes, and it replaces one with the longest name
+	inventory.items[-1].stats_modifier = {"attack": 12, "defense": -3, "max_hp": 40}
 	await _open()
 	for _i in inventory.capacity - 1:
 		await _press(KEY_DOWN)
+	assert_array(ui.get_changes()).contains_exactly(["Health 100/100 → 130/130", "Attack 10 → 17", "Defence 5 → 1"])
 	var row: Control = ui.get_rows()[-1]
 	var scroll := (ui.get_node("%Scroll") as Control).get_global_rect()
 	(
