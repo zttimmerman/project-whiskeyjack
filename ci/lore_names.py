@@ -1,5 +1,7 @@
 """Checks every name a player can read against docs/world/canon.json (stdlib only; run by data_lint.py).
 
+    python3 ci/lore_names.py "A line not saved anywhere yet." ["Another."]
+
 canon.json is the only list of the world's names and their status:
   canon     may be used in the game
   proposed  waiting for the user; the game can't use it yet
@@ -19,6 +21,7 @@ in a scene, and tone. Read the lore skill.
 
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -210,3 +213,14 @@ def lint():
         for at, text, title in texts:
             problems += [f"{path.relative_to(ROOT)}, {at}: {p}" for p in check_text(text, canon, words, title)]
     return problems
+
+
+def main(texts):
+    canon, words = Canon(json.loads(CANON.read_text())), ordinary_words()
+    problems = [f"{text!r}: {p}" for text in texts for p in check_text(text, canon, words)]
+    print("\n".join(problems) or f"lore_names: {len(texts)} text(s), no problems with names")
+    return 1 if problems or not texts else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
