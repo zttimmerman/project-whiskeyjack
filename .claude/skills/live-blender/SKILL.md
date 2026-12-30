@@ -12,7 +12,7 @@ description: Shape a one-off hero piece (ornate helmet, statue, altar, garment s
 - **Never live:** families, variants, anything repeated or sized to the grid, whole characters, rigs, skin weights and animation.
 - **Not possible live** (Blender is closed, the tools are missing, or the user hasn't been told): write the script directly. Don't wait, and don't open Blender yourself.
 
-**The evidence is thin** (`docs/backlog/spike-helmet-two-ways.md`): one helmet each way, and the user picked the live one "really narrow, but slightly", calling it style preference. Live took 18 minutes and about 12 rounds, the script 11.5 minutes and 7, so about 1.5 minutes per look either way. The user wants live work used more (2026-12-29). Record minutes and rounds each time, so the rule can be checked.
+**The evidence is thin** (`docs/backlog/spike-helmet-two-ways.md`): one helmet each way, and the user picked the live one "really narrow, but slightly", calling it style preference. Live took 18 minutes and about 12 rounds, the script 11.5 minutes and 7, so about 1.5 minutes per look either way. The user wants live work used more (2026-12-29). Record minutes and rounds each time, so the rule can be checked. The miller's apron (2026-12-30): 3 minutes and 6 looks live, then about 45 minutes to make the script match it, clear the legs in the walk and photograph it. So the live part is the cheap one: use it to settle the shape.
 
 ## Procedure
 
@@ -48,6 +48,7 @@ description: Shape a one-off hero piece (ornate helmet, statue, altar, garment s
 
 - **Server:** the PyPI package is now `mcp-for-blender`: `claude mcp add blender -- uvx mcp-for-blender`. The old name, `uvx blender-mcp`, is a shim that installs the new one, and it's what this Mac is registered with (checked 2026-12-29). It isn't in `.mcp.json`, because it's per user.
 - **Add-on:** "MCP for Blender" 2.11, in Blender 5.0. The panel is in the 3D view's sidebar (N) → MCP for Blender → "Connect to MCP server".
+- **Blender stops answering?** The Mac has probably gone to sleep, which drops the connection (2026-12-30). Before a live session the orchestrator runs `caffeinate -i -t 7200` in the background and tells the user; it ends by itself. A closed lid still sleeps. If it drops anyway, retry for a few minutes, then ask the user to wake the Mac.
 - **Tools missing?** Ask the user to open Blender and connect in that panel. If the MCP was only just installed, the Claude Code session has to restart.
 
 ## Blender facts that cost us time
