@@ -29,7 +29,7 @@ import pipeline  # noqa: E402
 OUT = ROOT / ".replay-out" / "clothes"
 MESHES = OUT / "meshes"
 FIXTURES = ROOT / "tests" / "fixtures" / "people"
-PLACES = (FIXTURES / "clothes", FIXTURES / "new", ROOT / "assets" / "briefs")
+PLACES = (FIXTURES / "clothes", FIXTURES / "new", FIXTURES, ROOT / "assets" / "briefs")
 AT_ONCE = 2  # each uses every core for the baking
 PARAMS = ("asset_id", "parts", "skeleton", "bone_map", "texture_size", "triangle_budget", "face", "build", "grounded", "painted_hair")
 

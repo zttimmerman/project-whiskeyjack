@@ -28,6 +28,7 @@ LAYERS = {
     "f_head": SKIN, "f_hands": SKIN, "f_hair_long": SKIN, "f_sleeves": INNER, "f_loose_trousers": INNER, "f_loose_tunic": OUTER,
     "f_hood": TOP, "f_boots": TOP,
     "f_wool_sleeves": INNER, "f_robe": TOP, "wool_sleeves": INNER, "robe": TOP, "f_apron": TOP, "apron": TOP,
+    "f_cloak": TOP, "cloak": TOP, "f_belt_pouch": TOP, "belt_pouch": TOP, "f_herb_bundles": TOP, "herb_bundles": TOP,
 }
 
 
