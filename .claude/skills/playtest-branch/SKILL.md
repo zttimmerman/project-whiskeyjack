@@ -13,7 +13,7 @@ The human's checkout, editor, uncommitted work and `.godot` cache are never touc
 
 1. **Find the ref.** Usually the branch the agent's work is on, e.g. its worktree's branch: `git -C <worktree> branch --show-current`.
 2. **Uncommitted work isn't included:** the script checks out commits only. Check `git -C <worktree> status --short`. If there are relevant changes, commit them (when the user has allowed commits this session), or say they won't appear.
-3. **Stale remote copies:** a branch name that exists on `origin` resolves to `origin/<name>`. If the local branch has newer commits (`git rev-parse <name>` != `git rev-parse origin/<name>`), pass the local sha instead.
+3. **Which copy opens:** the script takes the local branch when it's ahead of `origin`, and `origin/<name>` otherwise. If the two have diverged it says so and uses `origin`'s; pass a sha for the other. Commit first, then give the user the command.
 4. **Run it** from any worktree of the repo:
    ```
    scripts/tools/playtest-branch.sh <ref-or-sha>            # default --play: straight into the game

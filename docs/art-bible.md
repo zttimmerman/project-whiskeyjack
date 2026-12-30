@@ -26,7 +26,7 @@ Hex values are either set exactly in a scene or script, or sampled from a shippe
 | Signal Red | `#C71F14` | vivid scarlet red | HP bar fill (`HUD.gd:52`) | Blood, danger, rare accents |
 | Tarnished Gold | `#9C7A2E` | dull dark antique gold | Target-look worn brass (`docs/trials/target-look.md`, adopted 2026-10-08) | Brass, rank marks, reward accents on assets |
 | XP Gold | `#E6BF1A` | bright golden yellow | XP bar fill (`HUD.gd:55`) | UI only (it was Tarnished Gold's value until 2026-10-08) |
-| Overcast Blue | `#8C8CCC` | muted lavender blue | UI panel border (`HUD.gd:40`) | Cold light, rain, the Sleet |
+| Overcast Blue | `#8C8CCC` | muted lavender blue | UI panel border (`HUD.gd:40`), until `inventory-menu` moves the HUD to iron and leather | Cold light, rain, the Sleet |
 
 **Balance:** scenes should be mostly the cool, muted colors (Wet Slate, Rain Stone, Peat Black), with Torch Amber marking wherever people live. Save Signal Red and Tarnished Gold for accents.
 

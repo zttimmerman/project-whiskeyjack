@@ -3,37 +3,74 @@
 [ext_resource type="Script" uid="uid://dlguiscript001" path="res://scenes/ui/DialogueUI.gd" id="1_dlgui"]
 
 [node name="DialogueUI" type="Control"]
-script = ExtResource("1_dlgui")
-anchor_right = 1.0
-anchor_bottom = 1.0
 process_mode = 3
-
-[node name="DialoguePanel" type="Panel" parent="."]
-anchor_left = 0.0
-anchor_top = 0.72
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+script = ExtResource("1_dlgui")
 
-[node name="Margin" type="MarginContainer" parent="DialoguePanel"]
-anchor_right = 1.0
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
 
-[node name="VBox" type="VBoxContainer" parent="DialoguePanel/Margin"]
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="VBox" type="VBoxContainer" parent="DialoguePanel"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 8
 
-[node name="SpeakerLabel" type="Label" parent="DialoguePanel/Margin/VBox"]
-text = ""
+[node name="Header" type="HBoxContainer" parent="DialoguePanel/VBox"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 16
 
-[node name="DialogueText" type="RichTextLabel" parent="DialoguePanel/Margin/VBox"]
+[node name="Speaker" type="Label" parent="DialoguePanel/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+
+[node name="Hint" type="HBoxContainer" parent="DialoguePanel/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 8
+
+[node name="HintKey" type="Label" parent="DialoguePanel/VBox/Header/Hint"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyCap"
+text = "F"
+horizontal_alignment = 1
+
+[node name="HintAction" type="Label" parent="DialoguePanel/VBox/Header/Hint"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Continue"
+
+[node name="Text" type="RichTextLabel" parent="DialoguePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_type_variation = &"BodyText"
 bbcode_enabled = true
-size_flags_vertical = 3
+fit_content = true
 scroll_active = false
+visible_characters_behavior = 1
 
-[node name="ChoicesBox" type="VBoxContainer" parent="DialoguePanel/Margin/VBox"]
+[node name="Choices" type="VBoxContainer" parent="DialoguePanel/VBox"]
+unique_name_in_owner = true
 visible = false
-
-[node name="AdvanceHint" type="Label" parent="DialoguePanel/Margin/VBox"]
-text = "[ F to continue ]"
-horizontal_alignment = 2
-visible = false
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 4

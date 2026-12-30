@@ -22,8 +22,10 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import bakekit as bk  # noqa: E402
 import aging  # noqa: E402
+import belt_goods  # noqa: E402
 import blender_cleanup  # noqa: E402
 import catalog  # noqa: E402
+import cloak  # noqa: E402
 import cloth  # noqa: E402
 import clothes  # noqa: E402
 import faces  # noqa: E402
@@ -355,6 +357,7 @@ def run(args, report):
     if measured:
         report["garments"] = measured
         report["errors"] += clothes.fit_errors(measured, params["parts"])
+        report["errors"] += cloak.through_errors(measured) + belt_goods.buried_errors(measured)
     report["source_triangles"] = {o.name: len(mk.triangles(o)) for o in parts}
     report["after_hiding_covered"] = hide_covered(parts, src.names, poses)
     parts = [o for o in parts if len(o.data.polygons)]

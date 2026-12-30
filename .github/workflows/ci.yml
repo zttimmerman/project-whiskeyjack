@@ -80,6 +80,8 @@ jobs:
         run: command -v python3 || (apt-get update -qq && apt-get install -y -qq --no-install-recommends python3)
       - name: Test the sourced-asset licence rules (CC0 only; ci/test_sources.py)
         run: python3 ci/test_sources.py
+      - name: Test the check that keeps scrap models out of git (ci/repo_weight.py, run by .githooks)
+        run: python3 ci/test_repo_weight.py
       - name: Test the brush-map writer and check committed .map files match their layouts
         run: python3 tests/tools/test_brush_boxes.py
       - name: Test the Godot and Blender call timeouts, including the expiry path (scripts/tools/godot_timeout.*)
@@ -120,6 +122,8 @@ jobs:
       - name: Check the generated surface textures against their graphs, ramps and manifest (scripts/tools/make_textures.py --check)
         # Verify only: regenerating needs Material Maker on a Mac. Fails on hand-edited or stale textures.
         run: python3 scripts/tools/make_textures.py --check
+      - name: Check the UI panel textures against their generator (scripts/tools/make_ui_textures.py --check)
+        run: python3 scripts/tools/make_ui_textures.py --check
 
   data-lint:
     name: data-lint (dialogues, quests and the backlog)
@@ -159,6 +163,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test .claude/hooks/godot_ai_guard.py
         run: python3 .claude/hooks/test_godot_ai_guard.py
+      - name: Test .claude/hooks/worktree_guard.py and scripts/tools/retire_worktree.py
+        run: python3 .claude/hooks/test_worktree_guard.py
 
   gdunit4:
     name: gdunit4 (unit tests)
