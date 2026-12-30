@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for the hair grown on our own heads (scripts/shared_body/hair.py): the parts that are plain arithmetic, on a ball
-the size of a skull. The build itself makes the finished hair.
+"""Tests for people's hair: the paint on the packs' shapes (scripts/shared_body/hair.py), and the extra styles grown on our
+own heads (own_hair.py). Only what's plain arithmetic, on a ball the size of a skull; the build makes the finished hair.
 Needs numpy: python3 tests/tools/test_shared_body_hair.py"""
 import sys
 import unittest
@@ -12,19 +12,19 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts" / "shared_body"), str(ROOT / "scripts" / "tools" / "trials" / "hair")]
 import catalog  # noqa: E402
 import hair  # noqa: E402
-import hair_masses as masses  # noqa: E402
+import own_hair as own  # noqa: E402
 import speckle  # noqa: E402
 
 FOREHEAD, CROWN, CHEEK, BACK = (0, -0.092, 1.700), (0, 0.010, 1.767), (0.062, -0.030, 1.620), (0, 0.100, 1.700)
 
 
-class Ball(hair.Skull):
+class Ball(own.Skull):
     """A skull that's a ball, so no mesh is needed. Hair grows above its middle."""
 
     def __init__(self):
         self.centre = np.array([0, 0, 1.7])
-        self.reach = np.full((hair.EL, hair.AZ), 0.09)
-        self.depth = np.repeat(np.radians(np.linspace(hair.LOWEST, 90, hair.EL))[:, None] * 0.09, hair.AZ, axis=1)
+        self.reach = np.full((own.EL, own.AZ), 0.09)
+        self.depth = np.repeat(np.radians(np.linspace(own.LOWEST, 90, own.EL))[:, None] * 0.09, own.AZ, axis=1)
 
 
 class Hairline(unittest.TestCase):
@@ -52,74 +52,131 @@ class Hairline(unittest.TestCase):
         self.assertGreater(((cover > 0.1) & (cover < 0.7)).mean(axis=0).mean() * (up[-1] - up[0]), 0.002)
 
 
+def back_of_a_head(turn):
+    """A patch of ball behind the head, its texture turned by `turn` radians from the way hair hangs: (points, triangles, uv)."""
+    az, el = np.meshgrid(np.radians(np.linspace(130, 230, 30)), np.radians(np.linspace(-30, 30, 20)))
+    middle = np.array(hair.CENTRE["male"])
+    v = middle + 0.09 * np.stack([np.sin(az) * np.cos(el), -np.cos(az) * np.cos(el), np.sin(el)], axis=-1).reshape(-1, 3)
+    at = np.arange(600).reshape(20, 30)
+    a, b, c, d = (x.ravel() for x in (at[:-1, :-1], at[:-1, 1:], at[1:, 1:], at[1:, :-1]))
+    tris = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
+    flat = np.stack([az.ravel(), el.ravel()], 1) @ [[np.cos(turn), -np.sin(turn)], [np.sin(turn), np.cos(turn)]]
+    return v, tris, flat[tris]
+
+
+class Growth(unittest.TestCase):
+    """Strands follow the way hair grows, whatever way the pack's texture lies."""
+
+    def test_the_back_and_sides_hang_down_with_no_seam_where_the_texture_turns(self):
+        for style in ("parted", "buzzed"):
+            for turn in (0.0, 0.8, np.pi / 2):
+                v, tris, uv = back_of_a_head(turn)
+                uv[: len(uv) // 2] = uv[: len(uv) // 2] @ [[0, 1], [-1, 0]]  # half of it laid the other way
+                way = hair.flow(v, tris, uv, style, "male")
+                low = v[:, 2] < hair.CENTRE["male"][2] + 0.01
+                self.assertGreater((-way[low, 2]).min(), 0.85, (style, turn))
+                level = way.reshape(20, 30, 3)
+                self.assertGreater((level[:, 1:] * level[:, :-1]).sum(axis=2).min(), 0.95, (style, turn))
+
+    def test_it_runs_out_from_the_crown_and_into_the_knot(self):
+        middle = np.array(hair.CENTRE["female"])
+        crown = hair.direction(*hair.GROWTH["buzzed"]["crown"])
+        round_it = middle + 0.09 * hair.unit(crown + 0.3 * np.array([[1, 0, 0], [-1, 0, 0], [0, 0.5, -1], [0, -1, 0.5]]))
+        away = round_it - (middle + 0.09 * crown)
+        self.assertTrue(((hair.growth(round_it, "buzzed", "female") * away).sum(axis=1) > 0).all())
+        tie = np.array(hair.GROWTH["up"]["ties"])
+        p = middle + np.array([[0.05, 0.09, 0.06], [0.09, 0.03, 0.02], [-0.05, 0.09, 0.06]])
+        to = middle + np.where(p[:, :1] < 0, [[-1, 1, 1]], [[1, 1, 1]]) * tie
+        self.assertTrue(((hair.growth(p, "up", "female") * (to - p)).sum(axis=1) > 0).all())
+
+    def test_every_pack_style_says_how_it_grows(self):
+        packs = {n for n, p in catalog.PARTS.items() if "hair_" in n or n == "beard"}
+        self.assertEqual(packs, {n for n, p in catalog.PARTS.items() if "grows" in p})
+        self.assertEqual({catalog.PARTS[n]["grows"] for n in packs}, set(hair.GROWTH))
+
+
+class Strands(unittest.TestCase):
+    """The first strands read as wood grain: too regular, too strong, too wide (the user's choice came with that fault)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.step = 0.0002
+        x, z = np.meshgrid(np.arange(0, 0.096, cls.step), np.arange(0, 0.048, cls.step))
+        p = np.stack([x.ravel(), np.full(x.size, 0.10), z.ravel() + 1.65], axis=1)
+        cls.field = hair.strands(p, np.broadcast_to([0.0, 0.0, -1.0], p.shape), 0.026).reshape(x.shape)
+
+    def test_they_run_along_the_hair(self):
+        across, along = (np.abs(np.diff(self.field, axis=a)).mean() for a in (1, 0))
+        self.assertGreater(across, 3 * along)
+
+    def test_they_are_faint_and_gone_at_the_talk_camera(self):
+        self.assertLess(hair.STRENGTH, 0.13)
+        n = round(hair.TALK_PIXEL / self.step)
+        seen = self.field[: 240 // n * n, : 480 // n * n].reshape(240 // n, n, 480 // n, n).mean(axis=(1, 3))
+        self.assertLess(hair.STRENGTH * seen.std(), 0.06)
+
+    def test_their_width_and_strength_vary_so_they_are_not_grain(self):
+        parts = self.field.reshape(3, 80, 6, 80)
+        strong = parts.std(axis=(1, 3))
+        self.assertGreater(strong.max() / strong.min(), 1.25)
+        crossings = (np.diff(np.sign(self.field), axis=1) != 0).nonzero()[1]
+        gaps = np.diff(crossings)
+        gaps = gaps[gaps > 0]
+        self.assertGreater(gaps.std() / gaps.mean(), 0.6)  # a regular grain is near 0
+
+    def test_nothing_in_the_hair_is_near_black_and_its_edge_is_skin(self):
+        rng = np.random.default_rng(2)
+        n = 3000
+        p = rng.uniform((-0.08, 0.05, 1.65), (0.08, 0.1, 1.78), (n, 3))
+        way, noise = np.broadcast_to([0.0, 0.0, -1.0], p.shape), np.full((n, 3), 0.5)
+        dye, bare = np.array([0.3, 0.3, 0.3]), np.array([0.6, 0.45, 0.35])
+
+        def look(far, painted, openness, style="parted"):
+            return hair.paint(p, way, np.full(n, far), np.where(np.arange(n) % 2, 0.5, painted), np.full(n, openness), noise, dye, style, bare)
+
+        self.assertGreater(look(0.05, 0.0, 0.0).mean(axis=1).min(), 0.3 * look(0.05, 0.5, 1.0).mean())
+        for style in hair.GROWTH:
+            if style != "beard":
+                self.assertGreater(look(0.0, 0.5, 1.0, style)[:, 0].mean(), 0.42, style)
+        self.assertLess(look(0.02, 0.5, 1.0)[:, 0].max(), 0.6)
+
+
+class Beard(unittest.TestCase):
+    def test_skin_beside_it_is_filled_and_the_lips_are_bare(self):
+        chin = np.stack([np.linspace(0.012, 0.020, 40), np.full(40, -0.10), np.full(40, 1.560)], axis=1)
+        edge = chin + [0, 0, -0.006]
+        noise = np.full((40, 3), 0.5)
+        self.assertGreater(hair.past_pack(chin, edge, noise, hair.GROWTH["beard"]["past"], 0.55).min(), 0.4)
+        self.assertGreater(hair.lips(np.array([[0.0, -0.1, 1.584], [0.02, -0.1, 1.586]])).min(), 0.95)
+        self.assertLess(hair.lips(np.array([[0.0, -0.1, 1.562], [0.038, -0.1, 1.580]])).max(), 0.05)
+
+
+class Brows(unittest.TestCase):
+    def test_they_are_hairs_over_the_eyes_and_the_same_on_both_sides(self):
+        for body, line in hair.BROW.items():
+            x, z, half = np.array(line).T
+            p = np.stack([x, np.full(len(x), -0.09), z], axis=1)
+            cover = hair.brow_cover(p, body)
+            self.assertGreater(cover[1:3].min(), 0.4)
+            np.testing.assert_allclose(cover, hair.brow_cover(p * [-1, 1, 1], body))
+            self.assertLess(hair.brow_cover(p + [0, 0, 0.012], body).max(), 0.02)
+
+
 class Locks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.made = {(style, way): hair.mesh(Ball(), hair.STYLES[style], way) for style, way in
-                    [(s, "locks") for s in ("swept", "pinned")] + [("swept", "strips"), ("swept", "mix")]}
+        cls.made = {style: own.mesh(Ball(), own.STYLES[style], "locks") for style in ("swept", "pinned")}
 
     def test_hair_grows_the_same_every_time(self):
-        for (style, way), before in self.made.items():
-            if way == "mix":
-                again = hair.mesh(Ball(), hair.STYLES[style], way)
-                for key in ("v", "n", "t", "coords"):
-                    np.testing.assert_array_equal(before[key], again[key])
+        for style, before in self.made.items():
+            again = own.mesh(Ball(), own.STYLES[style], "locks")
+            for key in ("v", "n", "t", "coords"):
+                np.testing.assert_array_equal(before[key], again[key])
 
     def test_no_lock_goes_into_the_skull(self):
-        for (style, way), made in self.made.items():
-            middles = made["v"].reshape(-1, 3, 3)[:, 1]
-            self.assertGreater(Ball().off(middles)[0].min(), 0, (style, way))
-
-    def test_only_the_ways_that_say_so_are_cut_out(self):
-        cut = {way: np.array(self.made["swept", way]["coords"])[:, 0, 2] >= hair.VARIANTS for way in ("locks", "strips", "mix")}
-        self.assertFalse(cut["locks"].any())
-        self.assertTrue(cut["strips"].all())
-        self.assertTrue(0 < cut["mix"].mean() < 1)
-
-    def test_a_strip_is_solid_at_its_middle_and_frays_to_nothing(self):
-        u = np.linspace(0, 1, 60)
-        for pattern in range(hair.VARIANTS, 2 * hair.VARIANTS):
-            at = {v: hair.cut_out(u, np.full(60, v), np.full(60, float(pattern))) > 0.5 for v in (0.3, 0.85, 1.0)}
-            self.assertGreater(at[0.3].mean(), 0.7)
-            self.assertLess(at[0.85].mean(), at[0.3].mean())
-            self.assertFalse(at[1.0].all())
-
-
-class Broad(unittest.TestCase):
-    """Locks a player can see at talking distance: thinner than a few game pixels, they break up into dots."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.styles = [s for s in hair.STYLES if "lift" in hair.STYLES[s] and "masses" not in hair.STYLES[s]]
-        cls.made = {s: hair.mesh(Ball(), hair.STYLES[s], "broad") for s in cls.styles}
-
-    def test_no_lock_is_thinner_than_three_game_pixels_before_its_tip(self):
-        self.assertGreaterEqual(hair.THINNEST, 3 * hair.TALK_PIXEL)
         for style, made in self.made.items():
-            self.assertGreater(len(made["locks"]), 40)
-            for start, rows, cols, along in made["locks"]:
-                p = made["v"][start:start + rows * cols].reshape(rows, cols, 3)
-                wide = np.linalg.norm(np.diff(p, axis=1), axis=2).sum(axis=1)
-                self.assertGreaterEqual(wide[along <= hair.TIP].min(), hair.THINNEST - 1e-6, style)
-
-    def test_nothing_under_or_between_the_locks_is_near_black(self):
-        u, v = (g.ravel() for g in np.meshgrid(np.linspace(0, 1, 40), np.linspace(0, 1, 40)))
-        light = [hair.soft_strands(u, v, np.full(u.size, float(k))) for k in range(hair.SOFT, hair.BASE + 1)]
-        middle = np.mean(light[:-1])
-        self.assertGreater(min(x.min() for x in light), 0.65 * middle)
-        self.assertTrue(0.75 * middle < light[-1].mean() < middle)
-
-    def test_the_layer_under_the_locks_reaches_the_hairline_all_round(self):
-        skull = Ball()
-        for style in self.styles:
-            v, _, t, _ = hair.shell(hair.Raised(skull, hair.STYLES[style]))
-            edge = skull.behind(skull.off(v[:hair.ROUND])[1])
-            self.assertLess(np.abs(edge).max(), 0.006)
-            self.assertGreater(skull.off(v)[0].min(), 0)
-
-    def test_it_needs_no_alpha(self):
-        for made in self.made.values():
-            self.assertFalse(hair.is_cut(np.array(made["coords"])[:, 0, 2]).any())
+            middles = made["v"].reshape(-1, 3, 3)[:, 1]
+            self.assertGreater(Ball().off(middles)[0].min(), 0, style)
 
 
 class Masses(unittest.TestCase):
@@ -127,13 +184,13 @@ class Masses(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.styles = [s for s in hair.STYLES if "masses" in hair.STYLES[s]]
-        cls.made = {s: hair.mesh(Ball(), hair.STYLES[s], "broad2") for s in cls.styles}
+        cls.styles = [s for s in own.STYLES if "masses" in own.STYLES[s]]
+        cls.made = {s: own.mesh(Ball(), own.STYLES[s], "broad2") for s in cls.styles}
 
     def test_there_is_a_style_for_each_of_them_and_it_grows_the_same_every_time(self):
         self.assertEqual(len(self.styles), 2)
         for style, before in self.made.items():
-            again = hair.mesh(Ball(), hair.STYLES[style], "broad2")
+            again = own.mesh(Ball(), own.STYLES[style], "broad2")
             for key in ("v", "n", "t", "coords", "src"):
                 np.testing.assert_array_equal(before[key], again[key])
 
@@ -141,11 +198,11 @@ class Masses(unittest.TestCase):
         """As strong as `locks` paints them, but nothing is left of them in one game pixel."""
         x = np.arange(0, 0.6, 0.0001)
         wide = round(hair.TALK_PIXEL / 0.0001)
-        fine = masses.fine_strands(x, np.full(x.size, 0.5), 3)
+        fine = own.fine_strands(x, np.full(x.size, 0.5), 3)
         seen = np.convolve(fine, np.ones(wide) / wide, "valid")
         u = np.linspace(0.2, 0.8, 4000)
-        old = np.concatenate([hair.strands(u, np.full(u.size, 0.5), k) for k in range(hair.VARIANTS)])
-        within = np.mean([part.std() / part.mean() for part in old.reshape(hair.VARIANTS, -1)])
+        old = np.concatenate([own.strands(u, np.full(u.size, 0.5), k) for k in range(own.VARIANTS)])
+        within = np.mean([part.std() / part.mean() for part in old.reshape(own.VARIANTS, -1)])
         self.assertGreater(fine.std() / fine.mean(), 0.75 * within)
         self.assertLess(seen.std() / seen.mean(), 0.045)
 
@@ -155,12 +212,12 @@ class Masses(unittest.TestCase):
         dye = np.array([0.3, 0.3, 0.3])
 
         def look(relief, openness):
-            return masses.colour(dye, x, half, np.full(n, relief), 3, np.full(n, openness)).mean(axis=0)
+            return own.colour(dye, x, half, np.full(n, relief), 3, np.full(n, openness)).mean(axis=0)
 
         ridge, valley = look(1.0, 1.0), look(0.0, 0.45)
         self.assertGreater(ridge.mean(), 1.5 * valley.mean())
         self.assertGreater(valley[0] / valley[2], ridge[0] / ridge[2])
-        worst = masses.colour(dye, x, np.zeros(n), np.zeros(n), 3, np.zeros(n)).mean()
+        worst = own.colour(dye, x, np.zeros(n), np.zeros(n), 3, np.zeros(n)).mean()
         self.assertGreater(worst, 0.4 * (ridge.mean() + valley.mean()) / 2)
 
     def test_nothing_shaped_is_thinner_than_three_game_pixels(self):
@@ -168,7 +225,7 @@ class Masses(unittest.TestCase):
             for start, rows, cols, along in made["locks"]:
                 p = made["v"][start:start + rows * cols].reshape(rows, cols, 3)
                 wide = np.linalg.norm(np.diff(p, axis=1), axis=2).sum(axis=1)
-                self.assertGreaterEqual(wide[along <= hair.TIP].min(), hair.THINNEST - 1e-6, style)
+                self.assertGreaterEqual(wide[along <= own.TIP].min(), own.THINNEST - 1e-6, style)
 
     def test_every_piece_has_its_own_paint(self):
         """The baked light and shade is each piece's own, so no two may share a place in the texture."""
@@ -180,17 +237,16 @@ class Masses(unittest.TestCase):
                     self.assertTrue((low >= b).any() or (high <= a).any(), style)
 
     def test_hanging_locks_are_round_and_not_blades(self):
-        made = self.made[next(s for s in self.styles if "frame" in hair.STYLES[s])]
+        made = self.made[next(s for s in self.styles if "frame" in own.STYLES[s])]
         self.assertGreaterEqual(len(made["hanging"]), 2)
         for start, rows, sides in made["hanging"]:
             p = made["v"][start:start + rows * sides].reshape(rows, sides, 3)[rows // 2]
             size = np.linalg.svd(p - p.mean(axis=0))[1]
             self.assertGreater(size[1], 0.35 * size[0])
 
-    def test_it_lies_on_the_skull_and_needs_no_alpha(self):
+    def test_it_lies_on_the_skull(self):
         for style, made in self.made.items():
             self.assertGreater(Ball().off(made["v"])[0].min(), -0.008, style)  # a hanging lock's root is buried
-            self.assertFalse(hair.is_cut(np.array(made["coords"])[:, 0, 2]).any())
 
 
 class Speckle(unittest.TestCase):
@@ -213,12 +269,8 @@ class Brief(unittest.TestCase):
         for key in ("style", "way"):
             self.assertTrue(catalog.part_errors([good[0], {**good[1], key: "wig"}], man), key)
         self.assertTrue(catalog.part_errors([{"part": "head", "style": "swept"}], man))
-        pack = [{"part": "head"}, {"part": "hair_parted", "way": "pack2"}]
-        self.assertEqual(catalog.part_errors(pack, man), [])
-        self.assertTrue(catalog.part_errors([pack[0], {**pack[1], "way": "locks"}], man))
-        self.assertTrue(catalog.part_errors([{"part": "head", "way": "pack2"}], man))
-        self.assertEqual(set(hair.STYLES), set(catalog.HAIR_STYLES))
-        self.assertEqual(set(hair.WAYS), set(catalog.HAIR_WAYS))
+        self.assertTrue(catalog.part_errors([{"part": "head"}, {"part": "hair_parted", "way": "locks"}], man))
+        self.assertEqual(set(own.STYLES), set(catalog.HAIR_STYLES))
 
 
 if __name__ == "__main__":
