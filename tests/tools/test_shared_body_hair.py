@@ -272,6 +272,13 @@ class Brief(unittest.TestCase):
         self.assertTrue(catalog.part_errors([{"part": "head"}, {"part": "hair_parted", "way": "locks"}], man))
         self.assertEqual(set(own.STYLES), set(catalog.HAIR_STYLES))
 
+    def test_side_buns_never_go_under_a_hood(self):
+        """They stick out through it like horns."""
+        head, buns, hood = ({"part": p} for p in ("f_head", "f_hair_buns", "f_hood"))
+        woman = catalog.SKELETONS["female"]
+        self.assertEqual(catalog.part_errors([head, buns], woman), [])
+        self.assertTrue(catalog.part_errors([head, buns, hood], woman))
+
 
 if __name__ == "__main__":
     unittest.main()
