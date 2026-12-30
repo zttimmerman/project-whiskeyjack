@@ -24,4 +24,4 @@ To play one: start the game with `WHISKEYJACK_UI_THEME=b` (or `c`) in the enviro
 
 ## Recommendation
 
-See PR for the photos. After the choice: keep one theme as `SHIPPED` in `scripts/ui/UiTheme.gd`, and delete the other two and the override. If A wins, also delete `assets/fonts/alegreya/`, `assets/textures/ui/`, `scripts/tools/make_ui_textures.py` and its CI step. If B or C wins, the art bible's and CLAUDE.md's font and panel rules change with it.
+See PR #107 for the photos. After the choice: keep one theme as `SHIPPED` in `scripts/ui/UiTheme.gd`, and delete the other two and the override. If A wins, also delete `assets/fonts/alegreya/`, `assets/textures/ui/`, `scripts/tools/make_ui_textures.py` and its CI step. If B or C wins, the art bible's and CLAUDE.md's font and panel rules change with it.
