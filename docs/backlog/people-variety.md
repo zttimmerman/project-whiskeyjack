@@ -1,7 +1,7 @@
 ---
 id: people-variety
 title: "Make every person tell apart: heights, more kinds of face, and a sameness check"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [shared-body-people]
@@ -56,3 +56,5 @@ Built 2026-12-29. The user saw the first eight the same day (scope 6 and 7); the
 - **Eyes:** the packs' show 1.7 times the area of MakeHuman's average head's (1.5 for the women, allowing for her smaller head). New people's are 11% (men) and 16% (women) smaller each way, their brows are 38% thinner, and the women's lash wings are gone.
 - **The player and Idrenna** keep the look the user approved (`grounded: false`), byte for byte.
 - **Still alike:** eyes and brows (one shape for each sex, only narrowed or moved), the way villagers stand and move, and the clothes. The packs have three hair styles for each sex.
+
+- **The user's look (2026-12-29),** on https://claude.ai/artifact/GSb29hZ2Cbwk3S5kgmLt8Y: go ahead, with `younger-faces` and `hair-kit` as follow-ups. A fresh agent matched 8 of 8 in both blind tests.

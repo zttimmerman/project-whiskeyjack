@@ -1,7 +1,7 @@
 ---
 id: decide-grounded-hero
 title: "Should the player and Idrenna get the grounded faces too?"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: [people-variety]
@@ -10,6 +10,10 @@ branch: null
 pr: null
 updated: 2026-12-29
 ---
+## Goal
+
+The user decides whether the approved characters get the grounded face.
+
 ## Question
 
 New people have smaller eyes, thinner brows and skin with form, wear and dirt painted in (`people-variety`). The player (`line_soldier`) and Keeper Idrenna keep the faces the user approved, so beside a villager they look smoother and wider-eyed.
@@ -29,3 +33,7 @@ B, seen on a photo page first.
 ## Serves
 
 Every scene where the player or Idrenna stands beside someone.
+
+## Outcome
+
+The player: yes, "I'd lean making him on the younger side" (the user, 2026-12-29), done in `younger-faces`. Idrenna: only after the user sees a comparison photo, made in the same item.
