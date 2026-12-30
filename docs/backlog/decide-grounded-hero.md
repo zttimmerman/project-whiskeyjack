@@ -36,4 +36,4 @@ Every scene where the player or Idrenna stands beside someone.
 
 ## Outcome
 
-The player: yes, "I'd lean making him on the younger side" (the user, 2026-12-29), done in `younger-faces`. Idrenna: only after the user sees a comparison photo, made in the same item.
+The player: yes, "I'd lean making him on the younger side" (the user, 2026-12-29), done in `younger-faces`. Idrenna: yes too. On the comparison photo the user liked "the more sinister/older idrenna"; done in the same item, with her eye sockets eased so she doesn't read as a skeleton under the hood.

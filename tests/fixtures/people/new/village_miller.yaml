@@ -2,7 +2,7 @@ asset_id: village_miller
 type: character
 source: shared_body
 brief: |
-  The miller of Oskett, in his late forties: short, big-bellied and bald, clean-shaven, small eyes set close in a heavy, jowly face.
+  The miller of Oskett, about sixty: short, big-bellied and bald, clean-shaven, small eyes set close in a heavy, jowly face.
 triangle_budget: 15000
 texture_size: 1024
 target_size_m: 1.8
