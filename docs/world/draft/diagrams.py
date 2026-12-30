@@ -6,8 +6,8 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&display=swap">
 <style>:root{{color-scheme:dark}}*{{box-sizing:border-box;min-width:0}}body{{margin:0;background:#1a1614;color:#e9dfcd;font:18px/1.5 Alegreya,Georgia,serif;overflow-x:clip}}
 section,header{{padding:clamp(28px,4vw,56px) max(5vw,16px)}}section>*,header>*{{max-width:1120px;margin-inline:auto}}
-section:nth-of-type(odd){{background:#26201c}}h1{{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 auto 10px}}h2{{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 auto 12px}}h3{{font-size:21px;margin:10px 0 2px}}p{{margin:0 0 12px}}section>p,header>p{{max-width:1120px}}section>p>span,header>p>span{{display:block;max-width:68ch}}
-svg{{display:block;width:100%;height:auto;font-family:Alegreya,Georgia,serif}}.scroll{{overflow-x:auto}}.wide{{min-width:720px}}
+section:nth-of-type(odd){{background:#26201c}}h1{{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 auto 10px}}h2{{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 auto 12px}}h3{{font-size:21px;margin:10px 0 2px}}p{{margin-block:0 12px}}section>p,header>p{{max-width:1120px}}section>p>span,header>p>span{{display:block;max-width:68ch}}
+svg{{display:block;width:100%;height:auto;font-family:Alegreya,Georgia,serif}}.scroll{{overflow-x:auto;margin-bottom:14px}}.wide{{min-width:720px}}
 ol.story{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}@media(max-width:1100px){{ol.story{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}@media(max-width:520px){{ol.story{{grid-template-columns:minmax(0,1fr)}}}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px}}figure{{margin:0}}figcaption{{padding-top:8px}}
 dl{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 34px;margin-block:0}}dl.pair{{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}}dt{{font-weight:700;font-size:20px;color:#ffb25c}}dd{{margin:0}}ul{{padding-left:20px}}li{{margin-bottom:8px}}ol.story li{{margin:0}}small{{font-size:15px;color:#b9ab95}}</style>"""
@@ -77,25 +77,45 @@ b='<rect width="420" height="230" fill="#211c19"/>'
 for i,c in enumerate([GR,SL,RD,LF]): b+=slab(50+50*i,170-38*i,210,38,STONE[3-i],[(50+50*i+60,190-38*i,42,13,c)])
 b+='<path d="M50 118L170 28" stroke="#e9dfcd" stroke-width="3" marker-end="url(#ar)"/>'
 stair=svg(420,230,b,"A staircase where every step has a new colour")
-b='<rect width="960" height="300" fill="#211c19"/>'
-for ox,c,g,n in((0,"#a8957c",STONE[0],"Our age"),(490,"#6f7f8c","#39424a","The last age")):
-    b+=f'<path d="M{ox+20} 250V205q110 -60 220 -18t210 -10V250z" fill="{g}"/>'
-    b+=t(ox+235,285,n,18)
-b+=house(110,186,2.2)+house(190,176,2.2)+house(300,192,2.2)+man(262,192,s=1.6)
-b+=f'<g fill="#7e93a3"><path d="M600 192v-70l14 -20l14 20v70zM680 178v-104l18 -26l18 26v104zM790 192v-62l14 -20l14 20v62z"/></g>'+man(752,192,ICE,1.6)
-b+='<path d="M290 160C400 60 600 60 735 150" fill="none" stroke="#e9dfcd" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>'+t(480,60,"the same hill",17)
-cross=svg(960,300,b,"The same hill in two ages, with a person crossing from one to the other","wide")
+# crossing: the same spot, but the ground is only half remembered
+stone=lambda x,y,c:f'<path d="M{x-7} {y}l2 -34q5 -8 11 0l2 34z" fill="{c}"/>'
+b='<rect width="960" height="380" fill="#211c19"/>'
+b+=f'<path d="M20 310V262q100 -56 220 -22t210 -4V310z" fill="{STONE[0]}"/>'
+b+=''.join(f'<path d="M{x} {y}l-5 16" stroke="{BL}" stroke-width="1.6" opacity=".7"/>' for x,y in [(50+(i*97)%410,126+(i*59)%84) for i in range(26)])
+b+=house(96,248,2.2)+house(176,236,2.2)+house(352,248,2.2)+stone(300,247,"#a8957c")+man(262,243,s=1.6)
+b+='<path d="M510 310V250L560 215L612 232L716 70L790 176L836 150L940 258V310z" fill="#b9ab95" opacity=".55"/><path d="M716 70L790 176L768 260H728z" fill="#efe9dc" opacity=".22"/>'
+b+='<path d="M510 310V268q110 -30 215 -8t215 6V310z" fill="#9b8a70"/>'
+b+=f'<g fill="#5d5145"><path d="M560 262v-46h10v18h12v-26h12v54zM850 266v-30h14v-14h10v44z"/></g>'+stone(700,258,"#5d5145")+man(662,256,"#211c19",1.6)
+b+='<path d="M268 200C340 90 560 90 656 212" fill="none" stroke="#e9dfcd" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>'+t(440,92,"the same spot",17)
+b+=t(235,340,"Our age",19,w=700)+t(235,362,"a hill, in the rain",16)+t(725,340,"The last age",19,w=700)+t(725,362,"a mountain, bone dry, and the same standing stone",16)
+cross=svg(960,380,b,"One spot in two ages. In ours it is a wet hill with a village. In the last age it is a dry plain under a mountain. The same standing stone is in both.","wide")
+# the two maps don't line up: equal lengths, shifted
+b='<rect width="960" height="400" fill="#211c19"/>'
+b+=slab(250,120,670,46,STONE[0])+slab(40,276,670,46,"#6f624f")
+b+='<path d="M250 86V350M710 86V350" stroke="#e9dfcd" stroke-width="1.2" stroke-dasharray="3 6" opacity=".7"/>'
+b+=f'<path d="M40 276H190V292q-75 14 -150 0z" fill="{BL}"/>'
+for x in (300,345,390): b+=f'<path d="M{x} 120q18 -26 36 0z" fill="#59664f"/><rect x="{x+14}" y="109" width="8" height="11" fill="#211c19"/>'
+b+=house(560,120,1.5)+man(500,120,s=1.4)+house(760,120,1.5)+house(830,120,1.5)+man(804,120,s=1.4)
+b+='<path d="M430 276v-26h9v26zM452 276v-18h9v18zM600 276v-34h11v34z" fill="#a8957c"/>'+man(500,276,ICE,1.4)+man(206,276,ICE,1.4)
+b+='<path d="M500 174V240M524 240V174" stroke="#e9dfcd" stroke-width="2.4" marker-end="url(#ar)"/>'
+b+=f'<path d="M224 262H282" stroke="{ICE}" stroke-width="2.4" marker-end="url(#ar)"/>'
+b+='<path d="M815 176V226" stroke="#b9ab95" stroke-width="2.4" stroke-dasharray="6 6"/><path d="M805 234l20 20m0 -20l-20 20" stroke="#d98a72" stroke-width="3"/>'
+b+=t(145,232,"nothing above it",16)+t(815,280,"nothing below it",16)
+b+=t(480,56,"Our age",19,w=700)+t(375,380,"The last age",19,w=700)
+b+=t(145,346,"a lost region",17,c=LF)+t(815,78,"a new region",17,c=LF)+t(480,212,"cross here",16,"end")
+maps=svg(960,400,b,"Two ages drawn as layers of equal length, one shifted sideways. Where they overlap you can cross. A lost region of the old age has nothing above it; a new region of ours has nothing below it.","wide")
 head=HEAD.replace("{{","{").replace("}}","}")
 import re
-head=re.sub(r'content="An illustrated.*?"','content="An illustrated explainer of a fantasy world\'s cosmology in stone and ember colours. Diagrams show ages as steps of a staircase, a four-panel storyboard of realms melting into a new world, and how a person crosses between ages. Ends with weak spots and open questions. Also: worldbuilding storyboard, magic system diagram."',head)
+head=re.sub(r'content="An illustrated.*?"','content="An illustrated explainer of a fantasy world\'s cosmology in stone and ember colours. Diagrams show ages as steps of a staircase, a four-panel storyboard of realms melting into a new world, and how a person crosses between ages. Shows how two ages only partly overlap, and ends with open questions. Also: worldbuilding storyboard, magic system diagram."',head)
 html=head+f'''</head><body>
-<header><h1>Each age is made from the last</h1><p><span>The staircase is the order things were made in. Nobody can walk down it. <small>Third draft for discussion. Nothing here is final.</small></span></p><div class="scroll">{hero}</div><p><span>Every age is the same size, and each one covers the whole world. They’re drawn fanned out, like cards, so you can see them all.</span></p></header>
+<header><h1>Each age is made from the last</h1><p><span>The staircase is the order things were made in. Nobody can walk down it. <small>Fourth draft, for discussion. Nothing here is final.</small></span></p><div class="scroll">{hero}</div><p><span>Every age is the same size, and each one covers the whole world. They’re drawn fanned out, like cards, so you can see them all.</span></p></header>
 <section><h2>How Reaches become the next step</h2><ol class="story">{story}</ol><p><span>A Reach is one people’s picture of the world. When every picture runs together, what’s left is one picture that everybody shares, and a picture everybody shares is what “real” means here.</span></p></section>
 <section><h2>One age’s magic is the next age’s nature</h2><p><span>Whatever melts in becomes part of how the new world works. These are examples, not decisions.</span></p><dl><div><dt>A people of cold and forgetting</dt><dd>In the next age: winter, and the way old people lose names.</dd></div><div><dt>A people who counted the stars</dt><dd>In the next age: tides and seasons that keep time.</dd></div><div><dt>Our Empire of roads and orders</dt><dd>In the next age: perhaps rivers that run perfectly straight.</dd></div></dl></section>
 <section><h2>Why it isn’t a wheel</h2><div class="two"><figure>{wheel}<figcaption>A wheel comes back to where it began.</figcaption></figure><figure>{stair}<figcaption>A stair repeats the way steps are made, but each is made of different peoples, so no age ever returns.</figcaption></figure></div></section>
-<section><h2>Crossing to an older age</h2><div class="scroll">{cross}</div><p><span>You cross where the layers wear thin, and you stay in the same spot. It’s what remains of that age, not the past itself, so its history can’t be changed.</span></p></section>
-<section><h2>Is this a Reach or an older age?</h2><dl class="pair"><div><dt>An older age: “I know this place”</dt><dd>The same hills and rivers, under someone else’s ruins. A whole world, with weather, distance and decay.</dd></div><div><dt>A Reach: “This isn’t a place”</dt><dd>One people’s obsession, made solid. No map matches it, and one idea rules everything: only cold, only stillness, only fire.</dd></div></dl></section>
+<section><h2>Crossing to an older age</h2><div class="scroll">{cross}</div><p><span>You cross where the layers wear thin, and you arrive in the same spot. It’s what remains of that age, not the past itself, so its history can’t be changed. The ground half remembers its shape: you should feel you know the place, and be wrong about it.</span></p></section>
+<section><h2>The two maps don’t line up</h2><div class="scroll">{maps}</div><dl class="pair"><div><dt>A lost region</dt><dd>It’s in the old age and not in ours. With nothing above it, there’s no way home from here: you walk back to where the maps overlap.</dd></div><div><dt>A new region</dt><dd>It’s in our age and matches nothing in any other. With nothing below it, there are no barrows and no old magic.</dd></div></dl></section>
+<section><h2>Is this a Reach or an older age?</h2><dl class="pair"><div><dt>An older age: “I know this place”</dt><dd>Nearly your map, with things the wrong size or missing, under someone else’s ruins. A whole world, with weather, distance and decay.</dd></div><div><dt>A Reach: “This isn’t a place”</dt><dd>One people’s obsession, made solid. No map matches it, and one idea rules everything: only cold, only stillness, only fire.</dd></div></dl></section>
 <section><h2>What happens to a Reach’s magic</h2><dl><div><dt>Most of it melts in</dt><dd>It stops being magic and becomes nature in the next age. Nobody can draw on it again.</dd></div><div><dt>Some of it sticks</dt><dd>A Reach that wouldn’t melt keeps its power, frozen, on the older step.</dd></div><div><dt>A little is shared</dt><dd>Fire belongs to every people, so it carries on unchanged.</dd></div></dl></section>
 <section><h2>What this explains</h2><dl><div><dt>Stillreach</dt><dd>A Reach that refused to melt. It stopped its own time to survive, and now sticks up through our age like a stone in a field.</dd></div><div><dt>Lowfire</dt><dd>Every people kept fires, so every age has the same fire in it. It’s the one thing that needs no translation.</dd></div><div><dt>The Empire’s waking god</dt><dd>The start of the next melt. Whoever shapes the mixture shapes the next world.</dd></div></dl></section>
-<section><h2>Weak spots and open questions</h2><ul><li>Why do the hills and rivers survive a melt when so much else changes? Suggested: the land is the slowest thing to forget its shape.</li><li>How do people survive the melt? Suggested: a few shelter around a fire, since fire is in both ages.</li><li>What was the first step made from, when there was nothing below it?</li></ul></section></body></html>'''
+<section><h2>Open questions</h2><ul><li>What’s at the bottom, and what was the first step made from?</li><li>Whose seat is the ending about?</li><li>How do people survive the melt? Suggested: a few shelter around a fire, since fire is in both ages.</li></ul></section></body></html>'''
 open(sys.argv[1],"w").write(html)
