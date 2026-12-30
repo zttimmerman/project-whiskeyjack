@@ -35,20 +35,25 @@ Every NPC, human enemy, and the player.
 
 ## Pilot results (2026-12-29)
 
-`scripts/shared_body/hair.py` grows hair on any of our heads from a list of numbers: it finds the hairline, combs locks over the skull and paints their strands. `scripts/tools/trials/hair/pilot.py` builds and photographs the ways (`build`, `photos`, `clean`); photos are local, in `.replay-out/hair/<way>/`. The choice is `decide-hair-way`.
+`scripts/shared_body/hair.py` grows hair on any of our heads from a list of numbers: it finds the hairline, combs locks over the skull and paints their strands. `scripts/tools/trials/hair/pilot.py` builds, photographs and measures the ways (`build`, `photos`, `clean`); photos are local, in `.replay-out/hair/<way>/`. The choice is `decide-hair-way`.
 
-| | Pack's (today) | `locks` | `strips` | `mix` |
-|---|---|---|---|---|
-| Hair triangles, man / woman | 1,509 / 1,866 (with brows) | 3,472 / 2,672 | 2,376 / 3,504 | 3,381 / 3,219 |
-| Whole person | 14,767 / 14,769 | 14,767 / 14,769 | 14,769 / 14,767 | 14,767 / 14,768 |
-| Under a hood | not built | 807 / 1,286 | 2,384 / 3,504 | 1,800 / 2,269 |
-| Draw calls | 1 | 1 | 2 | 2 |
-| Texture in memory | 682 KB | 682 KB | 1,365 KB | 1,365 KB |
+**The first three ways failed at talking distance.** Their locks were about a pixel wide in the game, so the hair broke up into dots. `broad` has fewer, wider locks (never under 3 game pixels, 14 mm, before the tip; a test holds it), soft paint, and a smooth hair-coloured layer underneath so a gap never shows black.
 
-- The person stays at the same total because the rest of them is reduced to make room: 800 to 2,000 triangles come out of clothes and body.
-- All three ways share the painted hairline and brows, which are the biggest single gain and need no alpha.
-- Alpha also costs a little colour in the rest of the atlas: the compressed cloth is blotchier up close in `strips` and `mix`.
-- Edges are clean in all three at play distance, where the ways can't be told apart.
-- Built twice, each is byte for byte the same.
+| Man / woman | Pack's (today) | `locks` | `strips` | `mix` | `broad` |
+|---|---|---|---|---|---|
+| Speckle at the talk camera | 8.5% / 14.2% | 18.7% / 25.9% | 14.3% / 16.1% | 17.8% / 16.8% | 11.5% / 9.0% |
+| Near-black pixels in the hair | 1.9% / 1.2% | 4.1% / 1.8% | 3.1% / 2.4% | 4.1% / 3.7% | 1.2% / 0.2% |
+| Hair triangles (the pack's with brows) | 1,509 / 1,866 | 3,472 / 2,672 | 2,376 / 3,504 | 3,381 / 3,219 | 2,983 / 2,962 |
+| Hair triangles under a hood | not built | 807 / 1,286 | 2,384 / 3,504 | 1,800 / 2,269 | 657 / 880 |
+| Draw calls | 1 | 1 | 2 | 2 | 1 |
+| Texture in memory | 682 KB | 682 KB | 1,365 KB | 1,365 KB | 682 KB |
 
-**What still looks wrong:** strands read as carved or wiry close up, most in `locks`; the men's crown shows the ends of strips as square steps in `strips`; the woman's temple is bare between fringe and ear, and a dark band shows where the fringe starts; `mix` hangs its fringe over her eye; the tied hair is darker than the pack's at the back. Beards aren't made yet.
+Speckle is the average brightness step between neighbouring pixels inside the hair, as a share of the hair's own brightness (`speckle.py`). It also counts wanted contrast between big shapes, so it finds dots but doesn't rank looks.
+
+- **`broad` against the pack at talking distance:** the woman is level or slightly better: the same framed face, less broken up. **The man is not better:** close, and far cleaner than `locks`, but the pack's one big wave reads more clearly, and thin dark lines still show between his front locks.
+- Up close `broad` beats the pack on both, mostly through the painted hairline and brows, which all our ways share.
+- Everyone stays within the character budget (14,771 and 14,773 with a hood); body and clothes give up 1,100 to 1,500 triangles for `broad`.
+- Each way builds byte for byte the same twice.
+- 4x MSAA takes `locks` only to 16.2% / 22.1%, so missing anti-aliasing was not the cause. It does clean up outlines: `character-edge-msaa`.
+
+**What still looks wrong in `broad`:** he has a loose lock end over the ear, and a pale patch of thin painted hair below it; his hair is lighter than the pack's from behind; her two side locks look like flat blades from the side; her fringe leaves a bare triangle at the parting. Beards aren't made yet.

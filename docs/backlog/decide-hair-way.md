@@ -12,19 +12,19 @@ updated: 2026-12-29
 ---
 ## Question
 
-`hair-kit` stops here for a choice between three ways of making the same two hairstyles. Two of them cut the hair's edge out of the texture with alpha, which the art bible doesn't mention: it allows albedo only.
+`hair-kit` stops here for a choice. Should our own hair replace the pack's, and made which way? Two of the ways cut the hair's edge out of the texture with alpha, which the art bible doesn't mention: it allows albedo only.
 
 ## Options
 
-- **A. `locks`:** overlapping solid locks with painted strands. No alpha, so no rule changes. One draw call. The crispest fringe and bun; up close the strands can look carved.
-- **B. `mix`:** solid locks, with cut-out strips only at the hairline and ends. Softer ends. A second draw call and twice the texture memory for each person, and a new line in the art bible.
-- **C. `strips`:** all cut-out strips. The softest on the man, but square ends show on the crown. The same cost as B.
+- **A. `broad`:** wide solid locks over a smooth layer, softly painted. No alpha. Holds together at talking distance, where the other three break up into dots.
+- **B. Keep the pack's hair** and take only the painted hairline and brows from the pilot. The least work; three styles per sex, repeating.
+- **C. `locks`, `mix` or `strips`:** finer strands. Good close up, speckled in the game. `mix` and `strips` also cost a second draw call, twice the texture memory and a new line in the art bible.
 
-Photos: `.replay-out/hair/<way>/` (local), same cameras for all, beside the pack's hair. Numbers: `hair-kit`.
+Photos: `.replay-out/hair/<way>/` (local), same cameras for all. Judge the `talk` ones first. Numbers: `hair-kit`.
 
 ## Recommendation
 
-A. The painted hairline and brows give most of the gain and are the same in all three; alpha adds little that shows at talking distance.
+A. The woman is level with the pack at talking distance or slightly better, and both are better close up. The man's shape is not yet as clear as the pack's, so his first style in the kit should be fewer, larger masses.
 
 ## Serves
 
