@@ -17,7 +17,7 @@ Once the user approves the draft (`decide-world-draft`), it becomes canon and th
 ## Scope
 
 - Apply `docs/world/draft/what-changes.md` to `docs/world/00`–`07`, the two items and `NPC.tscn`'s default name, with the user's edits
-- Move `the-ages.md` to `docs/world/08-ages.md`, without its daggers. Move the diagrams beside it
+- Move `the-ages.md` to `docs/world/08-ages.md`, without its daggers. Move the draft's diagrams beside it, and never edit the user's frozen copy, `docs/world/diagrams/ages-and-reaches.html`
 - In `docs/world/canon.json`, turn each `pending` status into the real one and update the sources. The check then fails on every leftover "Elder"
 - Settle how high the Longsteps' risers are: the docs say both chest-high and taller than a person
 - Remove the draft notes from the lore skill

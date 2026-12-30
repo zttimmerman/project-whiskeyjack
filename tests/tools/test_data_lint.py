@@ -12,6 +12,7 @@ expects today's data to pass.
 """
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -183,6 +184,15 @@ class CanonFile(unittest.TestCase):
 
     def test_todays_canon_and_data_pass(self):
         self.assertEqual(lore_names.lint(), [])
+
+
+class DraftPage(unittest.TestCase):
+    def test_committed_page_matches_its_generator(self):
+        draft = Path(ROOT) / "docs" / "world" / "draft"
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "page.html"
+            subprocess.run([sys.executable, str(draft / "diagrams.py"), str(out)], check=True)
+            self.assertEqual(out.read_bytes(), (draft / "ages-and-reaches-draft.html").read_bytes())
 
 
 if __name__ == "__main__":
