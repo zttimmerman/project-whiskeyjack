@@ -20,8 +20,6 @@ library: data/animations/keeper_library.tres
 animations: [idle, walk]
 palette: [Peat Black, Barrow Oak]
 face: {age: 1}
-# She keeps the hair and brows the user approved her with
-painted_hair: false
 # Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
 parts:
   - {part: f_head}

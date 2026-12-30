@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-30T04:43:10+00:00",
+      "timestamp": "2026-12-30T11:27:57+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier.yaml",
@@ -121,7 +121,7 @@
         },
         {
           "path": "scripts/shared_body/hair.py",
-          "sha256": "064a0fefb4db37db29fc6c8fce14516f2bb5289467a4891065a5d7c977efc690"
+          "sha256": "8d01ff61eafd1263748d10a918596f253f2c7ec24c4c80b2c202e613668b7a41"
         },
         {
           "path": "scripts/shared_body/heads.py",
@@ -4350,7 +4350,7 @@
     "sha256": "f5942e1183448924f23828eb76be3b7a12647dbd5c262d4ea9467d6e2abb6d69"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T04:43:11+00:00",
+  "updated_at": "2026-12-30T11:27:57+00:00",
   "judgments": [
     {
       "kind": "verdict",
