@@ -6,8 +6,8 @@ kind: feature
 targets: []
 after: [keeper-robe]
 phase: C
-branch: feature/miller-apron
-pr: 101
+branch: feature/herb-seller-cloak
+pr: null
 updated: 2026-12-30
 ---
 ## Goal
@@ -49,7 +49,18 @@ Heavy undyed linen with a bib, a neck loop and ties in a bow at the back, dusted
 - **Fixed on the way:** a skirt like a bell (it took more than three small tuning runs), flour that looked like satin, straps that looked like a hose.
 - **Still short of the live shape:** the skirt is fuller, more so on slim wearers, and it bulges over the leading thigh in the walk.
 
-**Left:** the user's word on the apron (photo page), a garment for the herb seller, the cloak and the skirt. New designs start live in the user's Blender, so the user is asked first. Then the fresh-agent test.
+## Part 3 (2026-12-30): the herb seller's cloak
+
+A short, worn cloak in dark olive, pinned under the throat, open over both arms, with a pouch and three bundles of dried herbs at the belt. The herb seller wears it as a test person (`tests/fixtures/people/clothes/herb_seller_cloak.yaml`); nobody who ships changed.
+
+- **Shaped live first,** in 2.5 minutes and 6 looks, then written as `scripts/shared_body/cloak.py` and `belt_goods.py`. The pouch and the herbs are rigid, on the hips' bone, and are worn with or without the cloak.
+- **Settings:** length, width, folds, wear and dyes for the cloak; the side and dyes for what hangs at the belt. The tables are in the asset-pipeline skill.
+- **The build refuses clipping:** more than 0.5 cm of arm, sleeve, tunic or trousers through the cloak, or 1 cm of thigh or hand over a pouch or a bundle, in any frame of the wearer's clips. On nine bodies, both sexes, slim to heavy, the cloak measures 0.0 with its settings at 0 and at 1.
+- **Slim and heavy men wear it by settings only:** `slim_man_cloak.yaml`, `heavy_man_cloak.yaml`.
+- **Still short of the live shape:** the back is wider than the one shaped live, because the idle and the walk hold the elbows out and back.
+- **The user's word on it:** `decide-herb-sellers-cloak`.
+
+**Left:** the skirt, and then the fresh-agent test. New designs start live in the user's Blender, so the user is asked first.
 
 ## Serves
 
