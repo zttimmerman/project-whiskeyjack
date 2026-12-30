@@ -1,0 +1,30 @@
+# The robe on the male body. Not in the game. Try him lean and heavy: robed_man@build=-1, robed_man@build=1
+asset_id: robed_man
+type: character
+source: shared_body
+brief: |
+  A man of about forty in a hooded wool robe.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.78
+skeleton: assets/shared_body/male_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_man_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: square, age: 0.35, nose: 0.3, cheeks: -0.2, skin: fair}
+parts:
+  - {part: head}
+  - {part: hands, keep: 0.6}
+  - {part: beard, keep: 0.6, dye: brown_hair}
+  - {part: brows, keep: 0.4, dye: brown_hair}
+  - {part: eyes, keep: 0.5}
+  - {part: ranger_hood, cloth: peat, leather: oak, metal: peat}
+  - {part: ranger_sleeves, keep: 0.45, cloth: peat, leather: peat, metal: peat}
+  - {part: peasant_tunic, cloth: oak, leather: peat, metal: oak}
+  - {part: peasant_trousers, keep: 0.4, cloth: peat, leather: peat}
+  - {part: peasant_boots, keep: 0.4, cloth: peat, leather: peat, metal: peat}
+  - {part: wool_sleeves, cloth: peat}
+  - {part: robe, cloth: oak, mantle: peat, patches: [left]}

@@ -6,7 +6,7 @@
     python3 scripts/tools/trials/clothes/people.py clean               # take the trial meshes out of assets/meshes
 
 A name is a brief in tests/fixtures/people/clothes/ or assets/briefs/. `@` and settings change it for one trial, such as
-robed_shepherd@build=-1 or robed_shepherd@f_robe.length=0.5@f_robe.patches=back_left. Building needs the packs in .downloads/.
+"robed_shepherd@build=-1" or "plain_robe@f_robe.length=1@f_robe.patches=[left, right]". Building needs the packs in .downloads/.
 Photos put the meshes in assets/meshes/ for Godot to import, until `clean`. The stretch limit and the brief's rules are checked
 as they are for a person who ships; the sameness of faces isn't.
 """
@@ -39,7 +39,7 @@ def brief_of(name):
     brief = pipeline.parse_brief_yaml(path.read_text(), path)
     for change in changes:
         key, value = change.split("=")
-        value = pipeline._parse_scalar(value)
+        value = pipeline._parse_mapping(f"{{x: {value}}}", name, 0)["x"]
         if "." in key:
             part, key = key.split(".")
             next(p for p in brief["parts"] if p["part"] == part)[key] = value
