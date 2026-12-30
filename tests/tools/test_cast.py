@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests for telling people apart (scripts/tools/cast.py): heights, and the check that no two shared-body characters read
-as the same person. tests/fixtures/people/ holds the two pairs the user judged alike (2026-12-29), as they were, and new/ their new briefs.
+as the same person. tests/fixtures/people/ holds the two pairs the user judged alike (2026-12-29), as they were,
+the two women it called sisters later that day (_v2), and new/ their new briefs.
 Pure Python: python3 tests/tools/test_cast.py"""
 import copy
 import sys
@@ -15,7 +16,10 @@ from pipeline import shared_body_catalog  # noqa: E402
 
 JUDGED = ROOT / "tests" / "fixtures" / "people"
 # As photographed: their heights weren't in the brief
-HEIGHTS = {"test_smith": 1.81, "village_miller": 1.81, "test_shepherd": 1.64, "herb_seller": 1.68}
+HEIGHTS = {"test_smith": 1.81, "village_miller": 1.81, "test_shepherd": 1.64, "herb_seller": 1.68,
+           "herb_seller_v2": 1.65, "test_alewife_v2": 1.73}
+
+REDONE = {"test_smith", "village_miller", "test_shepherd", "herb_seller"}
 
 
 def new_people():
@@ -38,9 +42,21 @@ class Alike(unittest.TestCase):
 
     def test_the_same_people_with_new_briefs_pass(self):
         people = new_people() + cast.committed()
-        self.assertEqual({b["asset_id"] for b in new_people()} & set(HEIGHTS), set(HEIGHTS))
+        self.assertEqual({b["asset_id"] for b in new_people()} & REDONE, REDONE)
         for person in new_people():
             self.assertEqual(cast.errors(person, people), [], person["asset_id"])
+
+    def test_two_heads_with_the_same_features_are_sisters(self):
+        """The user on people-variety's last photos: the alewife and the herb seller need "different noses or other
+        differentiators", not only a wider and a narrower face."""
+        sisters = [judged(name) for name in ("herb_seller_v2", "test_alewife_v2")]
+        errors = cast.errors(sisters[0], [sisters[1]])
+        self.assertIn("features", errors[0])
+        self.assertIn("face nose", errors[0])
+
+    def test_every_feature_is_a_face_setting(self):
+        self.assertLessEqual(set(cast.FEATURES), set(cast.FACE))
+        self.assertFalse({"length", "jaw", "cheeks", "chin", "forehead", "ears"} & set(cast.FEATURES))
 
     def test_the_failure_says_what_to_change(self):
         message = " ".join(cast.errors(judged("test_smith"), [judged("village_miller")]))

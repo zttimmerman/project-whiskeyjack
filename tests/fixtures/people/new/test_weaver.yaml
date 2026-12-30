@@ -2,7 +2,7 @@ asset_id: test_weaver
 type: character
 source: shared_body
 brief: |
-  A weaver in her fifties: the tallest woman in the village, spare and long-boned, a hooked nose, a strong chin and grey hair pinned up.
+  A weaver of about seventy: the tallest woman in the village, spare and long-boned, a hooked nose, a strong chin and grey hair pinned up.
 triangle_budget: 15000
 texture_size: 1024
 target_size_m: 1.8

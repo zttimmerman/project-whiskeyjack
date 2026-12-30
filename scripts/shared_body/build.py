@@ -32,6 +32,7 @@ import measure  # noqa: E402
 import meshkit as mk  # noqa: E402
 import paint  # noqa: E402
 import proportions  # noqa: E402
+import skin  # noqa: E402
 
 FILL = 0.985  # aim a little under the budget: the reducer overshoots by a few triangles
 SUPERSAMPLE = 2  # the atlas is baked at this multiple of its size
@@ -279,6 +280,18 @@ def cut_out(mat):
     return new
 
 
+def firm_planes(parts, body, amount):
+    """Shade a grounded face crisper than its mesh (faces.firmer)."""
+    o = next((parts[n] for n in catalog.HEADS if n in parts), None)
+    if not o:
+        return
+    normals = np.zeros(len(o.data.vertices) * 3)
+    o.data.vertices.foreach_get("normal", normals)
+    firm = faces.firmer(mk.positions(o), normals.reshape(-1, 3), body, amount)
+    layer = o.data.attributes.new(cloth.NORMAL, "FLOAT_VECTOR", "POINT")
+    layer.data.foreach_set("vector", firm.astype(np.float32).ravel())
+
+
 def export(parts, src, out, albedo):
     """Join, bind to the shared skeleton, one albedo-only material, one GLB."""
     o = mk.join([mk.copy(p, "x_" + p.name) for p in parts], "Character")
@@ -358,6 +371,8 @@ def run(args, report):
     seat_sleeves(by_name, src.names)
     seat_neck(by_name, src.names)
     seat_hair(by_name, body)
+    if (params.get("face") or {}).get("grounded"):
+        firm_planes(by_name, body, skin.between(*skin.FIRMER, params["face"]))
     shown = export(parts, src, args.output, albedo)
     v = mk.positions(shown)
     report["triangle_count"] = len(mk.triangles(shown))

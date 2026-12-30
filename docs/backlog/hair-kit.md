@@ -70,6 +70,7 @@ The user, on pack, `locks` and `broad`: "fine hair looks better at first on men,
 | Speckle at the talk camera | 8.5% / 14.2% | 8.2% / 15.9% | 18.7% / 25.9% | 11.5% / 9.0% | 9.2% / **17.7%** |
 | Near-black pixels in the hair | 1.9% / 1.2% | 1.0% / 1.8% | 4.1% / 1.8% | 1.2% / 0.2% | 0.5% / 2.7% |
 | Hair triangles (the pack's with brows) | 1,509 / 1,866 | 1,118 / 1,749 | 3,472 / 2,672 | 2,983 / 2,962 | 1,009 / 2,711 |
+| Under a hood | not built | 445 / 684 | 807 / 1,286 | 657 / 880 | 372 / 796 |
 
 The aim was 12% for the man and 14% for the woman. **The woman misses it both ways;** the pack's own hair is at 14.2%.
 

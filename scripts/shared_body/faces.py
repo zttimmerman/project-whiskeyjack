@@ -83,6 +83,11 @@ EYE_MIDDLE, EYE_ROUND, EYE_FADE = (0.0345, -0.064, EYE), (0.018, 0.035, 0.015), 
 BROWS_THINNER = 0.62
 BROWS_SUNK = {"male": 0.0012, "female": 0.0}  # metres closer to the skin, or his stand out as a shelf; hers would go under it
 
+# A grounded face is shaded a little crisper than its mesh: each normal leans further from the average of those within
+# FIRMER_REACH metres, by FIRMER_MOST degrees at most. The mesh doesn't move, and it holds under any light. How much further
+# is skin.FIRMER, by age: in full it also draws the folds from nose to mouth
+FIRMER_REACH, FIRMER_MOST = 0.009, 24
+
 
 def smooth(x, low, high):
     t = np.clip((x - low) / (high - low), 0, 1)
@@ -157,6 +162,24 @@ def thin_brows(v, body):
         out[side, 2] = middle + (z - middle) * BROWS_THINNER
     out[:, 1] += BROWS_SUNK[body]
     return out
+
+
+def firmer(v, normals, body, amount):
+    """The face's normals with its planes set apart, as an unsharp mask does an image. The neck, ears and skull keep theirs."""
+    r = to_reference(v, body)
+    share = smooth(r[:, 2], 1.545, 1.565) * (1 - smooth(r[:, 2], 1.695, 1.715)) * (1 - smooth(r[:, 1], -0.035, -0.010))
+    out = np.array(normals, dtype=float)
+    face = np.flatnonzero(share > 0)
+    near = np.flatnonzero(r[:, 1] < 0.03)
+    for i in range(0, len(face), 512):
+        at = face[i:i + 512]
+        weight = np.exp(-((v[at, None] - v[None, near]) ** 2).sum(axis=2) / (2 * FIRMER_REACH ** 2))
+        around = weight @ normals[near] / weight.sum(axis=1, keepdims=True)
+        lean = (normals[at] - around) * (amount * share[at])[:, None]
+        lean -= normals[at] * (lean * normals[at]).sum(axis=1, keepdims=True)  # sideways only
+        size = np.linalg.norm(lean, axis=1, keepdims=True)
+        out[at] = normals[at] + lean * np.minimum(1, np.tan(np.radians(FIRMER_MOST)) / np.maximum(size, 1e-9))
+    return out / np.linalg.norm(out, axis=1, keepdims=True)
 
 
 def limb(v, joints, along, upper, lower):

@@ -1,0 +1,49 @@
+{
+  "verdict": "escalate",
+  "summary": "Every assertion passes and nearly all the brief's elements are present, but the packet can't confirm the second stitched patch, or whether the sleeves' visible cut ends at the shoulders are covered once the arms are down.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "major",
+      "observation": "Both upper sleeves end in a straight, vertical cut edge at the shoulder. The edge shows against the shoulder layer instead of disappearing under it, so each sleeve reads as a separate dark tube butted onto the mantle, with a hard colour step. No background shows through the joint. The views are T-pose only, so severity in the idle and walk poses is unconfirmed.",
+      "evidence": "07_closeup_front.png and 08_closeup_back.png (vertical edges near x=110 and x=402, y=222-285); also visible in 01_front.png, 03_back.png, 04_top.png and 05_clay_front.png; the two 0.406 m sleeve parts in metrics.mesh.parts"
+    },
+    {
+      "check": "missing",
+      "severity": "minor",
+      "observation": "The brief asks for two stitched patches and only one is visible: the dark square with tan stitches on the rear of her left hip. The front and back show no second patch, and there is no view of her right side, so it is unconfirmed rather than proven absent.",
+      "evidence": "02_right.png (shows her left side), 03_back.png, 01_front.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "Small, flat, pale grey angular pieces sit beside the hair inside the hood, one on each side of the face. They read as chips rather than hair strands.",
+      "evidence": "07_closeup_front.png (about x=188, y=118 and x=300, y=145)"
+    },
+    {
+      "check": "color",
+      "severity": "minor",
+      "observation": "The robe renders as a very dark brown, well below the brief's warm mid-brown Barrow Oak. The packet has no color assertion or albedo measurement, so the images can't separate dark albedo from dim review lighting.",
+      "evidence": "01_front.png, 02_right.png, 07_closeup_front.png; no color entry in assertions"
+    }
+  ],
+  "escalation_reason": "Missing views leave two questions open, and no single allowed edit applies because this is a scripted shared-body mesh with no concept to refine. (1) Is the second stitched patch on her right side? A view of that side settles it. (2) With the arms down in idle and walk, does the shoulder layer cover the cut sleeve ends? A posed front and back closeup settles it. If the ends still show, the sleeves need to extend under the shoulder layer.",
+  "questions_answered": [
+    "No concept, and the brief's prompt is null, so judged against the brief text. Present: lined, hollow-cheeked face; long grey hair; raised peat-black hood; heavy brown over-robe with folds to about mid-shin; front wrap edge; knotted cord; frayed, darkened hem; short shoulder layer with stitched edge, slightly lighter than the hood; peat-dark sleeves; fingerless gloves; boots. No armour, buckles or amber on the clothes. Changed or unconfirmed: only one of the two patches is visible, and the robe reads darker than mid-brown.",
+    "The sleeves' cut ends are visible at both shoulders, and there are small pale chips beside the hair. No see-through holes, fused limbs, floating fragments or extra props are visible. The 121 boundary loops show no visible gap in these views. The long thin lines in 06_wireframe_front.png are absent from the clay and textured views and extend past the measured 1.664 m width, so they look like a wireframe render artifact, not geometry.",
+    "Yes. 14769 of 15000 triangles, one 1024x1024 texture, and 1.801 m tall against a 1.8 m target (the height is a metric, not an assertion). Clothing stretch passes in idle (1.399, limit 1.83) and walk (1.386, limit 1.789).",
+    "The packet has no color assertions. Peat Black is present on the hood, sleeves and gloves. Barrow Oak is recognisable as brown on the robe but reads much darker than its hex under this lighting. No large area is in an unrequested color.",
+    "Yes. humanoid_mappable is true, missing_required is empty, and hand_l and hand_r resolve. The warnings about several Spine-like bones and the missing idle and walk clips (supplied by the shared library) don't block.",
+    "Eyes: clearly present. Nose: clearly present. Mouth: clearly present. Brows, wrinkles and hollow cheeks also read in 07_closeup_front.png."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/mesh-5/01_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-5/02_right.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-5/03_back.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-5/04_top.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-5/05_clay_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-5/06_wireframe_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-5/07_closeup_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-5/08_closeup_back.png"
+  ]
+}
