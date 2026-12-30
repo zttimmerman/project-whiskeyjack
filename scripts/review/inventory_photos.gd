@@ -4,8 +4,9 @@ extends Node
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 1280x720 \
 #       res://scripts/review/inventory_photos.tscn -- --save-slot=photos <out dir> <720|1080>
 # Writes <shot>_<size>.png: hud, start (his real first items), replace (an axe over a worn sword), potion, key, full
-# (twenty items, long names and texts, nine slots), full_end, long (its longest text), empty, dropped (three things on the floor) and pause.
-# The extra items are made here, not game items. Prints the frame time with and without the hero's picture.
+# (twenty items, long names and texts, nine slots), full_end, long (its longest text), empty, dropped (three things on
+# the floor) and pause. The extra items are made here, not game items. Prints the frame time with and without the
+# hero's picture.
 
 const LEVEL := "res://scenes/world/Level1.tscn"
 const SETTLE := 60
@@ -48,11 +49,11 @@ func _ready() -> void:
 		await get_tree().physics_frame
 	await _save("hud")
 	await _shoot("start", 0)
-	await _more_items()
+	_more_items()
 	await _shoot("replace", 1)
 	await _shoot("potion", 4)
 	await _shoot("key", 5)
-	await _full()
+	_full()
 	await _shoot("full", 0)
 	await _shoot("full_end", 99)
 	await _shoot("long", 6)
