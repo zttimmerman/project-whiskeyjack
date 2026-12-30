@@ -42,6 +42,11 @@ Keep the answers in your notes or the PR, not in the game text.
 - **Show what was left behind,** not the event: an empty boot, a repaired strap.
 - **Limits:** 2 sentences per spoken line. Quest objectives start with a verb and have 12 words or fewer. An item description is 1 or 2 short sentences, and any number the player needs comes last. Its name is plain, 1 to 3 words: what a soldier would call it.
 - **Guesses about the deep past:** at most one per area, and it's wrong. Check what the area already says.
+- **Tone is grim and plain.** The end of an age is serious: peoples are exterminated and gods die. Gallows humour belongs only in a character's mouth, from someone frightened or tired. Narration, item text, docs and place descriptions never joke.
+  - Bad, the author being droll: "The world ended on a Tuesday, which was inconvenient."
+  - Good, the author: "Almost everyone died. No one is left to say their names."
+  - Good, a tired gravedigger: "Dig it wide. We'll be back tomorrow."
+- **An age is crossed into, never climbed or walked down to.** The staircase is a picture of time. The Longsteps are real stone stairs and nothing to do with it.
 - **Nobody explains.** If a line would fit in a history book, give it to someone who's tired, or cut it.
 - **Then cut a third.** Read it aloud in the speaker's voice.
 

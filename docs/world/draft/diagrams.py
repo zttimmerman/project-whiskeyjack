@@ -45,6 +45,7 @@ mix=[[(140,475,55,18,GR),(280,472,65,20,RD),(420,475,55,20,SL)],[(265,408,55,20,
 for i in range(4): b+=slab(X[i],Y[i],450,64,STONE[3-i],mix[i])
 b+=f'<rect x="484" y="248" width="12" height="256" fill="{LF}" opacity=".75"/>'+flame(490,248)
 b+=f'<path d="M556 374c-8 -40 4 -92 22 -136c14 34 30 90 20 136z" fill="{ICE}" opacity=".9"/>'
+b+=f'<path d="M512 440c-6 -70 2 -160 14 -212c14 52 20 142 16 212z" fill="#a9b8c4" opacity=".9"/>'
 for x in (640,668,842): b+=house(x,248)
 b+=man(745,248)
 b+=reach(590,110,74,32,SL)+reach(735,70,86,34,EM,.75)+reach(872,120,74,32,HE)
@@ -52,6 +53,7 @@ b+=t(590,115,"The Sleet",17)+t(735,68,"The Empire’s Reach",16)+t(735,86,"its g
 for i,(n) in enumerate(["Older still","Older","The last age"]): b+=t(X[i]+10,Y[i]-10,n,16,"start")
 b+=t(420,206,"The Tread",20,"end",w=700)+t(420,224,"our age, now",15,"end")+'<path d="M428 214H466V242" fill="none" stroke="#e9dfcd" stroke-width="1.4"/>'
 b+=t(794,350,"A Reach that never melted",15,"start",ICE)+f'<path d="M788 345H600" stroke="{ICE}" stroke-width="1.2"/>'
+b+=t(794,415,"Another, older one",15,"start","#a9b8c4")+'<path d="M788 410H548" stroke="#a9b8c4" stroke-width="1.2"/>'
 b+=t(664,480,"Fire, shared by every age",15,"start")+'<path d="M656 475H498" stroke="#e9dfcd" stroke-width="1.2"/>'
 b+='<path d="M70 535H900" stroke="#e9dfcd" stroke-width="2" marker-end="url(#ar)"/>'+t(485,560,"later",16)
 b+='<path d="M34 504V130" stroke="#e9dfcd" stroke-width="2" marker-end="url(#ar)"/>'+t(48,140,"made from what’s below",16,"start")
@@ -81,17 +83,16 @@ for i,c in enumerate([GR,SL,RD,LF]): b+=slab(50+50*i,170-38*i,210,38,STONE[3-i],
 b+='<path d="M50 118L170 28" stroke="#e9dfcd" stroke-width="3" marker-end="url(#ar)"/>'
 stair=svg(420,230,b,"A staircase where every step has a new colour")
 # crossing: the same spot, but the ground is only half remembered
-stone=lambda x,y,c:f'<path d="M{x-7} {y}l2 -34q5 -8 11 0l2 34z" fill="{c}"/>'
 b='<rect width="960" height="380" fill="#211c19"/>'
 b+=f'<path d="M20 310V262q100 -56 220 -22t210 -4V310z" fill="{STONE[0]}"/>'
 b+=''.join(f'<path d="M{x} {y}l-5 16" stroke="{BL}" stroke-width="1.6" opacity=".7"/>' for x,y in [(50+(i*97)%410,126+(i*59)%84) for i in range(26)])
-b+=house(96,248,2.2)+house(176,236,2.2)+house(352,248,2.2)+stone(300,247,"#a8957c")+man(262,243,s=1.6)
+b+=house(96,248,2.2)+house(176,236,2.2)+house(352,248,2.2)+flame(306,247,.8)+man(262,243,s=1.6)
 b+='<path d="M510 310V250L560 215L612 232L716 70L790 176L836 150L940 258V310z" fill="#56626c"/><path d="M716 70L684 120L702 112L716 128L732 108L748 116z" fill="#c9dcea"/>'
 b+='<path d="M510 310V268q110 -30 215 -8t215 6V310z" fill="#39424a"/>'
-b+=f'<g fill="#7e93a3"><path d="M556 264v-60l12 -18l12 18v60zM590 262v-88l14 -20l14 20v88zM862 268v-52l12 -18l12 18v52z"/></g>'+stone(706,258,"#a8957c")+man(662,256,ICE,1.6)
+b+=f'<g fill="#7e93a3"><path d="M556 264v-60l12 -18l12 18v60zM590 262v-88l14 -20l14 20v88zM862 268v-52l12 -18l12 18v52z"/></g>'+flame(712,258,.8)+man(662,256,ICE,1.6)
 b+='<path d="M268 200C340 90 560 90 656 212" fill="none" stroke="#e9dfcd" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>'+t(440,92,"the same spot",17)
 b+=t(235,340,"Our age",19,w=700)+t(235,362,"a hill, in the rain",16)+t(725,340,"The last age",19,w=700)+t(725,362,"a mountain, in the snow",16)
-cross=svg(960,380,b,"One spot in two ages. In ours it is a wet hill with a village. In the last age it is a snowy mountain under tall ruins. The same standing stone is in both.","wide")
+cross=svg(960,380,b,"One spot in two ages. In ours it is a wet hill with a village. In the last age it is a snowy mountain under tall ruins. The same hearth fire burns in both.","wide")
 # the two maps don't line up: equal lengths, shifted
 b='<rect width="960" height="400" fill="#211c19"/>'
 b+=slab(250,120,670,46,STONE[0])+slab(40,276,670,46,"#56626c")
@@ -111,14 +112,14 @@ head=HEAD.replace("{{","{").replace("}}","}")
 import re
 head=re.sub(r'content="An illustrated.*?"','content="An illustrated explainer of a fantasy world\'s cosmology in stone and ember colours. Diagrams show ages as steps of a staircase, a four-panel storyboard of realms melting into a new world, and how a person crosses between ages. Ends with weak spots and open questions. Also: worldbuilding storyboard, magic system diagram."',head)
 html=head+f'''</head><body>
-<header><h1>Each age is made from the last</h1><p><span>The staircase is the order things were made in. Nobody can walk down it. <small>Fourth draft, for discussion. Nothing here is final.</small></span></p><div class="scroll">{hero}</div><p><span>Every age is the same size, and each one covers the whole world. They’re drawn fanned out, like cards, so you can see them all.</span></p></header>
+<header><h1>Each age is made from the last</h1><p><span>The staircase is a picture of time, not a place. Nobody walks down it, but a person can cross into what remains of an older age. <small>Fifth draft, for discussion. Nothing here is final.</small></span></p><div class="scroll">{hero}</div><p><span>Every age is the same size, and each one covers the whole world. They’re drawn fanned out, like cards, so you can see them all.</span></p></header>
 <section><h2>How Reaches become the next step</h2><ol class="story">{story}</ol><p><span>A Reach is one people’s picture of the world. When every picture runs together, what’s left is one picture that everybody shares, and a picture everybody shares is what “real” means here.</span></p></section>
 <section><h2>One age’s magic is the next age’s nature</h2><p><span>Whatever melts in becomes part of how the new world works. These are examples, not decisions.</span></p><dl><div><dt>A people of cold and forgetting</dt><dd>In the next age: winter, and the way old people lose names.</dd></div><div><dt>A people who counted the stars</dt><dd>In the next age: tides and seasons that keep time.</dd></div><div><dt>Our Empire of roads and orders</dt><dd>In the next age: perhaps rivers that run perfectly straight.</dd></div></dl></section>
 <section><h2>Why it isn’t a wheel</h2><div class="two"><figure>{wheel}<figcaption>A wheel comes back to where it began.</figcaption></figure><figure>{stair}<figcaption>A stair repeats the way steps are made, but each is made of different peoples, so no age ever returns.</figcaption></figure></div></section>
-<section><h2>Crossing to an older age</h2><div class="scroll">{cross}</div><p><span>You cross where the layers wear thin, and you stay in the same spot. It’s what remains of that age, not the past itself, so its history can’t be changed. The ground half remembers its shape: you should feel you know the place, and be wrong about it.</span></p></section>
+<section><h2>Crossing to an older age</h2><div class="scroll">{cross}</div><p><span>You cross where the layers wear thin, or through something both ages share, such as a fire. You stay in the same spot. It’s what remains of that age, not the past itself, so its history can’t be changed. The ground half remembers its shape: you should feel you know the place, and be wrong about it.</span></p></section>
 <section><h2>The two maps don’t line up</h2><div class="scroll">{maps}</div><dl class="pair"><div><dt>A lost region</dt><dd>It’s in the old age and not in ours. With nothing above it, there’s no way home from here: you walk back to where the maps overlap.</dd></div><div><dt>A new region</dt><dd>It’s in our age and matches nothing in any other. With nothing below it, there are no barrows and no old magic.</dd></div></dl></section>
 <section><h2>Is this a Reach or an older age?</h2><dl class="pair"><div><dt>An older age: “I know this place”</dt><dd>Nearly the same hills and rivers, some the wrong size and some missing, under someone else’s ruins. A whole world, with weather, distance and decay.</dd></div><div><dt>A Reach: “This isn’t a place”</dt><dd>One people’s obsession, made solid. No map matches it, and one idea rules everything: only cold, only stillness, only fire.</dd></div></dl></section>
-<section><h2>What happens to a Reach’s magic</h2><dl><div><dt>Most of it melts in</dt><dd>It stops being magic and becomes nature in the next age. Nobody can draw on it again.</dd></div><div><dt>Some of it sticks</dt><dd>A Reach that wouldn’t melt keeps its power, frozen, on the older step.</dd></div><div><dt>A little is shared</dt><dd>Fire belongs to every people, so it carries on unchanged.</dd></div></dl></section>
-<section><h2>What this explains</h2><dl><div><dt>Stillreach</dt><dd>A Reach that refused to melt. It stopped its own time to survive, and now sticks up through our age like a stone in a field.</dd></div><div><dt>Lowfire</dt><dd>Every people kept fires, so every age has the same fire in it. It’s the one thing that needs no translation.</dd></div><div><dt>The Empire’s waking god</dt><dd>The start of the next melt. Whoever shapes the mixture shapes the next world.</dd></div></dl></section>
+<section><h2>What happens to a Reach’s magic</h2><dl><div><dt>Most of it melts in</dt><dd>It stops being magic and becomes nature in the next age. Nobody can draw on it again. If the next age has a Reach of cold, its own people made it.</dd></div><div><dt>Some of it sticks</dt><dd>A Reach that wouldn’t melt keeps its power, frozen, and runs up through every later age like a shaft through the steps.</dd></div><div><dt>A little is shared</dt><dd>Fire and healing belong to every people, so they carry on unchanged.</dd></div></dl></section>
+<section><h2>What this explains</h2><dl><div><dt>Stillreach</dt><dd>A Reach that refused to melt. It stopped its own time to survive, and now sticks up through our age like a stone in a field.</dd></div><div><dt>Lowfire</dt><dd>Every people kept fires, so every age has the same fire in it.</dd></div><div><dt>The Empire’s waking god</dt><dd>The start of the next melt. Whoever shapes the mixture shapes the next world.</dd></div></dl></section>
 <section><h2>Weak spots and open questions</h2><ul><li>Why do the hills and rivers half survive a melt when so much else changes? Suggested: the land is the slowest thing to forget its shape.</li><li>How do people survive the melt? Suggested: a few shelter around a fire, since fire is in both ages.</li><li>What was the first step made from, when there was nothing below it?</li></ul></section></body></html>'''
 open(sys.argv[1],"w",encoding="utf-8").write(html)

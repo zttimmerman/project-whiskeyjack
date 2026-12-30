@@ -1,15 +1,17 @@
 # What the draft changes
 
-Each line in today's docs and game data that `the-ages.md` contradicts, with proposed wording. All the wording is mine. Nothing here is applied until the user approves it.
+Each line in today's docs and game data that `the-ages.md` or the user's notes contradict, with proposed wording. All the wording is mine. Nothing here is applied until the user approves it.
 
 ## Lines that contradict the draft
 
 | Where | Today | Why it can't stay | Proposed |
 |---|---|---|---|
+| `00-tone.md`, register | "**Register: wet boots, dry jokes.**" | The user: comic fantasy doesn't fit; the end of an age is serious | "**Register: wet boots, old graves.**" |
+| `00-tone.md`, Do 3 | "**Flatten the joke as things get worse.** Understated, never mugging." | As above | "**Gallows humour only, and only in a character's mouth,** from someone frightened or tired. Narration, item text and these docs never joke. The death of a people or a god is told plainly" |
 | `00-tone.md`, Keeper's voice sample | "We sang them down for three hundred years. Your people stopped us in a day." | The rites are as old as this age: thousands of years | "We sang them down since before you had an Empire. Your people stopped us in a day." |
-| `03-magic.md`, intro | "one of several realms lying under the world like water under ice" | Living Reaches lie beside the world; only the ones that refused to melt lie under it | "one of many places a people makes by doing one thing for centuries. The living ones lie beside the world; a few old ones lie under it" |
-| `03-magic.md`, intro | "a squad mage holds one" | People can draw on several, and "hold" was a depth | "a squad mage can touch one, on a good day" |
-| `03-magic.md`, gameplay split | "the **player** has exactly one ability, *Kindle*" | He starts with no powers | "the **player** starts with none, earns *Kindle* (Lowfire), and may touch other Reaches much later" |
+| `03-magic.md`, intro | "one of several realms lying under the world like water under ice" | Living Reaches lie beside the world; the few that refused to melt run up from older ages | "one of many places a people makes by doing one thing for centuries. Most lie beside the world; a few run up through it from older ages" |
+| `03-magic.md`, intro | "a squad mage holds one" | People can draw on several, and "hold" was a depth | "a squad mage can touch one" |
+| `03-magic.md`, gameplay split | "the **player** has exactly one ability, *Kindle*" | He starts with no powers | "the **player** starts with none, earns *Kindle* (Lowfire), and may draw on other Reaches much later" |
 | `03-magic.md`, Understair | "A Reach nobody holds" | Same word, and its makers are gone, not absent | "A Reach whose makers are gone" |
 | `06-glossary.md`, 13 | "Keeper of Oskett, the "Elder" NPC" | She's a Keeper; "Elder" is a leftover | "Keeper of Oskett" |
 | `06-glossary.md`, 17 | "a magical realm" | Leaves out who makes one | "a place made by one people doing one thing for centuries" |
@@ -24,7 +26,7 @@ Each line in today's docs and game data that `the-ages.md` contradicts, with pro
 
 **No contradictions:** the quest and Idrenna's dialogue, `02-factions.md`, `05-bestiary.md`, and the dates in `04-history.md`.
 
-**Already wrong before the draft:** the Longsteps' risers are "chest-high" in `01-geography.md`, `04-history.md` and `06-glossary.md`, but also "taller than a person" in `01` and "taller than their helm" in `04`. I'd keep "chest-high": a person can climb it, which suits a level.
+**Already wrong before the draft:** the Longsteps' risers are "chest-high" in `01-geography.md`, `04-history.md` and `06-glossary.md`, but also "taller than a person" in `01` and "taller than their helm" in `04`. I'd make both true: chest-high at the near edge, and taller than a person farther in.
 
 ## Facts it explains
 
@@ -32,13 +34,13 @@ Most of these rest on my inventions in section 6 of the draft.
 
 | Fact today | What it turns out to be |
 |---|---|
-| Barrows in rows "too regular for a village graveyard" | An army, buried in formation by the last age |
-| Levies buried standing, with their kit | Sentries. Their people never let a watch end |
+| Barrows in rows "too regular for a village graveyard" | An army, buried in formation in the last age |
+| Levies buried standing, with their kit | Their people never let a watch end |
 | "The dead repeat their last order" | The order was to hold, and nobody has lifted it |
-| Still-pools form at breached barrows | Stillreach stands up through the ground there |
+| Still-pools form at breached barrows | Stillreach runs up through the ground there |
 | The rites are in a dead language, "given", and sung facing east | *Stand easy*, in the levies' own tongue, sung towards their commander |
-| Kindle stops a levy re-forming | Fire is older than Stillreach, and every age has it |
-| The Longsteps have black stone that never weathers, and no barrows | An age older than the levies |
+| Kindle stops a levy re-forming | Fire is older than Stillreach, and in every age |
+| The Longsteps are black stone that never weathers, with no barrows | Cut in a much older age, and held up by the Understair |
 | "Nobody alive knows what lay east worth securing" | The one Reach that refused the last god |
 | The capital last wrote two years ago | Its god is waking |
-| The Charter's relics "can save a failing Empire" | They're another people's magic, and it isn't theirs to spend |
+| The Charter's relics "can save a failing Empire" | They belong to a dead people, and can't save this one |

@@ -1,6 +1,6 @@
 ---
 id: decide-world-draft
-title: "Approve the draft of the deeper world, and answer its five questions"
+title: "Approve the revised draft of the deeper world"
 status: needs-user
 kind: decision
 targets: []
@@ -12,26 +12,29 @@ updated: 2026-12-30
 ---
 ## Question
 
-Does `docs/world/draft/the-ages.md` say what you meant? Sentences marked † are the agent's inventions, not things you agreed to. `what-changes.md` beside it lists every line of today's docs and data that would change.
+Does the revised `docs/world/draft/the-ages.md` say what you meant? Sentences marked † still need your yes. `what-changes.md` beside it lists every line of today's docs and data that would change.
 
-1. Whose seat is the ending about?
-2. What's at the bottom of the staircase?
-3. "Carry" instead of "Hold" for the second depth of magic?
-4. Two Reaches that carry on into every age, or three?
-5. Are the Hessane rites half of a drill order, *stand easy*, that never dismisses the dead?
+New in this version, and not agreed yet:
+
+1. A standing Reach has to refuse every melt again, so the oldest are the fewest and strongest
+2. Anything built outlasts its age only where a standing Reach holds it. That's how the Longsteps and the barrows are still here
+3. The waking god would make Stillreach refuse a second time. If the commander is dismissed, does Stillreach still stand?
+
+## Answered (2026-12-30, the user)
+
+- **The ending** is about the commander's seat: "Agreed". Taking it never gives anyone command of the dead
+- **The bottom** stays open: "maybe have the Hessane and other people/scholars have theories, but nothing proven. Just existing for theory crafting fuel"
+- **Carry**, not Hold: "Yes carry is fine"
+- **What lasts:** fire and healing are in every age. Stillreach and a few others began later and run through the ages "like a shaft running through multiple steps". Cold, death and sky return as new Reaches, each made by its own people
+- **The rites are half a drill order:** "Yes that's great"
+- **The steps are only a picture:** nobody walks down them, but people can cross
+- **Tone:** gallows humour yes, Pratchett or Hitchhiker's Guide no. "Ages ending are serious"
+- **Survivors:** too few for much history to last, so each age thinks it's the only one
 
 ## Options
 
-1. The levies' commander's seat in Stillreach, Lowfire's empty one, or the Empire's
-2. Decide now, or leave it open
-3. Carry, Hold, or another word
-4. Fire and healing; or those and burying the dead
-5. Yes; or the rites stay unexplained, and most of the draft's section 6 changes
+Approve it, change it, or strike any † sentence.
 
 ## Recommendation
 
-1. The commander's. Lowfire's would be Dark Souls' ending. Whoever takes the commander's seat must not gain command of the dead, which is Malazan's First Throne
-2. Leave it open
-3. Carry: the Holds are Malazan's older realms of magic
-4. Two. If everybody shared burial, the Hessane would have nothing of their own
-5. Yes. It ties the Hessane, the levies and the ending together
+Approve 1 and 2. Leave 3 open until the ending is written.
