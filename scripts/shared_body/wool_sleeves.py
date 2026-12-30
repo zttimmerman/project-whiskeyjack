@@ -24,7 +24,7 @@ def rings(t, a):
     return near * np.sin(t * 52 + 1.3 * np.sin(a + t * 9) + 0.8 * np.sin(2 * a + 1.0))
 
 
-def dress(parts, names, poses, body):
+def dress(parts, names, poses, body, _spec, build):
     """Both sleeves as one part, over the tight ones in `parts`."""
     tight = next(n for n in ("f_sleeves", "ranger_sleeves") if n in parts)
     under = cloth.Body({tight: parts[tight]}, names, poses)
@@ -42,6 +42,8 @@ def dress(parts, names, poses, body):
         p[:-1, :, 0] = side * x[:, None]
         p[:-1, :, 1:] = middle[:, None] + ring[None] * r[..., None]
         p[-1] = p[-2] - np.stack([np.full(COLS, side * 0.012), *(ring * 0.011).T], axis=1)  # the cuff turned in
+        if build:  # the arm inside is thicker or thinner
+            p = p + faces.build(p.reshape(-1, 3), build, body).reshape(p.shape)
         w = cloth.strongest(cloth.spread(cloth.nearest(under, [(tight, [])], p, under.rest), 2))
         length = (x[-1] - np.r_[x, x[-1] - 0.012])[:, None]  # metres above the cuff
         shade = np.r_[0.5 + 0.35 * rings(t[:, None], a[None]) / 1.6, np.zeros((1, COLS))]
@@ -56,7 +58,7 @@ def dress(parts, names, poses, body):
     return sheet
 
 
-def paint(spec, noise, coords, dyes):
+def paint(spec, noise, coords, dyes, _body, _build):
     """Wool in the brief's `cloth` dye, lit on the rings, with a stitched cuff."""
     above, shade = coords[:, 1], np.clip(coords[:, 2], 0, 0.9)
     out = cloth.wool(dyes[spec.get("cloth", "peat")], noise) * (0.72 + 0.62 * shade)[:, None]

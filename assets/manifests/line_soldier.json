@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-30T11:27:57+00:00",
+      "timestamp": "2026-12-30T12:35:14+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier.yaml",
@@ -105,15 +105,19 @@
         },
         {
           "path": "scripts/shared_body/build.py",
-          "sha256": "74931580c5188d61a0959735504e1e15a13a279748d687606946d21263149fa0"
+          "sha256": "bd266608c489860d960d8b5db9a054b475dc8eba1203278c6925c5a8e8d98a07"
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "7c093a70a9abb2a125ffde11aa5bb08cce3e20a1776aee80f457e6d59a94a5d5"
+          "sha256": "115c88e36d8ec2373f89eede2222262a3f663db0a9f9e71bab6882dc274adb81"
         },
         {
           "path": "scripts/shared_body/cloth.py",
-          "sha256": "054cbb3f7697c2bed524e6c54197dd7bd69704bda23cc57435ce020375bcf41c"
+          "sha256": "ac9f17ba992316e2223b86215939a441a4980cd3dc0315811d2f657311278394"
+        },
+        {
+          "path": "scripts/shared_body/clothes.py",
+          "sha256": "73e7eea3441de195652e20a8b9c0809cd09875fa4f73557a15c071467119cbce"
         },
         {
           "path": "scripts/shared_body/faces.py",
@@ -128,10 +132,6 @@
           "sha256": "2bb699b05b57380d38e3c7c44c03cb472cda4015a056b71d473629ea080c1cb8"
         },
         {
-          "path": "scripts/shared_body/keeper_robe.py",
-          "sha256": "c8270f1970b0f07b21cb829fd0e45abf38db1d46728da90c4fbfae4ee50dbfc3"
-        },
-        {
           "path": "scripts/shared_body/lock_skeleton.py",
           "sha256": "beaf216d85693e7135b9e2a76b8a03551e46abff230495424b41192d773cfe25"
         },
@@ -141,7 +141,7 @@
         },
         {
           "path": "scripts/shared_body/measure.py",
-          "sha256": "91f0f200732e7d2e0f1680928c5b96d4cf491f14185d87d0d22f6bea1878ea64"
+          "sha256": "22e6f41126ee5dca43c338d40f1ca4a8aa03b36fceb5157d6f19787368812434"
         },
         {
           "path": "scripts/shared_body/meshkit.py",
@@ -153,7 +153,7 @@
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "5e0354faa93b7a393b8cd1ade980791af2d34a2fad6165695d9b40de0a35ab7a"
+          "sha256": "8aa765dabc3a04ac5b38e4f629fde68d46d61ebfe0bd9b7aeb368ca5181eefec"
         },
         {
           "path": "scripts/shared_body/proportions.py",
@@ -162,6 +162,10 @@
         {
           "path": "scripts/shared_body/record_sources.py",
           "sha256": "59f2dcfb3fb2869ecc35970513a605ca3fd0e085dc3d6bd1146720bec2952933"
+        },
+        {
+          "path": "scripts/shared_body/robe.py",
+          "sha256": "5162f39e6b83bfd99e48f46ce7e89562484c7067df738f10fa31928e30147eac"
         },
         {
           "path": "scripts/shared_body/seed_import.py",
@@ -173,7 +177,7 @@
         },
         {
           "path": "scripts/shared_body/wool_sleeves.py",
-          "sha256": "93694b83100bc14b28769b1f5f16a0919caff6631f4aaf88a6a57efe45a58384"
+          "sha256": "2647b320ef18d249d511c5e6c75e9e3bcadbf377fafa71238dfffd978b37c89f"
         },
         {
           "path": "scripts/shared_body/dump_poses.gd",
@@ -3905,7 +3909,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-30T04:13:10+00:00",
+      "timestamp": "2026-12-30T12:13:02+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier.yaml",
@@ -3935,27 +3939,27 @@
       "outputs": [
         {
           "path": "assets/manifests/line_soldier/front.png",
-          "sha256": "e69cbee3e579295f16cf133d752e8197d090e67b3bce958627e74b302ae5031e"
+          "sha256": "fffd34b2eee35708c8663ecb1257322c116388fd196beacf5086d31ab19647e1"
         },
         {
           "path": "assets/manifests/line_soldier/right.png",
-          "sha256": "19dee9e79c8c016619891a01b2675681d18395e3b280850ff40ccf02a794b71a"
+          "sha256": "ad338308015848a7e7d09944c6ce56b2d798ae7e3199f26a6255c44620192de0"
         },
         {
           "path": "assets/manifests/line_soldier/back.png",
-          "sha256": "7ba7571a78227f6eb984e50a7665e120cd98aac734bc6bdee7a681774aebc147"
+          "sha256": "5babcd6bc712541920cc292b339d41e97c387ea808a6a3abdf9752282bf207d4"
         },
         {
           "path": "assets/manifests/line_soldier/top.png",
-          "sha256": "efaac6aefe9cd5bd1a64d82876c5c3ebf1cd7a0ac091578489c23d9559856f87"
+          "sha256": "55519eb282f05d2f9b9e21fcb46639e2b38350d5489456d55e4b919d9c837328"
         },
         {
           "path": "assets/manifests/line_soldier/clay_front.png",
-          "sha256": "9f50286c47915e542d8029b8a0d29bc98a0c4fe6f3b2cace01a92162dee93130"
+          "sha256": "e987e03218fb1d6b9442119fa019d074cd8eb81ef08fc5c13796b3ba80391d77"
         },
         {
           "path": "assets/manifests/line_soldier/wireframe_front.png",
-          "sha256": "8c9f0a1e61bafafae94b87d6b89a5f1eb2c5512df8bc21bd25d8c0da0399bd52"
+          "sha256": "da422212e1dfd8e516a2e4a04fff25413810d6a203bda1c0fdbab7df314d131f"
         }
       ],
       "tool_versions": {
@@ -4311,27 +4315,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-clothes/assets/manifests/line_soldier/front.png",
               "coverage": 0.1606
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-clothes/assets/manifests/line_soldier/right.png",
               "coverage": 0.0949
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-clothes/assets/manifests/line_soldier/back.png",
               "coverage": 0.1607
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-clothes/assets/manifests/line_soldier/top.png",
               "coverage": 0.0693
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-clothes/assets/manifests/line_soldier/clay_front.png",
               "coverage": 0.1606
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/line_soldier/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-clothes/assets/manifests/line_soldier/wireframe_front.png",
               "coverage": 0.1448
             }
           },
@@ -4350,7 +4354,7 @@
     "sha256": "f5942e1183448924f23828eb76be3b7a12647dbd5c262d4ea9467d6e2abb6d69"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T11:27:57+00:00",
+  "updated_at": "2026-12-30T12:35:15+00:00",
   "judgments": [
     {
       "kind": "verdict",

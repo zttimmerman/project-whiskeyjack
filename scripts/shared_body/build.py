@@ -216,10 +216,11 @@ def assemble(src, wanted, poses):
     measured = {}
     for name in (p["part"] for p in wanted if made(p["part"])):  # generated clothes are fitted over the finished person
         garment = importlib.import_module(catalog.PARTS[name]["made"])
-        spec = [p for p in wanted if p["part"] == name] if name in catalog.GROWN else []
-        sheet = garment.dress(parts, src.names, poses, body, *spec)
+        spec = next(p for p in wanted if p["part"] == name)
+        grown = name in catalog.GROWN
+        sheet = garment.dress(parts, src.names, poses, body, spec, *([] if grown else [src.params.get("build", 0)]))
         parts[name], measured[name] = sheet.build(name, src.names), sheet.measured
-        if spec:
+        if grown:
             seat_hair(parts, body)
     return parts, measured
 
@@ -362,7 +363,7 @@ def run(args, report):
     size = params["texture_size"]
     bk.pack(parts, {o.name: density(o, recipe[o.name]) for o in parts})
     px = paint.bake(parts, recipe, src.texture, size * SUPERSAMPLE, params.get("face"), body,
-                    any("shift" in o.data.attributes for o in parts))
+                    any("shift" in o.data.attributes for o in parts), params.get("build", 0))
     albedo = args.report.parent / "albedo.png"
     bk.save(bk.halve(px, SUPERSAMPLE // 2), albedo)
     report["parts"] = reduce_to(parts, recipe, params["triangle_budget"])
@@ -386,6 +387,8 @@ def run(args, report):
     report["stretch_p99_artist"] = measure.stretch(list(artist.values()), src.names, poses)
     report["stretch_p99_worst_clip_by_part"] = {o.name: max(measure.stretch([o], src.names, poses).values()) for o in soft}
     report["rigid_stretch_min_max"] = measure.rigid_range(parts, src.names, poses)
+    for name in (n for n in catalog.ROBES if n in by_name):
+        report["garments"][name]["bare_neck_cm"] = measure.bare_neck(parts, src.names, poses)
     report["coming_through"] = measure.coming_through(parts, src.names, poses)
     if report["triangle_count"] > params["triangle_budget"]:
         report["errors"].append(f"{report['triangle_count']} triangles, over the budget of {params['triangle_budget']}")

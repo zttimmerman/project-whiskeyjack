@@ -96,6 +96,42 @@ class SharedBodyBriefs(unittest.TestCase):
     def test_a_generated_robe_fits_one_body(self):
         self.assert_rejects(GOOD + "  - {part: f_robe}\n", "f_robe")
 
+    MANS = """  - {part: ranger_sleeves, cloth: peat}
+  - {part: peasant_tunic, cloth: oak}
+  - {part: peasant_trousers, cloth: peat}
+  - {part: peasant_boots, cloth: peat}
+  - {part: wool_sleeves, cloth: peat}
+"""
+
+    def robed(self, settings=""):
+        return GOOD.split("  - {part: ranger_vest")[0] + self.MANS + f"  - {{part: robe, cloth: oak{settings}}}\n"
+
+    def test_a_man_wears_the_robe_too_with_or_without_a_hood(self):
+        self.load(self.robed())
+        self.load(self.robed().replace("  - {part: wool", "  - {part: ranger_hood, cloth: peat}\n  - {part: wool"))
+        self.assert_rejects(self.robed().replace("  - {part: peasant_boots, cloth: peat}\n", ""), "peasant_boots")
+
+    def test_a_garment_takes_settings(self):
+        text = ", mantle: olive, cord: leather, length: -0.5, width: 1, folds: -1, wear: 0, patches: [back_left, right], stitched: false"
+        robe = self.load(self.robed(text))["parts"][-1]
+        self.assertEqual(robe["patches"], ["back_left", "right"])
+        self.load(self.robed(", patches: []"))
+
+    def test_a_garments_settings_are_bounded_and_say_what_they_do(self):
+        for name, value, why in (("length", "1.2", "ankle"), ("length", "long", "ankle"), ("width", "-2", "narrow"),
+                                 ("folds", "true", "folds"), ("wear", "-0.1", "new"), ("wear", "1.5", "new"),
+                                 ("stitched", "1", "true or false"), ("cord", "magenta", "magenta")):
+            self.assert_rejects(self.robed(f", {name}: {value}"), why)
+
+    def test_patches_are_known_spots_once_each(self):
+        self.assert_rejects(self.robed(", patches: [elbow]"), "back_left")
+        self.assert_rejects(self.robed(", patches: [right, right]"), "twice")
+        self.assert_rejects(self.robed(", patches: 2"), "[")
+
+    def test_only_a_garment_that_has_a_setting_takes_it(self):
+        self.assert_rejects(GOOD.replace("cloth: teal", "cloth: teal, length: 0.5"), "length")
+        self.assert_rejects(self.robed().replace("{part: wool_sleeves", "{part: wool_sleeves, folds: 1"), "wool_sleeves")
+
     def test_a_face_loads(self):
         text = GOOD + "face: {head: craggy, age: 0.5, jaw: 1, nose: -1, skin: fair, scar: cheek_left}\nbuild: -0.5\n"
         self.assertEqual(self.load(text)["face"]["age"], 0.5)
@@ -192,6 +228,14 @@ class KeeperRobe(unittest.TestCase):
     def test_the_back_hem_does_not_kick_up_in_the_walk(self):
         # The two trial robes rose 16 and 17 cm, stiffly; a lifting heel pushes even loose cloth up some of that
         self.assertLessEqual(self.robe["back_hem_rises_cm"]["walk"], 12.0)
+
+    def test_no_skin_shows_between_hood_and_shoulder_layer(self):
+        for clip, cm in self.robe["bare_neck_cm"].items():
+            self.assertLessEqual(cm, 1.0, clip)
+
+    def test_her_robes_own_look_is_in_her_brief(self):
+        robe = next(p for p in P.load_brief("keeper_idrenna")["parts"] if p["part"] == "f_robe")
+        self.assertEqual((robe["patches"], robe["wear"]), (["back_left", "right"], 1))
 
     def test_the_folds_stand_out(self):
         self.assertGreaterEqual(self.robe["fold_depth_cm"], 2.0)

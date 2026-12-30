@@ -48,9 +48,9 @@ def quilt_coordinates(o):
     layer.data.foreach_set("vector", values.ravel())
 
 
-def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=False):
+def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=False, build=0):
     """The painted atlas, `size` px square, as sRGB floats. `face` is the brief's, for the skin;
-    `shifted` says the parts carry how far the face and build moved them."""
+    `shifted` says the parts carry how far the face and `build` moved them."""
     baker = bk.Baker(parts, None, size)
     ids = {o.name: i for i, o in enumerate(parts)}
 
@@ -116,7 +116,7 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
         elif name in catalog.GROWN:
             out[m] = own_hair.paint_part(recipe[name], quilt[m], openness[m], noise[m], dye_of(recipe[name]))
         else:
-            out[m] = paint(name, recipe[name], px[m], noise[m], where[m], quilt[m])
+            out[m] = paint(name, recipe[name], px[m], noise[m], where[m], quilt[m], body, build)
             if grounded and catalog.PARTS[name]["kind"] == "hair":
                 out[m] = skins.strands(out[m], px[m] @ np.array([0.299, 0.587, 0.114]), openness[m])
             if name == "f_brows" and aging.lashes(face or {}):  # her lashes are on the brow mesh
@@ -146,10 +146,10 @@ def smooth(x, low, high):
     return t * t * (3 - 2 * t)
 
 
-def paint(name, spec, px, noise, where, quilt):
+def paint(name, spec, px, noise, where, quilt, body, build):
     kind = catalog.PARTS[name]["kind"]
     if "made" in catalog.PARTS[name]:
-        return importlib.import_module(catalog.PARTS[name]["made"]).paint(spec, noise, quilt, catalog.DYES)
+        return importlib.import_module(catalog.PARTS[name]["made"]).paint(spec, noise, quilt, catalog.DYES, body, build)
     if kind == "hair":
         if spec.get("dye") == "grey_hair":  # the pale strands need more contrast than dark ones
             px = tint(px, "grey_hair", 1.6) * (0.75 + 0.5 * noise[:, 2:3])

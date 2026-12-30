@@ -1,5 +1,5 @@
 """Shared body: the cloth steps any generated garment is made of. A garment is a short module with its own numbers
-(keeper_robe.py, wool_sleeves.py) that calls these; nothing here knows about one garment.
+(robe.py, wool_sleeves.py) put together from the kit's pieces (clothes.py), which call these; nothing here knows about one garment.
 
 1. Measure the body in the pose it stands in all day (`Body`, `radii`), and span its hollows (`bridge`).
 2. Let the hanging part fall with Blender's cloth simulation (`hang`), from a cut and over a form that are both plain
@@ -246,6 +246,26 @@ def strongest(w, keep=mk.MAX_INFLUENCES):
     point to the next; dropped at full share, it would leave a crease in the cloth there."""
     w = np.maximum(w - np.sort(w, axis=-1)[..., -keep - 1, None], 0)
     return w / w.sum(axis=-1, keepdims=True)
+
+
+def sharpest(body, fit, w):
+    """The sharpest turn down a grid in any frame, in metres: how far a point is off the line through the rows beside it."""
+    rest, worst = unposed(fit, w, body.fit), 0.0
+    for mats in body.frames:
+        p = posed(rest, w, mats)
+        worst = max(worst, float(np.linalg.norm(p[2:] - 2 * p[1:-1] + p[:-2], axis=-1).max()))
+    return worst
+
+
+def lesser_shin(names, w, amount):
+    """Where both shins pull on a point, hand the lesser one's share to the thighs, in place, `amount` of it (0 to 1). Both
+    shins, both thighs and the hips are five bones, and `strongest` would take so much off the rest that a raised thigh
+    creases the cloth."""
+    shins = [names.index("calf_l"), names.index("calf_r")]
+    less = w[..., shins].min(axis=-1) * amount
+    for side in "lr":
+        w[..., names.index("calf_" + side)] -= less
+        w[..., names.index("thigh_" + side)] += less
 
 
 def move_weights(names, w, sources, target, share=1.0):
@@ -575,11 +595,12 @@ def patch(out, noise, u, v, where, light, middle, half, tilt, dye, thread):
     out[sewn] = thread
 
 
-def muddy(out, noise, height, where, soaked, splashed, mud=(0.105, 0.088, 0.075)):
-    """Mud up from a hem: soaked dark for `soaked` metres, splashes above for `splashed`. `height` is above the hem."""
+def muddy(out, noise, height, where, soaked, splashed, mud=(0.105, 0.088, 0.075), amount=1):
+    """Mud up from a hem: soaked dark for `soaked` metres, splashes above for `splashed`. `height` is above the hem;
+    `amount` from 0 (clean) to 1."""
     wet = (1 - smooth(height + (noise[:, 0] - 0.5) * 0.35, 0, soaked)) * 0.85
     drops = smooth(noise[:, 1], 0.60, 0.66) * (1 - smooth(height, splashed * 0.3, splashed)) * 0.6
-    share = (np.maximum(wet, drops) * where)[:, None]
+    share = (np.maximum(wet, drops) * where * amount)[:, None]
     return out * (1 - share) + np.array(mud) * (0.8 + 0.5 * noise[:, 2:3]) * share
 
 

@@ -336,7 +336,7 @@ A character assembled from CC0 body and outfit parts on a locked skeleton. No co
    | Hair, dyed the same as the brows (Hair, below) | `hair_parted`, `hair_parted_mirrored`, `hair_buzzed`, `hair_long`, `beard`; none for a bald man | `f_hair_long`, `f_hair_up`, `f_hair_buns`, `f_hair_buzzed` |
    | Always | `brows`, `eyes` | `f_brows`, `f_eyes` |
    | Village clothes | `peasant_tunic`, `peasant_cuffs`, `peasant_trousers`, `peasant_boots`; `ranger_hood` | `f_loose_tunic`, `f_sleeves`, `f_loose_trousers`, `f_boots`; `f_hood` |
-   | Made by script, listed last, after what they cover | | `f_wool_sleeves` (loose sleeves over the tight ones), `f_robe` (Idrenna's over-robe) |
+   | Made by script, listed last, after what they cover (Clothes made by script, below) | `wool_sleeves`, `robe` | `f_wool_sleeves` (loose sleeves over the tight ones), `f_robe` (a long robe) |
 
 4. **Give them a height, a head, a face and a build** (settings below). Start from a `head` and move four to six settings by about 0.2 to 0.5. **Believable beats distinct:** at most one setting past 0.7, and only one that suits their age and trade. The first eight pushed several, and the user saw "sims created by a drunk". Then run `cast.py <id>` until it passes: it names the nearest person and what would tell them apart soonest. Two people of one sex also need different features (nose, mouth, eyes, brow), whatever their outline: a wider face with the same nose is a sister. When it fails, reach for height, build, hair, beard and age before the face.
 5. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all` (about a minute). It imports the result into Godot too. It fails on a wrong name or value and says which are allowed, when they read as someone who exists, and when the finished head is outside real people's proportions (`proportions.py`: it names the measurement and the settings to ease). A comment in the brief needs its own line.
@@ -476,13 +476,35 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 
 #### Clothes made by script
 
-`f_wool_sleeves` and `f_robe` are generated over the finished person: `scripts/shared_body/cloth.py` has the general steps, and each garment is a short module with its own numbers (`keeper_robe.py`, `wool_sleeves.py`) that returns a `cloth.Sheet`. Its catalog entry names the module (`made`), what must be listed before it (`needs`) and whose stretch it's held to (`instead_of`). The build measures each into the manifest (`report.garments`), and tests hold the robe to it.
+**A variation is settings only, no code.** The robe is one design with a dial for each thing that changes how it reads. In the brief, on `f_robe` (or `robe` for a man), listed after the clothes it covers:
 
-- **After a clip or pose change, only rebuild.** The folds are simulated from plain numbers, with no clip or body in them, so they stay. The room for the legs and the weights are worked out again, smoothly. Then look at the walk and check `leg_through_cm` and `back_hem_rises_cm`.
+```
+- {part: f_robe, cloth: olive, mantle: olive, cord: leather, length: -0.6, width: -0.3, folds: -0.5, wear: 0, patches: [left], stitched: false}
+```
+
+| Setting | Range | What it does |
+|---|---|---|
+| `length` | -1 .. 1 | to the knee .. mid-shin at 0 (Idrenna's) .. to the ankle |
+| `width` | -1 .. 1 | narrow .. full skirt |
+| `folds` | -1 .. 1 | few and shallow .. many and deep |
+| `wear` | 0 .. 1 (0.5 without) | a new, stitched hem .. a torn, frayed, muddy one |
+| `patches` | a list of `left`, `right`, `back_left`, `back_right`, `front_left`, `front_right` | square patches with big stitches, in the `mantle` dye, then the `cloth` dye, in turn. None without |
+| `stitched` | `true` (without) or `false` | the row of stitches on the shoulder layer's edge |
+| `cloth`, `mantle`, `cord` | dyes | the robe, its shoulder layer (mixed with some `cloth`), and the cord with all its stitches |
+
+- **It follows the body:** either sex, any `build`, a stoop or an upright stance, with or without a hood. `robe-on-an-upright-woman` was the shoulder layer's fixed heights; it now reads the hood's edge and the neck in the pose they stand in all day.
+- **Needs before it:** a loose tunic, loose trousers, boots and tight sleeves (`f_loose_tunic`, `f_loose_trousers`, `f_boots`, `f_sleeves`; `peasant_tunic`, `peasant_trousers`, `peasant_boots`, `ranger_sleeves`), and usually `f_wool_sleeves` or `wool_sleeves` over those. The robe takes the tunic away.
+- **Try it before anyone ships:** `python3 scripts/tools/trials/clothes/people.py build <name>`, then `photos <name>`, then `clean`. A name is a brief, with changes after `@`: `"plain_robe@f_robe.length=1"`. About two minutes each, two at a time. Look at `neck_back`, `walk_side` and `talk_near`.
+- **Read the build's numbers** (manifest, `report.garments`): `leg_through_cm`, `back_hem_rises_cm`, `fold_depth_cm`, and `bare_neck_cm`, the tallest strip of neck between hood and shoulder layer from any side.
+
+**A new garment** is a short file like `robe.py`: a pattern in plain numbers, a `dress` that puts the kit's pieces together (`clothes.py`: `bodice`, `hung` skirt, `lap_front`, `Layer`, `cord`, `cover`) and a `paint`. A new design is shaped live in Blender first (live-blender skill), so tell the user. Then give it an entry in `PARTS` (`catalog.py`): `made`, what must be listed before it (`needs`), whose stretch it's held to (`instead_of`) and the settings it `takes`; and a line in `LAYERS` (`measure.py`).
+
+- **A setting at 0 changes no number, not even its last digit.** The cloth simulation jumps with the smallest change, so settings are added on, and what's read off a pose is rounded. That's how Idrenna stays the same byte for byte while the kit grows. Compare her hash after every change to it.
+- **After a clip or pose change, only rebuild.** The folds are simulated from plain numbers, with no clip or body in them, so they stay. The room for the legs and the weights are worked out again, smoothly. Then look at the walk.
 - **The simulation is repeatable** on one machine and Blender version. Another version may settle the folds a little differently: rebuild and look.
-- **Fit cloth in the pose they hold all day,** and carry that pose's normals into the file (`Sheet` does). In the rest pose the cloth is crumpled, and normals taken there show as hard dark patches that look like shadows or holes.
+- **Fit cloth in the pose they hold all day,** with their own library's clips, and carry that pose's normals into the file (`Sheet` does). In the rest pose the cloth is crumpled, and normals taken there show as hard dark patches that look like shadows or holes.
 - **Weights:** try every split over the few bones that matter (`closest`). Smoothing them too little makes a cape break into plates; check `stretch` and look, both.
-- **A cape over folded arms can't also wrap hanging arms.** Cut it shorter at the sides (`CAPE_SIDES`); about 3 cm of her right sleeve still shows through its edge in the walk.
+- **A cape over folded arms can't also wrap hanging arms.** It's cut shorter at the sides (`SIDES`); about 3 cm of Idrenna's right sleeve still shows through its edge in the walk (`cape-over-hanging-arms`).
 - **Poke-through in the motion review** can be a false alarm: it compares with the nearest point in the rest pose, so a forearm folded in front of a cape counts. Look before fixing.
 
 ### Getting the outfit packs
