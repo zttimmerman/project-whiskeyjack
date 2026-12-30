@@ -15,6 +15,8 @@ for name in ("bpy", "bmesh", "mathutils", "mathutils.bvhtree"):
     sys.modules.setdefault(name, types.ModuleType(name))
 sys.modules["mathutils"].Vector = tuple
 sys.modules["mathutils.bvhtree"].BVHTree = object
+import apron  # noqa: E402
+import catalog  # noqa: E402
 import cloth  # noqa: E402
 import clothes  # noqa: E402
 import robe  # noqa: E402
@@ -142,6 +144,48 @@ class Kit(unittest.TestCase):
         beside[:, 0] = 0.0  # the axis is outside the neck there: she stoops, and it's left as it was
         np.testing.assert_allclose(clothes.round_neck(limit, inside), 0.05 + clothes.COLLAR_OFF)
         np.testing.assert_array_equal(clothes.round_neck(limit, beside), limit)
+
+
+class Apron(unittest.TestCase):
+    """The apron's settings (scripts/shared_body/apron.py). At 0 it's the one shaped live on the miller."""
+
+    def test_every_setting_at_zero_is_the_live_shape(self):
+        cut = apron.Cut({}, "female", 0)
+        self.assertEqual((cut.waist, cut.hem, cut.rows, cut.folds, cut.fold_deep), (1.045, 0.555, 14, 8, 0.058))
+        self.assertEqual((cut.cloth, cut.form), (apron.SKIRT_CUT, apron.FORM))
+        self.assertEqual(int(apron.panel({}).sum()), 39)
+
+    def test_length_runs_from_mid_thigh_to_mid_shin(self):
+        short, long = (apron.Cut({"length": x}, "male", 0) for x in (-1, 1))
+        self.assertTrue(0.65 < short.hem < 0.78, short.hem)
+        self.assertTrue(0.28 < long.hem < 0.42, long.hem)
+
+    def test_it_is_open_behind_at_any_width(self):
+        for width in (-1, 0, 1):
+            on = apron.panel({"width": width})
+            np.testing.assert_array_equal(on[1:], on[1:][::-1])  # the same on both sides
+            self.assertFalse(on[np.abs(apron.ANGLES) > np.radians(125)].any(), width)
+            self.assertTrue(on[np.abs(apron.ANGLES) < np.radians(65)].all(), width)
+        self.assertGreater(apron.panel({"width": 1}).sum(), apron.panel({"width": -1}).sum() + 6)
+
+    def test_cloth_stretched_over_a_hollow_spans_it(self):
+        z = np.linspace(1.0, 1.4, 9)
+        r = np.array([0.20, 0.18, 0.12, 0.11, 0.10, 0.11, 0.12, 0.13, 0.14])
+        out = apron.spanned(z, r)
+        self.assertTrue((out >= r - 1e-12).all())
+        self.assertAlmostEqual(out[4], 0.17, places=6)
+
+    def test_flour_whitens_the_chest_and_the_lap_and_not_the_hem(self):
+        def light(flour, v, piece):
+            n = 400
+            noise = np.random.default_rng(3).uniform(0.3, 0.7, (n, 3))
+            coords = np.stack([np.linspace(-0.08, 0.08, n), np.full(n, v), np.full(n, piece + 0.45)], axis=-1)
+            return apron.paint({"cloth": "linen", "flour": flour, "wear": 0}, noise, coords, catalog.DYES, "male", 0).mean()
+
+        for v, piece in ((1.24, apron.BIB), (0.90, apron.SKIRT)):
+            self.assertGreater(light(1, v, piece), light(0, v, piece) * 1.15)
+            self.assertGreater(light(1, v, piece), light(0.4, v, piece))
+        self.assertLess(light(1, 0.58, apron.SKIRT), light(0, 0.58, apron.SKIRT) * 1.08)
 
 
 if __name__ == "__main__":
