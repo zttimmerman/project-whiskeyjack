@@ -39,7 +39,7 @@ FACE_COLOURS = {"skin": 0.15, "eye_color": 0.05, "scar": 0.15}
 
 ADVICE = {
     "head": "the kind of head (face head)",
-    "hair": "the hair's style", "beard": "a beard or none", "outline": "the hair's style or a hood", "build": "the build",
+    "hair": "the hair's style (backlog hair-styles-own when the packs have none left)", "beard": "a beard or none", "outline": "the hair's style or a hood", "build": "the build",
     "height": "the height", "garments": "the clothes' pieces, not only their dyes",
 }
 CLOTHES = ("tunic", "vest", "robe", "trousers", "collar", "belts", "pauldron", "cuffs", "sleeves")
@@ -57,7 +57,7 @@ def person(brief):
     def dye(*words):
         return next((d for n, d in dyed.items() if any(w in n for w in words)), None)
 
-    hair = next((n for n in names if "hair_" in n), "none").removeprefix("f_")
+    hair = next((n for n in names if "hair_" in n), "none").removeprefix("f_").removesuffix("_mirrored")
     hood = next((n for n in names if n.endswith("hood")), None)
     face = brief.get("face") or {}
     return {

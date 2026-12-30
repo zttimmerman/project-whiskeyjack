@@ -102,6 +102,12 @@ def set_positions(o, v):
     o.data.update()
 
 
+def mirror(o):
+    """Swap its left and right."""
+    set_positions(o, positions(o) * [-1, 1, 1])
+    o.data.flip_normals()
+
+
 def triangles(o):
     o.data.calc_loop_triangles()
     t = np.empty(len(o.data.loop_triangles) * 3, dtype=np.int64)

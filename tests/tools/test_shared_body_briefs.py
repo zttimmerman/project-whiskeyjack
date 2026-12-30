@@ -123,6 +123,12 @@ class SharedBodyBriefs(unittest.TestCase):
         self.assertIs(self.load(GOOD + "grounded: false\n")["grounded"], False)
         self.assert_rejects(GOOD + "grounded: a bit\n", "grounded")
 
+    def test_painted_hair_is_a_switch_only_idrenna_has_off(self):
+        self.assert_rejects(GOOD + "painted_hair: a bit\n", "painted_hair")
+        self.assertIs(P.load_brief("keeper_idrenna")["painted_hair"], False)
+        for hero in ("line_soldier", "line_soldier_detail"):
+            self.assertNotIn("painted_hair", P.load_brief(hero))
+
     def test_everyone_is_grounded_and_the_player_is_in_his_twenties(self):
         for name in ("line_soldier", "line_soldier_detail"):
             person = P.load_brief(name)

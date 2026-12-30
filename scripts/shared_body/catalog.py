@@ -105,16 +105,18 @@ TEXTURES = {
 
 # kind: skin, hair and eyes are painted as themselves; soft is cloth (its stretch is measured); hard is leather and
 # metal. made: the script that generates the part instead of a pack file, over the parts it `needs`; its stretch is held to
-# the artist's garment it's worn `instead_of`. main: the area the pack paints most of a garment as, when it isn't cloth. importance: texture density against the other parts. material: only the faces using it.
+# the artist's garment it's worn `instead_of`. main: the area the pack paints most of a garment as, when it isn't cloth. importance: texture density against the other parts. grows: how its strands run (GROWTH in hair.py). material: only the faces using it.
 PARTS = {
     "head": dict(file="body", meshes=["SuperHero_Male"], kind="skin", texture="head", importance=1.7, shape="head_on_neck"),
     "hands": dict(file="ranger", meshes=["Male_Ranger_Arms"], material="MI_Regular", kind="skin", texture="hands", importance=0.9),
     "brows": dict(file="body", meshes=["Eyebrows"], kind="hair", texture="hair", importance=0.7),
     "eyes": dict(file="body", meshes=["Eyes"], kind="eyes", texture="eyes", importance=1.7),
-    "hair_parted": dict(file="hair_parted", meshes=["Hair_SimpleParted"], kind="hair", texture="hair", importance=0.8),
-    "hair_buzzed": dict(file="hair_buzzed", meshes=["Hair_Buzzed"], kind="hair", texture="hair", importance=0.8),
-    "hair_long": dict(file="hair_long", meshes=["Hair_Long"], kind="hair", texture="f_hair", importance=0.8),
-    "beard": dict(file="hair_beard", meshes=["Hair_Beard"], kind="hair", texture="hair", importance=0.8),
+    "hair_parted": dict(file="hair_parted", meshes=["Hair_SimpleParted"], kind="hair", texture="hair", importance=0.8, grows="parted"),
+    "hair_parted_mirrored": dict(file="hair_parted", meshes=["Hair_SimpleParted"], kind="hair", texture="hair", importance=0.8,
+                                 grows="parted", mirrored=True),
+    "hair_buzzed": dict(file="hair_buzzed", meshes=["Hair_Buzzed"], kind="hair", texture="hair", importance=0.8, grows="buzzed"),
+    "hair_long": dict(file="hair_long", meshes=["Hair_Long"], kind="hair", texture="f_hair", importance=0.8, grows="long"),
+    "beard": dict(file="hair_beard", meshes=["Hair_Beard"], kind="hair", texture="hair", importance=0.8, grows="beard"),
     "ranger_vest": dict(file="ranger", meshes=["Male_Ranger_Body"], kind="soft", texture="ranger"),
     "ranger_sleeves": dict(file="ranger", meshes=["Male_Ranger_Arms"], material="MI_Ranger", kind="soft", texture="ranger",
                            shape="under_vest"),
@@ -136,17 +138,18 @@ PARTS = {
     "f_hands": dict(file="f_ranger", meshes=["Female_Ranger_Arms"], material="MI_Regular", kind="skin", texture="f_hands", importance=0.9),
     "f_brows": dict(file="f_body", meshes=["Eyebrows"], kind="hair", texture="f_hair", importance=0.7, shape="no_lashes"),
     "f_eyes": dict(file="f_body", meshes=["Eyes"], kind="eyes", texture="eyes", importance=1.7),
-    "f_hair_long": dict(file="f_hair_long", meshes=["Hair_Long"], kind="hair", texture="f_hair", importance=0.8),
-    "f_hair_up": dict(file="f_hair_buns", meshes=["Hair_Buns"], kind="hair", texture="f_hair", importance=0.8, shape="no_buns"),
-    "f_hair_buzzed": dict(file="f_hair_buzzed", meshes=["Hair_BuzzedFemale"], kind="hair", texture="hair", importance=0.8),
+    "f_hair_long": dict(file="f_hair_long", meshes=["Hair_Long"], kind="hair", texture="f_hair", importance=0.8, grows="long"),
+    "f_hair_up": dict(file="f_hair_buns", meshes=["Hair_Buns"], kind="hair", texture="f_hair", importance=0.8, grows="up", shape="no_buns"),
+    "f_hair_buns": dict(file="f_hair_buns", meshes=["Hair_Buns"], kind="hair", texture="f_hair", importance=0.8, grows="up"),
+    "f_hair_buzzed": dict(file="f_hair_buzzed", meshes=["Hair_BuzzedFemale"], kind="hair", texture="hair", importance=0.8, grows="buzzed"),
     "f_hood": dict(file="f_ranger", meshes=["Female_Ranger_Head_Hood"], kind="soft", texture="ranger"),
     "f_sleeves": dict(file="f_ranger", meshes=["Female_Ranger_Arms"], material="MI_Ranger", kind="soft", texture="ranger"),
     "f_loose_tunic": dict(file="f_loose", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
     "f_loose_trousers": dict(file="f_loose", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant", main="leather"),
     "f_boots": dict(file="f_peasant", meshes=["Female_Peasant_Feet"], kind="hard", texture="peasant"),
-    # Hair grown on the head itself (hair.py). A pilot: docs/backlog/hair-kit.md
-    "hair": dict(made="hair", body="male", kind="hair", needs=("head",), importance=4.5),
-    "f_hair": dict(made="hair", body="female", kind="hair", needs=("f_head",), importance=4.5),
+    # Hair of our own shape, for a style the packs don't have (own_hair.py)
+    "hair": dict(made="own_hair", body="male", kind="hair", needs=("head",), importance=4.5),
+    "f_hair": dict(made="own_hair", body="female", kind="hair", needs=("f_head",), importance=4.5),
     # Generated (cloth.py): listed last in a brief, in the order they're put on
     "f_wool_sleeves": dict(made="wool_sleeves", body="female", kind="soft", needs=("f_sleeves",), instead_of="f_sleeves"),
     "f_robe": dict(made="keeper_robe", body="female", kind="soft", instead_of="f_loose_tunic",
@@ -173,7 +176,7 @@ LINEN_UNTIL = 0.7  # the age from which nobody wears it
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")
 FLAGS = ("quilt", "stubble")
 GROWN = ("hair", "f_hair")  # these also take a `style` and a `way` of making it
-HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_full", "framed", "swept_over", "framed_thick"), ("locks", "strips", "mix", "broad", "broad2")
+HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_over", "framed_thick"), ("locks", "broad2")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
 
 
@@ -266,7 +269,7 @@ def part_errors(parts, skeleton):
             errors.append(f"part {name!r} is listed twice")
         errors += [f"{name}: list {n!r} before it" for n in PARTS.get(name, {}).get("needs", ()) if n not in seen]
         seen.add(name)
-        grown = {"style": HAIR_STYLES, "way": HAIR_WAYS} if name in GROWN else {"way": ("pack2",)} if "hair_" in name and "way" in p else {}
+        grown = {"style": HAIR_STYLES, "way": HAIR_WAYS} if name in GROWN else {}
         errors += [f"{name}: {k} {p.get(k)!r} isn't one of {list(known)}" for k, known in grown.items() if p.get(k) not in known]
         errors += [f"{name}: unknown key {k!r}" for k in sorted(set(p) - set(PART_KEYS) - set(grown) - {"aged"})]
         if "aged" in p:

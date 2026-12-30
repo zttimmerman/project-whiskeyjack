@@ -27,9 +27,9 @@ import catalog  # noqa: E402
 import cloth  # noqa: E402
 import faces  # noqa: E402
 import hair  # noqa: E402
-import hair_masses  # noqa: E402
 import measure  # noqa: E402
 import meshkit as mk  # noqa: E402
+import own_hair  # noqa: E402
 import paint  # noqa: E402
 import proportions  # noqa: E402
 import skin  # noqa: E402
@@ -98,6 +98,8 @@ class Sources:
         copies = [mk.copy(o, f"{part}_{i}") for i, o in enumerate(self.artist(part))]
         o = mk.join(copies, part) if len(copies) > 1 else copies[0]
         o.name = part
+        if spec.get("mirrored"):  # bound to the head alone, so its weights stay
+            mk.mirror(o)
         if "material" in spec:
             index = next(i for i, s in enumerate(o.material_slots) if s.material.name.startswith(spec["material"]))
             mk.keep_faces(o, [p.material_index == index for p in o.data.polygons])
@@ -157,7 +159,7 @@ def shape_person(parts, face, build, body):
     for name, o in parts.items():
         kind, v = catalog.PARTS[name]["kind"], mk.positions(o)
         if kind in ("skin", "hair", "eyes"):
-            if face.get("grounded") and "brows" in name:
+            if face.get("grounded") and "brows" in name and not face.get("painted_hair"):
                 v = faces.thin_brows(v, body)
             ages = name in catalog.HEADS or "brows" in name or name == "beard"
             out, shift = faces.apply(v, face, body, ages)
@@ -194,6 +196,13 @@ def assemble(src, wanted, poses):
         mk.cut(parts["f_brows"], [((0, 0, aging.LASHES_BELOW), (0, 0, -1))])
     if "f_brows" in parts and aging.lashes(face):
         trim_lashes(parts["f_brows"])
+    if face.get("painted_hair"):  # brows are paint; only heavy lashes stay a mesh
+        if "brows" in parts:  # out of the scene too, or it shades the skin under it
+            bpy.data.objects.remove(parts.pop("brows"))
+        if "f_brows" in parts:
+            mk.cut(parts["f_brows"], [((0, 0, aging.LASHES_BELOW), (0, 0, 1))])
+            if not len(parts["f_brows"].data.polygons):
+                bpy.data.objects.remove(parts.pop("f_brows"))
     if "f_hair_up" in parts:
         mk.drop_pieces_past(parts["f_hair_up"], BUN_SIZE)
     shape_person(parts, face, src.params.get("build", 0), body)
@@ -229,14 +238,9 @@ def hide_covered(parts, names, poses):
     owner = np.concatenate(owner)
     v, tris, w = np.vstack(v), np.vstack(tris), np.vstack(w)
     grown = np.isin(owner, [i for i, o in enumerate(parts) if o.name in catalog.GROWN])
-    if grown.any():  # hair hides nothing but itself, and strips not even that: they have holes
-        seen = np.ones(len(tris), bool)
+    seen = mk.visible_faces(v, tris, w, frames)
+    if grown.any():  # hair of our own hides nothing but itself: its locks have gaps
         seen[~grown] = mk.visible_faces(v, tris[~grown], w, frames)
-        solid = ~np.concatenate([hair.cut_faces(o) for o in parts])
-        among = grown[solid]
-        seen[solid] = np.where(among, mk.visible_faces(v, tris[solid], w, frames), seen[solid])
-    else:
-        seen = mk.visible_faces(v, tris, w, frames)
     counts = {}
     for i, o in enumerate(parts):
         keep = seen[owner == i]
@@ -267,17 +271,11 @@ def reduce_to(parts, recipe, budget):
     return {o.name: len(mk.triangles(o)) for o in parts + ready}
 
 
-def cut_out(mat):
-    """The same material with its edges cut where the albedo's alpha passes a half (glTF's MASK, Godot's alpha scissor)."""
-    new = mat.copy()
-    new.name = "shared_body_cut"
-    tree = new.node_tree
-    tex, bsdf = (next(n for n in tree.nodes if n.type == kind) for kind in ("TEX_IMAGE", "BSDF_PRINCIPLED"))
-    half = tree.nodes.new("ShaderNodeMath")
-    half.operation = "ROUND"
-    tree.links.new(tex.outputs["Alpha"], half.inputs[0])
-    tree.links.new(half.outputs[0], bsdf.inputs["Alpha"])
-    return new
+def density(o, spec):
+    """How fine its texture is against the other parts'."""
+    if "flow" in o.data.attributes:
+        return hair.TEXELS
+    return own_hair.TEXELS if spec.get("way") == "broad2" else catalog.PARTS[o.name].get("importance", 1.0)
 
 
 def firm_planes(parts, body, amount):
@@ -297,8 +295,7 @@ def export(parts, src, out, albedo):
     o = mk.join([mk.copy(p, "x_" + p.name) for p in parts], "Character")
     me = o.data
     me.uv_layers.remove(me.uv_layers["src"])
-    cut = hair.cut_faces(o)
-    for name in [n for n in ("quilt", "shift", hair.CUT) if n in me.attributes]:
+    for name in [n for n in ("quilt", "shift", "flow") if n in me.attributes]:
         me.attributes.remove(me.attributes[name])
     mk.set_weights(o, src.names, mk.weights(o, src.names))
     if cloth.NORMAL in me.attributes:  # only generated clothes have it; a zero leaves the others' own normals
@@ -320,9 +317,7 @@ def export(parts, src, out, albedo):
     tree.links.new(tex.outputs[0], bsdf.inputs["Base Color"])
     me.materials.clear()
     me.materials.append(mat)
-    if cut.any():
-        me.materials.append(cut_out(mat))
-    me.polygons.foreach_set("material_index", cut.astype(np.int32) if cut.any() else [0] * len(me.polygons))
+    me.polygons.foreach_set("material_index", [0] * len(me.polygons))
     src.lock.name = src.lock.data.name = "Armature"
     o.parent = src.lock
     o.modifiers.new("Armature", "ARMATURE").object = src.lock
@@ -339,6 +334,8 @@ def run(args, report):
     body = catalog.body_of(params["skeleton"])
     if params.get("grounded", True):  # the people approved before it keep their look
         params["face"] = {**(params.get("face") or {}), "grounded": True}
+    if params.get("painted_hair", True):
+        params["face"] = {**(params.get("face") or {}), "painted_hair": True}
     report["proportions"] = {k: round(float(x), 3) for k, x in proportions.measure(params.get("face") or {}, body).items()}
     report["errors"] += proportions.errors(params.get("face") or {}, body)
     if report["errors"]:
@@ -349,8 +346,10 @@ def run(args, report):
     poses = mk.load_poses(args.poses, ROOT / params["bone_map"], src.names)
     parts, measured = assemble(src, params["parts"], poses)
     parts = list(parts.values())
-    for o in (o for o in parts if recipe[o.name].get("way") == "pack2"):
-        hair_masses.on_pack(o)
+    if (params.get("face") or {}).get("painted_hair"):
+        head = next(o for o in parts if o.name in catalog.HEADS)
+        for o in (o for o in parts if "grows" in catalog.PARTS[o.name]):
+            hair.prepare(o, catalog.PARTS[o.name]["grows"], body, head)
     if measured:
         report["garments"] = measured
     report["source_triangles"] = {o.name: len(mk.triangles(o)) for o in parts}
@@ -361,7 +360,7 @@ def run(args, report):
             paint.quilt_coordinates(o)
         mk.shade(o, paint.sharp_angle(o.name))
     size = params["texture_size"]
-    bk.pack(parts, {o.name: hair_masses.TEXELS.get(recipe[o.name].get("way"), catalog.PARTS[o.name].get("importance", 1.0)) for o in parts})
+    bk.pack(parts, {o.name: density(o, recipe[o.name]) for o in parts})
     px = paint.bake(parts, recipe, src.texture, size * SUPERSAMPLE, params.get("face"), body,
                     any("shift" in o.data.attributes for o in parts))
     albedo = args.report.parent / "albedo.png"

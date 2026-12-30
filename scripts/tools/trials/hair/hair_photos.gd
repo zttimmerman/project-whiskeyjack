@@ -1,9 +1,9 @@
 extends Node
 
-# The hair pilot's photos (pilot.py runs it): <out>/<way>/<shot>_<who>.png, every way at the same cameras in
-# the crypt room, under its own lights, and what each way costs to draw.
+# The hair styles' photos (styles.py runs it): <out>/<style>/<shot>_<who>.png, every style at the same cameras in
+# the crypt room, under its own lights, and what each costs to draw.
 #   quiet_godot.sh <godot> --path . --resolution 1280x960 \
-#       res://scripts/tools/trials/hair/hair_photos.tscn -- <out dir> <way>_<who> ...
+#       res://scripts/tools/trials/hair/hair_photos.tscn -- <out dir> <style>_<who> ...
 
 const ROOM := "res://scenes/world/crypt/CryptRoom.tscn"
 const SPOT := Vector3(0, 0, 1.5)
@@ -24,12 +24,7 @@ const MARK := """
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled;
 uniform sampler2D hair : filter_nearest;
-uniform sampler2D albedo;
-uniform bool cut;
 void fragment() {
-	if (cut && texture(albedo, UV).a < 0.5) {
-		discard;
-	}
 	ALBEDO = texture(hair, UV).r > 0.5 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
 }
 """
@@ -75,7 +70,6 @@ func _photograph(id: String, room: Node, player: CharacterBody3D) -> void:
 	var parts := id.split("_")
 	var who := parts[1]
 	var folder := _out.path_join(parts[0])
-	var hooded := parts.size() > 2
 	DirAccess.make_dir_recursive_absolute(folder)
 	var model := _stand(id, who, room)
 	var animator := model.get_node("Animator") as AnimationPlayer
@@ -85,8 +79,6 @@ func _photograph(id: String, room: Node, player: CharacterBody3D) -> void:
 	player.visible = false
 	player.global_position = SPOT + Vector3(0, 0.9, 6)
 	for shot: Array in SHOTS:
-		if hooded and shot[0] not in ["face", "turned"]:
-			continue
 		model.rotation.y = shot[1]
 		var clip: String = "player/run" if shot[2] == "run" else "idle"
 		animator.play(clip, 0.0)
@@ -97,33 +89,24 @@ func _photograph(id: String, room: Node, player: CharacterBody3D) -> void:
 			skeleton.global_transform * skeleton.get_bone_global_pose(head).origin + Vector3(0, 0.09 * model.scale.y, 0)
 		)
 		_camera.look_at_from_position(target + Vector3(0, 0.04, shot[4]), target, Vector3.UP)
-		await _take(folder.path_join(("hood_" if hooded else "") + "%s_%s.png" % [shot[0], who]), _camera, 0.75)
-	if not hooded:
-		player.visible = true
-		model.rotation.y = 0.0
-		animator.speed_scale = 0.0
-		for shot: Array in [["play", 4.0], ["talk", 1.7]]:
-			player.global_position = SPOT + Vector3(0, 0.9, shot[1])
-			player.velocity = Vector3.ZERO
-			player.rotation.y = 0.0
-			player.set("_cam_yaw", 0.0)
-			player.set("_cam_pitch", 0.0)
-			await _take(
-				folder.path_join("%s_%s.png" % [shot[0], who]), player.get_node("CameraRig/Camera3D") as Camera3D, 1.0
-			)
-			_crop(folder.path_join("%s_%s.png" % [shot[0], who]), skeleton, head, player)
-			if shot[0] == "talk":
-				await _speckle(id, "%s_talk_%s.png" % [parts[0], who], mesh, player)
-				if parts[0] in ["pack", "locks", "broad", "broad2"]:  # how much is only missing anti-aliasing
-					get_viewport().msaa_3d = Viewport.MSAA_4X
-					var smooth := _out.path_join("msaa/talk_%s_%s.png" % [parts[0], who])
-					DirAccess.make_dir_recursive_absolute(smooth.get_base_dir())
-					await _take(smooth, player.get_node("CameraRig/Camera3D") as Camera3D, 1.0)
-					_crop(smooth, skeleton, head, player)
-					await _speckle(id, "msaa_" + smooth.get_file(), mesh, player)
-					get_viewport().msaa_3d = Viewport.MSAA_DISABLED
-				_pixel(skeleton, head, player)
-		await _cost(id, mesh)
+		await _take(folder.path_join("%s_%s.png" % [shot[0], who]), _camera, 0.75)
+	player.visible = true
+	model.rotation.y = 0.0
+	animator.speed_scale = 0.0
+	for shot: Array in [["play", 4.0], ["talk", 1.7]]:
+		player.global_position = SPOT + Vector3(0, 0.9, shot[1])
+		player.velocity = Vector3.ZERO
+		player.rotation.y = 0.0
+		player.set("_cam_yaw", 0.0)
+		player.set("_cam_pitch", 0.0)
+		await _take(
+			folder.path_join("%s_%s.png" % [shot[0], who]), player.get_node("CameraRig/Camera3D") as Camera3D, 1.0
+		)
+		_crop(folder.path_join("%s_%s.png" % [shot[0], who]), skeleton, head, player)
+		if shot[0] == "talk":
+			await _speckle(id, "%s_talk_%s.png" % [parts[0], who], mesh, player)
+			_pixel(skeleton, head, player)
+	await _cost(id, mesh)
 	model.free()
 
 
@@ -142,16 +125,17 @@ func _crop(path: String, skeleton: Skeleton3D, head: int, player: Node) -> void:
 
 # The same photo with the hair green and the rest of them red, for speckle.py: <out>/meshes/marked/<name>
 func _speckle(id: String, file: String, mesh: MeshInstance3D, player: Node) -> void:
+	var hair := _out.path_join("meshes/%s/hair.png" % id)
+	if not FileAccess.file_exists(hair):  # not built by styles.py, so nothing says which triangles are hair
+		return
 	var marked := _out.path_join("meshes/marked")
 	DirAccess.make_dir_recursive_absolute(marked)
-	var where := ImageTexture.create_from_image(Image.load_from_file(_out.path_join("meshes/%s/hair.png" % id)))
+	var where := ImageTexture.create_from_image(Image.load_from_file(hair))
 	for i in mesh.mesh.get_surface_count():
 		var material := ShaderMaterial.new()
 		material.shader = Shader.new()
 		material.shader.code = MARK
 		material.set_shader_parameter("hair", where)
-		material.set_shader_parameter("albedo", (mesh.mesh.surface_get_material(i) as BaseMaterial3D).albedo_texture)
-		material.set_shader_parameter("cut", i > 0)
 		mesh.set_surface_override_material(i, material)
 	await _take(marked.path_join(file), player.get_node("CameraRig/Camera3D") as Camera3D, 1.0)
 	for i in mesh.mesh.get_surface_count():

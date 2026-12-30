@@ -35,23 +35,19 @@ def accessor(doc, blob, i):
 
 
 def hair_uvs(glb, report):
-    """Every hair triangle's three corners in the atlas. The build joins its parts in order and the exporter keeps it, except that
-    cut-out strips, which are all hair, become the second surface."""
+    """Every hair triangle's three corners in the atlas. The build joins its parts in order and the exporter keeps it."""
     data = open(glb, "rb").read()
     length = struct.unpack("<I", data[12:16])[0]
     doc, blob = json.loads(data[20:20 + length]), data[28 + length:]
     counts, order = report["parts"], [n for n in report["source_triangles"] if n in report["parts"]]
-    surfaces = [p for mesh in doc["meshes"] for p in mesh["primitives"]]
-    tris = [accessor(doc, blob, p["attributes"]["TEXCOORD_0"])[accessor(doc, blob, p["indices"]).ravel()].reshape(-1, 3, 2) for p in surfaces]
-    assert sum(map(len, tris)) == sum(counts.values())
-    cut = sum(map(len, tris[1:]))
-    out, at = tris[1:], 0
+    p = doc["meshes"][0]["primitives"][0]
+    tris = accessor(doc, blob, p["attributes"]["TEXCOORD_0"])[accessor(doc, blob, p["indices"]).ravel()].reshape(-1, 3, 2)
+    assert len(tris) == sum(counts.values())
+    out, at = [], 0
     for name in order:
-        hair = "hair" in name
-        n = counts[name] - (cut if hair else 0)
-        if hair:
-            out.append(tris[0][at:at + n])
-        at += n
+        if "hair" in name or name == "beard":
+            out.append(tris[at:at + counts[name]])
+        at += counts[name]
     return np.concatenate(out)
 
 
