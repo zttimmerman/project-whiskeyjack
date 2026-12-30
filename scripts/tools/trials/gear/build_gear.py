@@ -44,11 +44,11 @@ FACE = {"age": 0.08, "grounded": True, "painted_hair": True}
 
 BELT_PIECES = (1408, 112)  # triangles of the tunic's belt and its buckle in the pack
 # The skin an open collar shows: this far round the neck's middle, and down to a line that's low in front and high behind
-NECK_RADIUS, NECK_AXIS, NECK_LINE = 0.125, (0.0, 0.03), ((-0.09, 0.06), (1.41, 1.53))
-CHIN = 1.565  # above, it's his head
+NECK_RADIUS, NECK_AXIS, NECK_LINE = 0.125, (0.0, 0.03), ((-0.09, 0.06), (1.455, 1.53))
+CHIN, JAW = 1.565, 1.605  # above the first it's his head; a collar stands off the neck up to the second
 ARM_BLEND = (0.30, 0.44)  # his upper arm takes the sleeves' shape from here to here (metres from the middle)
 ARM_END = 0.455
-NECKLINE = (1.42, 1.48)  # a chest piece moves with his neck and stays off it above the second height, near the neck only:
+NECKLINE = (1.38, 1.44)  # a chest piece moves with his neck and stays off it above the second height, near the neck only:
 NECK_NEAR = (0.10, 0.15)  # wholly this close to the neck's middle, not at all this far (metres)
 NECK_OFF = 0.007  # how far off the skin it stays
 WAISTBAND = (1.06, 1.20)  # his waist is inside the trousers' top below the first, his own past the second
@@ -84,7 +84,7 @@ def nude(src):
     v = centres(whole)
     top = (v[:, 2] > CHIN) | ((v[:, 2] > np.interp(v[:, 1], *NECK_LINE)) & (np.hypot(v[:, 0], v[:, 1] - NECK_AXIS[1]) < NECK_RADIUS))
     # before the cut, so that a neckline finds skin on both sides of it
-    neck = only(mk.copy(whole, "neck"), v[:, 2] < CHIN)
+    neck = only(mk.copy(whole, "neck"), v[:, 2] < JAW)
     skin_at = (mk.nearest_weights(neck, src.names), mk.tree(neck))
     parts = {"head": only(mk.copy(whole, "head"), top), "bare_body": only(mk.copy(whole, "bare_body"), ~top & (np.abs(v[:, 0]) < ARM_END))}
     for o in (whole, sleeves, trousers, neck):

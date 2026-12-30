@@ -20,7 +20,7 @@ PIECES = {
         dict(part="ranger_collar", keep=0.8, cloth="leather", leather="leather"),
         dict(part="ranger_pauldron", keep=0.38, cloth="iron", leather="leather", metal="iron")]),
     "tunic": dict(slot="chest", hides=("torso", "upper_arms"), fills=("forearm",), triangles=4300, texture=1024, parts=[
-        dict(part="peasant_tunic", cloth="oak", leather="leather", metal="oak"),
+        dict(part="peasant_tunic", cloth="peat", leather="leather", metal="peat"),
         dict(part="peasant_cuffs", keep=0.7, cloth="leather", leather="leather")]),
     "trousers": dict(slot="legs", hides=("legs",), fills=(), triangles=1100, texture=512, parts=[
         dict(part="ranger_trousers", cloth="olive")]),

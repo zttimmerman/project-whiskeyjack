@@ -190,6 +190,13 @@ func _swap() -> void:
 	_rig_animator.play("run")
 	for outfit: String in _rules["outfits"]:
 		_rig.wear(_outfit(outfit))
+	print("SWAP bones in one order: %s" % _rig.same_bones())
+	for joined: bool in [false, true]:
+		await _swap_time(joined)
+
+
+func _swap_time(joined: bool) -> void:
+	_rig.joined = joined
 	var spent: Array[float] = []
 	for i in 200:
 		var start := Time.get_ticks_usec()
@@ -197,43 +204,49 @@ func _swap() -> void:
 		spent.append((Time.get_ticks_usec() - start) / 1000.0)
 		await get_tree().process_frame
 	spent.sort()
-	print(
-		(
-			"SWAP median %.3f ms, worst %.3f ms; still playing %s"
-			% [spent[100], spent[199], _rig_animator.current_animation]
-		)
-	)
+	var way := "joined" if joined else "pieces"
+	var clip: String = _rig_animator.current_animation
+	print("SWAP %s: median %.2f ms, worst %.2f ms, playing %s" % [way, spent[100], spent[199], clip])
 
 
 # Draw calls, memory and frame time: him alone, then a crowd, one mesh against pieces
 func _cost() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
-	for outfit: String in ["none", "today", "gambeson_greaves", "tunic_low_boots"]:
-		_dress(outfit if outfit != "none" else "today")
-		_shipped.visible = outfit == "today"
+	for way: String in ["nobody", "today", "pieces", "joined"]:
 		await _place(-PI, "run", 0.2)
+		_ways(way)
+		for animator: AnimationPlayer in [_rig_animator, _shipped.get_node("AnimationPlayer")]:
+			animator.play("run")
 		(_player.get_node("CameraRig/Camera3D") as Camera3D).current = true
-		await _measure("COST alone", outfit)
+		await _measure("COST alone, running", way)
+	_ways("nobody")
 	for turn in 3:
-		for outfit: String in ["today", "gambeson_greaves"]:
-			_dress(outfit)
-			var crowd := _make_crowd(outfit)
-			await _measure("COST crowd of %d, round %d" % [CROWD, turn], outfit)
+		for way: String in ["today", "pieces", "joined"]:
+			var crowd := _make_crowd(way)
+			await _measure("COST crowd of %d, round %d" % [CROWD, turn], way)
 			for copy: Node in crowd:
 				copy.free()
 	print("MEMORY today: %s" % _memory([_shipped]))
+	_rig.joined = false
 	for outfit: String in _rules["outfits"]:
 		_dress(outfit)
 		print("MEMORY %s: %s" % [outfit, _memory([_rig])])
 
 
-func _make_crowd(outfit: String) -> Array[Node]:
+func _ways(way: String) -> void:
+	_rig.joined = way == "joined"
+	_dress("gambeson_greaves")
+	_shipped.visible = way == "today"
+	_rig.visible = way in ["pieces", "joined"]
+
+
+func _make_crowd(way: String) -> Array[Node]:
 	var crowd: Array[Node] = []
 	for i in CROWD:
 		var copy: Node3D
 		var animator: AnimationPlayer
-		if outfit == "today":
+		if way == "today":
 			copy = (load("res://assets/meshes/line_soldier.glb") as PackedScene).instantiate()
 			_room.add_child(copy)
 			animator = AnimationPlayer.new()
@@ -242,7 +255,8 @@ func _make_crowd(outfit: String) -> Array[Node]:
 			animator.add_animation_library(&"", CLIPS)
 		else:
 			copy = _new_rig(_room)
-			copy.wear(_outfit(outfit))
+			copy.joined = way == "joined"
+			copy.wear(_outfit("gambeson_greaves"))
 			animator = copy.get_child(0).get_node("AnimationPlayer")
 		copy.global_position = Vector3(-2.5 + 1.0 * (i % 6), 0.05, -0.5 - 1.1 * floori(i / 6.0))
 		animator.play(&"run")
@@ -251,7 +265,7 @@ func _make_crowd(outfit: String) -> Array[Node]:
 	return crowd
 
 
-func _measure(label: String, outfit: String) -> void:
+func _measure(label: String, way: String) -> void:
 	var viewport := get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(viewport, true)
 	var frame: Array[float] = []
@@ -276,7 +290,7 @@ func _measure(label: String, outfit: String) -> void:
 	print(
 		(
 			"%s, %s: frame %.2f ms (p95 %.2f), render CPU %.3f ms, GPU %.3f ms, draw calls %d seen + %d shadow"
-			% [label, outfit, frame[175], frame[332], cpu[175], gpu[175], calls[0], calls[1]]
+			% [label, way, frame[175], frame[332], cpu[175], gpu[175], calls[0], calls[1]]
 		)
 	)
 
@@ -289,8 +303,8 @@ func _memory(roots: Array) -> String:
 	var surfaces := 0
 	for root: Node in roots:
 		for mesh: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
-			if not mesh.skin:
-				continue  # the sword
+			if not mesh.skin or mesh.name == "Worn":
+				continue  # the sword, and the joined copy: this is what the pieces themselves take
 			if mesh.visible:
 				surfaces += mesh.mesh.get_surface_count()
 			for s in mesh.mesh.get_surface_count():
