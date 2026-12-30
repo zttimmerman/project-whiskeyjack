@@ -22,6 +22,9 @@ var _prev_hp: int = -1
 
 func _ready() -> void:
 	_apply_style()
+	# The dialogue box sits where the HP panel is
+	DialogueRunner.dialogue_started.connect(func(_id: String) -> void: hp_panel.hide())
+	DialogueRunner.dialogue_ended.connect(hp_panel.show)
 	# Wait one frame so the full scene tree (including Player) finishes _ready()
 	await get_tree().process_frame
 	_connect_player()
