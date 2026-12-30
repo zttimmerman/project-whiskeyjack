@@ -1,0 +1,30 @@
+# The weaver in a plain robe: how it hangs on somebody spare (skirts-on-slim-people). Not in the game.
+asset_id: slim_woman_robe
+type: character
+source: shared_body
+brief: |
+  A weaver of about seventy: the tallest woman in the village, spare and long-boned, a hooked nose, a strong chin and grey hair pinned up. She wears a plain, long wool robe.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.8
+skeleton: assets/shared_body/female_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_woman_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: craggy, length: 0.6, age: 0.5, nose_hook: 0.8, chin: 0.5, eye_spacing: -0.4, brow: -0.3, skin: fair, eye_color: grey}
+build: -0.4
+parts:
+  - {part: f_head}
+  - {part: f_hands, keep: 0.6}
+  - {part: f_hair_up, keep: 0.6, dye: grey_hair}
+  - {part: f_brows, keep: 0.4, dye: grey_hair}
+  - {part: f_eyes, keep: 0.5}
+  - {part: f_sleeves, keep: 0.45, cloth: peat, leather: peat}
+  - {part: f_loose_tunic, cloth: oak, leather: peat, metal: oak}
+  - {part: f_loose_trousers, keep: 0.4, cloth: peat, leather: peat}
+  - {part: f_boots, keep: 0.4, cloth: peat, leather: peat, metal: peat}
+  - {part: f_wool_sleeves, cloth: peat}
+  - {part: f_robe, cloth: oak, mantle: oak, cord: leather, wear: 0.3}

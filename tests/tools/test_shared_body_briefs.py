@@ -113,6 +113,7 @@ class SharedBodyBriefs(unittest.TestCase):
         self.assertEqual(shared_body_catalog.PARTS["f_apron"]["body"], "female")
         self.assert_rejects(plain + "  - {part: apron, flour: 2}\n", "flour")
         self.assert_rejects(plain + "  - {part: apron, bib: 1}\n", "true or false")
+        self.assertTrue(self.load(plain + "  - {part: apron, loose: true}\n")["parts"][-1]["loose"])
         self.assert_rejects(plain + "  - {part: apron, mantle: peat, patches: [left]}\n", "patches")
         self.assert_rejects(self.robed(", flour: 0.5"), "flour")
         self.assert_rejects(GOOD + "  - {part: apron}\n", "peasant_tunic")
@@ -246,7 +247,7 @@ class KeeperRobe(unittest.TestCase):
 
     def test_her_robes_own_look_is_in_her_brief(self):
         robe = next(p for p in P.load_brief("keeper_idrenna")["parts"] if p["part"] == "f_robe")
-        self.assertEqual((robe["patches"], robe["wear"]), (["back_left", "right"], 1))
+        self.assertEqual((robe["patches"], robe["wear"], robe["loose"]), (["back_left", "right"], 1, True))
 
     def test_the_folds_stand_out(self):
         self.assertGreaterEqual(self.robe["fold_depth_cm"], 2.0)

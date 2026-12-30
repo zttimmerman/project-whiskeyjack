@@ -14,6 +14,7 @@ WAIST, HEM = 1.005, 0.27
 CHEST_ROWS, SKIRT_ROWS = 6, 17
 CHEST_TOP = 1.375
 LEG_SLIM, LEGS_SHOW = 0.72, 0.35  # and how far above the hem the trousers are kept
+LEG_CLOSE, LEGS_CLOSE = 0.5, 0.25  # the same under a robe that hangs close: less leg to make room for
 ROBE, CAPE, ROPE = 0, 1, 2  # piece numbers for the painter
 
 # The skirt before it hangs: (height, half width, half depth, middle y), and what it falls over
@@ -55,13 +56,18 @@ def cape_edge(a):
 def dress(parts, names, poses, kind, spec, build):
     """The robe over the assembled parts, less what it covers."""
     cut = Cut(spec, kind, build)
-    clothes.slim_legs(parts, kind, LEG_SLIM)
+    legs_from = cut.hem + (LEGS_SHOW if cut.loose else LEGS_CLOSE)
+    if cut.loose:
+        clothes.slim_legs(parts, kind, LEG_SLIM)
+    else:
+        clothes.slim_under(parts, kind, LEG_CLOSE, cut.hem - 0.06)
     who = clothes.Wearer(parts, names, poses, kind, build)
     rng = np.random.default_rng(SEED)
     sheet = cloth.Sheet(who.body)
     a0 = clothes.EDGE + np.arange(COLS) * TURN / COLS
     top = clothes.bodice(who, cut, a0, CHEST_ROWS, chest_top(a0, who.arms_folded))
-    fit, bind, w, depth, sheet.measured = clothes.hung(who, cut, top, a0, THIGH, SHIN, FULL, HOLD)
+    fit, bind, w, depth, sheet.measured = clothes.hung(who, cut, top, a0, THIGH, SHIN, FULL, HOLD,
+                                                     legs_from=None if cut.loose else legs_from)
     lift = np.clip(0.42 + 13 * cloth.stands_out(fit) * smooth(depth, 0.0, 0.3), 0.05, 0.88)
     full, full_w = clothes.lap_front(bind, w)
     full[-1, :, 2] -= cloth.ragged(rng, COLS + LAP) * cut.wear
@@ -70,7 +76,7 @@ def dress(parts, names, poses, kind, spec, build):
     sheet.grid(full, full_w, u, np.concatenate([v, v[:, :LAP]], axis=1), ROBE + np.concatenate([lift, lift[:, :LAP]], axis=1))
     clothes.Layer(who, cape_edge).sew(sheet, CAPE)
     clothes.cord(sheet, who.body, fit, w, CHEST_ROWS, ROPE)
-    clothes.cover(who, cut.hem + LEGS_SHOW)
+    clothes.cover(who, legs_from)
     return sheet
 
 

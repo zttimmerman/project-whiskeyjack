@@ -136,6 +136,16 @@ def never_narrower(r):
     return np.maximum.accumulate(r, axis=0)
 
 
+def hull_reach(xy, centre, angles):
+    """How far out a cloth pulled tight round the points `xy` (n, 2) lies at each angle: it goes straight across hollows, so
+    from thigh to thigh too. `centre` must be among them."""
+    n = np.arange(180) * TURN / 180
+    away = np.stack([np.sin(n), -np.cos(n)])
+    held = ((np.asarray(xy) - centre) @ away).max(axis=0)  # the furthest point each way
+    facing = np.cos(np.asarray(angles)[..., None] - n)
+    return np.where(facing > 0.05, held / np.maximum(facing, 0.05), np.inf).min(axis=-1)
+
+
 # ---------- grids ----------
 
 
@@ -399,12 +409,12 @@ def unposed(p, w, mats):
 # ---------- clearing the legs ----------
 
 
-def make_room(body, bind, w, pieces, radial, radius, amount, clear=0.012, rounds=6, above=True):
+def make_room(body, bind, w, pieces, radial, radius, amount, clear=0.012, rounds=6, above=True, flared=1.0):
     """Push the cloth out wherever a frame of a clip brings the body through it. Returns the grid in the rest pose.
 
     Each point only moves straight out from the axis (`radial`, in the fitting pose; along the normals it would crumple),
     by one height, and the heights are spread to the cloth round about (and `above`, or only beside and below, so it hangs
-    straight from its top row to there), so folds ride on it unchanged. `radius` is the
+    straight from its top row to there), so folds ride on it unchanged. `flared` is `tent`'s, `radius` the
     cloth's without its folds, `amount` fades the push (0 at the belt)."""
     out_way = np.einsum("...ij,...j->...i", np.linalg.inv(_blend(w, body.fit)[0]), radial)
     trees = [(m, body.bvh(pieces, m)) for m in body.frames]
@@ -424,7 +434,7 @@ def make_room(body, bind, w, pieces, radial, radius, amount, clear=0.012, rounds
         height = np.minimum(np.maximum(height, spread_height(height + need, above) * amount), MOST_ROOM)
     top = np.unravel_index(height.argmax(), height.shape)
     print("make_room: worst push each round", worst, "highest", round(float(height.max()), 3), "at row, column", top)
-    return bind + out_way * (tent(radius + height) - radius)[..., None]
+    return bind + out_way * (tent(radius + height, flared) - radius)[..., None]
 
 
 def skirt_report(body, fit, bind, w, pieces, radial, amount):
@@ -461,12 +471,17 @@ def spread_height(h, above=True):
     return best
 
 
-def tent(r):
-    """Heavy cloth hangs straight from its top row to wherever it's held widest, and plumb below that."""
+def tent(r, flared=1.0):
+    """Heavy cloth hangs straight from its top row to wherever it's held widest, and plumb below that. `flared` above 1 is a
+    skirt cut to widen lower down: it stays closer above and opens towards that point."""
     line = np.linspace(0, 1, len(r))[:, None]
     out = r.copy()
     for k in range(1, len(r)):
-        out[:k] = np.maximum(out[:k], r[0] + (r[k] - r[0]) * line[:k] / line[k])
+        if flared == 1.0:  # in this order: rounding differently changes the bytes of characters already approved
+            held = (r[k] - r[0]) * line[:k] / line[k]
+        else:
+            held = (r[k] - r[0]) * (line[:k] / line[k]) ** flared
+        out[:k] = np.maximum(out[:k], r[0] + held)
     out = down_blur(never_narrower(out), 0.8)
     out[0] = r[0]
     return out

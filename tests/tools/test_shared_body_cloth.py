@@ -146,6 +146,60 @@ class Kit(unittest.TestCase):
         np.testing.assert_array_equal(clothes.round_neck(limit, beside), limit)
 
 
+class Hips(unittest.TestCase):
+    """How far a skirt stands off the hips at rest (docs/backlog/skirts-on-slim-people.md)."""
+
+    HEIGHTS = np.linspace(1.08, 0.56, 15)
+    # The miller's apron on a man at build -1 as it was approved: how far out in front his body and the cloth are, in metres
+    BODY = np.array([1, 1, 4, 6, 6, 4, 3, 2, 3, 3, 4, 5, 5, 7, 8]) / 100 + 0.12
+    TODAY = np.array([2, 5, 6, 7, 8, 10, 12, 12, 13, 15, 16, 17, 18, 19, 20]) / 100 + 0.12
+
+    def grid(self, r):
+        r = np.broadcast_to(np.array(r)[:, None], (15, COLS))
+        return tube_at(r, self.HEIGHTS)
+
+    def body(self):
+        return cloth.never_narrower(np.broadcast_to(self.BODY[:, None], (15, COLS)))
+
+    def test_skirt_stands_off_slim_hips(self):
+        self.assertGreater(clothes.stand_off(self.grid(self.TODAY), self.body(), (0, 0))["hips"], clothes.OFF_HIPS_MOST)
+
+    def test_a_skirt_that_falls_from_the_hips_passes(self):
+        falls = self.body()[:, 0] + np.linspace(0.006, 0.05, 15)
+        self.assertLess(clothes.stand_off(self.grid(falls), self.body(), (0, 0))["hips"], clothes.OFF_HIPS_MOST)
+
+    def test_folds_do_not_count(self):
+        falls, folds = self.body() + 0.02, 0.02 * np.sin(12 * ANGLES)
+        smooth_, folded = (clothes.stand_off(tube_at(falls + k, self.HEIGHTS), self.body(), (0, 0))["hips"] for k in (0, folds))
+        self.assertAlmostEqual(smooth_, folded, delta=0.006)
+
+    def test_the_build_refuses_a_skirt_that_stands_off(self):
+        puffed, close = ({"apron": {"stands_off_cm": {"hips": cm, "hem": 9.0}}} for cm in (6.0, 2.0))
+        self.assertEqual(clothes.fit_errors(close, []), [])
+        self.assertIn("apron", clothes.fit_errors(puffed, [{"part": "apron"}])[0])
+        self.assertEqual(clothes.fit_errors(puffed, [{"part": "apron", "loose": True}]), [])  # asked for in the brief
+        self.assertEqual(clothes.fit_errors({"wool_sleeves": {"widest_cm": 10.4}}, []), [])
+
+    def test_cloth_goes_straight_across_a_hollow(self):
+        square = np.array([[1, 1], [1, -1], [-1, 1], [-1, -1], [0.2, 0.1]]) * 0.1
+        r = cloth.hull_reach(square, (0, 0), np.radians([0, 45, 90]))
+        np.testing.assert_allclose(r, [0.1, 0.1 * 2**0.5, 0.1], atol=1e-3)
+
+    def test_drawn_in_keeps_the_folds_and_what_already_fits(self):
+        folds, body = 0.015 * np.sin(11 * ANGLES), self.body()
+        puffed = tube_at(self.TODAY[:, None] + folds, self.HEIGHTS)
+        near = clothes.drawn_in(puffed, body, (0, 0), 0.04)
+        self.assertLess(clothes.stand_off(near, body, (0, 0))["hips"], clothes.OFF_HIPS_MOST)
+        self.assertGreater(np.linalg.norm(near[9, :, :2], axis=-1).std(), 0.005)
+        close = tube_at(body + 0.003 + folds * 0.1, self.HEIGHTS)
+        np.testing.assert_allclose(clothes.drawn_in(close, body, (0, 0), 0.04), close, atol=0.002)
+
+
+def tube_at(r, heights):
+    r = np.broadcast_to(r, (len(heights), COLS))
+    return np.stack([r * np.sin(ANGLES), -r * np.cos(ANGLES), np.broadcast_to(heights[:, None], r.shape)], axis=-1)
+
+
 class Apron(unittest.TestCase):
     """The apron's settings (scripts/shared_body/apron.py). At 0 it's the one shaped live on the miller."""
 

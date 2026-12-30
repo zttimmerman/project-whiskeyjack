@@ -25,6 +25,7 @@ import aging  # noqa: E402
 import blender_cleanup  # noqa: E402
 import catalog  # noqa: E402
 import cloth  # noqa: E402
+import clothes  # noqa: E402
 import faces  # noqa: E402
 import hair  # noqa: E402
 import measure  # noqa: E402
@@ -353,6 +354,7 @@ def run(args, report):
             hair.prepare(o, catalog.PARTS[o.name]["grows"], body, head)
     if measured:
         report["garments"] = measured
+        report["errors"] += clothes.fit_errors(measured, params["parts"])
     report["source_triangles"] = {o.name: len(mk.triangles(o)) for o in parts}
     report["after_hiding_covered"] = hide_covered(parts, src.names, poses)
     parts = [o for o in parts if len(o.data.polygons)]
