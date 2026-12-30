@@ -94,7 +94,7 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
         elif catalog.PARTS[name]["kind"] == "eyes":
             out[m] = eyes(px[m], (face or {}).get("eye_color"))
             if grounded:
-                out[m] = skins.closed_in(out[m], openness[m])
+                out[m] = skins.closed_in(out[m], openness[m] + (1 - openness[m]) * skins.HOODED * hooded, young=1)
         else:
             out[m] = paint(name, recipe[name], px[m], noise[m], where[m], quilt[m])
             if grounded and catalog.PARTS[name]["kind"] == "hair":
@@ -162,7 +162,7 @@ def skin(name, spec, px, noise, where, face, body, hair, hooded, openness):
     if name == "f_head" and face and age < aging.LASHES_UNTIL and not face.get("eyeshadow"):  # the age paint covers it later
         px = aging.bare_lids(px, on_reference)
     if face.get("grounded"):
-        px = skins.ground(px, noise, on_reference, openness, body, face, name in catalog.HEADS)
+        px = skins.ground(px, noise, on_reference, openness, body, face, name in catalog.HEADS, hooded)
     if age:
         old = aging.paint(px, noise, on_reference, fade=bare_skull)
         px = old if age == 1 else px + (old - px) * age
@@ -170,10 +170,8 @@ def skin(name, spec, px, noise, where, face, body, hair, hooded, openness):
         return px
     if "scar" in face:
         px = aging.scar(px, noise, on_reference, face["scar"])
-    if spec.get("stubble"):
-        px = stubble(px, noise, where)
-    elif face.get("grounded") and body == "male":
-        px = stubble(px, noise, where, skins.SHAVEN)
+    if body == "male" and skins.beard_shadow(face, spec.get("stubble")):
+        px = stubble(px, noise, where, skins.beard_shadow(face, spec.get("stubble")))
     if hair and body == "female":
         px = aging.scalp(px, noise, on_reference, np.array(catalog.DYES[hair]))
     elif hair:

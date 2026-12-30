@@ -11,7 +11,6 @@ triangle_budget: 28000
 texture_size: 1024
 target_size_m: 1.8
 height: 1.81
-grounded: false
 same_person_as: line_soldier
 skeleton: assets/shared_body/male_skeleton.glb
 bone_map: data/rigs/quaternius_bone_map.tres
@@ -20,6 +19,8 @@ library: data/animations/player_library.tres
 animations: [idle, idle_guard, run, dodge_roll, attack_light, attack_heavy, death]
 palette: [Garrison Teal, Saddle Leather, Blackened Iron]
 # Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
+# Mid twenties: 0 is twenty, 1 is eighty
+face: {age: 0.08}
 parts:
   - {part: head, keep: 0.85, stubble: true}
   - {part: hands, keep: 0.6}

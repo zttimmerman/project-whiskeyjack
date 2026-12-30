@@ -9,7 +9,7 @@ cloth, leather, metal   dyes. On a garment `cloth` is its main colour and `leath
 
 and may give the person their own face and build (limits below; what each does: the asset-pipeline skill):
 
-    face: {head: <kind>, age: <0 to 1>, <shape>: <-1 to 1>, skin: <tone>, scar: <where>}
+    face: {head: <kind>, age: <0 at twenty to 1 at eighty>, <shape>: <-1 to 1>, skin: <tone>, scar: <where>}
     build: <-1 to 1>
 """
 

@@ -10,8 +10,10 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 - **Script or live Blender (2026-12-29):** repeated and grid pieces are scripted; one-off hero pieces are shaped live first (Decided, below).
 - **Keeper Idrenna shipped (2026-12-29, PR #92),** approved by the user from photos. The shared-body route now covers women (`assets/shared_body/female_skeleton.glb`).
 - **Idrenna's robe shipped (2026-12-29, PR #96),** approved by the user from photos. Fix `cape-over-hanging-arms` before she first walks in the game.
-- **Next, all approved:** `people-variety` (heights, more kinds of head, a sameness check; in progress on `feature/people-variety`), then `clothing-kit` (from `scripts/shared_body/cloth.py`; a new design starts in the user's open Blender, so tell them first).
-- **Then:** Level 2 with the crypt set, and an enemy from the shared body's parts. After that, a 10-minute crypt slice.
+- **Faces shipped (2026-12-29, PRs #97 and #99),** approved by the user from photos: heights, heads, a sameness and a proportions check, skin that's real at any age, the hero in his mid twenties, Idrenna older and more sinister.
+- **Hair (in progress, PR #98, `feature/hair-kit`):** thin modelled locks break into dots at talking distance. The last comparison is wide locks with painted strands against the pack's hair with our hairline and brows; the user picks from a photo page.
+- **Next, all approved:** `clothing-kit` (from `scripts/shared_body/cloth.py`; a new design starts in the user's open Blender, so tell them first), then `barrow-levy-rework` (the skeleton enemy looks oldest now).
+- **Then:** Level 2 with the crypt set. After that, a 10-minute crypt slice.
 - **When to rethink the method:** `docs/backlog/README.md` → "When to stop and rethink the method". Check it after every merge.
 - **Waiting on the user:** an OK on `docs/upstream-issues/`; fal account setup (may no longer be needed). godot-ai 4.6.2 is out (pinned 4.3.0), so trial that instead of finishing the 4.3.0 playtests.
 - **Resume:** `python3 scripts/tools/backlog.py status`, then `next`. Spawn a `package-worker` per item and follow `docs/backlog/README.md`. Open questions are the `needs-user` items; ask them when their area comes up.

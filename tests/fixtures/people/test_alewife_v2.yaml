@@ -1,0 +1,27 @@
+asset_id: test_alewife
+type: character
+source: shared_body
+brief: |
+  The alewife, in her forties: tall, broad and strong, a square jaw and a wide mouth, loose dark hair.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.73
+skeleton: assets/shared_body/female_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_woman_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: square, age: 0.3, mouth: 0.35, cheeks: 0.4, jaw: -0.3, nose_width: 0.3, brow: -0.4, lips: 0.2, skin: tan}
+build: 0.9
+parts:
+  - {part: f_head}
+  - {part: f_hands, keep: 0.7}
+  - {part: f_hair_long, keep: 0.6, dye: dark_hair}
+  - {part: f_brows, keep: 0.4, dye: dark_hair}
+  - {part: f_eyes, keep: 0.5}
+  - {part: f_sleeves, keep: 0.85, cloth: leather, leather: leather}
+  - {part: f_loose_tunic, cloth: linen, leather: leather, metal: linen}
+  - {part: f_loose_trousers, cloth: leather, leather: leather}
+  - {part: f_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}

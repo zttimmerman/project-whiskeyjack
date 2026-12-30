@@ -1,0 +1,670 @@
+{
+  "asset_id": "line_soldier",
+  "stage": "mesh",
+  "created_at": "2026-12-30T02:05:26+00:00",
+  "replay": null,
+  "packet_dir": "assets/manifests/line_soldier/judge/mesh-3",
+  "brief": {
+    "type": "character",
+    "brief": "The player, a Frontier Line soldier in the target look (concept A, docs/trials/target-look.md): a quilted teal\ngambeson with short sleeves and a leather mantle, iron bracers and shoulder plate, olive undersleeves and trousers,\ntall leather boots, short dark hair, stubble. The camera sits behind him, so the back and shoulders read most.",
+    "prompt": null,
+    "face_limit": null,
+    "triangle_budget": 15000,
+    "texture_size": 1024,
+    "target_size_m": 1.8,
+    "pivot": null,
+    "tip_end": null,
+    "rigid_parts": null,
+    "skirt_reweight": null,
+    "source": "shared_body",
+    "source_scale": null,
+    "orientation": null
+  },
+  "brief_palette": {
+    "Garrison Teal": {
+      "hex": "#0C5454",
+      "plain": "deep dark teal"
+    },
+    "Saddle Leather": {
+      "hex": "#4A2A10",
+      "plain": "dark reddish-brown"
+    },
+    "Blackened Iron": {
+      "hex": "#242424",
+      "plain": "near-black charcoal"
+    }
+  },
+  "art_bible": {
+    "brief_section": "## Brief: Player \u2014 Line soldier\n\n- **Current model (2026-12-28, `shared-body-production`): `assets/meshes/line_soldier.glb`,** assembled from CC0 parts (`assets/briefs/line_soldier.yaml`): quilted teal gambeson with short sleeves, leather mantle, iron bracers and shoulder plate, olive undersleeves and trousers, tall boots, short dark hair, stubble. Its budget is the shared-body line above. The rest of this section describes the previous player, `player.glb`, kept so the change can be undone.\n- **File / Source:** `assets/meshes/player.glb`, **generated with Tripo from this brief** and run through the asset pipeline. It replaces the shipped `player_character.glb` (Rodin v2: 50,566 vertices, a 2048\u00b2 albedo, normal and metallic-roughness maps), which isn't cleaned or reused.\n- **Role:** the player; the camera sits behind them, so the back and shoulders read most.\n- **Silhouette:** spiky dark hair (the player's identity mark), knee-length tunic flare, harness straps crossing the back.\n- **Shipped design change (concept-1, 2026-09-27):** the harness came back as a **leather vest with two straps crossed over it**, plus a waist belt, iron-grey wrist bracers, and dark trousers under the tunic. Accepted, because a solid chest piece rigs better than floating straps; thin, separate geometry is what hurt the Barrow-levy. The multiview sheet (multiview-1, approved) gave the vest a **plain back panel with two horizontal waist straps**, so the X-straps are **front-only**. The back now reads from the vest panel and the spiky hair. Also accepted: re-rolling the sheet risked losing what came through well. **Mouth:** Tripo's delight pass flattened the mouth into the skin; a texture overlay (`assets/overlays/player_mouth.png`) paints it back at clean time.\n- **Accepted, design change on record (user, 2026-10-02): skirt skin stretch.** The tunic's skirt stretches 3.0\u20135.0\u00d7 its bind length in every clip (tunic hem, inner thighs, knees and boot tops, worst on LeftUpperLeg), from the `skirt_reweight` boundary. It predates the blends and B2, is mostly hidden at gameplay distance, and is accepted until `player-model-rework`; don't re-flag it, but do flag stretch anywhere else or above 5\u00d7.\n- **Budget:** \u2264 5,500 triangles (Tripo `face_limit` 5,000 + 10%); one albedo at 1024\u00d71024 (256\u00d7256 until 2026-10-02). Continuous skin, so smooth-shaded (`smooth_shading: true`). The mouth overlay is redrawn at the texture's size.\n- **Palette:** Garrison Teal tunic \u00b7 Saddle Leather harness and boots \u00b7 Blackened Iron buckles \u00b7 Tarnished Gold company-number stitching under a Notch on the left shoulder.\n- **Materials & wear:** wool, oiled leather. The wear (a rain-darkened hem, scuffed boots, a patched elbow) and the Notch patch are painted in the albedo during the texture pass, and kept out of the prompt.\n- **Rig / attachment:** the generated mesh needs a humanoid skeleton that maps onto Godot's `SkeletonProfileHumanoid`; how it gets rigged is still open (CLAUDE.md \u2192 Rigging & Animation). Pipeline stage 4 proposes the `BoneMap`. The right hand is the weapon socket, mapped in a `SocketMap` like every other rig.\n- **Rig order:** raw Tripo download \u2192 Tripo auto-rig \u2192 clean. Tripo's rigger expects its own +X orientation, and a cleaned, rotated GLB rig-checks as unriggable. **The rig model follows the body plan, not recency:** `v1.0-20240301` is the humanoid rigger (and the server default), and `v2.5-20260210` is for creatures. Continuous skin, so no rigid rebind.\n- **Scale & pivot:** 1.8 m tall, feet at origin, facing \u2212Y in Blender. The `.tscn` transform is unchanged (CLAUDE.md \u2192 Blender \u2192 Godot gotchas).\n- **Animation:** library clips `idle`, `run`, `dodge_roll`, `attack_light`, `attack_heavy`, `death`. The current hand-keyed clips are retired.\n- **Prompt:** FORM block + *\"A young frontier soldier in a knee-length wool tunic in Garrison Teal that flares at the hem, a leather harness in Saddle Leather with two straps crossing the chest and back, leather boots in Saddle Leather, spiky dark hair, empty hands, T-pose.\"*\n- **Accept when:** \u2264 5,500 triangles; albedo only at \u2264 1024\u00b2; retarget previews all 6 clips without breaking; teal and the hair read from the gameplay camera; face and hands still recognizable.\n- **Cost:** 1 Tripo generation, plus one per rejected attempt.",
+    "form_block": "Stylized low-poly 3D game asset for a dark fantasy game, with a clean, readable silhouette and naturalistic adult proportions. Large simple forms with minimal modelled detail; matte hand-painted albedo-only texture with worn, faded colour, restricted muted earthy palette. No photorealism, no glossy PBR shine, no pixel art.",
+    "concept_lighting_block": "Flat, even, shadowless lighting from all sides on a plain, uniform mid-grey background. Every surface shows its true base color at the same brightness, front and back, with no cast shadows and no highlights.",
+    "tolerances": "## Judge tolerances\n\nThe numeric assertions the asset judge checks (`scripts/judge.py`, which reads this table; nothing else holds these numbers). \u0394E is CIE76 in Lab. Each value is set on principle and checked against the replays in `assets/manifests/judge_replays/`: the known-bad inputs fail, and where a shipped asset or clip fails too, it's a real finding recorded in `docs/decisions.md`, not a reason to loosen the limit.\n\n| Check | Limit | Applies to | Why |\n|---|---|---|---|\n| `concept_palette_de` | 25 | concept | A brief palette color counts as present when one of the concept's main colors (\u2265 3% of the figure) sits within this distance. Loose on purpose: the player's approved \"deep dark teal\" rendered as navy #14313F. |\n| `color_min_share` | 0.05 | model, mesh | Colors covering less of the concept (or texture) than this are details, not checked. |\n| `color_kept_ratio` | 0.33 | model, mesh | A concept color must keep at least this fraction of its concept share in the texture, or the model lost it. |\n| `color_dab_after` | 5 | model, mesh | Hue/saturation distance (Lab a, b) between a corrected texture cluster and its concept color. |\n| `palette_de_before` | 20 | model, mesh | Concept-less assets (sourced ones measured over their UV footprint): distance before correction for a palette group covering at least `color_min_share`. Correction can repaint a wrong color: blade attempt 1's olive-green blade grouped under Old Bone (27.5 \u0394E) and came out bone-colored. |\n| `palette_de_after` | 12 | model, mesh | Concept-less assets: distance between a corrected palette group's median and its palette color. |\n| `mesh_max_holes` | 10 | model, mesh (generated) | Open boundary loops after welding. Fewer are reported for the judge to weigh (the blade's 4 grip slits are recorded and accepted). |\n| `mesh_kit_max_loops_per_part` | 2 | mesh (**sourced kits**, the rule for them instead of `mesh_max_holes`) | Open boundary loops on any one welded part. Kit pieces are open-backed shells: a KayKit wall is a body plus 22 raised blocks set flush on its face, each open at the back (23 loops), and a barrel hoop is an open band (2). Allowed only where no loop is visible from the judge's views, which is the judge's call. |\n| `motion_root_travel_bh` | 0.0834 | death, in-place clips | Horizontal root (Hips) travel from the first frame, in body heights (see the note below the table): 0.15 m on a humanoid. The pre-fix `Death01` travelled 0.45\u20130.51 m; shipped idles and runs stay under 0.07 m. |\n| `motion_foot_slide_bhps` | 0.2778 | in-place clips | 90th-percentile ground-relative speed of a planted foot (near its lowest point and not moving vertically), at the clip's gameplay speed, in body heights per second: 0.5 m/s on a humanoid, 10% of the player's run. Reported only for action clips (attacks and rolls pivot on planted feet on purpose) and deaths (the feet kick out as the body collapses onto its pinned Hips; `Death01` can't meet both this and the travel limit, since keeping 30% of its travel still slid 0.80 m/s). Per body height the 1 m Tripo boar's walk (0.38) and the 4.6 m Gobkit one (0.53) both fail, as they look; in metres the small one passed. |\n| `motion_bind_deviation_bh` | 1.0 | every clip | Largest vertex displacement from the bind pose in the root's (Hips) frame, in body heights: a character's height (1.8 m on a humanoid), because no attached vertex gets that far from the hips. Normal humanoid clips reach 0.5\u20131.6 m (arms swinging from the T-pose). |\n| `motion_gait_lift_bh` | 0.005 | locomotion clips (a walk, run, jog, trot, gallop or sprint, or `--locomotion`) | Every foot in the limb map lifts at least this far above its contact level (its lowest point in the clip) once per cycle, in body heights: 9 mm on a humanoid. A liveness floor, not a step height: the Gobkit walk's stub legs shuffle at 0.008\u20130.015, humanoid runs lift 0.12\u20130.21. Tripo's quadruped walk froze the boar's front feet (0 lift), and a frozen foot reads as planted with no slide, so no other gate saw it. |\n| `motion_gait_swing_bh` | 0.05 | locomotion clips | Every foot swings at least this far relative to the root once per cycle (the widest horizontal distance between two of its root-relative positions), in body heights: 9 cm on a humanoid. The Gobkit walk reaches 0.09\u20130.25, humanoid runs 0.39\u20130.77; Tripo's frozen front feet 0. |\n| `motion_edge_stretch` | 1.0 | every clip, except shared-body characters' (reported only; `outfit_stretch_p99_ratio` is their gate) | Largest relative length change of any mesh edge of at least 1 cm from the bind pose: an edge has doubled. Rigid-part characters read 0. |\n| `outfit_stretch_p99_ratio` | 1.15 | shared-body characters (clean stage, CI and the judge's mesh and motion stages), instead of `motion_edge_stretch` | In every clip the character plays, the soft clothes' 99th-percentile edge stretch may be at most this many times that of the untouched outfit with the artist's own weights. A percentile, because artist-made trousers peak at 5\u201315\u00d7 on single edges. |\n| `motion_handover_snap_mps` | 5 | every clip's game handovers (motion review game-path pass); adopted by the user 2026-10-01, asserted by the judge | Across a handover played the game's way (`play()` with the scene's blend settings, per physics frame, cut-short one-shots at four phases, enemy windups posed as `BaseEnemy` poses them), how much faster any hand or foot moves, in the character's own frame, than it ever moves in either clip on its own. 5 m/s is a one-frame pop of about 8 cm at 60 fps. Hard cuts (no blend time) read 16\u201369 m/s on most handovers; with the per-transition blend times in the character scenes every handover reads 4.3 or less (worst: Back-file attack to stagger). `tests/unit/test_anim_blends.gd` holds every game handover to this limit. |\n\n**Motion limits per body height** (adopted by the user 2026-10-02, `motion-gates-gait-and-scale`). Root travel, foot slide and bind deviation are measured in body heights: the rig's height in the bind pose (the vertical extent of its skinned mesh, `body_height_m` in the motion metrics), so a creature is held to the same gait whatever its size. Every humanoid character is 1.8 m tall, so its limits are the metre values these replaced, and its results didn't change: `motion_root_travel_m` 0.15, `motion_foot_slide_mps` 0.5, `motion_bind_deviation_m` 1.8 (each relative limit is the metre value over 1.8, rounded up). The motion review's contact thresholds (3 cm above the lowest point, 0.25 m/s vertical) scale the same way. Height rather than length, because a humanoid's length is its height and the two boars' heights keep their lengths' ratio (3.53 / 0.77 m against 4.6 / 1.0 m). `motion_handover_snap_mps` stays in m/s until a creature's handovers are measured."
+  },
+  "design_notes": [
+    "**Shipped design change (concept-1, 2026-09-27):** the harness came back as a **leather vest with two straps crossed over it**, plus a waist belt, iron-grey wrist bracers, and dark trousers under the tunic. Accepted, because a solid chest piece rigs better than floating straps; thin, separate geometry is what hurt the Barrow-levy. The multiview sheet (multiview-1, approved) gave the vest a **plain back panel with two horizontal waist straps**, so the X-straps are **front-only**. The back now reads from the vest panel and the spiky hair. Also accepted: re-rolling the sheet risked losing what came through well. **Mouth:** Tripo's delight pass flattened the mouth into the skin; a texture overlay (`assets/overlays/player_mouth.png`) paints it back at clean time.",
+    "**Accepted, design change on record (user, 2026-10-02): skirt skin stretch.** The tunic's skirt stretches 3.0\u20135.0\u00d7 its bind length in every clip (tunic hem, inner thighs, knees and boot tops, worst on LeftUpperLeg), from the `skirt_reweight` boundary. It predates the blends and B2, is mostly hidden at gameplay distance, and is accepted until `player-model-rework`; don't re-flag it, but do flag stretch anywhere else or above 5\u00d7."
+  ],
+  "images": [
+    {
+      "role": "front",
+      "path": "assets/manifests/line_soldier/judge/mesh-3/01_front.png",
+      "sha256": "5cafbf23f3de0e7547016c12993e3418e5a49829fe220866dfbeb943304bb455",
+      "source": "assets/manifests/line_soldier/judge/mesh-3/work/views/front.png",
+      "source_sha256": "5cafbf23f3de0e7547016c12993e3418e5a49829fe220866dfbeb943304bb455",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "right",
+      "path": "assets/manifests/line_soldier/judge/mesh-3/02_right.png",
+      "sha256": "6b541ee79c0cb8b1afdf53885bdc3712f7857856802e3e746145c4533928780e",
+      "source": "assets/manifests/line_soldier/judge/mesh-3/work/views/right.png",
+      "source_sha256": "6b541ee79c0cb8b1afdf53885bdc3712f7857856802e3e746145c4533928780e",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "back",
+      "path": "assets/manifests/line_soldier/judge/mesh-3/03_back.png",
+      "sha256": "fa45077b93e69e7828e0f4333e3154ea90878c04c78c74da5f0764ad4b9c011a",
+      "source": "assets/manifests/line_soldier/judge/mesh-3/work/views/back.png",
+      "source_sha256": "fa45077b93e69e7828e0f4333e3154ea90878c04c78c74da5f0764ad4b9c011a",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "top",
+      "path": "assets/manifests/line_soldier/judge/mesh-3/04_top.png",
+      "sha256": "9f8218fe29f1c0e042e42bc555a6d1fc496087249d6156fc96e23a8b4ae636fe",
+      "source": "assets/manifests/line_soldier/judge/mesh-3/work/views/top.png",
+      "source_sha256": "9f8218fe29f1c0e042e42bc555a6d1fc496087249d6156fc96e23a8b4ae636fe",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "clay_front",
+      "path": "assets/manifests/line_soldier/judge/mesh-3/05_clay_front.png",
+      "sha256": "1d0fcf1931a80294c2922adfb472473873b425c9412b8724b626be5423e6240d",
+      "source": "assets/manifests/line_soldier/judge/mesh-3/work/views/clay_front.png",
+      "source_sha256": "1d0fcf1931a80294c2922adfb472473873b425c9412b8724b626be5423e6240d",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "wireframe_front",
+      "path": "assets/manifests/line_soldier/judge/mesh-3/06_wireframe_front.png",
+      "sha256": "bdf923424475b6ae6f76e7281fb894ee3255be46fa5afaa31ae293c3bc5c30c4",
+      "source": "assets/manifests/line_soldier/judge/mesh-3/work/views/wireframe_front.png",
+      "source_sha256": "bdf923424475b6ae6f76e7281fb894ee3255be46fa5afaa31ae293c3bc5c30c4",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "closeup_front",
+      "path": "assets/manifests/line_soldier/judge/mesh-3/07_closeup_front.png",
+      "sha256": "c78792da8da3a71138222a76be81ce5084a3b408f4a6d48b0476bfc45d78c444",
+      "source": "assets/manifests/line_soldier/judge/mesh-3/work/views/closeup_front.png",
+      "source_sha256": "c78792da8da3a71138222a76be81ce5084a3b408f4a6d48b0476bfc45d78c444",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "role": "closeup_back",
+      "path": "assets/manifests/line_soldier/judge/mesh-3/08_closeup_back.png",
+      "sha256": "27008a4cede7f9854f5c2628a16aeaffb4b987c7e58f6d214f2888d679ad1ec0",
+      "source": "assets/manifests/line_soldier/judge/mesh-3/work/views/closeup_back.png",
+      "source_sha256": "27008a4cede7f9854f5c2628a16aeaffb4b987c7e58f6d214f2888d679ad1ec0",
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "metrics": {
+    "mesh": {
+      "triangles": 14761,
+      "triangle_budget": 15000,
+      "texture_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "part_count": 168,
+      "parts": [
+        {
+          "triangles": 2169,
+          "size_m": [
+            0.4293,
+            0.3321,
+            0.6912
+          ],
+          "boundary_loops": 12
+        },
+        {
+          "triangles": 2040,
+          "size_m": [
+            0.1813,
+            0.2215,
+            0.2678
+          ],
+          "boundary_loops": 6
+        },
+        {
+          "triangles": 1246,
+          "size_m": [
+            0.2618,
+            0.1363,
+            0.1102
+          ],
+          "boundary_loops": 6
+        },
+        {
+          "triangles": 1232,
+          "size_m": [
+            0.2429,
+            0.1363,
+            0.1102
+          ],
+          "boundary_loops": 6
+        },
+        {
+          "triangles": 1077,
+          "size_m": [
+            0.366,
+            0.2274,
+            0.6288
+          ],
+          "boundary_loops": 7
+        },
+        {
+          "triangles": 970,
+          "size_m": [
+            0.1754,
+            0.187,
+            0.1792
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 746,
+          "size_m": [
+            0.3033,
+            0.2499,
+            0.1511
+          ],
+          "boundary_loops": 6
+        },
+        {
+          "triangles": 382,
+          "size_m": [
+            0.3796,
+            0.1538,
+            0.1638
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 377,
+          "size_m": [
+            0.3718,
+            0.1501,
+            0.1638
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 241,
+          "size_m": [
+            0.2067,
+            0.2097,
+            0.1114
+          ],
+          "boundary_loops": 7
+        },
+        {
+          "triangles": 211,
+          "size_m": [
+            0.2064,
+            0.2097,
+            0.1115
+          ],
+          "boundary_loops": 4
+        },
+        {
+          "triangles": 200,
+          "size_m": [
+            0.1544,
+            0.1036,
+            0.35
+          ],
+          "boundary_loops": 7
+        },
+        {
+          "triangles": 192,
+          "size_m": [
+            0.1417,
+            0.3178,
+            0.451
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 190,
+          "size_m": [
+            0.1554,
+            0.1049,
+            0.3491
+          ],
+          "boundary_loops": 8
+        },
+        {
+          "triangles": 184,
+          "size_m": [
+            0.2974,
+            0.1287,
+            0.1236
+          ],
+          "boundary_loops": 5
+        },
+        {
+          "triangles": 182,
+          "size_m": [
+            0.1417,
+            0.3178,
+            0.4511
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 131,
+          "size_m": [
+            0.2914,
+            0.2286,
+            0.0344
+          ],
+          "boundary_loops": 5
+        },
+        {
+          "triangles": 129,
+          "size_m": [
+            0.301,
+            0.2362,
+            0.0355
+          ],
+          "boundary_loops": 5
+        },
+        {
+          "triangles": 121,
+          "size_m": [
+            0.1759,
+            0.1287,
+            0.1236
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 97,
+          "size_m": [
+            0.0548,
+            0.0369,
+            0.0143
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 95,
+          "size_m": [
+            0.1692,
+            0.1393,
+            0.1457
+          ],
+          "boundary_loops": 4
+        },
+        {
+          "triangles": 94,
+          "size_m": [
+            0.0551,
+            0.0376,
+            0.0143
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 93,
+          "size_m": [
+            0.1692,
+            0.1391,
+            0.1457
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 79,
+          "size_m": [
+            0.0267,
+            0.0147,
+            0.0195
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 74,
+          "size_m": [
+            0.0969,
+            0.1322,
+            0.0335
+          ],
+          "boundary_loops": 4
+        },
+        {
+          "triangles": 71,
+          "size_m": [
+            0.1081,
+            0.0931,
+            0.1036
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 71,
+          "size_m": [
+            0.107,
+            0.0931,
+            0.1053
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 71,
+          "size_m": [
+            0.122,
+            0.094,
+            0.0868
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 70,
+          "size_m": [
+            0.0259,
+            0.0148,
+            0.0195
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 70,
+          "size_m": [
+            0.0263,
+            0.0163,
+            0.0282
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 70,
+          "size_m": [
+            0.0969,
+            0.13,
+            0.0334
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 66,
+          "size_m": [
+            0.0328,
+            0.1193,
+            0.119
+          ],
+          "boundary_loops": 3
+        },
+        {
+          "triangles": 64,
+          "size_m": [
+            0.0328,
+            0.0933,
+            0.0828
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 62,
+          "size_m": [
+            0.0326,
+            0.1205,
+            0.1172
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 61,
+          "size_m": [
+            0.0328,
+            0.0933,
+            0.0828
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 59,
+          "size_m": [
+            0.1158,
+            0.1444,
+            0.0328
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 58,
+          "size_m": [
+            0.1143,
+            0.0988,
+            0.049
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 57,
+          "size_m": [
+            0.1143,
+            0.0988,
+            0.049
+          ],
+          "boundary_loops": 1
+        },
+        {
+          "triangles": 53,
+          "size_m": [
+            0.1158,
+            0.1294,
+            0.0329
+          ],
+          "boundary_loops": 2
+        },
+        {
+          "triangles": 52,
+          "size_m": [
+            0.139,
+            0.1141,
+            0.0333
+          ],
+          "boundary_loops": 2
+        }
+      ],
+      "holes_boundary_loops": 241,
+      "non_manifold_edges": 0,
+      "true_dims_m": [
+        1.799,
+        0.373,
+        1.843
+      ],
+      "true_length_m": null,
+      "target_size_m": 1.8,
+      "source_scale": null,
+      "clean_warnings": [],
+      "clean_errors": [],
+      "view_coverage": {
+        "front": 0.1606,
+        "right": 0.0949,
+        "back": 0.1606,
+        "top": 0.0694,
+        "closeup_front": 0.443,
+        "closeup_back": 0.4431,
+        "clay_front": 0.1606,
+        "wireframe_front": 0.1445
+      },
+      "holes_note": "open edges are cuffs, hems and collars; look for visible gaps or skin"
+    },
+    "validate": {
+      "status": "pass",
+      "errors": [],
+      "warnings": [
+        "bones 'spine_01' and 'spine_02' both look like Spine",
+        "bones 'spine_01' and 'spine_03' both look like Spine",
+        "animations missing (they'll come from the shared library): [\"idle\", \"idle_guard\", \"run\", \"dodge_roll\", \"attack_light\", \"attack_heavy\", \"death\"]",
+        "gross check: holes: 241 open boundary loops after welding"
+      ],
+      "humanoid_mappable": true,
+      "missing_required": [],
+      "sockets": {
+        "hand_l": {
+          "bone": "LeftHand",
+          "found": true,
+          "skeleton_bone": "hand_l"
+        },
+        "hand_r": {
+          "bone": "RightHand",
+          "found": true,
+          "skeleton_bone": "hand_r"
+        }
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "triangles within budget",
+      "passed": true,
+      "value": 14761,
+      "limit": 15000,
+      "detail": "art bible: triangles after triangulation, summed across the GLB"
+    },
+    {
+      "name": "one albedo texture at the brief's size",
+      "passed": true,
+      "value": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "limit": 1024,
+      "detail": ""
+    },
+    {
+      "name": "clothing stretch in idle",
+      "passed": true,
+      "value": 1.553,
+      "limit": 1.854,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "clothing stretch in idle_guard",
+      "passed": true,
+      "value": 1.524,
+      "limit": 1.777,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "clothing stretch in run",
+      "passed": true,
+      "value": 1.655,
+      "limit": 1.988,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "clothing stretch in dodge_roll",
+      "passed": true,
+      "value": 1.642,
+      "limit": 1.865,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "clothing stretch in attack_light",
+      "passed": true,
+      "value": 1.638,
+      "limit": 1.878,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "clothing stretch in attack_heavy",
+      "passed": true,
+      "value": 1.634,
+      "limit": 1.872,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "clothing stretch in death",
+      "passed": true,
+      "value": 1.527,
+      "limit": 1.711,
+      "detail": "p99 edge stretch, against outfit_stretch_p99_ratio x the artist's own weights"
+    },
+    {
+      "name": "validate stage passed",
+      "passed": true,
+      "value": "pass",
+      "limit": "pass",
+      "detail": ""
+    }
+  ],
+  "questions": [
+    "Does the mesh match the approved concept (or, with no concept, the brief's prompt) part for part? List each named element as present, absent or changed.",
+    "Is anything missing or malformed: holes, fused limbs or parts that should be separate, separate pieces that should be one (see the part list), spikes, floating fragments, extra props?",
+    "Budget and scale: do the triangle, texture and size assertions pass?",
+    "Colors: do the color assertions pass? Name any concept or palette color the texture lost, or a large area in a color the brief doesn't ask for.",
+    "Rigged characters: does the validate report map every required humanoid bone, and do the sockets resolve?",
+    "Face (characters): in the closeups (or the concept), list the eyes, nose and mouth, each as clearly present, faint, or absent. A faint or absent feature the concept shows is a missing finding."
+  ],
+  "escalate_rules": [
+    "Open style or taste questions (is it appealing, is the silhouette strong enough, is this the right design) are not yours: escalate them.",
+    "A deliberate, recorded design change (see design_notes) is not a defect: don't flag it again, but say so if the asset contradicts the note.",
+    "When the evidence can't settle a question (the view that would show it is missing), escalate rather than guess.",
+    "Revise only when one concrete edit would fix every blocker and major finding. Otherwise escalate."
+  ],
+  "refine_budget": {
+    "per_stage": 1,
+    "used": 0
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "blender": "Blender 5.0.1",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "tripo": "0.5.1"
+  },
+  "sourcing": {
+    "note": "assembled from CC0 packs, no concept: judge against the brief's text and palette"
+  },
+  "subject": {
+    "kind": "shipped mesh",
+    "path": "assets/meshes/line_soldier.glb",
+    "sha256": "35526bb41e5dfdf2883afcb46be8ec1a53ee0219298c1fcad09f03152f702a40",
+    "concept": null
+  },
+  "assertions_failed": 0
+}

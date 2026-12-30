@@ -6,7 +6,8 @@
 
 Two people are compared twice, the way a player meets them: `talk`, their faces at the distance they're spoken to, and
 `play`, their figures across a room. A score is the root of the summed squares of the weighted differences, so a few clear
-differences count and many slight ones don't. Both must reach the limit. Colours count for little and never past
+differences count and many slight ones don't. Both must reach the limit, and so must their features (nose, mouth, eyes, brow)
+by themselves: a wider face with the same nose is a sister. Colours count for little and never past
 COLOURS_MOST: the same man with other hair is the same man. scripts/pipeline.py runs this before building and in CI.
 """
 import math
@@ -20,13 +21,16 @@ import catalog  # noqa: E402
 
 sys.path.remove(str(ROOT / "scripts" / "shared_body"))  # as pipeline.py: its build.py mustn't shadow another
 
-TALK_MIN, PLAY_MIN = 1.0, 0.9
+TALK_MIN, PLAY_MIN, FEATURES_MIN = 1.0, 0.9, 0.35
 COLOURS_MOST = 0.35
 
 # What a full step (one unit of a setting, or another kind) is worth up close
 FACE = {"length": 0.8, "jaw": 0.8, "cheeks": 0.5, "nose": 0.7, "nose_width": 0.5, "brow": 0.4, "eyes": 0.4, "lips": 0.35,
         "eye_spacing": 0.5, "forehead": 0.5, "chin": 0.7, "ears": 0.5, "nose_hook": 0.6, "mouth": 0.4, "broken_nose": 0.5, "uneven": 0.4}
 HEAD = 1.0
+# The features in the middle of the face. A wider or narrower head with the same ones is a sister, so these must differ by
+# themselves; age, hair and beard don't make up for it
+FEATURES = ("nose", "nose_width", "nose_hook", "broken_nose", "mouth", "lips", "eyes", "eye_spacing", "brow")
 HAIR, BEARD, AGE = 0.7, 0.8, 1.2
 # and across a room
 BUILD, HEIGHT_10_CM, OUTLINE, FAR_BEARD, GARMENT, FAR_AGE, STANCE = 0.6, 0.6, 0.6, 0.5, 0.4, 0.4, 0.4
@@ -99,18 +103,26 @@ def scores(a, b):
     return norm((*talk.values(), near)), norm((*play.values(), far))
 
 
+def features(a, b):
+    """How far apart the middles of two faces are."""
+    a, b = (person(x) for x in (a, b))
+    if a["body"] != b["body"]:
+        return math.inf
+    return norm(FACE[k] * (a["face"].get(k, 0) - b["face"].get(k, 0)) for k in FEATURES)
+
+
 def same_person(a, b):
     one, other = ((x.get("same_person_as") or x["asset_id"]) for x in (a, b))
     return one == other
 
 
 def nearest(brief, people):
-    """[(the smaller of their scores against its limit, talk, play, who)], nearest first."""
+    """[(the smallest of their scores against its limit, talk, play, who)], nearest first."""
     near = []
     for other in people:
         if not same_person(brief, other):
             talk, play = scores(brief, other)
-            near.append((min(talk / TALK_MIN, play / PLAY_MIN), talk, play, other))
+            near.append((min(talk / TALK_MIN, play / PLAY_MIN, features(brief, other) / FEATURES_MIN), talk, play, other))
     return sorted(near, key=lambda n: (n[0], n[3]["asset_id"]))
 
 
@@ -133,6 +145,9 @@ def errors(brief, people):
         if person(brief)["body"] == "female":
             del weights["beard"]
         out.append(f"{who} up close ({talk:.2f}, needs {TALK_MIN}). Most to gain: {advice(up_close, weights)}")
+    if features(brief, other) < FEATURES_MIN:
+        most = advice({k: v for k, v in up_close.items() if k in FEATURES}, {k: FACE[k] for k in FEATURES})
+        out.append(f"{who} in their features, whatever the outline ({features(brief, other):.2f}, needs {FEATURES_MIN}). Most to gain: {most}")
     if play < PLAY_MIN:
         weights = {"build": 2 * BUILD, "height": 2 * HEIGHT_10_CM, "outline": OUTLINE, "garments": 2 * GARMENT}
         out.append(f"{who} across a room ({play:.2f}, needs {PLAY_MIN}). Most to gain: {advice(across, weights)}")
@@ -175,10 +190,10 @@ def main():
     if not chosen:
         sys.exit(f"nobody called {sys.argv[1:]}: {[b['asset_id'] for b in people]}")
     failed = False
-    print(f"{'':24}{'height':>7}{'scale':>7}  nearest (up close, needs {TALK_MIN}; across a room, needs {PLAY_MIN})")
+    print(f"{'':24}{'height':>7}{'scale':>7}  nearest (up close, needs {TALK_MIN}; across a room, needs {PLAY_MIN}; features, needs {FEATURES_MIN})")
     for b in chosen:
         near = nearest(b, people)
-        who = f"{near[0][3]['asset_id']} ({near[0][1]:.2f}, {near[0][2]:.2f})" if near and near[0][0] < math.inf else "nobody of their sex"
+        who = f"{near[0][3]['asset_id']} ({near[0][1]:.2f}, {near[0][2]:.2f}, {features(b, near[0][3]):.2f})" if near and near[0][0] < math.inf else "nobody of their sex"
         print(f"{b['asset_id']:24}{b['height']:7.2f}{scale(b):7.3f}  {who}")
         for e in errors(b, people):
             failed = True

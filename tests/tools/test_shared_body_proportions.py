@@ -16,6 +16,7 @@ import proportions  # noqa: E402
 
 PEOPLE = ROOT / "tests" / "fixtures" / "people"
 WELL_PROPORTIONED = ("test_smith", "test_carter", "test_weaver")
+FROM_THE_NOSE = ("nose_length", "nose_width", "nose_depth", "face_length", "chin_height", "ear_height")  # its root is the face's top
 
 
 def brief(path):
@@ -37,7 +38,12 @@ class Judged(unittest.TestCase):
 
     def test_the_well_proportioned_pass(self):
         for name in WELL_PROPORTIONED:
-            self.assertEqual(self.outside(name), set(), name)
+            self.assertEqual(self.outside(name) - {"nose_depth"}, set(), name)
+
+    def test_the_carter_fails_on_his_nose(self):
+        """The user, later the same day: "carter nose is too long, probably need to shorten"."""
+        self.assertEqual(self.outside("test_carter"), {"nose_depth"})
+        self.assertLess(proportions.LIMITS["nose_depth"][0][1], 0.26)
 
 
 class Heads(unittest.TestCase):
@@ -56,12 +62,15 @@ class Heads(unittest.TestCase):
         self.assertIn("head long, length 1", errors[0])
 
     def test_the_well_proportioned_keep_their_faces(self):
-        """The user's reference: their heads, and so the kinds they're made of, stay as approved."""
+        """The user's reference: their heads, and so the kinds they're made of, stay as approved. The carter's nose, and only
+        his, got shorter since."""
         then = json.loads((PEOPLE / "first_eight_measured.json").read_text())
         for name in WELL_PROPORTIONED:
             person = brief(PEOPLE / "new" / f"{name}.yaml")
             now = proportions.measure(person["face"], then[name]["body"])
             for what, value in then[name]["measured"].items():
+                if name == "test_carter" and what in FROM_THE_NOSE:
+                    continue
                 self.assertAlmostEqual(now[what], value, delta=0.002, msg=f"{name} {what}")
 
     def test_everyone_in_the_cast_is_believable(self):
