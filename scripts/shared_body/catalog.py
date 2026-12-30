@@ -103,6 +103,17 @@ TEXTURES = {
     "peasant": ("quaternius_outfits", "Textures/Peasant/T_Peasant_BaseColor.png"),
 }
 
+# What a brief may set on a garment made by script, beside its dyes, if the part `takes` it. 0 is the garment as designed.
+SETTINGS = {
+    "length": (-1, 1, "to the knee .. mid-shin at 0 .. to the ankle"),
+    "width": (-1, 1, "narrow .. full"),
+    "folds": (-1, 1, "few, shallow folds .. many, deep ones"),
+    "wear": (0, 1, "new, clean hem .. torn, frayed and muddy"),  # 0.5 without
+}
+PATCHES = ("back_left", "back_right", "front_left", "front_right", "left", "right")  # their own left and right
+GARMENT_DYES = {"cloth": "oak", "mantle": "peat", "cord": "oak"}  # what a garment made by script is without the brief's
+ROBE_TAKES = (*SETTINGS, "patches", "stitched", "mantle", "cord")
+
 # kind: skin, hair and eyes are painted as themselves; soft is cloth (its stretch is measured); hard is leather and
 # metal. made: the script that generates the part instead of a pack file, over the parts it `needs`; its stretch is held to
 # the artist's garment it's worn `instead_of`. main: the area the pack paints most of a garment as, when it isn't cloth. importance: texture density against the other parts. grows: how its strands run (GROWTH in hair.py). material: only the faces using it.
@@ -152,9 +163,13 @@ PARTS = {
     "f_hair": dict(made="own_hair", body="female", kind="hair", needs=("f_head",), importance=4.5),
     # Generated (cloth.py): listed last in a brief, in the order they're put on
     "f_wool_sleeves": dict(made="wool_sleeves", body="female", kind="soft", needs=("f_sleeves",), instead_of="f_sleeves"),
-    "f_robe": dict(made="keeper_robe", body="female", kind="soft", instead_of="f_loose_tunic",
-                   needs=("f_loose_tunic", "f_loose_trousers", "f_boots", "f_hood", "f_sleeves")),
+    "f_robe": dict(made="robe", body="female", kind="soft", instead_of="f_loose_tunic", takes=ROBE_TAKES,
+                   needs=("f_loose_tunic", "f_loose_trousers", "f_boots", "f_sleeves")),
+    "wool_sleeves": dict(made="wool_sleeves", body="male", kind="soft", needs=("ranger_sleeves",), instead_of="ranger_sleeves"),
+    "robe": dict(made="robe", body="male", kind="soft", instead_of="peasant_tunic", takes=ROBE_TAKES,
+                 needs=("peasant_tunic", "peasant_trousers", "peasant_boots", "ranger_sleeves")),
 }
+ROBES = ("f_robe", "robe")
 
 # sRGB, aimed at concept A (dark, worn, earthy)
 DYES = {
@@ -173,11 +188,12 @@ DYES = {
     "fair_hair": (0.32, 0.265, 0.20),
 }
 LINEN_UNTIL = 0.7  # the age from which nobody wears it
-DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")
-FLAGS = ("quilt", "stubble")
+DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "cord", "dye")
+FLAGS = ("quilt", "stubble", "stitched")
 GROWN = ("hair", "f_hair")  # these also take a `style` and a `way` of making it
 HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_over", "framed_thick"), ("locks", "broad2")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
+KIT_ONLY = (*SETTINGS, "patches", "stitched", "cord")  # keys only a garment made by script has
 
 
 def dye_order(name, area):
@@ -253,6 +269,23 @@ def height_errors(height, skeleton):
     return [] if in_range(height, low, high) else [f"height must be from {low} to {high}, in metres (got {height!r})"]
 
 
+def garment_errors(p):
+    """What's wrong with the settings of one part, in words: what a script-made garment takes, and between which limits."""
+    name, takes = p.get("part"), PARTS.get(p.get("part"), {}).get("takes", ())
+    errors = [f"{name}: takes no {k!r}" + (f" (it takes {', '.join(takes)})" if takes else ": only clothes made by script do")
+              for k in KIT_ONLY if k in p and k not in takes]
+    for k, (low, high, what) in SETTINGS.items():
+        if k in p and k in takes and not in_range(p[k], low, high):
+            errors.append(f"{name}: {k} must be from {low} to {high}: {what} (got {p[k]!r})")
+    if "patches" in p and "patches" in takes:
+        spots = p["patches"]
+        if not isinstance(spots, list):
+            return errors + [f"{name}: patches must be a list such as [back_left, right], of {list(PATCHES)} (got {spots!r})"]
+        errors += [f"{name}: patch {s!r} isn't one of {list(PATCHES)}" for s in spots if s not in PATCHES]
+        errors += [f"{name}: patch {s!r} is listed twice" for s in PATCHES if spots.count(s) > 1]
+    return errors
+
+
 def part_errors(parts, skeleton):
     """What's wrong with a brief's `parts` for its `skeleton` (a path), in words."""
     if not (isinstance(parts, list) and parts and all(isinstance(p, dict) for p in parts)):
@@ -271,7 +304,8 @@ def part_errors(parts, skeleton):
         seen.add(name)
         grown = {"style": HAIR_STYLES, "way": HAIR_WAYS} if name in GROWN else {}
         errors += [f"{name}: {k} {p.get(k)!r} isn't one of {list(known)}" for k, known in grown.items() if p.get(k) not in known]
-        errors += [f"{name}: unknown key {k!r}" for k in sorted(set(p) - set(PART_KEYS) - set(grown) - {"aged"})]
+        errors += [f"{name}: unknown key {k!r}" for k in sorted(set(p) - set(PART_KEYS) - set(KIT_ONLY) - set(grown) - {"aged"})]
+        errors += garment_errors(p)
         if "aged" in p:
             errors.append(f"{name}: 'aged' is now the brief's own line `face: {{age: 1}}`")
         keep = p.get("keep", 1.0)

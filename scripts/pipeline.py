@@ -117,20 +117,28 @@ def _parse_scalar(text):
 
 def _parse_mapping(text, path, line_no):
     """One `{key: value, ...}`: a list item (the brief's `parts`) or a key's value (`face`). Values split from keys at the first
-    colon-space, so a value may hold a colon (`bind: rigid:Head`); values may not hold commas."""
+    colon-space, so a value may hold a colon (`bind: rigid:Head`). A value may be an inline list (`patches: [left, right]`), and
+    may hold no other commas."""
     if re.search(r"\}\s*#", text):
         raise PipelineError(f"{path}:{line_no}: a comment can't follow an inline mapping; put it on its own line")
     if not text.endswith("}"):
         raise PipelineError(f"{path}:{line_no}: inline mapping must close on the same line")
     out = {}
-    for field in filter(None, (f.strip() for f in text[1:-1].split(","))):
+    for field in filter(None, (f.strip() for f in re.split(r",(?![^\[]*\])", text[1:-1]))):
         key, sep, value = field.partition(": ")
         if not sep or not re.fullmatch(r"[a-z_][a-z0-9_]*", key):
             raise PipelineError(f"{path}:{line_no}: expected 'key: value' in {text}")
         if key in out:
             raise PipelineError(f"{path}:{line_no}: duplicate key '{key}' in {text}")
-        out[key] = _parse_scalar(value)
+        out[key] = _parse_list(value.strip(), path, line_no) if value.strip().startswith("[") else _parse_scalar(value)
     return out
+
+
+def _parse_list(text, path, line_no):
+    if not text.endswith("]"):
+        raise PipelineError(f"{path}:{line_no}: inline list must close on the same line")
+    inner = text[1:-1].strip()
+    return [_parse_scalar(x) for x in inner.split(",")] if inner else []
 
 
 def parse_brief_yaml(text, path):
@@ -166,10 +174,7 @@ def parse_brief_yaml(text, path):
         elif rest.startswith("{"):
             data[key] = _parse_mapping(rest, path, i)
         elif rest.startswith("["):
-            if not rest.endswith("]"):
-                raise PipelineError(f"{path}:{i}: inline list must close on the same line")
-            inner = rest[1:-1].strip()
-            data[key] = [_parse_scalar(x) for x in inner.split(",")] if inner else []
+            data[key] = _parse_list(rest, path, i)
         else:
             data[key] = _parse_scalar(rest)
     return data

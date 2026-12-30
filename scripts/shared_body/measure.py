@@ -7,6 +7,7 @@
   rest pose, so a hand resting on a thigh doesn't count) lies less than 2 cm behind it.
 """
 import catalog
+import faces
 import meshkit as mk
 import numpy as np
 from mathutils import Vector
@@ -26,7 +27,7 @@ LAYERS = {
     "bare_arms": SKIN, "peasant_cuffs": OUTER, "hair_long": SKIN, "ranger_hood": TOP,
     "f_head": SKIN, "f_hands": SKIN, "f_hair_long": SKIN, "f_sleeves": INNER, "f_loose_trousers": INNER, "f_loose_tunic": OUTER,
     "f_hood": TOP, "f_boots": TOP,
-    "f_wool_sleeves": INNER, "f_robe": TOP,
+    "f_wool_sleeves": INNER, "f_robe": TOP, "wool_sleeves": INNER, "robe": TOP,
 }
 
 
@@ -111,3 +112,60 @@ def _view(bvh, layer, rest, low, high, yaw):
                 if np.linalg.norm(rest[behind] - rest[face]) < COVERS:
                     through.append((face, behind))
     return hits, through
+
+
+NECK_VIEWS, NECK_DOWN = 8, (0.0, 0.35)  # directions round them, and how steeply the camera looks down (radians)
+NECK_WIDE, NECK_BELOW, NECK_ABOVE = 0.16, 0.10, 0.12  # metres round the hood's edge that are looked at
+NECK_STEP = (0.01, 0.005)  # across and up
+NECK_FROM_CHIN = 0.015  # skin this far under the chin, in the rest pose, is neck
+
+
+def bare_neck(parts, names, poses):
+    """{clip: cm}: the tallest strip of skin that shows between a hood's lower edge and what lies on the shoulders, from any
+    side, in any frame. Only the neck counts: a face leans out of its hood. {} without a hood."""
+    hood = next((o for o in parts if o.name.endswith("hood")), None)
+    if hood is None:
+        return {}
+    v, tris, w, owner, start = [], [], [], [], 0
+    for o in parts:
+        v.append(mk.positions(o))
+        t = mk.triangles(o)
+        tris.append(t + start)
+        kind = np.full(len(t), 2 if o == hood else 0)
+        if o.name in catalog.HEADS:
+            chin = faces.LANDMARKS["female" if o.name.startswith("f_") else "male"]["chin"][1]
+            kind[v[-1][t][:, :, 2].max(axis=1) < chin - NECK_FROM_CHIN] = 1
+        owner += kind.tolist()
+        w.append(mk.weights(o, names))
+        start += len(v[-1])
+    v, tris, w = np.vstack(v), np.vstack(tris), np.vstack(w)
+    hv, hw = mk.positions(hood), mk.weights(hood, names)
+    out = {}
+    for clip, frames in poses.items():
+        worst = 0
+        for mats in frames:
+            p, h = mk.deform(v, w, mats), mk.deform(hv, hw, mats)
+            bvh = BVHTree.FromPolygons([tuple(x) for x in p], [tuple(t) for t in tris])
+            mid, low = (h.min(axis=0) + h.max(axis=0)) / 2, h[:, 2].min()
+            for k in range(NECK_VIEWS):
+                for down in NECK_DOWN:
+                    worst = max(worst, _bare_strip(bvh, owner, mid, low, 2 * np.pi * k / NECK_VIEWS, down))
+        out[clip] = round(100 * worst * NECK_STEP[1], 1)
+    return out
+
+
+def _bare_strip(bvh, owner, mid, low, yaw, down):
+    """The most skin samples in one upright line of this view that lie under the hood's lowest point in that line."""
+    way = Vector((-np.sin(yaw) * np.cos(down), -np.cos(yaw) * np.cos(down), -np.sin(down)))
+    side, most = np.array([np.cos(yaw), -np.sin(yaw), 0]), 0
+    for a in np.arange(-NECK_WIDE, NECK_WIDE, NECK_STEP[0]):
+        skin = 0
+        for z in np.arange(low - NECK_BELOW, low + NECK_ABOVE, NECK_STEP[1]):
+            at = Vector((*(mid[:2] + side[:2] * a), z)) - way * 1.0
+            face = bvh.ray_cast(at, way, 3.0)[2]
+            what = owner[face] if face is not None else 0
+            if what == 2:
+                most = max(most, skin)
+                break
+            skin += what == 1
+    return most
