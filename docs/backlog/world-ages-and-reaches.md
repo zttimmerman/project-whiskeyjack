@@ -1,13 +1,13 @@
 ---
 id: world-ages-and-reaches
 title: "Draft the deeper world: ages, Reaches, the Kept and gods, with a lore skill and checks"
-status: in-progress
+status: in-review
 kind: docs
 targets: []
 after: []
 phase: C
 branch: docs/world-ages
-pr: null
+pr: 110
 updated: 2026-12-30
 ---
 ## Goal
