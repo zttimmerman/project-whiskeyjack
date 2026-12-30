@@ -74,6 +74,13 @@ class Alike(unittest.TestCase):
                     p[key] = "grey_hair" if key == "dye" else "olive"
         self.assertTrue(cast.errors(other, [smith]))
 
+    def test_a_mirrored_parting_is_no_other_style(self):
+        man = next(b for b in new_people() if any(p["part"] == "hair_parted" for p in b["parts"]))
+        twin = copy.deepcopy(man)
+        next(p for p in twin["parts"] if p["part"] == "hair_parted")["part"] = "hair_parted_mirrored"
+        self.assertEqual(cast.person(twin)["hair"], cast.person(man)["hair"])
+        self.assertTrue(cast.errors({**twin, "asset_id": "twin"}, [man]))
+
     def test_many_slight_differences_are_not_a_person(self):
         smith = judged("test_smith")
         other = copy.deepcopy(smith)

@@ -6,7 +6,9 @@ import aging
 import bakekit as bk
 import catalog
 import faces
+import hair as strands
 import numpy as np
+import own_hair
 import skin as skins
 
 SLEEVE_HEM = 0.40  # metres from the middle: the short quilted sleeve ends here
@@ -82,7 +84,10 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
     quilt = baker.run("EMIT", lambda tree, _n: bk.attribute(tree, "quilt"))
     if shifted:  # back to where each point was before they were shaped, which is where its paint goes
         where = where - (baker.run("EMIT", shift) - 2)
-    hair = next((p.get("dye", "dark_hair") for n, p in recipe.items() if "hair_" in n), None)
+    hair = next((p.get("dye", "dark_hair") for n, p in recipe.items() if "hair_" in n or n in catalog.GROWN), None)
+    grown = next((recipe[n]["style"] for n in catalog.GROWN if n in recipe), None)
+    painted = bool((face or {}).get("painted_hair"))
+    way = baker.run("EMIT", lambda tree, _n: positive(tree, bk.attribute(tree, "flow"))) - 2 if painted else None
     hooded = any("hood" in n for n in recipe)
     grounded = bool((face or {}).get("grounded"))
     openness = baker.occlusion(skins.REACH, skins.SAMPLES) if grounded else np.ones(px.shape[:2])
@@ -90,11 +95,26 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
     for name, i in ids.items():
         m = which == i
         if catalog.PARTS[name]["kind"] == "skin":
-            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, hair, hooded, openness[m])
+            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, None if painted else hair, hooded, openness[m])
+            if name in catalog.HEADS and (painted or grown):
+                at = faces.to_reference(where[m], body)
+                bare = strands.forehead(out[m], at)
+                if grown:
+                    out[m] = own_hair.on_skin(out[m], noise[m], at, body, catalog.DYES[hair], grown)
+                if painted:
+                    edges = {n: faces.to_reference(strands.rim(where, quilt[:, :, 0], which == ids[n]), body)
+                             for n in ids if "grows" in catalog.PARTS[n]}
+                    out[m] = strands.on_head(out[m], at, noise[m], body, {n: s for n, s in recipe.items() if not grown or "brows" not in n},
+                                             edges)
         elif catalog.PARTS[name]["kind"] == "eyes":
             out[m] = eyes(px[m], (face or {}).get("eye_color"))
             if grounded:
                 out[m] = skins.closed_in(out[m], openness[m] + (1 - openness[m]) * skins.HOODED * hooded, young=1)
+        elif painted and "grows" in catalog.PARTS[name]:
+            out[m] = strands.paint(where[m], way[m], quilt[m][:, 0], luma(px[m]), openness[m], noise[m], dye_of(recipe[name]),
+                                   catalog.PARTS[name]["grows"], bare)
+        elif name in catalog.GROWN:
+            out[m] = own_hair.paint_part(recipe[name], quilt[m], openness[m], noise[m], dye_of(recipe[name]))
         else:
             out[m] = paint(name, recipe[name], px[m], noise[m], where[m], quilt[m])
             if grounded and catalog.PARTS[name]["kind"] == "hair":
@@ -104,6 +124,10 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
                 lashes[m] = where[m][:, 2] < aging.LASHES_BELOW
                 out[lashes] = LASHES
     return out
+
+
+def dye_of(spec):
+    return np.array(catalog.DYES[spec.get("dye", "dark_hair")])
 
 
 def luma(px):

@@ -1,0 +1,61 @@
+{
+  "verdict": "escalate",
+  "summary": "Every assertion passes and most named elements are present, but the sleeves show blunt cut ends over the shoulder layer in the T-pose, and the packet has no arms-down view or view of her right side to settle that or the second patch.",
+  "findings": [
+    {
+      "check": "malformed",
+      "severity": "major",
+      "observation": "Both sleeves stop in a hard, straight vertical edge at the shoulder and lie over the shoulder layer instead of running under it. The layer hangs below and behind the arms, so the arms look pushed through it. This is certain only for the T-pose bind pose. No image shows the arms lowered, so whether it shows in play is unsettled.",
+      "evidence": "07_closeup_front.png (sleeve ends near x=110 and x=402), 08_closeup_back.png (same positions), 01_front.png, 03_back.png, 02_right.png"
+    },
+    {
+      "check": "missing",
+      "severity": "major",
+      "observation": "The brief asks for two stitched patches and only one can be seen: a dark square with tan stitches on the back of the skirt on her left. The side and back views show the same patch. None shows on the front, and no image shows her right side, so the second is unconfirmed rather than proven absent.",
+      "evidence": "02_right.png, 03_back.png, 04_top.png, 01_front.png"
+    },
+    {
+      "check": "color",
+      "severity": "minor",
+      "observation": "The over-robe renders as a very dark brown, well below the brief's warm mid-brown Barrow Oak (#8C5933). The skin is also dark and ashen, so the render lighting may be part of the cause. The packet has no color assertion to separate the two.",
+      "evidence": "01_front.png, 02_right.png, 03_back.png, 07_closeup_front.png; no color assertion in packet.json"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The hood's lower rim flares out as a separate bell and does not blend into the shoulder layer. A dark rim line crosses the base of the neck, and small notches of background show between hood and shoulders at both sides.",
+      "evidence": "07_closeup_front.png, 08_closeup_back.png"
+    },
+    {
+      "check": "malformed",
+      "severity": "minor",
+      "observation": "The side locks of hair end in jagged, angular pale fragments beside the jaw and cheek.",
+      "evidence": "07_closeup_front.png (near x=300, y=150 and x=190, y=125)"
+    },
+    {
+      "check": "other",
+      "severity": "minor",
+      "observation": "The wireframe shows long thin lines running from the neck area past the arms, one reaching the image edge, and short ones at the hands. No shaded view shows them, and the measured width (1.664 m) leaves no room for spikes that long, so they look like a render artifact rather than geometry.",
+      "evidence": "06_wireframe_front.png, 01_front.png, 05_clay_front.png, metrics.mesh.true_dims_m"
+    }
+  ],
+  "escalation_reason": "The evidence can't settle the two major findings. (1) Do the sleeve ends and shoulder layer still clip with the arms lowered? This needs front, back and side renders in the idle and walk poses. (2) Is there a second stitched patch on her right side? This needs a view of that side. If both are real defects they are unrelated fixes to a script-assembled mesh with no concept, so no single refine_concept or reroll edit covers them. The user may also want to check that the robe reads as oak-brown in game lighting.",
+  "questions_answered": [
+    "No concept, and the prompt is null, so judged against the brief's text. Present: lined, hollow-cheeked face; long grey hair; raised peat-black hood; long brown over-robe with folds to about mid-shin; front wrap edge; knotted cord; frayed, darkened hem; shoulder layer with stitched edge, slightly lighter than the hood; dark sleeves; fingerless gloves; boots. No armour or buckles, and no amber areas on the clothes. Changed: the robe renders darker than Barrow Oak. Patches: one of two seen, the second unconfirmed.",
+    "Sleeve ends are cut off bluntly over the shoulder layer in the T-pose; the hood rim is not blended into the shoulders; the hair tips are jagged. No fused limbs, floating fragments or extra props seen. The 117 open loops are noted as cuffs, hems and collars, and no hole through to skin is visible. The stray wireframe lines look like a render artifact.",
+    "Yes. 14769 of 15000 triangles, one 1024x1024 texture, and 1.801 m tall against a 1.8 m target (size is a metric, not an assertion). The idle and walk stretch assertions also pass.",
+    "The packet has no color assertions. Peat Black is present on the hood and sleeves. Barrow Oak reads much darker than its swatch on the robe. No large area is in an unrequested color.",
+    "Yes. humanoid_mappable is true, no required bones are missing, and hand_l and hand_r both resolve. The warnings about several spine bones resembling Spine did not fail validation.",
+    "Eyes: clearly present. Nose: clearly present. Mouth: clearly present."
+  ],
+  "images_seen": [
+    "assets/manifests/keeper_idrenna/judge/mesh-7/01_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-7/02_right.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-7/03_back.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-7/04_top.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-7/05_clay_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-7/06_wireframe_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-7/07_closeup_front.png",
+    "assets/manifests/keeper_idrenna/judge/mesh-7/08_closeup_back.png"
+  ]
+}
