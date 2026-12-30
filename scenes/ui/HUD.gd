@@ -1,5 +1,7 @@
 extends Control
 
+const UiTheme := preload("res://scripts/ui/UiTheme.gd")
+
 const FLASH_DURATION: float = 0.25
 const DEATH_FADE_DURATION: float = 0.6
 const DEATH_SHOW_DURATION: float = 2.0
@@ -10,8 +12,7 @@ const DEATH_SHOW_DURATION: float = 2.0
 @onready var level_label: Label = $HPPanel/MarginContainer/VBoxContainer/LevelLabel
 @onready var death_overlay: ColorRect = $DeathOverlay
 @onready var you_died_label: Label = $DeathOverlay/YouDiedLabel
-@onready var hp_panel: Panel = $HPPanel
-@onready var _margin: MarginContainer = $HPPanel/MarginContainer
+@onready var hp_panel: PanelContainer = $HPPanel
 @onready var _sfx_death: AudioStreamPlayer = $SFXDeath
 @onready var _quest_flash_label: Label = $QuestFlashLabel
 
@@ -36,32 +37,15 @@ func _ready() -> void:
 	QuestManager.quest_completed.connect(_on_quest_completed)
 
 
+# The shared iron look; the bars stay plain, to read at a glance in a fight
 func _apply_style() -> void:
-	# Chunky bordered panel — dark navy bg, soft blue border
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(0.05, 0.05, 0.12, 0.88)
-	panel_style.border_color = Color(0.55, 0.55, 0.8, 1.0)
-	panel_style.set_border_width_all(3)
-	panel_style.set_corner_radius_all(0)  # Sharp corners for the chunky PS1 look
-	hp_panel.add_theme_stylebox_override("panel", panel_style)
-
-	# Inner padding via MarginContainer constants
-	_margin.add_theme_constant_override("margin_left", 8)
-	_margin.add_theme_constant_override("margin_right", 8)
-	_margin.add_theme_constant_override("margin_top", 6)
-	_margin.add_theme_constant_override("margin_bottom", 6)
+	theme = UiTheme.current()
 
 	# HP bar: red fill on dark crimson bg
 	_apply_bar_style(hp_bar, Color(0.78, 0.12, 0.08), Color(0.15, 0.04, 0.04))
 
 	# XP bar: gold fill on dark olive bg
 	_apply_bar_style(xp_bar, Color(0.90, 0.75, 0.10), Color(0.10, 0.08, 0.02))
-
-	# Labels
-	hp_label.add_theme_font_size_override("font_size", 12)
-	hp_label.add_theme_color_override("font_color", Color(0.9, 0.9, 0.95))
-	level_label.add_theme_font_size_override("font_size", 12)
-	level_label.add_theme_color_override("font_color", Color(0.9, 0.78, 0.2))
 
 	# "YOU DIED" — large and red
 	you_died_label.add_theme_font_size_override("font_size", 72)
