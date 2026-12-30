@@ -41,6 +41,6 @@ Most of these rest on my inventions in section 6 of the draft.
 | The rites are in a dead language, "given", and sung facing east | *Stand easy*, in the levies' own tongue, sung towards their commander |
 | Kindle stops a levy re-forming | Fire is older than Stillreach, and in every age |
 | The Longsteps are black stone that never weathers, with no barrows | Cut in a much older age, and held up by the Understair |
-| "Nobody alive knows what lay east worth securing" | The one Reach that refused the last god |
+| "Nobody alive knows what lay east worth securing" | Stillreach, which refused the last god |
 | The capital last wrote two years ago | Its god is waking |
 | The Charter's relics "can save a failing Empire" | They belong to a dead people, and can't save this one |
