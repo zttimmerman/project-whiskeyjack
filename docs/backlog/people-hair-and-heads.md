@@ -20,6 +20,8 @@ After `people-variety`'s grounded skin, decide whether the rest of the cartoon l
 - **The young look older than they are.** The shadows that take the dough out of a face also age it: the ploughman, twenty, reads as thirty. `WORN` in `skin.py` trades one for the other.
 - **Only another base head could change:** thick lids that all have one shape, a mouth without modelled corners, ears as simple cups, and the way brow, eye and nose meet. They have too few triangles to carry more, and shapes carried by position can't be finer than 8 mm.
 
+**Taken out of this item (2026-12-29):** hair is `hair-kit`, young skin is `younger-faces`. What's left here is another base head.
+
 ## Scope
 
 - Compare three ways on one man and one woman, free first: scripted hair cut from thinner strips; another CC0 head (MakeHuman's own, reduced and refitted to the skeleton); leave it
