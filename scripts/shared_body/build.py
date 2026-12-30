@@ -26,6 +26,7 @@ import blender_cleanup  # noqa: E402
 import catalog  # noqa: E402
 import cloth  # noqa: E402
 import faces  # noqa: E402
+import hair  # noqa: E402
 import measure  # noqa: E402
 import meshkit as mk  # noqa: E402
 import paint  # noqa: E402
@@ -145,8 +146,8 @@ def seat_neck(parts, names):
 def seat_hair(parts, body):
     """Hair under a raised hood keeps inside it."""
     for hood in (h for h in HOODS if h in parts):
-        for hair in (n for n in parts if "hair_" in n):
-            mk.pull_inside(parts[hair], parts[hood], SKULL[body])
+        for name in (n for n in parts if "hair_" in n or n in catalog.GROWN):
+            mk.pull_inside(parts[name], parts[hood], SKULL[body])
 
 
 def shape_person(parts, face, build, body):
@@ -204,8 +205,11 @@ def assemble(src, wanted, poses):
     measured = {}
     for name in (p["part"] for p in wanted if made(p["part"])):  # generated clothes are fitted over the finished person
         garment = importlib.import_module(catalog.PARTS[name]["made"])
-        sheet = garment.dress(parts, src.names, poses, body)
+        spec = [p for p in wanted if p["part"] == name] if name in catalog.GROWN else []
+        sheet = garment.dress(parts, src.names, poses, body, *spec)
         parts[name], measured[name] = sheet.build(name, src.names), sheet.measured
+        if spec:
+            seat_hair(parts, body)
     return parts, measured
 
 
@@ -220,8 +224,17 @@ def hide_covered(parts, names, poses):
         w.append(mk.weights(o, names))
         start += len(v[-1])
     frames = [poses[c][f] for c, fs in VISIBILITY_FRAMES.items() if c in poses for f in fs]
-    seen = mk.visible_faces(np.vstack(v), np.vstack(tris), np.vstack(w), frames)
     owner = np.concatenate(owner)
+    v, tris, w = np.vstack(v), np.vstack(tris), np.vstack(w)
+    grown = np.isin(owner, [i for i, o in enumerate(parts) if o.name in catalog.GROWN])
+    if grown.any():  # hair hides nothing but itself, and strips not even that: they have holes
+        seen = np.ones(len(tris), bool)
+        seen[~grown] = mk.visible_faces(v, tris[~grown], w, frames)
+        solid = ~np.concatenate([hair.cut_faces(o) for o in parts])
+        among = grown[solid]
+        seen[solid] = np.where(among, mk.visible_faces(v, tris[solid], w, frames), seen[solid])
+    else:
+        seen = mk.visible_faces(v, tris, w, frames)
     counts = {}
     for i, o in enumerate(parts):
         keep = seen[owner == i]
@@ -252,12 +265,26 @@ def reduce_to(parts, recipe, budget):
     return {o.name: len(mk.triangles(o)) for o in parts + ready}
 
 
+def cut_out(mat):
+    """The same material with its edges cut where the albedo's alpha passes a half (glTF's MASK, Godot's alpha scissor)."""
+    new = mat.copy()
+    new.name = "shared_body_cut"
+    tree = new.node_tree
+    tex, bsdf = (next(n for n in tree.nodes if n.type == kind) for kind in ("TEX_IMAGE", "BSDF_PRINCIPLED"))
+    half = tree.nodes.new("ShaderNodeMath")
+    half.operation = "ROUND"
+    tree.links.new(tex.outputs["Alpha"], half.inputs[0])
+    tree.links.new(half.outputs[0], bsdf.inputs["Alpha"])
+    return new
+
+
 def export(parts, src, out, albedo):
     """Join, bind to the shared skeleton, one albedo-only material, one GLB."""
     o = mk.join([mk.copy(p, "x_" + p.name) for p in parts], "Character")
     me = o.data
     me.uv_layers.remove(me.uv_layers["src"])
-    for name in [n for n in ("quilt", "shift") if n in me.attributes]:
+    cut = hair.cut_faces(o)
+    for name in [n for n in ("quilt", "shift", hair.CUT) if n in me.attributes]:
         me.attributes.remove(me.attributes[name])
     mk.set_weights(o, src.names, mk.weights(o, src.names))
     if cloth.NORMAL in me.attributes:  # only generated clothes have it; a zero leaves the others' own normals
@@ -279,7 +306,9 @@ def export(parts, src, out, albedo):
     tree.links.new(tex.outputs[0], bsdf.inputs["Base Color"])
     me.materials.clear()
     me.materials.append(mat)
-    me.polygons.foreach_set("material_index", [0] * len(me.polygons))
+    if cut.any():
+        me.materials.append(cut_out(mat))
+    me.polygons.foreach_set("material_index", cut.astype(np.int32) if cut.any() else [0] * len(me.polygons))
     src.lock.name = src.lock.data.name = "Armature"
     o.parent = src.lock
     o.modifiers.new("Armature", "ARMATURE").object = src.lock

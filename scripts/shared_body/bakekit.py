@@ -170,10 +170,10 @@ def halve(px, times):
 
 def save(px, path, quality=None):
     size = px.shape[0]
-    img = bpy.data.images.new("out", size, size, alpha=False)
+    img = bpy.data.images.new("out", size, size, alpha=px.shape[2] == 4)
     img.colorspace_settings.name = "sRGB"
     rgba = np.ones((size, size, 4), dtype=np.float32)
-    rgba[:, :, :3] = np.clip(px, 0, 1)
+    rgba[:, :, :px.shape[2]] = np.clip(px, 0, 1)
     img.pixels.foreach_set(rgba.ravel())
     img.filepath_raw = str(path)
     img.file_format = "JPEG" if quality else "PNG"

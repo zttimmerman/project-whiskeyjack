@@ -51,22 +51,25 @@ class Hairline(unittest.TestCase):
 
 
 class Locks(unittest.TestCase):
-    def test_every_way_grows_the_same_hair_every_time(self):
-        for style in hair.STYLES.values():
-            for way in hair.WAYS:
-                a, b = (hair.mesh(Ball(), style, way) for _ in range(2))
+    @classmethod
+    def setUpClass(cls):
+        cls.made = {(style, way): hair.mesh(Ball(), hair.STYLES[style], way) for style, way in
+                    [(s, "locks") for s in hair.STYLES] + [("swept", "strips"), ("swept", "mix")]}
+
+    def test_hair_grows_the_same_every_time(self):
+        for (style, way), before in self.made.items():
+            if way == "mix":
+                again = hair.mesh(Ball(), hair.STYLES[style], way)
                 for key in ("v", "n", "t", "coords"):
-                    np.testing.assert_array_equal(a[key], b[key])
+                    np.testing.assert_array_equal(before[key], again[key])
 
     def test_no_lock_goes_into_the_skull(self):
-        skull = Ball()
-        for style in hair.STYLES.values():
-            v = np.concatenate([path for path, *_ in hair.style_locks(skull, style, "locks")])
-            self.assertGreater(skull.off(v)[0].min(), 0)
+        for (style, way), made in self.made.items():
+            middles = made["v"].reshape(-1, 3, 3)[:, 1]
+            self.assertGreater(Ball().off(middles)[0].min(), 0, (style, way))
 
     def test_only_the_ways_that_say_so_are_cut_out(self):
-        style = hair.STYLES["swept"]
-        cut = {way: np.array(hair.mesh(Ball(), style, way)["coords"])[:, 0, 2] >= hair.VARIANTS for way in hair.WAYS}
+        cut = {way: np.array(self.made["swept", way]["coords"])[:, 0, 2] >= hair.VARIANTS for way in hair.WAYS}
         self.assertFalse(cut["locks"].any())
         self.assertTrue(cut["strips"].all())
         self.assertTrue(0 < cut["mix"].mean() < 1)

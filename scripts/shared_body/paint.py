@@ -6,6 +6,7 @@ import aging
 import bakekit as bk
 import catalog
 import faces
+import hair as grown_hair
 import numpy as np
 import skin as skins
 
@@ -47,8 +48,8 @@ def quilt_coordinates(o):
 
 
 def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=False):
-    """The painted atlas, `size` px square, as sRGB floats. `face` is the brief's, for the skin;
-    `shifted` says the parts carry how far the face and build moved them."""
+    """The painted atlas, `size` px square, as sRGB floats, with alpha if any hair is cut out of it. `face` is the
+    brief's, for the skin; `shifted` says the parts carry how far the face and build moved them."""
     baker = bk.Baker(parts, None, size)
     ids = {o.name: i for i, o in enumerate(parts)}
 
@@ -82,7 +83,8 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
     quilt = baker.run("EMIT", lambda tree, _n: bk.attribute(tree, "quilt"))
     if shifted:  # back to where each point was before they were shaped, which is where its paint goes
         where = where - (baker.run("EMIT", shift) - 2)
-    hair = next((p.get("dye", "dark_hair") for n, p in recipe.items() if "hair_" in n), None)
+    hair = next((p.get("dye", "dark_hair") for n, p in recipe.items() if "hair_" in n or n in catalog.GROWN), None)
+    grown = next((recipe[n]["style"] for n in catalog.GROWN if n in recipe), None)
     hooded = any("hood" in n for n in recipe)
     grounded = bool((face or {}).get("grounded"))
     openness = baker.occlusion(skins.REACH, skins.SAMPLES) if grounded else np.ones(px.shape[:2])
@@ -90,19 +92,24 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
     for name, i in ids.items():
         m = which == i
         if catalog.PARTS[name]["kind"] == "skin":
-            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, hair, hooded, openness[m])
+            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, hair, hooded, openness[m], grown)
         elif catalog.PARTS[name]["kind"] == "eyes":
             out[m] = eyes(px[m], (face or {}).get("eye_color"))
             if grounded:
                 out[m] = skins.closed_in(out[m], openness[m])
         else:
             out[m] = paint(name, recipe[name], px[m], noise[m], where[m], quilt[m])
-            if grounded and catalog.PARTS[name]["kind"] == "hair":
+            if grounded and catalog.PARTS[name]["kind"] == "hair" and name not in catalog.GROWN:
                 out[m] = skins.strands(out[m], px[m] @ np.array([0.299, 0.587, 0.114]), openness[m])
             if name == "f_brows" and aging.lashes(face or {}):  # her lashes are on the brow mesh
                 lashes = m.copy()
                 lashes[m] = where[m][:, 2] < aging.LASHES_BELOW
                 out[lashes] = LASHES
+    if any(p.get("way", "locks") != "locks" for p in recipe.values()):
+        solid = np.ones(px.shape[:2])
+        m = np.isin(which, [ids[n] for n in catalog.GROWN if n in ids])
+        solid[m] = grown_hair.solid(quilt[m])
+        out = np.dstack([out, solid])
     return out
 
 
@@ -148,7 +155,7 @@ def eyes(px, color):
     return px * 0.8
 
 
-def skin(name, spec, px, noise, where, face, body, hair, hooded, openness):
+def skin(name, spec, px, noise, where, face, body, hair, hooded, openness, grown=None):
     """Their own skin: tone, age, scar, stubble, and the hair's colour on the scalp under it (`hair`, a dye or None)."""
     px = (px * 0.62 + luma(px)[:, None] * 0.38) * np.array([0.84, 0.84, 0.87])
     if "skin" in face:
@@ -174,7 +181,9 @@ def skin(name, spec, px, noise, where, face, body, hair, hooded, openness):
         px = stubble(px, noise, where)
     elif face.get("grounded") and body == "male":
         px = stubble(px, noise, where, skins.SHAVEN)
-    if hair and body == "female":
+    if grown:
+        px = grown_hair.on_skin(px, noise, on_reference, body, catalog.DYES[hair], grown)
+    elif hair and body == "female":
         px = aging.scalp(px, noise, on_reference, np.array(catalog.DYES[hair]))
     elif hair:
         px = scalp(px, noise, where, hair)

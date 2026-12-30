@@ -144,6 +144,9 @@ PARTS = {
     "f_loose_tunic": dict(file="f_loose", meshes=["Male_Peasant_Body"], kind="soft", texture="peasant"),
     "f_loose_trousers": dict(file="f_loose", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant", main="leather"),
     "f_boots": dict(file="f_peasant", meshes=["Female_Peasant_Feet"], kind="hard", texture="peasant"),
+    # Hair grown on the head itself (hair.py). A pilot: docs/backlog/hair-kit.md
+    "hair": dict(made="hair", body="male", kind="hair", needs=("head",), importance=4.5),
+    "f_hair": dict(made="hair", body="female", kind="hair", needs=("f_head",), importance=4.5),
     # Generated (cloth.py): listed last in a brief, in the order they're put on
     "f_wool_sleeves": dict(made="wool_sleeves", body="female", kind="soft", needs=("f_sleeves",), instead_of="f_sleeves"),
     "f_robe": dict(made="keeper_robe", body="female", kind="soft", instead_of="f_loose_tunic",
@@ -169,6 +172,8 @@ DYES = {
 LINEN_UNTIL = 0.7  # the age from which nobody wears it
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")
 FLAGS = ("quilt", "stubble")
+GROWN = ("hair", "f_hair")  # these also take a `style` and a `way` of making it
+HAIR_STYLES, HAIR_WAYS = ("swept", "pinned"), ("locks", "strips", "mix")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
 
 
@@ -261,7 +266,9 @@ def part_errors(parts, skeleton):
             errors.append(f"part {name!r} is listed twice")
         errors += [f"{name}: list {n!r} before it" for n in PARTS.get(name, {}).get("needs", ()) if n not in seen]
         seen.add(name)
-        errors += [f"{name}: unknown key {k!r}" for k in sorted(set(p) - set(PART_KEYS) - {"aged"})]
+        grown = {"style": HAIR_STYLES, "way": HAIR_WAYS} if name in GROWN else {}
+        errors += [f"{name}: {k} {p.get(k)!r} isn't one of {list(known)}" for k, known in grown.items() if p.get(k) not in known]
+        errors += [f"{name}: unknown key {k!r}" for k in sorted(set(p) - set(PART_KEYS) - set(grown) - {"aged"})]
         if "aged" in p:
             errors.append(f"{name}: 'aged' is now the brief's own line `face: {{age: 1}}`")
         keep = p.get("keep", 1.0)
