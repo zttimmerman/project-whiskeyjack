@@ -114,7 +114,7 @@ func _photograph(id: String, room: Node, player: CharacterBody3D) -> void:
 			_crop(folder.path_join("%s_%s.png" % [shot[0], who]), skeleton, head, player)
 			if shot[0] == "talk":
 				await _speckle(id, "%s_talk_%s.png" % [parts[0], who], mesh, player)
-				if parts[0] in ["pack", "locks", "broad"]:  # how much is only missing anti-aliasing
+				if parts[0] in ["pack", "locks", "broad", "broad2"]:  # how much is only missing anti-aliasing
 					get_viewport().msaa_3d = Viewport.MSAA_4X
 					var smooth := _out.path_join("msaa/talk_%s_%s.png" % [parts[0], who])
 					DirAccess.make_dir_recursive_absolute(smooth.get_base_dir())

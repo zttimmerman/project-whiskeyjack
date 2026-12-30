@@ -28,7 +28,8 @@ MESHES = OUT / "meshes"
 PEOPLE = {"man": "test_ploughman", "woman": "herb_seller"}
 STYLES = {"man": "swept", "woman": "pinned"}
 BROAD = {"man": "swept_full", "woman": "framed"}  # the same people's styles, for broad locks
-WAYS = ("pack", "locks", "strips", "mix", "broad")
+MASSES = {"man": "swept_over", "woman": "framed_thick"}
+WAYS = ("pack", "locks", "strips", "mix", "broad", "broad2", "pack2")
 NUMPY = "/Applications/Blender.app/Contents/Resources/5.0/python/bin/python3.11"
 PACK_HAIR = {"man": ("hair_parted", "brows"), "woman": ("f_hair_up", "f_brows")}
 OURS = {"man": "hair", "woman": "f_hair"}
@@ -40,10 +41,12 @@ def params(way, who, hood=False):
     path = ROOT / "tests" / "fixtures" / "people" / "new" / f"{PEOPLE[who]}.yaml"
     brief = pipeline.parse_brief_yaml(path.read_text(), path)
     parts = brief["parts"]
-    if way != "pack":
+    if way == "pack2":  # the pack's hair, our paint and brows
+        parts = [{**p, "way": way} if p["part"] == PACK_HAIR[who][0] else p for p in parts if p["part"] != PACK_HAIR[who][1]]
+    elif way != "pack":
         dye = next(p["dye"] for p in parts if p["part"] == PACK_HAIR[who][0])
         parts = [p for p in parts if p["part"] not in PACK_HAIR[who]]
-        parts.append({"part": OURS[who], "style": (BROAD if way == "broad" else STYLES)[who], "way": way, "dye": dye})
+        parts.append({"part": OURS[who], "style": {"broad": BROAD, "broad2": MASSES}.get(way, STYLES)[who], "way": way, "dye": dye})
     if hood:
         parts.insert(1, {"part": HOODS[who], "cloth": "peat", "leather": "peat", "metal": "peat"})
     out = {k: brief[k] for k in ("asset_id", "skeleton", "bone_map", "texture_size", "triangle_budget", "face", "build")}

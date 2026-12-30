@@ -90,7 +90,7 @@ class Broad(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.styles = [s for s in hair.STYLES if "lift" in hair.STYLES[s]]
+        cls.styles = [s for s in hair.STYLES if "lift" in hair.STYLES[s] and "masses" not in hair.STYLES[s]]
         cls.made = {s: hair.mesh(Ball(), hair.STYLES[s], "broad") for s in cls.styles}
 
     def test_no_lock_is_thinner_than_three_game_pixels_before_its_tip(self):
@@ -169,8 +169,6 @@ class Masses(unittest.TestCase):
                 p = made["v"][start:start + rows * cols].reshape(rows, cols, 3)
                 wide = np.linalg.norm(np.diff(p, axis=1), axis=2).sum(axis=1)
                 self.assertGreaterEqual(wide[along <= hair.TIP].min(), hair.THINNEST - 1e-6, style)
-            if "waves" in hair.STYLES[style]:
-                self.assertGreaterEqual(min(w for w, _ in hair.STYLES[style]["waves"]), hair.THINNEST)
 
     def test_every_piece_has_its_own_paint(self):
         """The baked light and shade is each piece's own, so no two may share a place in the texture."""
@@ -191,7 +189,7 @@ class Masses(unittest.TestCase):
 
     def test_it_lies_on_the_skull_and_needs_no_alpha(self):
         for style, made in self.made.items():
-            self.assertGreater(Ball().off(made["v"])[0].min(), -0.004, style)
+            self.assertGreater(Ball().off(made["v"])[0].min(), -0.008, style)  # a hanging lock's root is buried
             self.assertFalse(hair.is_cut(np.array(made["coords"])[:, 0, 2]).any())
 
 

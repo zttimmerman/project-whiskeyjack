@@ -7,6 +7,7 @@ import bakekit as bk
 import catalog
 import faces
 import hair as grown_hair
+import hair_masses
 import numpy as np
 import skin as skins
 
@@ -85,6 +86,7 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
         where = where - (baker.run("EMIT", shift) - 2)
     hair = next((p.get("dye", "dark_hair") for n, p in recipe.items() if "hair_" in n or n in catalog.GROWN), None)
     grown = next((recipe[n]["style"] for n in catalog.GROWN if n in recipe), None)
+    ours = next((n for n, p in recipe.items() if p.get("way") == "pack2"), None)  # the pack's hair in our paint
     hooded = any("hood" in n for n in recipe)
     grounded = bool((face or {}).get("grounded"))
     openness = baker.occlusion(skins.REACH, skins.SAMPLES) if grounded else np.ones(px.shape[:2])
@@ -92,11 +94,18 @@ def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=Fa
     for name, i in ids.items():
         m = which == i
         if catalog.PARTS[name]["kind"] == "skin":
-            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, hair, hooded, openness[m], grown)
+            out[m] = skin(name, recipe[name], px[m], noise[m], where[m], face or {}, body, None if ours else hair, hooded, openness[m], grown)
+            if ours and name in catalog.HEADS:
+                out[m], bare = hair_masses.on_head(out[m], faces.to_reference(where[m], body), noise[m], body, catalog.DYES[hair],
+                                                   faces.to_reference(hair_masses.rim(where, quilt, which == ids[ours]), body))
         elif catalog.PARTS[name]["kind"] == "eyes":
             out[m] = eyes(px[m], (face or {}).get("eye_color"))
             if grounded:
                 out[m] = skins.closed_in(out[m], openness[m])
+        elif name == ours:
+            out[m] = hair_masses.paint_pack(quilt[m], openness[m], noise[m], np.array(catalog.DYES[hair]), luma(px[m]), bare)
+        elif recipe[name].get("way") == "broad2":
+            out[m] = hair_masses.paint(quilt[m], openness[m], noise[m], np.array(catalog.DYES[hair]))
         else:
             out[m] = paint(name, recipe[name], px[m], noise[m], where[m], quilt[m])
             if grounded and catalog.PARTS[name]["kind"] == "hair" and name not in catalog.GROWN:

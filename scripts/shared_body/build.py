@@ -27,6 +27,7 @@ import catalog  # noqa: E402
 import cloth  # noqa: E402
 import faces  # noqa: E402
 import hair  # noqa: E402
+import hair_masses  # noqa: E402
 import measure  # noqa: E402
 import meshkit as mk  # noqa: E402
 import paint  # noqa: E402
@@ -335,17 +336,19 @@ def run(args, report):
     poses = mk.load_poses(args.poses, ROOT / params["bone_map"], src.names)
     parts, measured = assemble(src, params["parts"], poses)
     parts = list(parts.values())
+    for o in (o for o in parts if recipe[o.name].get("way") == "pack2"):
+        hair_masses.on_pack(o)
     if measured:
         report["garments"] = measured
     report["source_triangles"] = {o.name: len(mk.triangles(o)) for o in parts}
     report["after_hiding_covered"] = hide_covered(parts, src.names, poses)
     parts = [o for o in parts if len(o.data.polygons)]
     for o in parts:
-        if not made(o.name):  # those carry their own
+        if not made(o.name) and "quilt" not in o.data.attributes:  # those carry their own
             paint.quilt_coordinates(o)
         mk.shade(o, paint.sharp_angle(o.name))
     size = params["texture_size"]
-    bk.pack(parts, {o.name: catalog.PARTS[o.name].get("importance", 1.0) for o in parts})
+    bk.pack(parts, {o.name: hair_masses.TEXELS.get(recipe[o.name].get("way"), catalog.PARTS[o.name].get("importance", 1.0)) for o in parts})
     px = paint.bake(parts, recipe, src.texture, size * SUPERSAMPLE, params.get("face"), body,
                     any("shift" in o.data.attributes for o in parts))
     albedo = args.report.parent / "albedo.png"

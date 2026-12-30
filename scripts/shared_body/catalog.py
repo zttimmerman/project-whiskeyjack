@@ -173,7 +173,7 @@ LINEN_UNTIL = 0.7  # the age from which nobody wears it
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "dye")
 FLAGS = ("quilt", "stubble")
 GROWN = ("hair", "f_hair")  # these also take a `style` and a `way` of making it
-HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_full", "framed"), ("locks", "strips", "mix", "broad")
+HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_full", "framed", "swept_over", "framed_thick"), ("locks", "strips", "mix", "broad", "broad2")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
 
 
@@ -266,7 +266,7 @@ def part_errors(parts, skeleton):
             errors.append(f"part {name!r} is listed twice")
         errors += [f"{name}: list {n!r} before it" for n in PARTS.get(name, {}).get("needs", ()) if n not in seen]
         seen.add(name)
-        grown = {"style": HAIR_STYLES, "way": HAIR_WAYS} if name in GROWN else {}
+        grown = {"style": HAIR_STYLES, "way": HAIR_WAYS} if name in GROWN else {"way": ("pack2",)} if "hair_" in name and "way" in p else {}
         errors += [f"{name}: {k} {p.get(k)!r} isn't one of {list(known)}" for k, known in grown.items() if p.get(k) not in known]
         errors += [f"{name}: unknown key {k!r}" for k in sorted(set(p) - set(PART_KEYS) - set(grown) - {"aged"})]
         if "aged" in p:

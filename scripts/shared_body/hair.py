@@ -40,6 +40,18 @@ STYLES = {
                        sizes=((0.036, 0.034, 1.0), (0.022, 0.050, 0.9)), edge=(0.027, 0.021, 1.0), scalp=1.04, seed=4),
     "framed": dict(top=0.20, sides=0.20, back=0.20, lift=(0.016, 0.008), sweep=0, side=0.5, tie=(180, 20), knot=0.034, mess=0.12,
                    sizes=((0.038, 0.034, 1.0), (0.022, 0.060, 1.0)), edge=None, parting=(6, 8, 0.024), frame=(0.026, 0.165), scalp=1.04, seed=7),
+    # Big shapes with baked light and shade (hair_masses.py). parted: the side parting's azimuth. locks: (how far back along the
+    # parting it starts, width, length, which way it runs at its root, middle and tip, how far it stands off, how domed it is)
+    "swept_over": dict(masses=True, tie=None, lift=(0.017, 0.0018), parted=34,
+                       locks=((1.15, 0.044, 0.085, (105, 118, 125), 0.002, 0.14),
+                              (1.0, 0.05, 0.11, (75, 92, 108), 0.003, 0.14),
+                              (0.82, 0.05, 0.13, (48, 72, 96), 0.004, 0.15),
+                              (0.62, 0.052, 0.145, (28, 54, 88), 0.006, 0.17),
+                              (0.42, 0.052, 0.155, (14, 38, 82), 0.008, 0.19),
+                              (0.22, 0.06, 0.172, (4, 24, 78), 0.01, 0.22)), seed=4),
+    "framed_thick": dict(masses=True, top=0.20, sides=0.20, back=0.20, lift=(0.015, 0.007), sweep=0, side=0.5, tie=(180, 20), knot=0.034,
+                         mess=0.10, thick=0.24, sizes=((0.040, 0.034, 1.0),), edge=None, fringe_from=8, fringe_to=44, fringe_wide=0.027,
+                         frame=(0.027, 0.170), seed=7),
 }
 # How the locks are made: rows along each, which have their edge cut out of the texture instead of modelled (`edges`: those that
 # start or end at the hairline), and how wide and how far apart they are against the style's own numbers
@@ -48,6 +60,7 @@ WAYS = {
     "strips": dict(rows=4, cut="all", wide=2.0, apart=1.30),
     "mix": dict(rows=5, cut="edges", wide=1.15, apart=1.12),
     "broad": dict(rows=6, cut="none", wide=1.0, apart=1.0),
+    "broad2": dict(rows=6, cut="none", wide=1.0, apart=1.0),
 }
 TALK_PIXEL = 0.0048  # metres of head behind one game pixel when talking to them (hair_photos.gd prints it)
 THINNEST = 3 * TALK_PIXEL  # a broad lock is never narrower than this until its tip: thinner ones break up into dots
@@ -557,6 +570,10 @@ def mesh(skull, style, way):
     """The style on this skull: points, normals, triangles, and per corner what the painter reads (across, along, pattern)."""
     if way == "broad":
         return broad_mesh(skull, style)
+    if way == "broad2":
+        import hair_masses
+
+        return hair_masses.mesh(skull, style)
     out, start, shape = {"v": [], "n": [], "t": [], "coords": [], "count": 0}, 0, WAYS[way]
     for i, (path, normals, half, taper, inside) in enumerate(style_locks(skull, style, way)):
         ends = float(skull.behind(skull.off(path[-1])[1][None])[0])
@@ -688,6 +705,11 @@ def brow_cover(where, body):
 
 def on_skin(px, noise, where, body, dye, style):
     """The head's own paint with hair growing out of it: scalp, hairline and brows. `dye`: sRGB."""
+    if "masses" in STYLES[style]:
+        import hair_masses
+
+        cover = scalp_cover(where, noise, body, 0.0)
+        return with_brows(hair_masses.over_skin(px, where, dye, cover), where, body, dye)
     fringe = 0.006 if STYLES[style].get("fringe") else 0.0
     az, _ = angles(unit(where - np.array(CENTRE["female"])))
     ear = 0.012 * smooth(np.abs(az), 70, 80) * (1 - smooth(np.abs(az), 112, 122)) * (np.abs(where[:, 0]) < 0.074)  # no locks there
@@ -695,7 +717,10 @@ def on_skin(px, noise, where, body, dye, style):
     light = STYLES[style].get("scalp", 0.62)
     dark = np.array(dye) * (light + (0.45 if light < 0.7 else 0.25) * noise[:, 2:3])
     cover = np.clip(scalp_cover(where, noise, body, further), 0, 1)[:, None]
-    px = px * (1 - cover) + dark * cover
+    return with_brows(px * (1 - cover) + dark * cover, where, body, dye)
+
+
+def with_brows(px, where, body, dye):
     cover = np.clip(brow_cover(where, body), 0, 0.92)[:, None]
     return px * (1 - cover) + np.array(dye) * 0.80 * cover
 
@@ -708,7 +733,7 @@ class Grown:
 
     def __init__(self, made):
         self.made = made
-        cut = sum(is_cut(corners[0][2]) for corners in made["coords"])
+        cut = int(sum(is_cut(corners[0][2]) for corners in made["coords"]))
         self.measured = {"locks": made["count"], "triangles_grown": len(made["t"]), "triangles_cut_out": cut}
 
     def build(self, name, names):
@@ -723,6 +748,8 @@ class Grown:
         coords = np.array(self.made["coords"], dtype=np.float32)
         flat = coords.reshape(-1, 3)
         src = np.stack([flat[:, 0] * PATTERN[0] + flat[:, 2], flat[:, 1] * PATTERN[1]], axis=1)  # patterns side by side
+        if "src" in self.made:  # every piece its own
+            src = np.array(self.made["src"]).reshape(-1, 2)
         me.uv_layers.new(name="src").data.foreach_set("uv", src.astype(np.float32).ravel())
         me.attributes.new("quilt", "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", flat.ravel())
         me.attributes.new(CUT, "FLOAT", "FACE").data.foreach_set("value", is_cut(coords[:, 0, 2]).astype(np.float32))
