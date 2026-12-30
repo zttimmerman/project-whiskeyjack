@@ -416,12 +416,12 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 
 | Part | Reads as | Under a hood |
 |---|---|---|
-| `hair_parted` | a wave swept from a side parting; the hero's | fits; the wave is pulled in |
+| `hair_parted` | a wave swept from a side parting; the hero's | fits: only the front of the wave shows |
 | `hair_parted_mirrored` | the same, parted on the other side. Not another style: `cast.py` counts it as `hair_parted` | fits |
-| `hair_buzzed`, `f_hair_buzzed` | cropped | fits best |
-| `hair_long`, `f_hair_long` | to the shoulder, parted in the middle | the front locks show, as on Idrenna |
-| `f_hair_up` | pinned up, with a fringe and two loose locks | the fringe and locks show |
-| `f_hair_buns` | the same with two large side buns. It suits another genre: only when a brief wants it | don't: the buns are flattened |
+| `hair_buzzed`, `f_hair_buzzed` | cropped | fits: only the front edge shows |
+| `hair_long`, `f_hair_long` | to the shoulder, parted in the middle | the front locks show, as on Idrenna. His leave a small shred at the back of `ranger_hood`, so look from behind |
+| `f_hair_up` | pinned up, with a fringe and two loose locks | fits: the fringe and locks show |
+| `f_hair_buns` | the same with two large side buns. It suits another genre: only when a brief wants it | refused: the buns come through it |
 | `beard` | a full beard; one shape | fits |
 
 - **Settings:** only `dye` and `keep` (0.6 to 0.8). The head part needs nothing. Keep the `brows` or `f_brows` line even on a bald person: its `dye` colours the painted brows.

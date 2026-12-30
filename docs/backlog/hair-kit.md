@@ -51,5 +51,8 @@ Speckle is the average brightness step between neighbouring pixels inside the ha
 - **Strands follow growth,** not the texture: out from the crown, down at the back and sides, along the wave, into the knot. They're smeared noise in space, so they bend with the hair, vary in width and strength, and have no seams. They're a tenth of the light.
 - **The hero** has it, with the same haircut. The user sees him before it merges. Idrenna's mesh and texture are as on main (`painted_hair: false`).
 - **The back pocket:** `own_hair.py` (`broad2`, `locks`), tested. `strips`, `mix` and `broad` are gone; `decide-hair-way` says why.
-- **Left:** RESULTS
+- **Rounds:** two photo rounds. The first pass read as hair, so the strands were never weakened further; the second fixed pale dots along the hairline, brows too dark for the hair and a beard smudge beside the nose.
+- **Speckle at the talk camera:** the hero's cut 9.7%, his mirror 8.6%, cropped 6.6% and 7.0%, long 13.8% and 15.2%, bearded 8.7%, pinned up 16.8%, buns 15.8%. Pinned hair is still over the woman's aim of 14%, from the gaps between her fringe's locks (the pack's own had 14.2%).
+- **Triangles:** 755 to 2,114 for hair, 284 to 936 under a hood; one draw call, one 1024 texture, no alpha.
+- **Still wrong:** outlines are the pack's, so the crown of the wave has blunt points and women's nape an uneven edge; a man's long hair shows a small shred at the back of `ranger_hood` (`hair-under-ranger-hood`).
 - **Not done from the first scope:** a style as a list of settings (curl, braid, thinning) exists only for the extra styles.
