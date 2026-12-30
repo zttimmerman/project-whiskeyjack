@@ -164,7 +164,7 @@ func test_looking_at_every_item_changes_nothing() -> void:
 	_carry([sword, axe, potion, relic])
 	inventory.equip_item(sword, stats)
 	stats.current_hp = 40
-	var before := _state()
+	var state := _state()
 	await _open()
 	var seen: Array[Item] = []
 	for _i in 4:
@@ -173,7 +173,7 @@ func test_looking_at_every_item_changes_nothing() -> void:
 	assert_array(seen).contains_exactly([sword, axe, potion, relic])
 	for row: Control in ui.get_rows():
 		await _click(row)
-	assert_array(_state()).is_equal(before)
+	assert_array(_state()).is_equal(state)
 
 
 func test_up_and_down_wrap() -> void:
@@ -188,12 +188,12 @@ func test_a_click_on_a_worn_slot_shows_its_item() -> void:
 	_carry([sword, axe])
 	inventory.equip_item(axe, stats)
 	await _open()
-	var before := _state()
+	var state := _state()
 	await _click(ui.get_slot_row("weapon"))
 	assert_object(ui.get_current_item()).is_same(axe)
 	await _click(ui.get_slot_row("boots"))
 	assert_object(ui.get_current_item()).is_same(axe)
-	assert_array(_state()).is_equal(before)
+	assert_array(_state()).is_equal(state)
 
 
 # ── Acting ────────────────────────────────────────────────────────────────────

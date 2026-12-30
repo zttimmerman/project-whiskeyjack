@@ -71,14 +71,14 @@ func test_acting_equips_unequips_and_uses() -> void:
 func test_a_preview_changes_nothing() -> void:
 	inventory.equip_item(sword, stats)
 	stats.current_hp = 50
-	var before := _numbers(stats)
+	var numbers := _numbers(stats)
 	var worn := inventory.equipment.duplicate()
 	var carried := inventory.items.duplicate()
 	var heard: Array[int] = []
 	stats.health_changed.connect(func(hp: int, _max_hp: int) -> void: heard.append(hp))
 	for item: Item in carried:
 		Actions.preview(item, inventory, stats)
-	assert_array(_numbers(stats)).is_equal(before)
+	assert_array(_numbers(stats)).is_equal(numbers)
 	assert_dict(inventory.equipment).is_equal(worn)
 	assert_array(inventory.items).is_equal(carried)
 	assert_array(heard).is_empty()
