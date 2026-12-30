@@ -32,7 +32,9 @@ updated: 2026-12-30
 - The same scratch woman shows no skin between hood and shoulder layer, front or back, in either clip
 - Idrenna is unchanged at play distance, and the user sees any change to her up close
 
-## Result (2026-12-30, in `clothing-kit` part 1)
+## Outcome
+
+Done 2026-12-30, in `clothing-kit` part 1.
 
 The shoulder layer starts inside the hood all round, at a height read from the hood's edge in the pose they stand in, and stands round the neck as a collar where the neck is upright. On the same scratch woman the bare strip went from 2.5 cm (idle) and 3.0 cm (walk) to 0.5 cm in the build's own report (`bare_neck_cm`), and the photos show no skin, front or back. Idrenna's files didn't change by a byte.
 
