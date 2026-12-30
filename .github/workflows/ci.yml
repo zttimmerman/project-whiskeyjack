@@ -161,6 +161,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test .claude/hooks/godot_ai_guard.py
         run: python3 .claude/hooks/test_godot_ai_guard.py
+      - name: Test .claude/hooks/worktree_guard.py and scripts/tools/retire_worktree.py
+        run: python3 .claude/hooks/test_worktree_guard.py
 
   gdunit4:
     name: gdunit4 (unit tests)
