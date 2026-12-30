@@ -55,9 +55,10 @@ A short, worn cloak in dark olive, pinned under the throat, open over both arms,
 
 - **Shaped live first,** in 2.5 minutes and 6 looks, then written as `scripts/shared_body/cloak.py` and `belt_goods.py`. The pouch and the herbs are rigid, on the hips' bone, and are worn with or without the cloak.
 - **Settings:** length, width, folds, wear and dyes for the cloak; the side and dyes for what hangs at the belt. The tables are in the asset-pipeline skill.
-- **The build refuses clipping:** more than 0.5 cm of arm, sleeve, tunic or trousers through the cloak, or 1 cm of thigh or hand over a pouch or a bundle, in any frame of the wearer's clips. On nine bodies, both sexes, slim to heavy, the cloak measures 0.0 with its settings at 0 and at 1.
+- **The build refuses clipping:** more than 0.5 cm of arm, sleeve, tunic or trousers through the cloak, any cloth through itself, or 1 cm of thigh or hand over a pouch or a bundle, in any frame of the wearer's clips. On nine bodies, both sexes, slim to heavy, the cloak measures 0.0 at seven combinations of its settings.
+- **The back was made twice.** The first bulged over the arms and narrowed to the hem like a beetle's shell. Shaped live again on the slim man and the herb seller in their idle, it now hangs plumb from the shoulders in folds, and the build refuses a back that narrows (`hem_to_shoulders`).
 - **Slim and heavy men wear it by settings only:** `slim_man_cloak.yaml`, `heavy_man_cloak.yaml`.
-- **Still short of the live shape:** the back is wider than the one shaped live, because the idle and the walk hold the elbows out and back.
+- **The arms show past its sides,** because the idle holds the elbows out and back.
 - **The user's word on it:** `decide-herb-sellers-cloak`.
 
 **Left:** the skirt, and then the fresh-agent test. New designs start live in the user's Blender, so the user is asked first.
