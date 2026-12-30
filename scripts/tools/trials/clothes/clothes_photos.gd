@@ -16,6 +16,7 @@ const SHOTS := [
 	["front", 0.0, "idle", 0.0, BODY],
 	["turned", 0.7, "idle", 0.0, BODY],
 	["side", PI / 2, "idle", 0.0, BODY],
+	["far_side", -PI / 2, "idle", 0.0, BODY],
 	["back", PI, "idle", 0.0, BODY],
 	["neck", 0.0, "idle", 0.0, NECK],
 	["neck_turned", 0.8, "idle", 0.0, NECK],
@@ -23,6 +24,7 @@ const SHOTS := [
 	["neck_walk", -0.5, "walk", 0.25, NECK],
 	["walk", 0.5, "walk", 0.25, BODY],
 	["walk_side", PI / 2, "walk", 0.5, BODY],
+	["walk_far_side", -PI / 2, "walk", 0.5, BODY],
 	["walk_back", PI - 0.4, "walk", 0.0, BODY],
 ]
 
