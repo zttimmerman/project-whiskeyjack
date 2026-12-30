@@ -575,6 +575,18 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 - **A cape over folded arms can't also wrap hanging arms.** It's cut shorter at the sides (`SIDES`); about 3 cm of Idrenna's right sleeve still shows through its edge in the walk (`cape-over-hanging-arms`).
 - **Poke-through in the motion review** can be a false alarm: it compares with the nearest point in the rest pose, so a forearm folded in front of a cape counts. Look before fixing.
 
+#### Clothes the hero can take off
+
+A trial so far (`docs/trials/swappable-gear.md`, `scripts/tools/trials/gear/`); villagers stay one mesh. What it taught:
+
+- **Fit each piece to the body and the shared lines** (neck, belt line, waistband, elbow), never to another piece. Then a new piece doesn't reopen the old ones.
+- **Hide skin by whole regions,** switched off by the piece over them. Split hands from fingers: a glove and the hand under it are the same shape and flicker.
+- **Never drop a face because another garment covers it:** that one can come off. Drop it against the piece itself and a thinned body, with none of that body at the shoulders, hands and feet, where it's wider than the clothes or too thin and punches holes.
+- **Push a collar level, away from the neck's middle.** Along the skin's normals it goes ragged under the jaw.
+- **Join what's worn into one surface** at each change of clothes. Godot charges about 0.25 ms a frame for every skinned surface, so eight pieces cost six times one mesh.
+- **Two pieces that fill the same space** (long cuffs, bracers) are a rule in `pieces.py`, not a fitting job.
+- **Godot exits 0 after a script error.** A photo run has to look for `SCRIPT ERROR` in its output.
+
 ### Getting the outfit packs
 
 Rebuilding a shared-body character needs the original packs on disk. Playing, testing and CI don't. Their versions and hashes are in `assets/sources.json` → `packs`, recorded by hand; `record_sources.py` only adds a character's own files.

@@ -47,3 +47,6 @@ addons/.godot_ai_update/
 
 # External tool apps pinned outside res:// (Material Maker for scripts/tools/make_textures.py) and their scratch work
 .tools/
+
+# Trial meshes put here only for Godot to import (scripts/tools/trials/*/); their scripts rebuild them
+assets/meshes/trial_*

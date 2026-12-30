@@ -11,6 +11,8 @@ const SAVE_SLOT_ARG := "--save-slot="
 ## Godot MCP's project_run can't pass user args, so the agent's editor is started with this set.
 ## The command-line arg wins when both are given.
 const SAVE_SLOT_ENV := "WHISKEYJACK_SAVE_SLOT"
+## Loaded when needed: it extends ItemPickup, which refers back to this autoload
+const DROPPED_ITEM := "res://scenes/items/DroppedItem.gd"
 
 var _save_path: String = SAVE_PATH
 
@@ -61,7 +63,12 @@ func save_game() -> void:
 		"scene": scene.scene_file_path,
 		"player": _serialize_player(player),
 		"quests": _serialize_quests(),
-		"world": {"killed_enemies": _killed_enemies.duplicate(), "taken_pickups": _taken_pickups.duplicate()},
+		"world":
+		{
+			"killed_enemies": _killed_enemies.duplicate(),
+			"taken_pickups": _taken_pickups.duplicate(),
+			"dropped_items": _serialize_dropped_items(scene),
+		},
 	}
 
 	var file := FileAccess.open(_save_path, FileAccess.WRITE)
@@ -225,6 +232,21 @@ func _serialize_player(player: Node) -> Dictionary:
 	return result
 
 
+# Items the player dropped: made at run time, so by id and place rather than by path
+func _serialize_dropped_items(scene: Node) -> Array:
+	var list: Array = []
+	for dropped in _get_dropped_items(scene):
+		var pos: Vector3 = dropped.global_position
+		list.append({"id": dropped.item.id, "position": [pos.x, pos.y, pos.z]})
+	return list
+
+
+func _get_dropped_items(scene: Node) -> Array[Node]:
+	return get_tree().get_nodes_in_group("dropped_item").filter(
+		func(node: Node) -> bool: return scene.is_ancestor_of(node) and not node.is_queued_for_deletion()
+	)
+
+
 func _serialize_quests() -> Dictionary:
 	var active: Dictionary = {}
 	for quest_id in QuestManager._active_quests:
@@ -262,6 +284,14 @@ func _deserialize_world(data: Dictionary) -> void:
 		if pickup and pickup.is_in_group("pickup"):
 			pickup.remove_from_group("pickup")
 			pickup.queue_free()
+	# The items he had dropped; saves from before that have no list
+	for dropped in _get_dropped_items(scene):
+		dropped.queue_free()
+	for entry: Dictionary in data.get("dropped_items", []):
+		var item := _load_item(str(entry.get("id", "")))
+		var pos: Array = entry.get("position", [])
+		if item and pos.size() == 3:
+			load(DROPPED_ITEM).place(item, scene, Vector3(float(pos[0]), float(pos[1]), float(pos[2])))
 
 
 func _deserialize_player(player: Node, data: Dictionary) -> void:

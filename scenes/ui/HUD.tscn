@@ -12,36 +12,36 @@ anchor_bottom = 1.0
 
 [node name="LockOnReticle" parent="." instance=ExtResource("3_reticle")]
 
-[node name="HPPanel" type="Panel" parent="."]
+[node name="HPPanel" type="PanelContainer" parent="."]
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 12.0
-offset_top = -92.0
 offset_right = 248.0
 offset_bottom = -12.0
+grow_vertical = 0
+theme_type_variation = &"Prompt"
 
 [node name="MarginContainer" type="MarginContainer" parent="HPPanel"]
-anchor_right = 1.0
-anchor_bottom = 1.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HPPanel/MarginContainer"]
-anchor_right = 1.0
-anchor_bottom = 1.0
+theme_override_constants/separation = 2
 
 [node name="HPBar" type="ProgressBar" parent="HPPanel/MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(0, 14)
 size_flags_horizontal = 3
 show_percentage = false
 
 [node name="HPLabel" type="Label" parent="HPPanel/MarginContainer/VBoxContainer"]
+theme_type_variation = &"Hint"
 text = "HP 100 / 100"
 
 [node name="XPBar" type="ProgressBar" parent="HPPanel/MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 8)
+custom_minimum_size = Vector2(0, 5)
 size_flags_horizontal = 3
 show_percentage = false
 
 [node name="LevelLabel" type="Label" parent="HPPanel/MarginContainer/VBoxContainer"]
+theme_type_variation = &"Hint"
 text = "LV 1"
 
 [node name="InteractPrompt" parent="." instance=ExtResource("4_prompt")]

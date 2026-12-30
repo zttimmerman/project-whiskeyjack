@@ -1,13 +1,13 @@
 ---
 id: inventory-menu
 title: "A full-screen inventory you can use by keys, that never acts on a mere look"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: [talk-and-dialogue]
 phase: gameplay-2
 branch: feature/inventory-menu
-pr: null
+pr: 112
 updated: 2026-12-30
 ---
 ## Goal
