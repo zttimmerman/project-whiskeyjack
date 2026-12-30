@@ -29,7 +29,7 @@ Use the first row that fits. Decided by the user on 2026-12-23, 2026-12-28 and 2
 - **Between two rows?** Plain or repeated goes to a script (a chest, a sarcophagus with a flat lid); a carved figure, or a surface that is sculpture, is a hero piece (a sarcophagus with an effigy).
 - **Before making a person or place,** check whether it's already being made: `python3 scripts/tools/backlog.py status`, `gh pr list` and `git worktree list`. An item can still say `ready` while its branch is being worked on.
 - **Anything worn and rigid** is bound 100% to one bone. Photograph it with `scripts/review/worn_photos.tscn`, and check it against the collar in every clip: both trial helmets cut into the player's. **No worn piece ships yet:** there's no brief type, no budget in the art bible and no home for the script, so settle those first, with `docs/backlog/helmets-to-ship.md`. Start from the trial's scripts on branch `spike/helmet-b`, in `scripts/tools/trials/helmet_b/`: `build_helmet.py`, and `dump_head_poses.gd` with `check_clearance.py` for the collar. `worn_photos.tscn` only photographs the player, so another wearer needs a change there.
-- **Soft clothes on a character** come from the artist-made outfits. **A new garment design starts live** in Blender (the user, 2026-12-29), and ships as a script. A variation of one that exists is a script from the start. Simulate cloth only where it hangs free; lay anything over the shoulders geometrically. The steps: Clothes made by script (below). Results: `docs/backlog/spike-garment-two-ways.md`; the kit for variations is `clothing-kit` (robe and apron so far).
+- **Soft clothes on a character** come from the artist-made outfits. **A new garment design starts live** in Blender (the user, 2026-12-29), and ships as a script. A variation of one that exists is a script from the start. Simulate cloth only where it hangs free; lay anything over the shoulders geometrically. The steps: Clothes made by script (below). Results: `docs/backlog/spike-garment-two-ways.md`; the kit for variations is `clothing-kit` (robe, apron and cloak so far).
 - **Tripo is the fallback, not the default.** The concept, multiview, model and rig stages below apply only to that route.
 - **When to give up on a free route:** after at most three fix rounds that still don't pass, try a sourced CC0 mesh. If none fits, use Tripo with the reason recorded in the brief: `tripo_reason: "<what was tried, or why each free route can't>"`, one line.
 - **The code enforces it.** `pipeline.py` exits 1 instead of printing any paid `tripo` command while the brief has no `tripo_reason`. Write a true reason, never a filler to get past the gate. It **doesn't replace the user's credit confirmation**: every paid run still needs their yes. Shipped assets don't need the key until they're regenerated; don't add it to their briefs before then, because a brief edit makes the manifest stale.
@@ -518,7 +518,24 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 | `loose` | as the robe's | |
 | `cloth`, `cord` | dyes | the apron, and its ties and loop. `linen` only where linen is allowed (Dyes, above) |
 
-**A new garment** is a short file like `robe.py` (a closed tube) or `apron.py` (an open panel): a pattern in plain numbers, a `dress` that puts the kit's pieces together (`clothes.py`: `bodice`, `hung` skirt, `lap_front`, `Layer`, `cord`, `cover`) and a `paint`. A new design is shaped live in Blender first (live-blender skill), so tell the user. Then give it an entry in `PARTS` (`catalog.py`): `made`, what must be listed before it (`needs`), whose stretch it's held to (`instead_of`) and the settings it `takes`; and a line in `LAYERS` (`measure.py`).
+**The cloak** (`cloak`, `f_cloak`) is short, pinned under the throat, open in front over both arms and hanging behind them. It goes over the loose tunic, trousers and boots, and takes nothing away. Not with a robe, a hood or long hair:
+
+```
+- {part: f_cloak, cloth: olive, metal: iron}                            the herb seller's
+- {part: cloak, cloth: oak, metal: iron, length: 0.5, wear: 0.9}        a heavy man's, for the road
+```
+
+| Setting | Range | What it does |
+|---|---|---|
+| `length` | -1 .. 1 | the back's hem: the waist .. just under the seat at 0 .. mid-thigh |
+| `width` | -1 .. 1 | how much the back is drawn in below the shoulders, narrow .. full |
+| `folds` | -1 .. 1 | few and shallow .. many and deep |
+| `wear` | 0 .. 1 (0.5 without) | clean, whole edge .. muddy and frayed |
+| `cloth`, `metal` | dyes | the cloak; its ring pin (`iron` without) |
+
+**Things at the belt** (`belt_goods.py`): `belt_pouch` and `herb_bundles` (`f_` for a woman), worn alone, together, with or without the cloak. They need only the loose tunic and trousers. `side: left` or `right` (a pouch hangs right and herbs left without it; never both on one side), dyes `leather` and `metal`, or `cord` for the twine. The herbs keep their own muted colours.
+
+**A new garment** is a short file like `robe.py` (a closed tube), `apron.py` (an open panel) or `cloak.py` (laid over the shoulders, no simulation): a pattern in plain numbers, a `dress` that puts the kit's pieces together (`clothes.py`: `bodice`, `hung` skirt, `lap_front`, `Layer`, `cord`, `cover`) and a `paint`. A new design is shaped live in Blender first (live-blender skill), so tell the user. Then give it an entry in `PARTS` (`catalog.py`): `made`, what must be listed before it (`needs`), whose stretch it's held to (`instead_of`) and the settings it `takes`; and a line in `LAYERS` (`measure.py`).
 
 - **A setting at 0 changes no number, not even its last digit.** The cloth simulation jumps with the smallest change, so settings are added on, and what's read off a pose is rounded. That's how Idrenna stays the same byte for byte while the kit grows. Compare her hash after every change to it.
 - **After a clip or pose change, only rebuild.** The folds are simulated from plain numbers, with no clip or body in them, so they stay. The room for the legs and the weights are worked out again, smoothly. Then look at the walk.
@@ -531,6 +548,13 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
   4. **How the room is spread.** Straight from the tie to the widest point, a heel at the hem fills out the hips. `FLARED` opens it lower down.
   Then check just below the tie: `ROOM_BY` fades the room in there, and once an apron hung close, a slow fade let the hip crease through by 0.4 cm. **The build reports a leg coming through but doesn't fail it**, so read `leg_through_cm`.
 - **The build measures it:** `stands_off_cm` in the garment report, at the hips and the hem, folds left out. Over `OFF_HIPS_MOST` it fails, unless the brief says `loose: true`. Idrenna's does: her robe was approved with that shape. Look from the front as well as the side; the number is the worst point all round.
+- **What the build refuses on a cloak:** an arm, a sleeve, the tunic or the trousers more than 0.5 cm through it in any frame of any clip (`arm_through_cloak_cm`, `clothes_through_cloak_cm`). At the belt: a thigh or a hand more than 1 cm over the front of a pouch or a bundle (`buried_cm`, `in_the_hand_cm`).
+- **Lay a cloak in every frame, seen square to the chest.** The idle turns the chest about 18 degrees and holds the elbows 5 cm behind the back. A cloak laid once, or laid square to the world, has an arm in it. `cloak.py` lays it again on each frame, then finds weights that follow (`closest`).
+- **Look between the grid's points, on the posed points.** A cuff cut through a face whose corners were all clear. Take the point halfway between two *posed* corners: posing a halfway point with halfway weights gives a place the mesh never goes, and reported 0.9 cm that wasn't there.
+- **A cloak's back must be drawn in below the shoulders,** or on a slim person it looks like a beetle's shell. Its sides must drop behind the arm, not at it.
+- **A hem below mid-thigh needs the skirt's leg handling.** At the back of the knee, the heel swinging back pushed the whole hem out 24 cm. The cloak's `length` stops before that.
+- **Where a rigid thing can hang at a belt:** in front, within about 50 degrees of the middle. At the side of the hip the hand passes 2 to 8 cm into it on most bodies. Below about 15 cm under the belt a thigh lifts over it. Measure along the belt, not in degrees, or on wide hips it lands at the side (`Hips.hung`), and let each thing find its own place (`placed`).
+- **A trade reads by contrast.** Dark olive over a dark olive tunic hides both the cloak and what hangs at the belt at play distance. Over linen or oak, both read.
 - **Columns aren't angles.** The robe's grid starts in front and the apron's behind, so column 36 is the back of one and the front of the other.
 - **Pale dust needs edges.** Flour painted as soft light on the folds looked like satin; broken patches in a flat colour read as flour. Warming the linen made it a leather apron at play distance.
 - **A strap is a flat tape without a back** (`cloth.tape`). Closed all round, smooth shading rounded it into a hose.
