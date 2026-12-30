@@ -1,10 +1,11 @@
 {
   "name": "talk_to_idrenna",
-  "description": "Walk up to Keeper Idrenna in Level 1's start room with ordinary movement, not lined up with her, and talk through her whole first conversation by keys alone. The walk stops with her about 30 degrees to his side, where the old 2 m ray missed her. The first interact is out of reach and must do nothing. After that she must start once, say three lines, end once and give the quest: a press that restarted her, or that picked a choice while ending a line, changes the counts. Interacts at 80 and 88 end the typing and at once try to pick, which must be ignored. Back then forward moves the marked choice and returns it before the second pick.",
+  "description": "Walk up to Keeper Idrenna in Level 1's start room with ordinary movement, not lined up with her, and talk through her whole first conversation by keys alone. The walk passes 0.7 m to her side and stops 2.1 m away, where the old 2 m ray from his chest missed her. The corridor levy is removed, since it sees him from the start spot. The first interact is out of reach and must do nothing. After that she must start once, say three lines, end once and give the quest: a press that restarted her, or that picked a choice while ending a line, changes the counts. Interacts at 80 and 88 end the typing and at once try to pick, which must be ignored. Back then forward moves the marked choice and returns it before the second pick.",
   "scene": "res://scenes/world/Level1.tscn",
   "seed": 1,
   "player": {"position": [1.3, 1, -0.3], "yaw_deg": 135, "pitch": -0.1},
-  "duration_frames": 520,
+  "remove": ["EnemyCorridorA"],
+  "duration_frames": 320,
   "steps": [
     {"frame": 4, "action": "interact", "pressed": true},
     {"frame": 6, "action": "interact", "pressed": false},

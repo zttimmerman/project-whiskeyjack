@@ -8,6 +8,8 @@ const FIXTURES := "res://tests/fixtures/dialogue/"
 const MAX_WAIT_FRAMES := 240
 const GUARD_FRAMES := 24  # longer than the box ignores a pick after showing its choices
 const WINDOW := Vector2i(1152, 648)
+# scripts/ui/UiTheme.gd lists them
+const STYLES := ["Heading", "BodyText", "Hint", "KeyCap", "Option", "OptionCurrent", "Prompt", "PanelContainer"]
 # Every 16:9 window lays the box out at the project's own size (window/stretch); the raw sizes are the harder case
 const SIZES: Array[Vector2i] = [WINDOW, Vector2i(1280, 720), Vector2i(1920, 1080)]
 
@@ -263,6 +265,13 @@ func test_the_longest_text_fits_the_box() -> void:
 	for look: String in looks:
 		for window in SIZES:
 			await _check_fit(load("res://scenes/ui/themes/" + look), window, longest, most)
+
+
+func test_every_look_defines_every_named_style() -> void:
+	for file in ResourceLoader.list_directory("res://scenes/ui/themes/"):
+		if file.ends_with(".tres"):
+			var look: Theme = load("res://scenes/ui/themes/" + file)
+			assert_array(Array(look.get_type_list())).override_failure_message(file).contains(STYLES)
 
 
 func _check_fit(look: Theme, window: Vector2i, text: String, choices: Array) -> void:

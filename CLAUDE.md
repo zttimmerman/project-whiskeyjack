@@ -135,7 +135,9 @@ Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blende
 - Conditions and mutations call `QuestManager.start_quest/advance_quest/complete_quest("id")` and `set_flag/get_flag("name")`; world flags live in QuestManager and are saved with it
 - DialogueRunner autoload wraps the addon with the original API: `start(id)`, `advance(choice)`, `is_active()`, `accepts_interact()`; emits `dialogue_started`, `line_ready(speaker, text, choices)`, `dialogue_ended`
 - CI compiles every file (`ci/check_dialogue.gd`) and lints its text limits (`ci/data_lint.py`)
-- DialogueUI listens to DialogueRunner signals and renders text box + choices
+- DialogueUI listens to DialogueRunner signals and renders text box + choices. It polls its actions (interact, up, down), so replays can drive it; choices ignore a pick for their first 0.3 s, so ending a line never answers it
+- **Interact** takes the nearest thing within 2.2 m that the camera or the body roughly faces (`scripts/interaction/InteractFinder.gd`), with no wall between. Anything with `interact()` counts; give it `interact_prompt()` for the on-screen text and `can_interact()` when it can have nothing to do
+- **UI scenes take their look from the shared theme:** `theme = UiTheme.current()` on the root, then its named styles (`scripts/ui/UiTheme.gd`), never colours in code. Key names on screen come from `scripts/ui/KeyNames.gd`
 - NPCs trigger dialogue via their interact() method calling DialogueRunner.start(dialogue_id)
 - Dialogue can set quest flags via QuestManager
 
