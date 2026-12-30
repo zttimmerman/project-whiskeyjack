@@ -14,6 +14,8 @@ while read -r _ local_sha _ _; do
 done
 [ $pushing -eq 1 ] || exit 0
 
+python3 ci/repo_weight.py --push || exit 1
+
 GODOT="${GODOT_BIN:-}"
 if [ -z "$GODOT" ]; then
 	if command -v godot > /dev/null; then GODOT="$(command -v godot)"; else GODOT=/Applications/Godot.app/Contents/MacOS/Godot; fi
