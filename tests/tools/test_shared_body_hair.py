@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts" / "shared_body"), str(ROOT / "scripts" / "tools" / "trials" / "hair")]
 import catalog  # noqa: E402
 import hair  # noqa: E402
+import hair_masses as masses  # noqa: E402
 import speckle  # noqa: E402
 
 FOREHEAD, CROWN, CHEEK, BACK = (0, -0.092, 1.700), (0, 0.010, 1.767), (0.062, -0.030, 1.620), (0, 0.100, 1.700)
@@ -121,6 +122,79 @@ class Broad(unittest.TestCase):
             self.assertFalse(hair.is_cut(np.array(made["coords"])[:, 0, 2]).any())
 
 
+class Masses(unittest.TestCase):
+    """broad2: big shapes with light and shade in them, and strands that are only paint."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.styles = [s for s in hair.STYLES if "masses" in hair.STYLES[s]]
+        cls.made = {s: hair.mesh(Ball(), hair.STYLES[s], "broad2") for s in cls.styles}
+
+    def test_there_is_a_style_for_each_of_them_and_it_grows_the_same_every_time(self):
+        self.assertEqual(len(self.styles), 2)
+        for style, before in self.made.items():
+            again = hair.mesh(Ball(), hair.STYLES[style], "broad2")
+            for key in ("v", "n", "t", "coords", "src"):
+                np.testing.assert_array_equal(before[key], again[key])
+
+    def test_strands_show_close_up_and_average_out_at_the_talk_camera(self):
+        """As strong as `locks` paints them, but nothing is left of them in one game pixel."""
+        x = np.arange(0, 0.6, 0.0001)
+        wide = round(hair.TALK_PIXEL / 0.0001)
+        fine = masses.fine_strands(x, np.full(x.size, 0.5), 3)
+        seen = np.convolve(fine, np.ones(wide) / wide, "valid")
+        u = np.linspace(0.2, 0.8, 4000)
+        old = np.concatenate([hair.strands(u, np.full(u.size, 0.5), k) for k in range(hair.VARIANTS)])
+        within = np.mean([part.std() / part.mean() for part in old.reshape(hair.VARIANTS, -1)])
+        self.assertGreater(fine.std() / fine.mean(), 0.75 * within)
+        self.assertLess(seen.std() / seen.mean(), 0.045)
+
+    def test_ridges_are_light_and_valleys_dark_and_warm_but_never_near_black(self):
+        n = 4000
+        x, half = np.linspace(0, 0.4, n), np.full(n, 0.5)
+        dye = np.array([0.3, 0.3, 0.3])
+
+        def look(relief, openness):
+            return masses.colour(dye, x, half, np.full(n, relief), 3, np.full(n, openness)).mean(axis=0)
+
+        ridge, valley = look(1.0, 1.0), look(0.0, 0.45)
+        self.assertGreater(ridge.mean(), 1.5 * valley.mean())
+        self.assertGreater(valley[0] / valley[2], ridge[0] / ridge[2])
+        worst = masses.colour(dye, x, np.zeros(n), np.zeros(n), 3, np.zeros(n)).mean()
+        self.assertGreater(worst, 0.4 * (ridge.mean() + valley.mean()) / 2)
+
+    def test_nothing_shaped_is_thinner_than_three_game_pixels(self):
+        for style, made in self.made.items():
+            for start, rows, cols, along in made["locks"]:
+                p = made["v"][start:start + rows * cols].reshape(rows, cols, 3)
+                wide = np.linalg.norm(np.diff(p, axis=1), axis=2).sum(axis=1)
+                self.assertGreaterEqual(wide[along <= hair.TIP].min(), hair.THINNEST - 1e-6, style)
+            if "waves" in hair.STYLES[style]:
+                self.assertGreaterEqual(min(w for w, _ in hair.STYLES[style]["waves"]), hair.THINNEST)
+
+    def test_every_piece_has_its_own_paint(self):
+        """The baked light and shade is each piece's own, so no two may share a place in the texture."""
+        for style, made in self.made.items():
+            src, piece = np.array(made["src"]), np.array(made["piece"])
+            boxes = [(src[piece == k].reshape(-1, 2).min(axis=0), src[piece == k].reshape(-1, 2).max(axis=0)) for k in np.unique(piece)]
+            for i, (low, high) in enumerate(boxes):
+                for a, b in boxes[:i]:
+                    self.assertTrue((low >= b).any() or (high <= a).any(), style)
+
+    def test_hanging_locks_are_round_and_not_blades(self):
+        made = self.made[next(s for s in self.styles if "frame" in hair.STYLES[s])]
+        self.assertGreaterEqual(len(made["hanging"]), 2)
+        for start, rows, sides in made["hanging"]:
+            p = made["v"][start:start + rows * sides].reshape(rows, sides, 3)[rows // 2]
+            size = np.linalg.svd(p - p.mean(axis=0))[1]
+            self.assertGreater(size[1], 0.35 * size[0])
+
+    def test_it_lies_on_the_skull_and_needs_no_alpha(self):
+        for style, made in self.made.items():
+            self.assertGreater(Ball().off(made["v"])[0].min(), -0.004, style)
+            self.assertFalse(hair.is_cut(np.array(made["coords"])[:, 0, 2]).any())
+
+
 class Speckle(unittest.TestCase):
     def test_it_counts_dots_in_the_hair_and_nothing_at_its_outline(self):
         hair_ = np.zeros((20, 20), bool)
@@ -141,6 +215,10 @@ class Brief(unittest.TestCase):
         for key in ("style", "way"):
             self.assertTrue(catalog.part_errors([good[0], {**good[1], key: "wig"}], man), key)
         self.assertTrue(catalog.part_errors([{"part": "head", "style": "swept"}], man))
+        pack = [{"part": "head"}, {"part": "hair_parted", "way": "pack2"}]
+        self.assertEqual(catalog.part_errors(pack, man), [])
+        self.assertTrue(catalog.part_errors([pack[0], {**pack[1], "way": "locks"}], man))
+        self.assertTrue(catalog.part_errors([{"part": "head", "way": "pack2"}], man))
         self.assertEqual(set(hair.STYLES), set(catalog.HAIR_STYLES))
         self.assertEqual(set(hair.WAYS), set(catalog.HAIR_WAYS))
 
