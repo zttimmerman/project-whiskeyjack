@@ -37,3 +37,7 @@ Today `scripts/shared_body/build.py` joins a character into one mesh and drops e
 ## Serves
 
 `inventory-menu`, `helmets-to-ship`, `player-gambeson-skirt`, loot and traders.
+
+## Outcome
+
+Yes, with two misses to fix before it ships: `docs/trials/swappable-gear.md`. Joined into one surface at each change of clothes, he costs what today's mesh does; as separate pieces he costs six times the render time. The tunic misses the stretch limit in the dodge (1.22 against 1.15), and the gambeson clips more than today's hero. The slots are the user's: `decide-gear-slots`. Next: `gear-to-ship`, `belt-for-villagers`.
