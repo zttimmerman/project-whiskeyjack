@@ -518,7 +518,7 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 | `loose` | as the robe's | |
 | `cloth`, `cord` | dyes | the apron, and its ties and loop. `linen` only where linen is allowed (Dyes, above) |
 
-**The cloak** (`cloak`, `f_cloak`) is short, pinned under the throat, open in front over both arms and hanging behind them. It goes over the loose tunic, trousers and boots, and takes nothing away. Not with a robe, a hood or long hair:
+**The cloak** (`cloak`, `f_cloak`) is short, pinned under the throat, open in front over both arms and hanging behind them. It goes over the loose tunic, trousers and boots, and takes nothing away. **Women only for now** (the user, 2026-12-30): the men's idle holds the elbows out and back, and the cloak bulges over the left one, until `cloaks-on-men` is done. Not with a robe, a hood or long hair:
 
 ```
 - {part: f_cloak, cloth: olive, metal: iron}                            the herb seller's

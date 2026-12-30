@@ -3,7 +3,7 @@ asset_id: herb_seller_cloak
 type: character
 source: shared_body
 brief: |
-  A herb seller of about twenty: slight and quick, a broad brow over a small pointed chin, red-brown hair pinned up off her neck. She wears a short olive cloak, and a pouch and bundles of dried herbs hang at her belt.
+  A herb seller of about twenty: slight and quick, a broad brow over a small pointed chin, red-brown hair pinned up off her neck. She wears a short olive cloak over an undyed linen tunic, and a pouch and bundles of dried herbs hang at her belt.
 triangle_budget: 15000
 texture_size: 1024
 target_size_m: 1.8
@@ -22,8 +22,8 @@ parts:
   - {part: f_hair_up, keep: 0.6, dye: red_hair}
   - {part: f_brows, keep: 0.4, dye: red_hair}
   - {part: f_eyes, keep: 0.5}
-  - {part: f_sleeves, keep: 0.85, cloth: olive, leather: olive}
-  - {part: f_loose_tunic, cloth: olive, leather: oak, metal: olive}
+  - {part: f_sleeves, keep: 0.85, cloth: linen, leather: linen}
+  - {part: f_loose_tunic, cloth: linen, leather: oak, metal: linen}
   - {part: f_loose_trousers, cloth: oak, leather: oak}
   - {part: f_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}
   - {part: f_cloak, cloth: olive, metal: iron}
