@@ -1,13 +1,13 @@
 ---
 id: skirts-on-slim-people
 title: "Aprons and robes hang close on slim and athletic people"
-status: in-progress
+status: in-review
 kind: fix
 targets: []
 after: [keeper-robe]
 phase: C
 branch: fix/skirts-on-slim-people
-pr: null
+pr: 104
 updated: 2026-12-30
 ---
 ## Goal
