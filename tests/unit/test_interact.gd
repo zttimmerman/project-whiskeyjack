@@ -236,12 +236,12 @@ func test_key_names_come_from_the_input_map() -> void:
 	other.physical_keycode = KEY_G
 	InputMap.action_erase_events("interact")
 	InputMap.action_add_event("interact", other)
-	var renamed: String = key_names.for_action("interact")
+	var rebound: String = key_names.for_action("interact")
 	InputMap.action_erase_events("interact")
 	var unbound: String = key_names.for_action("interact")
 	for event in bound:
 		InputMap.action_add_event("interact", event)
-	assert_str(renamed).is_equal("G")
+	assert_str(rebound).is_equal("G")
 	assert_str(unbound).is_equal("")
 
 
@@ -264,9 +264,9 @@ func test_the_press_that_ends_a_talk_does_nothing_else() -> void:
 
 # The window's scaling (project.godot, window/stretch) must not change how fast the mouse turns the camera
 func test_mouse_look_reads_unscaled_motion() -> void:
-	var before: float = player.get_view_state().camera_yaw
+	var yaw: float = player.get_view_state().camera_yaw
 	var event := InputEventMouseMotion.new()
 	event.relative = Vector2(10, 0)
 	event.screen_relative = Vector2(20, 0)
 	player._input(event)
-	assert_float(before - player.get_view_state().camera_yaw).is_equal_approx(20 * player.camera_sensitivity, 0.0001)
+	assert_float(yaw - player.get_view_state().camera_yaw).is_equal_approx(20 * player.camera_sensitivity, 0.0001)

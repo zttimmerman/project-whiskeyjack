@@ -40,7 +40,7 @@ func after_test() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
-func _on_line(_speaker: String, text: String, _choices: Array) -> void:
+func _on_line(_speaker: String, text: String, _options: Array) -> void:
 	lines.append(text)
 
 
