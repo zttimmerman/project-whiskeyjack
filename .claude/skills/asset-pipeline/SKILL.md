@@ -29,7 +29,7 @@ Use the first row that fits. Decided by the user on 2026-12-23, 2026-12-28 and 2
 - **Between two rows?** Plain or repeated goes to a script (a chest, a sarcophagus with a flat lid); a carved figure, or a surface that is sculpture, is a hero piece (a sarcophagus with an effigy).
 - **Before making a person or place,** check whether it's already being made: `python3 scripts/tools/backlog.py status`, `gh pr list` and `git worktree list`. An item can still say `ready` while its branch is being worked on.
 - **Anything worn and rigid** is bound 100% to one bone. Photograph it with `scripts/review/worn_photos.tscn`, and check it against the collar in every clip: both trial helmets cut into the player's. **No worn piece ships yet:** there's no brief type, no budget in the art bible and no home for the script, so settle those first, with `docs/backlog/helmets-to-ship.md`. Start from the trial's scripts on branch `spike/helmet-b`, in `scripts/tools/trials/helmet_b/`: `build_helmet.py`, and `dump_head_poses.gd` with `check_clearance.py` for the collar. `worn_photos.tscn` only photographs the player, so another wearer needs a change there.
-- **Soft clothes on a character** come from the artist-made outfits. **A new garment design starts live** in Blender (the user, 2026-12-29), and ships as a script. A variation of one that exists is a script from the start. Simulate cloth only where it hangs free; lay anything over the shoulders geometrically. The steps: Clothes made by script (below). Results: `docs/backlog/spike-garment-two-ways.md`; the kit for variations is `clothing-kit`, not built yet.
+- **Soft clothes on a character** come from the artist-made outfits. **A new garment design starts live** in Blender (the user, 2026-12-29), and ships as a script. A variation of one that exists is a script from the start. Simulate cloth only where it hangs free; lay anything over the shoulders geometrically. The steps: Clothes made by script (below). Results: `docs/backlog/spike-garment-two-ways.md`; the kit for variations is `clothing-kit` (robe and apron so far).
 - **Tripo is the fallback, not the default.** The concept, multiview, model and rig stages below apply only to that route.
 - **When to give up on a free route:** after at most three fix rounds that still don't pass, try a sourced CC0 mesh. If none fits, use Tripo with the reason recorded in the brief: `tripo_reason: "<what was tried, or why each free route can't>"`, one line.
 - **The code enforces it.** `pipeline.py` exits 1 instead of printing any paid `tripo` command while the brief has no `tripo_reason`. Write a true reason, never a filler to get past the gate. It **doesn't replace the user's credit confirmation**: every paid run still needs their yes. Shipped assets don't need the key until they're regenerated; don't add it to their briefs before then, because a brief edit makes the manifest stale.
@@ -323,7 +323,7 @@ A character assembled from CC0 body and outfit parts on a locked skeleton. No co
 
 1. **Look at the cast first:** `python3 scripts/tools/cast.py` lists everyone, their height and who each is nearest to. Open the briefs of the nearest two or three. Then read who this one is in `docs/world/`.
    Choose in this order, because that's the order a player notices: **height and build, hair and beard, the kind of head, then the face settings.** Take a height, a build and a head nobody of their sex and role has. Colours come last: the same man with other hair is the same man (the user, 2026-12-29).
-   Trades can't be shown yet: there are no aprons, baskets or tools to wear. Say the trade in the brief, and let build, height and hair carry the person.
+   An apron shows a trade (`apron`, `f_apron`: floury with a bib for a miller, dark and tied at the waist for a smith or an alewife). There are no baskets or tools to wear yet, so say other trades in the brief, and let build, height and hair carry the person.
 2. **Get the packs** (next section). In a fresh worktree, import once: `scripts/tools/godot_timeout.sh GODOT_TIMEOUT_IMPORT 900 import /Applications/Godot.app/Contents/MacOS/Godot --headless --path <worktree> --import`.
 3. **Copy a brief** to `assets/briefs/<id>.yaml`: `line_soldier.yaml` for a man, `keeper_idrenna.yaml` for a woman. Keep the budget lines. Set `skeleton`, `library` and `animations` from the table, then `palette`, `height`, `face`, `build` and `parts`.
 
@@ -336,7 +336,7 @@ A character assembled from CC0 body and outfit parts on a locked skeleton. No co
    | Hair, dyed the same as the brows (Hair, below) | `hair_parted`, `hair_parted_mirrored`, `hair_buzzed`, `hair_long`, `beard`; none for a bald man | `f_hair_long`, `f_hair_up`, `f_hair_buns`, `f_hair_buzzed` |
    | Always | `brows`, `eyes` | `f_brows`, `f_eyes` |
    | Village clothes | `peasant_tunic`, `peasant_cuffs`, `peasant_trousers`, `peasant_boots`; `ranger_hood` | `f_loose_tunic`, `f_sleeves`, `f_loose_trousers`, `f_boots`; `f_hood` |
-   | Made by script, listed last, after what they cover (Clothes made by script, below) | `wool_sleeves`, `robe` | `f_wool_sleeves` (loose sleeves over the tight ones), `f_robe` (a long robe) |
+   | Made by script, listed last, after what they cover (Clothes made by script, below) | `wool_sleeves`, `robe`, `apron` | `f_wool_sleeves` (loose sleeves over the tight ones), `f_robe` (a long robe), `f_apron` |
 
 4. **Give them a height, a head, a face and a build** (settings below). Start from a `head` and move four to six settings by about 0.2 to 0.5. **Believable beats distinct:** at most one setting past 0.7, and only one that suits their age and trade. The first eight pushed several, and the user saw "sims created by a drunk". Then run `cast.py <id>` until it passes: it names the nearest person and what would tell them apart soonest. Two people of one sex also need different features (nose, mouth, eyes, brow), whatever their outline: a wider face with the same nose is a sister. When it fails, reach for height, build, hair, beard and age before the face.
 5. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all` (about a minute). It imports the result into Godot too. It fails on a wrong name or value and says which are allowed, when they read as someone who exists, and when the finished head is outside real people's proportions (`proportions.py`: it names the measurement and the settings to ease). A comment in the brief needs its own line.
@@ -346,7 +346,7 @@ A character assembled from CC0 body and outfit parts on a locked skeleton. No co
        res://scripts/review/people_photos.tscn -- <out dir> line_soldier:player keeper_idrenna:keeper <id>:<library, without _library>
    ```
    Open every sheet it writes; `line_up` shows them side by side at their heights. At most three fix rounds. Ask of each: could they be a relative of anyone else in the row? Are the sleeves cloth, not bare arm? Is any of the pack's own colour or a stray buckle left? Does hair or skin come through cloth? And of each face: would I believe this person exists in this place?
-7. **Judge:** run the printed `judge:` command. There's no concept, so the judge compares the mesh with the brief's text. On `escalate`, sort each finding: the brief's text promises something the parts can't do (an apron, a flowing robe), so correct the text; a plain mistake, so fix it within your rounds; a matter of taste or a limit of the packs, so put it on the photo page for the user and `resolve` it with their answer. Never resolve it yourself.
+7. **Judge:** run the printed `judge:` command. There's no concept, so the judge compares the mesh with the brief's text. On `escalate`, sort each finding: the brief's text promises something the parts can't do (a basket, a flowing robe), so correct the text; a plain mistake, so fix it within your rounds; a matter of taste or a limit of the packs, so put it on the photo page for the user and `resolve` it with their answer. Never resolve it yourself.
 8. **Show and place:** a photo page (The human check), then a scene like `scenes/npcs/NPC.tscn`. Their `height` in the brief is the scale of its `Model` node: `cast.py` prints the number, and `tests/tools/test_cast.py` fails a scene that shows them at another. The collision and talking range stay the NPC's own.
 
 #### Height, face and build
@@ -497,11 +497,33 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 - **Try it before anyone ships:** `python3 scripts/tools/trials/clothes/people.py build <name>`, then `photos <name>`, then `clean`. A name is a brief, with changes after `@`: `"plain_robe@f_robe.length=1"`. About two minutes each, two at a time. Look at `neck_back`, `walk_side` and `talk_near`.
 - **Read the build's numbers** (manifest, `report.garments`): `leg_through_cm`, `back_hem_rises_cm`, `fold_depth_cm`, and `bare_neck_cm`, the tallest strip of neck between hood and shoulder layer from any side.
 
-**A new garment** is a short file like `robe.py`: a pattern in plain numbers, a `dress` that puts the kit's pieces together (`clothes.py`: `bodice`, `hung` skirt, `lap_front`, `Layer`, `cord`, `cover`) and a `paint`. A new design is shaped live in Blender first (live-blender skill), so tell the user. Then give it an entry in `PARTS` (`catalog.py`): `made`, what must be listed before it (`needs`), whose stretch it's held to (`instead_of`) and the settings it `takes`; and a line in `LAYERS` (`measure.py`).
+**The apron** (`apron`, `f_apron`) goes over the loose tunic, trousers and boots, and takes nothing away:
+
+```
+- {part: apron, cloth: linen, cord: linen, flour: 0.8, wear: 0.6}                       the miller's
+- {part: f_apron, cloth: peat, cord: linen, bib: false, length: 0.3, width: -0.6}     an alewife's, tied at the waist
+```
+
+| Setting | Range | What it does |
+|---|---|---|
+| `length` | -1 .. 1 | mid-thigh .. the knee at 0 .. mid-shin |
+| `width` | -1 .. 1 | how far round the hips it wraps (75 .. 95 .. 115 degrees each side), and how full it is |
+| `folds` | -1 .. 1 | few and shallow .. many and deep |
+| `wear` | 0 .. 1 (0.5 without) | clean, straight hem .. grimy and frayed |
+| `flour` | 0 .. 1 (0 without) | dust on the chest and the lap, and finger streaks where the hands are wiped |
+| `bib` | `true` (without) or `false` | the bib and its neck loop |
+| `cloth`, `cord` | dyes | the apron, and its ties and loop. `linen` only where linen is allowed (Dyes, above) |
+
+**A new garment** is a short file like `robe.py` (a closed tube) or `apron.py` (an open panel): a pattern in plain numbers, a `dress` that puts the kit's pieces together (`clothes.py`: `bodice`, `hung` skirt, `lap_front`, `Layer`, `cord`, `cover`) and a `paint`. A new design is shaped live in Blender first (live-blender skill), so tell the user. Then give it an entry in `PARTS` (`catalog.py`): `made`, what must be listed before it (`needs`), whose stretch it's held to (`instead_of`) and the settings it `takes`; and a line in `LAYERS` (`measure.py`).
 
 - **A setting at 0 changes no number, not even its last digit.** The cloth simulation jumps with the smallest change, so settings are added on, and what's read off a pose is rounded. That's how Idrenna stays the same byte for byte while the kit grows. Compare her hash after every change to it.
 - **After a clip or pose change, only rebuild.** The folds are simulated from plain numbers, with no clip or body in them, so they stay. The room for the legs and the weights are worked out again, smoothly. Then look at the walk.
 - **The simulation is repeatable** on one machine and Blender version. Another version may settle the folds a little differently: rebuild and look.
+- **An open panel is still a full ring of columns,** so every kit step works on it: `hung(..., panel=mask)` keeps only the panel's columns off the legs, and only those are put on the sheet. `cloth.hang(close=False)` drops it with free sides.
+- **Room for the legs is what turns a skirt into a bell.** `make_room` moves the cloth by the deepest leg in any frame, and a valley between folds counts from its bottom. So keep the valleys shallow (`VALLEY`), slim what's hidden under it (`slim_legs(front_to=)`), and make the folds shallower on slim wearers. The miller's hem stands 2 to 3 cm further out than the live shape because of the walk.
+- **Pale dust needs edges.** Flour painted as soft light on the folds looked like satin; broken patches in a flat colour read as flour. Warming the linen made it a leather apron at play distance.
+- **A strap is a flat tape without a back** (`cloth.tape`). Closed all round, smooth shading rounded it into a hose.
+- **Look at the live shape and the script's side by side,** on the same posed body, and measure the distance between them. A strap sewn to one corner and mirrored stood off the other: folds aren't the same on both sides.
 - **Fit cloth in the pose they hold all day,** with their own library's clips, and carry that pose's normals into the file (`Sheet` does). In the rest pose the cloth is crumpled, and normals taken there show as hard dark patches that look like shadows or holes.
 - **Weights:** try every split over the few bones that matter (`closest`). Smoothing them too little makes a cape break into plates; check `stretch` and look, both.
 - **A cape over folded arms can't also wrap hanging arms.** It's cut shorter at the sides (`SIDES`); about 3 cm of Idrenna's right sleeve still shows through its edge in the walk (`cape-over-hanging-arms`).
