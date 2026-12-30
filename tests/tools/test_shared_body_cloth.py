@@ -258,10 +258,10 @@ class Cloak(unittest.TestCase):
         zeros = cloak.Cut({"length": 0, "width": 0, "folds": 0}, "female")
         np.testing.assert_array_equal(cut.edge(self.SHOULDERS), zeros.edge(self.SHOULDERS))
 
-    def test_length_runs_from_the_waist_to_the_back_of_the_knee(self):
+    def test_length_runs_from_the_waist_to_mid_thigh(self):
         short, long = (cloak.Cut({"length": x}, "female").edge(self.SHOULDERS).min() for x in (-1, 1))
         self.assertTrue(0.95 < short < 1.05, short)
-        self.assertTrue(0.44 < long < 0.56, long)
+        self.assertTrue(0.56 < long < 0.68, long)
 
     def test_it_is_open_in_front_over_both_arms_at_any_setting(self):
         for settings in ({}, {"length": 1, "width": 1}, {"length": -1, "width": -1}):
@@ -313,7 +313,7 @@ class BeltGoods(unittest.TestCase):
         self.assertIn("hand", belt_goods.buried_errors({"f_belt_pouch": fine | {"in_the_hand_cm": {"idle": 2.0, "walk": 0.0}}})[0])
         self.assertIn("walk", belt_goods.buried_errors({"f_belt_pouch": fine | {"buried_cm": {"idle": 0.0, "walk": 4.5}}})[0])
 
-    def test_a_thing_takes_the_first_place_that_is_clear_and_else_the_best(self):
+    def test_a_thing_takes_the_nearest_place_that_is_clear_and_else_the_best(self):
         def things(covered):
             seen = []
 
@@ -325,9 +325,11 @@ class BeltGoods(unittest.TestCase):
         make, seen = things(lambda move, share: 0.0 if move == -3 else 2.0)
         with unittest.mock.patch.object(belt_goods, "Thing", lambda hips: None):
             self.assertEqual(belt_goods.placed(None, make)[-1], -3)
-            self.assertEqual(seen, [(0, 1), (3, 1), (-3, 1)])
-            make, seen = things(lambda move, share: 2.0 - abs(move) / 10 - (share < 1))
-            self.assertEqual(belt_goods.placed(None, make)[-1], -13)
+            make, seen = things(lambda move, share: 0.0)
+            self.assertEqual(belt_goods.placed(None, make)[-1], 0)
+            self.assertEqual(seen, [(0, 1)])
+            make, seen = things(lambda move, share: 5.0 - abs(move) / 5)
+            self.assertEqual(belt_goods.placed(None, make)[-1], belt_goods.MOVES[-1])
         self.assertEqual(len(seen), len(belt_goods.MOVES) * len(belt_goods.SHORTER))
 
     def test_each_of_them_hangs_on_one_bone(self):
