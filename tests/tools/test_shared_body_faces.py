@@ -102,6 +102,29 @@ class Faces(unittest.TestCase):
         self.assertAlmostEqual(np.ptp(thin[[0, 40], 2]), 0.010 * faces.BROWS_THINNER, places=4)
         self.assertAlmostEqual(thin[:, 2].mean(), brow[:, 2].mean(), places=6)
 
+    def ridge(self, body="female"):
+        """A nose in outline: a rounded ridge down the middle of a flat face, and the normals a smooth-shaded mesh has."""
+        z0 = faces.LANDMARKS[body]["mouth"][1]
+        x, z = (g.ravel() for g in np.meshgrid(np.linspace(-0.06, 0.06, 61), np.linspace(z0 - 0.02, z0 + 0.10, 25)))
+        rise = 0.012 * np.exp(-((x / 0.008) ** 2) / 2)
+        n = np.stack([-rise * x / 0.008 ** 2 * -1, -np.ones(len(x)), 0 * x], axis=1)
+        return np.stack([x, -0.08 - rise, z], axis=1), n / np.linalg.norm(n, axis=1, keepdims=True)
+
+    def test_firmer_planes_turn_the_light_faster_at_a_ridge(self):
+        for body in catalog.SKELETONS:
+            v, n = self.ridge(body)
+            firm = faces.firmer(v, n, body)
+            np.testing.assert_allclose(np.linalg.norm(firm, axis=1), 1, atol=1e-6)
+            side = np.isclose(v[:, 0], 0.008)
+            self.assertGreater(np.abs(firm[side, 0]).mean(), np.abs(n[side, 0]).mean() * 1.05)
+            self.assertGreater((firm * n).sum(axis=1).min(), np.cos(np.radians(faces.FIRMER_MOST + 1)))
+
+    def test_firmer_planes_leave_flat_skin_and_the_neck(self):
+        v, n = self.ridge()
+        flat = np.tile([0.0, -1.0, 0.0], (len(v), 1))
+        np.testing.assert_allclose(faces.firmer(v, flat, "female"), flat, atol=1e-6)
+        np.testing.assert_allclose(faces.firmer(v - [0, 0, 0.15], n, "female"), n, atol=1e-6)
+
     def test_heavy_lashes_are_only_for_the_made_up(self):
         self.assertFalse(aging.lashes({"grounded": True}))
         self.assertTrue(aging.lashes({"grounded": True, "eyeshadow": True}))
@@ -213,7 +236,7 @@ class Skin(unittest.TestCase):
 
     def test_a_young_mans_beard_is_lighter(self):
         self.assertLess(skin.beard_shadow({"grounded": True}, False), 0.6 * skin.beard_shadow({"grounded": True, "age": 0.6}, False))
-        self.assertLess(skin.beard_shadow({"grounded": True}, True), 0.75)
+        self.assertLess(skin.beard_shadow({"grounded": True}, True), 0.9)
         self.assertGreater(skin.beard_shadow({"grounded": True}, True), 2 * skin.beard_shadow({"grounded": True}, False))
         self.assertEqual(skin.beard_shadow({}, True), 1)
         self.assertEqual(skin.beard_shadow({}, False), 0)

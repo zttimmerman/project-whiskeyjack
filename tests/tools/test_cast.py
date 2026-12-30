@@ -19,6 +19,8 @@ JUDGED = ROOT / "tests" / "fixtures" / "people"
 HEIGHTS = {"test_smith": 1.81, "village_miller": 1.81, "test_shepherd": 1.64, "herb_seller": 1.68,
            "herb_seller_v2": 1.65, "test_alewife_v2": 1.73}
 
+REDONE = {"test_smith", "village_miller", "test_shepherd", "herb_seller"}
+
 
 def new_people():
     """The same four with new briefs, and four more: the second cast photographed for people-variety."""
@@ -40,7 +42,7 @@ class Alike(unittest.TestCase):
 
     def test_the_same_people_with_new_briefs_pass(self):
         people = new_people() + cast.committed()
-        self.assertEqual({b["asset_id"] for b in new_people()} & set(HEIGHTS), set(HEIGHTS))
+        self.assertEqual({b["asset_id"] for b in new_people()} & REDONE, REDONE)
         for person in new_people():
             self.assertEqual(cast.errors(person, people), [], person["asset_id"])
 
