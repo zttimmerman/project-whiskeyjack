@@ -178,19 +178,20 @@ def _scratch(name, v, faces):
     return o
 
 
-def _quads(rows, cols):
+def _quads(rows, cols, close=True):
     return [(i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols)
-            for i in range(rows - 1) for j in range(cols)]
+            for i in range(rows - 1) for j in range(cols if close else cols - 1)]
 
 
-def hang(cut, form, pinned=2, frames=60, stiffness=30, bend=4.0, mass=0.6, gap=0.008):
+def hang(cut, form, pinned=2, frames=60, stiffness=30, bend=4.0, mass=0.6, gap=0.008, close=True):
     """Let a tube of cloth fall over a form with Blender's cloth simulation, and return the grid where it rests.
 
-    `cut` is its grid before it hangs, held by its first `pinned` rows; `form` the grid it can't go through. The outcome
+    `cut` is its grid before it hangs, held by its first `pinned` rows (not a tube but a panel with free sides if it doesn't
+    `close`); `form` the grid it can't go through. The outcome
     jumps with the smallest change in either, so feed it plain numbers, never the posed body."""
     scene, frame = bpy.context.scene, bpy.context.scene.frame_current
     rows, cols = cut.shape[:2]
-    cloth = _scratch("cloth_hang", cut.reshape(-1, 3), _quads(rows, cols))
+    cloth = _scratch("cloth_hang", cut.reshape(-1, 3), _quads(rows, cols, close))
     solid = _scratch("cloth_form", form.reshape(-1, 3), _quads(*form.shape[:2]))
     solid.modifiers.new("Collision", "COLLISION")
     solid.collision.thickness_outer, solid.collision.cloth_friction = gap, 12
@@ -398,11 +399,12 @@ def unposed(p, w, mats):
 # ---------- clearing the legs ----------
 
 
-def make_room(body, bind, w, pieces, radial, radius, amount, clear=0.012, rounds=6):
+def make_room(body, bind, w, pieces, radial, radius, amount, clear=0.012, rounds=6, above=True):
     """Push the cloth out wherever a frame of a clip brings the body through it. Returns the grid in the rest pose.
 
     Each point only moves straight out from the axis (`radial`, in the fitting pose; along the normals it would crumple),
-    by one height, and the heights are spread to the cloth round about, so folds ride on it unchanged. `radius` is the
+    by one height, and the heights are spread to the cloth round about (and `above`, or only beside and below, so it hangs
+    straight from its top row to there), so folds ride on it unchanged. `radius` is the
     cloth's without its folds, `amount` fades the push (0 at the belt)."""
     out_way = np.einsum("...ij,...j->...i", np.linalg.inv(_blend(w, body.fit)[0]), radial)
     trees = [(m, body.bvh(pieces, m)) for m in body.frames]
@@ -419,7 +421,7 @@ def make_room(body, bind, w, pieces, radial, radius, amount, clear=0.012, rounds
         worst.append(round(float(need.max()), 3))
         if need.max() < 0.003:
             break
-        height = np.minimum(np.maximum(height, spread_height(height + need) * amount), MOST_ROOM)
+        height = np.minimum(np.maximum(height, spread_height(height + need, above) * amount), MOST_ROOM)
     top = np.unravel_index(height.argmax(), height.shape)
     print("make_room: worst push each round", worst, "highest", round(float(height.max()), 3), "at row, column", top)
     return bind + out_way * (tent(radius + height) - radius)[..., None]
@@ -443,8 +445,8 @@ def skirt_report(body, fit, bind, w, pieces, radial, amount):
     return cm | {"fold_depth_cm": round(float(np.percentile(folds, 90)) * 200, 1)}
 
 
-def spread_height(h):
-    """The least smooth cover of the heights: each one eases off over the points around it."""
+def spread_height(h, above=True):
+    """The least smooth cover of the heights: each one eases off over the points around it, or only beside and below it."""
     best = h.copy()
     for step in range(1, 13):
         fall = np.exp(-((step / 4.2) ** 2) / 2)
@@ -454,7 +456,8 @@ def spread_height(h):
     for step in range(1, 9):
         fall = np.exp(-((step / 4.0) ** 2) / 2)
         best[step:] = np.maximum(best[step:], h[:-step] * fall)
-        best[:-step] = np.maximum(best[:-step], h[step:] * fall)
+        if above:
+            best[:-step] = np.maximum(best[:-step], h[step:] * fall)
     return best
 
 
@@ -558,6 +561,24 @@ def tube(sheet, body, path, weights, radius, code, sides=5, thick=0.0085):
     sheet.grid(unposed(p, ww, body.fit), ww, u, v, np.full((len(path), sides), float(code)), close=True)
 
 
+def tape(sheet, body, path, out, weights, width, thick, code):
+    """A flat strip along points in the fitting pose, facing `out` (a direction per point). `width` per point, or one for all;
+    `thick` is how far its middle stands over its edges. It has no back: closed all round, its smooth shading made it a hose.
+    The painter reads metres across it, from its middle, and metres along it."""
+    path, out, w = np.array(path), np.array(out, float), strongest(np.array(weights))
+    along = np.gradient(path, axis=0)
+    side = np.cross(along, out)
+    side /= np.linalg.norm(side, axis=1, keepdims=True)
+    up = np.cross(side, along)
+    up /= np.linalg.norm(up, axis=1, keepdims=True)
+    half = np.broadcast_to(width, len(path))[:, None] / 2
+    p = np.stack([path + side * half - up * thick / 2, path + up * thick / 2, path - side * half - up * thick / 2], axis=1)
+    ww = np.repeat(w[:, None], 3, axis=1)
+    far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
+    u = np.concatenate([half, 0 * half, -half], axis=1)
+    sheet.grid(unposed(p, ww, body.fit), ww, u, np.broadcast_to(far[:, None], u.shape), np.full(u.shape, float(code)))
+
+
 def ragged(rng, cols, uneven=0.013, tears=6, deep=(0.03, 0.055), margin=8):
     """How much further each column of a hem hangs: short uneven tatters, and a few longer tears."""
     drop = rng.uniform(-uneven, uneven, cols)
@@ -575,6 +596,13 @@ def wool(dye, noise, blotch=0.22):
     fleck = 1 + (noise[:, 2] - 0.5) * 0.55 + (noise[:, 1] - 0.5) * 0.5
     broad = 1 + np.clip((noise[:, 0] - 0.5) * 1.3, -blotch, blotch)
     return np.array(dye)[None, :] * (fleck * broad)[:, None]
+
+
+def linen(dye, noise, u, v):
+    """Coarse undyed linen: thicker threads both ways, and hardly any nap."""
+    slub = 0.05 * np.sin(u * 1900 + noise[:, 1] * 14) + 0.05 * np.sin(v * 1700 + noise[:, 1] * 11)
+    broad = np.clip((noise[:, 0] - 0.5) * 0.8, -0.14, 0.14)
+    return np.array(dye)[None, :] * (1 + slub + broad + (noise[:, 2] - 0.5) * 0.30 + (noise[:, 1] - 0.5) * 0.25)[:, None]
 
 
 def stitches(along, off, spacing, half=0.0035, share=0.34):

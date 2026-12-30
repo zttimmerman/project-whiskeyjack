@@ -27,7 +27,7 @@ LAYERS = {
     "bare_arms": SKIN, "peasant_cuffs": OUTER, "hair_long": SKIN, "ranger_hood": TOP,
     "f_head": SKIN, "f_hands": SKIN, "f_hair_long": SKIN, "f_sleeves": INNER, "f_loose_trousers": INNER, "f_loose_tunic": OUTER,
     "f_hood": TOP, "f_boots": TOP,
-    "f_wool_sleeves": INNER, "f_robe": TOP, "wool_sleeves": INNER, "robe": TOP,
+    "f_wool_sleeves": INNER, "f_robe": TOP, "wool_sleeves": INNER, "robe": TOP, "f_apron": TOP, "apron": TOP,
 }
 
 

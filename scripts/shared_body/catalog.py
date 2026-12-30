@@ -105,14 +105,17 @@ TEXTURES = {
 
 # What a brief may set on a garment made by script, beside its dyes, if the part `takes` it. 0 is the garment as designed.
 SETTINGS = {
-    "length": (-1, 1, "to the knee .. mid-shin at 0 .. to the ankle"),
+    "length": (-1, 1, "short .. long: a robe from knee to ankle, an apron from mid-thigh to mid-shin"),
     "width": (-1, 1, "narrow .. full"),
     "folds": (-1, 1, "few, shallow folds .. many, deep ones"),
     "wear": (0, 1, "new, clean hem .. torn, frayed and muddy"),  # 0.5 without
+    "flour": (0, 1, "none .. thick on the chest, the lap and where the hands are wiped"),  # 0 without
 }
 PATCHES = ("back_left", "back_right", "front_left", "front_right", "left", "right")  # their own left and right
 GARMENT_DYES = {"cloth": "oak", "mantle": "peat", "cord": "oak"}  # what a garment made by script is without the brief's
-ROBE_TAKES = (*SETTINGS, "patches", "stitched", "mantle", "cord")
+SHAPE_TAKES = ("length", "width", "folds", "wear")
+ROBE_TAKES = (*SHAPE_TAKES, "patches", "stitched", "mantle", "cord")
+APRON_TAKES = (*SHAPE_TAKES, "flour", "bib", "cord")
 
 # kind: skin, hair and eyes are painted as themselves; soft is cloth (its stretch is measured); hard is leather and
 # metal. made: the script that generates the part instead of a pack file, over the parts it `needs`; its stretch is held to
@@ -168,6 +171,10 @@ PARTS = {
     "wool_sleeves": dict(made="wool_sleeves", body="male", kind="soft", needs=("ranger_sleeves",), instead_of="ranger_sleeves"),
     "robe": dict(made="robe", body="male", kind="soft", instead_of="peasant_tunic", takes=ROBE_TAKES,
                  needs=("peasant_tunic", "peasant_trousers", "peasant_boots", "ranger_sleeves")),
+    "f_apron": dict(made="apron", body="female", kind="soft", instead_of="f_loose_tunic", takes=APRON_TAKES,
+                    needs=("f_loose_tunic", "f_loose_trousers", "f_boots")),
+    "apron": dict(made="apron", body="male", kind="soft", instead_of="peasant_tunic", takes=APRON_TAKES,
+                  needs=("peasant_tunic", "peasant_trousers", "peasant_boots")),
 }
 ROBES = ("f_robe", "robe")
 
@@ -189,11 +196,11 @@ DYES = {
 }
 LINEN_UNTIL = 0.7  # the age from which nobody wears it
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "cord", "dye")
-FLAGS = ("quilt", "stubble", "stitched")
+FLAGS = ("quilt", "stubble", "stitched", "bib")
 GROWN = ("hair", "f_hair")  # these also take a `style` and a `way` of making it
 HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_over", "framed_thick"), ("locks", "broad2")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
-KIT_ONLY = (*SETTINGS, "patches", "stitched", "cord")  # keys only a garment made by script has
+KIT_ONLY = (*SETTINGS, "patches", "stitched", "bib", "cord")  # keys only a garment made by script has
 
 
 def dye_order(name, area):

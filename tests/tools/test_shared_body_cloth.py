@@ -150,8 +150,10 @@ class Apron(unittest.TestCase):
     """The apron's settings (scripts/shared_body/apron.py). At 0 it's the one shaped live on the miller."""
 
     def test_every_setting_at_zero_is_the_live_shape(self):
+        self.assertEqual(apron.Cut({}, "male", 1).fold_deep, 0.058)  # his; shallower on a slimmer wearer
+        self.assertLess(apron.Cut({}, "male", -1).fold_deep, 0.045)
         cut = apron.Cut({}, "female", 0)
-        self.assertEqual((cut.waist, cut.hem, cut.rows, cut.folds, cut.fold_deep), (1.045, 0.555, 14, 8, 0.058))
+        self.assertEqual((cut.waist, cut.hem, cut.rows, cut.folds), (1.045, 0.555, 14, 8))
         self.assertEqual((cut.cloth, cut.form), (apron.SKIRT_CUT, apron.FORM))
         self.assertEqual(int(apron.panel({}).sum()), 39)
 
