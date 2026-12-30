@@ -1,14 +1,14 @@
 ---
 id: clothing-kit
 title: "A clothing kit: robes, aprons, cloaks and skirts from settings"
-status: ready
+status: in-progress
 kind: feature
 targets: []
 after: [keeper-robe]
 phase: C
-branch: null
+branch: feature/clothing-kit
 pr: null
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 ## Goal
 
@@ -28,6 +28,17 @@ New versions of basic clothing are quick to make and improve, so villagers stop 
 - The miller's apron and a second garment for the herb seller are made from it, and each reads as their trade at play distance
 - A fresh agent makes a variation from the skill alone, with no new code
 - The user sees them on a photo page
+
+## Part 1 (2026-12-30): the kit and the robe
+
+Done, and nothing new ships: `scripts/shared_body/clothes.py` is the kit, `robe.py` the garment file (it replaces `keeper_robe.py`), and the settings are checked in `catalog.py`. How to use them: the asset-pipeline skill, "Clothes made by script".
+
+- **Idrenna rebuilds byte for byte,** mesh and texture. So do both hero files.
+- **The robe fits both bodies** at `build` -1, 0 and 1, with or without a hood. The shoulder layer now closes on an upright woman (`robe-on-an-upright-woman`).
+- **A short, plain robe is settings only:** `tests/fixtures/people/clothes/plain_robe.yaml`.
+- **Try clothes on scratch people** with `scripts/tools/trials/clothes/people.py`.
+
+**Left:** the apron, a garment for the herb seller, the cloak and the skirt. New designs start live in the user's Blender, so the user is asked first. Then the fresh-agent test and the photo page.
 
 ## Serves
 
