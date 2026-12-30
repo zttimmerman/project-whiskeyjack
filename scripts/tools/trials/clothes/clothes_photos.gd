@@ -14,6 +14,7 @@ const NECK := Vector2(1.45, 0.85)
 # [name, their turn away from the camera, clip, how far into it, BODY or NECK]
 const SHOTS := [
 	["front", 0.0, "idle", 0.0, BODY],
+	["turned", 0.7, "idle", 0.0, BODY],
 	["side", PI / 2, "idle", 0.0, BODY],
 	["back", PI, "idle", 0.0, BODY],
 	["neck", 0.0, "idle", 0.0, NECK],
