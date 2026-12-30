@@ -314,18 +314,6 @@ def with_brows(px, where, body, dye):
     cover = np.clip({"male": 1.2, "female": 1.0}[body] * brow_cover(where, body), 0, 0.95)[:, None]
     return px * (1 - cover) + np.array(dye) * 0.95 * cover
 
-def open_edge(v, tris, step=0.002):
-    """Points along the edges only one triangle has."""
-    _, same = np.unique(np.round(v, 5), axis=0, return_inverse=True)
-    same = same.ravel()
-    e = np.concatenate([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]])
-    key, first, count = np.unique(np.sort(same[e], axis=1), axis=0, return_index=True, return_counts=True)
-    points = []
-    for a, b in v[e[first[count == 1]]]:
-        n = max(int(np.linalg.norm(b - a) / step), 1)
-        points.append(a + (b - a) * np.linspace(0, 1, n, endpoint=False)[:, None])
-    return np.concatenate(points)
-
 
 def forehead(px, where):
     """The bare forehead's colour. `where`: on the female head."""
