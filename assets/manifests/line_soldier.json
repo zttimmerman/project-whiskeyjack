@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-30T01:51:15+00:00",
+      "timestamp": "2026-12-30T02:17:53+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier.yaml",
@@ -109,7 +109,7 @@
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "da1b77be8c04ecd184ffecbab572225b51cc34e4ee097557dbb46903cc5dc642"
+          "sha256": "3859549777e61c1cbd9e2fed804176aae0c04402e07113908438fcd7a625b30c"
         },
         {
           "path": "scripts/shared_body/cloth.py",
@@ -121,7 +121,7 @@
         },
         {
           "path": "scripts/shared_body/hair.py",
-          "sha256": "724b1f13c4aed3d6b334d18ae9ca105309c0e5094376598a2ce0be8f27dbf193"
+          "sha256": "9e3b5d5ce0bded720a739f8285db4e9553e803d462b7366be4a34865151b0b90"
         },
         {
           "path": "scripts/shared_body/heads.py",
@@ -149,7 +149,7 @@
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "335fc67eb5bb14e9a5b988a91ccd7f3fe89b2329f51dfaaa24abeb56065c4482"
+          "sha256": "846b55af7b35b80f6b3afed3a09c425c162cf05cfbbd1c288c32eb80192b407d"
         },
         {
           "path": "scripts/shared_body/proportions.py",
@@ -4430,7 +4430,7 @@
     "sha256": "4f7b4af7c432efdc69df4ecf6c13945c9bed828ed9891d2a36ed672fd4b909aa"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T01:51:16+00:00",
+  "updated_at": "2026-12-30T02:17:53+00:00",
   "judgments": [
     {
       "kind": "verdict",
