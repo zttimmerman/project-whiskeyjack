@@ -55,6 +55,7 @@ An item is **next** when it's `ready` and every item in its `after` list is `don
 2. **Start:** set `status: in-progress` and `branch`, and spawn a `package-worker` subagent (`.claude/agents/package-worker.md`) with the item's id.
 3. **PR:** set `status: in-review` and `pr` when the PR opens. **Every PR body names its item** (`Backlog: <id>`).
 4. **Merge:** set `status: done` with an Outcome, in the PR or straight after it; refresh `docs/decisions.md`'s handoff at the same time.
+   **Then close the loop** (the user, 2026-12-30: "Make sure to keep our asset skills / deterministic harnessing up to date as you find new insights"). Ask what this item taught that a fresh session couldn't find: a user preference, a trap, a better order of work. Put it in the skill, or in a check if code can enforce it, before starting the next item of that kind.
 5. **Found work** becomes a new item (`proposed` unless it's settled), not a note in a report.
 6. **Open questions are `needs-user` items, never only chat.** When the user answers, record the answer in the item's Outcome (`status: done`, usually `kind: decision`), add a line to `docs/decisions.md`'s Decided section if it's a lasting rule, and unblock what was waiting.
 
