@@ -2,7 +2,7 @@ extends Node
 
 # Photos and cost of the swappable gear trial (gear.py runs it), in the crypt room under its own lights and the player's
 # fill light. One rig stays in the player's place and changes clothes between photos.
-#   gear_photos.tscn -- <out dir> <pieces.json> [stand] [move] [close] [bare] [swap] [cost]
+#   gear_photos.tscn -- <out dir> <pieces.json> [stand] [move] [close] [bare] [same] [swap] [cost]
 # <outfit>_<shot>.png; `today` is the shipped line_soldier. play_* is the game's own camera.
 
 const GearRig := preload("res://scripts/tools/trials/gear/gear_rig.gd")
@@ -68,7 +68,9 @@ func _ready() -> void:
 	_out = args[0]
 	_rules = JSON.parse_string(FileAccess.get_file_as_string(args[1]))
 	var sets := (
-		args.slice(2) if args.size() > 2 else PackedStringArray(["stand", "move", "close", "bare", "swap", "cost"])
+		args.slice(2)
+		if args.size() > 2
+		else PackedStringArray(["stand", "move", "close", "bare", "same", "swap", "cost"])
 	)
 	_room = (load(ROOM) as PackedScene).instantiate()
 	add_child(_room)
@@ -110,11 +112,24 @@ func _ready() -> void:
 			_dress(outfit)
 			for shot: Array in STAND:
 				await _take(outfit, shot)
+	if "same" in sets:
+		await _same()
 	if "swap" in sets:
 		await _swap()
 	if "cost" in sets:
 		await _cost()
 	get_tree().quit()
+
+
+# Joining may not change the look: the same shot both ways, for each outfit
+func _same() -> void:
+	for outfit: String in _rules["outfits"]:
+		for joined: bool in [false, true]:
+			_rig.joined = joined
+			_dress(outfit)
+			await _take(
+				"same_%s_%s" % [outfit, "joined" if joined else "pieces"], ["front", 0.0, "idle", 0.0, 0.95, 2.9]
+			)
 
 
 func _new_rig(parent: Node) -> Node3D:

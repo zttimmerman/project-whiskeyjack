@@ -48,8 +48,8 @@ NECK_RADIUS, NECK_AXIS, NECK_LINE = 0.125, (0.0, 0.03), ((-0.09, 0.06), (1.455, 
 CHIN, JAW = 1.565, 1.605  # above the first it's his head; a collar stands off the neck up to the second
 ARM_BLEND = (0.30, 0.44)  # his upper arm takes the sleeves' shape from here to here (metres from the middle)
 ARM_END = 0.455
-NECKLINE = (1.38, 1.44)  # a chest piece moves with his neck and stays off it above the second height, near the neck only:
-NECK_NEAR = (0.10, 0.15)  # wholly this close to the neck's middle, not at all this far (metres)
+NECKLINE = (1.35, 1.46)  # a chest piece moves with his neck and stays off it above the second height, near the neck only:
+NECK_NEAR = (0.08, 0.18)  # wholly this close to the neck's middle, not at all this far (metres)
 NECK_OFF = 0.007  # how far off the skin it stays
 WAISTBAND = (1.06, 1.20)  # his waist is inside the trousers' top below the first, his own past the second
 SHIN, WRIST, SHOULDER = 0.47, 0.79, 0.19
@@ -57,8 +57,8 @@ FINGERS = 0.0015  # metres off the pack's own bare fingers, after reducing
 BELT_THICK, BELT_EDGE, BELT_FADE = 0.008, 0.008, 0.05  # a chest piece keeps this far under the belt's face (its edges are round), and moves as it likes again this far past it
 BELT_FLARE = 1.2  # and it may widen by this much for each metre above or below the belt
 # The body, this much thinner, stands in for whatever is worn when a piece's hidden faces are dropped. His shoulders are wider
-# than the clothes, so between these (metres from the middle) there's none of it: it hid parts of the sleeves that show
-CORE, CORE_SHOULDER = 0.03, (0.13, 0.30)
+# than the clothes, and his hands and feet too thin to make thinner, so there's none of it there: it hid parts that show
+CORE, CORE_SHOULDER, CORE_HAND, CORE_FOOT = 0.03, (0.13, 0.30), 0.72, 0.12  # metres from the middle, and up from the floor
 paint.SKIRT_TOP = 1.13  # the gambeson's own waist is cloth down from here: its leather band looked like a second belt
 
 
@@ -117,7 +117,7 @@ def off_neck(o, skin_at, names):
             continue
         w[i] = w[i] * (1 - share) + theirs * share
         out = np.array([p[0], p[1] - NECK_AXIS[1], 0]) / max(away, 1e-6)  # level: under the jaw, the skin's own normal points down
-        reach = neck.ray_cast(Vector((*NECK_AXIS, p[2])), Vector(out), 0.2)[3]
+        reach = neck.ray_cast(Vector((*NECK_AXIS, min(p[2], JAW - 0.004))), Vector(out), 0.2)[3]
         if reach is not None and away < reach + NECK_OFF:
             v[i] = p + out * (reach + NECK_OFF - away) * share
     mk.set_positions(o, v)
@@ -239,8 +239,9 @@ def thin(parts, names):
     v, t, w, start = [], [], [], 0
     for n in ("head", "bare_body", "bare_arms"):
         o = mk.copy(parts[n], "core")
-        x = np.abs(centres(o)[:, 0])
-        mk.keep_faces(o, (x < CORE_SHOULDER[0]) | (x > CORE_SHOULDER[1]))
+        at = centres(o)
+        x = np.abs(at[:, 0])
+        mk.keep_faces(o, ((x < CORE_SHOULDER[0]) | (x > CORE_SHOULDER[1])) & (x < CORE_HAND) & (at[:, 2] > CORE_FOOT))
         normals = np.zeros(len(o.data.vertices) * 3)
         o.data.vertices.foreach_get("normal", normals)
         v.append(mk.positions(o) - normals.reshape(-1, 3) * CORE)

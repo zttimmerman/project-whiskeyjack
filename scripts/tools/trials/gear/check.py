@@ -20,6 +20,7 @@ from mathutils.bvhtree import BVHTree
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path[:0] = [str(HERE), str(ROOT / "scripts" / "shared_body"), str(ROOT / "scripts")]
+import build  # noqa: E402
 import catalog  # noqa: E402
 import measure  # noqa: E402
 import meshkit as mk  # noqa: E402
@@ -61,6 +62,7 @@ def look(objects, names, poses, layered=True):
                 yaw = 2 * np.pi * k / measure.YAWS
                 hits, into = backs(bvh, low, high, yaw)
                 tally(inside, [objects[owner[a]].name for a in into], hits, f)
+                tally(inside, ["all"] * len(into), hits, f)
                 if layered:
                     hits, pairs = measure._view(bvh, layer, rest, low, high, yaw)
                     tally(through, [f"{objects[owner[a]].name} > {objects[owner[b]].name}" for a, b in pairs], hits, f)
@@ -119,6 +121,9 @@ def main():
             report[outfit] = look(objects, names, poses)
             soft = [o for o in objects if o.name in catalog.PARTS and catalog.PARTS[o.name]["kind"] == "soft"]
             report[outfit]["stretch_p99"] = measure.stretch(soft, names, poses)
+            src = build.Sources({"skeleton": catalog.SKELETONS["male"]})
+            artist = {a.name: a for o in soft if catalog.PARTS[o.name].get("shape") != "collar" for a in src.artist(o.name)}
+            report[outfit]["stretch_p99_artist"] = measure.stretch(list(artist.values()), names, poses)
     args.out.write_text(json.dumps(report, indent=1) + "\n")
 
 
