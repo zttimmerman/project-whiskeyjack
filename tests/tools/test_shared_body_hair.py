@@ -54,7 +54,7 @@ class Locks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.made = {(style, way): hair.mesh(Ball(), hair.STYLES[style], way) for style, way in
-                    [(s, "locks") for s in hair.STYLES] + [("swept", "strips"), ("swept", "mix")]}
+                    [(s, "locks") for s in ("swept", "pinned")] + [("swept", "strips"), ("swept", "mix")]}
 
     def test_hair_grows_the_same_every_time(self):
         for (style, way), before in self.made.items():
@@ -69,7 +69,7 @@ class Locks(unittest.TestCase):
             self.assertGreater(Ball().off(middles)[0].min(), 0, (style, way))
 
     def test_only_the_ways_that_say_so_are_cut_out(self):
-        cut = {way: np.array(self.made["swept", way]["coords"])[:, 0, 2] >= hair.VARIANTS for way in hair.WAYS}
+        cut = {way: np.array(self.made["swept", way]["coords"])[:, 0, 2] >= hair.VARIANTS for way in ("locks", "strips", "mix")}
         self.assertFalse(cut["locks"].any())
         self.assertTrue(cut["strips"].all())
         self.assertTrue(0 < cut["mix"].mean() < 1)
@@ -81,6 +81,43 @@ class Locks(unittest.TestCase):
             self.assertGreater(at[0.3].mean(), 0.7)
             self.assertLess(at[0.85].mean(), at[0.3].mean())
             self.assertFalse(at[1.0].all())
+
+
+class Broad(unittest.TestCase):
+    """Locks a player can see at talking distance: thinner than a few game pixels, they break up into dots."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.styles = [s for s in hair.STYLES if "lift" in hair.STYLES[s]]
+        cls.made = {s: hair.mesh(Ball(), hair.STYLES[s], "broad") for s in cls.styles}
+
+    def test_no_lock_is_thinner_than_three_game_pixels_before_its_tip(self):
+        self.assertGreaterEqual(hair.THINNEST, 3 * hair.TALK_PIXEL)
+        for style, made in self.made.items():
+            self.assertGreater(len(made["locks"]), 40)
+            for start, rows, cols, along in made["locks"]:
+                p = made["v"][start:start + rows * cols].reshape(rows, cols, 3)
+                wide = np.linalg.norm(np.diff(p, axis=1), axis=2).sum(axis=1)
+                self.assertGreaterEqual(wide[along <= hair.TIP].min(), hair.THINNEST - 1e-6, style)
+
+    def test_nothing_under_or_between_the_locks_is_near_black(self):
+        u, v = (g.ravel() for g in np.meshgrid(np.linspace(0, 1, 40), np.linspace(0, 1, 40)))
+        light = [hair.soft_strands(u, v, np.full(u.size, float(k))) for k in range(hair.SOFT, hair.BASE + 1)]
+        middle = np.mean(light[:-1])
+        self.assertGreater(min(x.min() for x in light), 0.65 * middle)
+        self.assertTrue(0.75 * middle < light[-1].mean() < middle)
+
+    def test_the_layer_under_the_locks_reaches_the_hairline_all_round(self):
+        skull = Ball()
+        for style in self.styles:
+            v, _, t, _ = hair.shell(hair.Raised(skull, hair.STYLES[style]))
+            edge = skull.behind(skull.off(v[:hair.ROUND])[1])
+            self.assertLess(np.abs(edge).max(), 0.006)
+            self.assertGreater(skull.off(v)[0].min(), 0)
+
+    def test_it_needs_no_alpha(self):
+        for made in self.made.values():
+            self.assertFalse(hair.is_cut(np.array(made["coords"])[:, 0, 2]).any())
 
 
 class Brief(unittest.TestCase):
