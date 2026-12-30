@@ -425,7 +425,7 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 | `beard` | a full beard; one shape | fits |
 
 - **Settings:** only `dye` and `keep` (0.6 to 0.8). The head part needs nothing. Keep the `brows` or `f_brows` line even on a bald person: its `dye` colours the painted brows.
-- **`painted_hair: false`** (a top-level line) keeps the pack's own paint and brow mesh. Only Idrenna has it, because the user approved her that way.
+- **`painted_hair: false`** (a top-level line) keeps the pack's own paint and brow mesh. Nobody has it: the user chose the new hair for Idrenna too.
 - **A new pack hairstyle** needs a line in `PARTS` with `grows`, and maybe an entry in `GROWTH`: where its crown or knot is, and where to trust the direction the artist laid.
 - **Faint is right.** Strands are 10% of the light; broad light and shade carry the form. If it reads as wood, lower `STRENGTH`.
 - **Extra styles** (`own_hair.py`): hair of our own shape, grown on any head. Not the normal route. Use it when a named character needs a style the pack lacks, when two people the player meets in one place would share a shape and colour, or when a pack shape has had two fix rounds without passing (`hair-styles-own`). The part is `hair` or `f_hair`, with `style` and `way`:

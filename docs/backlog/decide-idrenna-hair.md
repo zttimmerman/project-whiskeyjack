@@ -1,16 +1,16 @@
 ---
 id: decide-idrenna-hair
 title: "Does Idrenna get the new hair and brows too?"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: []
 phase: C
-branch: null
-pr: null
-updated: 2026-12-29
+branch: feature/hair-kit
+pr: 98
+updated: 2026-12-30
 ---
-## Question
+## Goal
 
 Everyone has the new hair paint and painted brows but Idrenna, whom the user approved with the pack's. Should she change?
 
@@ -24,6 +24,10 @@ Photo: `.replay-out/hair/final/idrenna_comparison.png` (local).
 ## Recommendation
 
 B, if the user finds her as sinister as before. Otherwise she stands out once she's beside villagers.
+
+## Outcome
+
+**B, the new hair and brows** (the user, 2026-12-30, from photos: "yes looks great!"). `painted_hair: false` is gone from her brief; the switch stays for a future person who should keep the pack's look.
 
 ## Serves
 

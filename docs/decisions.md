@@ -11,7 +11,7 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 - **Keeper Idrenna shipped (2026-12-29, PR #92),** approved by the user from photos. The shared-body route now covers women (`assets/shared_body/female_skeleton.glb`).
 - **Idrenna's robe shipped (2026-12-29, PR #96),** approved by the user from photos. Fix `cape-over-hanging-arms` before she first walks in the game.
 - **Faces shipped (2026-12-29, PRs #97 and #99),** approved by the user from photos: heights, heads, a sameness and a proportions check, skin that's real at any age, the hero in his mid twenties, Idrenna older and more sinister.
-- **Hair (in progress, PR #98, `feature/hair-kit`):** thin modelled locks break into dots at talking distance. The last comparison is wide locks with painted strands against the pack's hair with our hairline and brows; the user picks from a photo page.
+- **Hair shipped (2026-12-30, PR #98),** approved by the user from photos: the pack's shapes in our own paint for everyone, the hero and Idrenna included (`hair.py`). Our own shapes (`own_hair.py`) are the back pocket, used only on `hair-styles-own`'s triggers; don't rework the base hair again.
 - **Next, all approved:** `clothing-kit` (from `scripts/shared_body/cloth.py`; a new design starts in the user's open Blender, so tell them first), then `barrow-levy-rework` (the skeleton enemy looks oldest now).
 - **Then:** Level 2 with the crypt set. After that, a 10-minute crypt slice.
 - **When to rethink the method:** `docs/backlog/README.md` → "When to stop and rethink the method". Check it after every merge.

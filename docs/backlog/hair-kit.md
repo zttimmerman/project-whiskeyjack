@@ -1,14 +1,14 @@
 ---
 id: hair-kit
 title: "Hair: the pack's shapes in our own paint, with extra styles in the back pocket"
-status: in-review
+status: done
 kind: spike
 targets: []
 after: [people-variety]
 phase: C
 branch: feature/hair-kit
 pr: 98
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 ## Goal
 
@@ -49,7 +49,7 @@ Speckle is the average brightness step between neighbouring pixels inside the ha
 
 - **Every pack style and the beard in one paint** (`hair.py`), for all five hair colours, on by itself: four for women, three for men and a mirrored parting, with a painted hairline and brows. How to use them: the asset-pipeline skill -> Hair.
 - **Strands follow growth,** not the texture: out from the crown, down at the back and sides, along the wave, into the knot. They're smeared noise in space, so they bend with the hair, vary in width and strength, and have no seams. They're a tenth of the light.
-- **The hero** has it, with the same haircut. The user sees him before it merges. Idrenna's mesh and texture are as on main (`painted_hair: false`).
+- **The hero** has it, with the same haircut. The user approved him from photos (2026-12-30), and Idrenna's new hair and softer brows with him (`decide-idrenna-hair`).
 - **The back pocket:** `own_hair.py` (`broad2`, `locks`), tested. `strips`, `mix` and `broad` are gone; `decide-hair-way` says why.
 - **Rounds:** two photo rounds. The first pass read as hair, so the strands were never weakened further; the second fixed pale dots along the hairline, brows too dark for the hair and a beard smudge beside the nose.
 - **Speckle at the talk camera:** the hero's cut 9.7%, his mirror 8.6%, cropped 6.6% and 7.0%, long 13.8% and 15.2%, bearded 8.7%, pinned up 16.8%, buns 15.8%. Pinned hair is still over the woman's aim of 14%, from the gaps between her fringe's locks (the pack's own had 14.2%).
