@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-30T04:17:09+00:00",
+      "timestamp": "2026-12-30T04:44:51+00:00",
       "inputs": [
         {
           "path": "assets/briefs/line_soldier_detail.yaml",
@@ -109,7 +109,7 @@
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "d31aae2a00cb0aa904e756ee78f1c02f1f295a1eeae5202703b1b00129ddbdba"
+          "sha256": "7c093a70a9abb2a125ffde11aa5bb08cce3e20a1776aee80f457e6d59a94a5d5"
         },
         {
           "path": "scripts/shared_body/cloth.py",
@@ -4330,5 +4330,5 @@
     "sha256": "4f6de3b80935970f1226167ec8d8f7cf738a057d6241faa82c2311c5889dbd40"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T04:17:29+00:00"
+  "updated_at": "2026-12-30T04:44:52+00:00"
 }
