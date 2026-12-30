@@ -109,7 +109,7 @@ func _crop(path: String, skeleton: Skeleton3D, head: int, player: Node) -> void:
 	var image := Image.load_from_file(path)
 	var scale := float(image.get_width()) / get_viewport().get_visible_rect().size.x
 	var size := Vector2i(240, 240)
-	var corner := Vector2i(at * scale) - size / 2 - Vector2i(0, 40)
+	var corner := Vector2i(at * scale - Vector2(size) / 2.0) - Vector2i(0, 40)
 	image = image.get_region(Rect2i(corner.clamp(Vector2i.ZERO, image.get_size() - size), size))
 	image.resize(960, 960, Image.INTERPOLATE_NEAREST)
 	image.save_png(path.replace(".png", "_near.png"))
