@@ -1,7 +1,7 @@
 ---
 id: robe-on-an-upright-woman
 title: "Fit the robe's shoulder layer to a woman who stands upright"
-status: in-review
+status: done
 kind: fix
 targets: []
 after: [people-variety]
