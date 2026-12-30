@@ -35,3 +35,16 @@ Young people look young without going back to playdoh. The user, 2026-12-29: the
 ## Serves
 
 The player, every NPC and human enemy.
+
+## Outcome
+
+Built 2026-12-29, waiting on the blind test and the user's look.
+
+- **Two strengths instead of one dial** (`skin.py`): each painted line has one for twenty and one for the aged. At any age: creases at the lid, nostril and lip, a clear lip, blood in the cheeks, nose and ears, freckles on fair skin, pores, grime. With the years (hardly at 25, most of it at 40, all at 50): hollows, bags, folds, blotches, grey, less blood. A young man's shaven shadow is a third of an old one's.
+- **Firmer planes** (`faces.firmer`): paint alone still left cheeks and noses soft from the side, so a face's normals lean further apart than its mesh's. No vertex moves. In full it draws the fold from nose to mouth, so the young get half.
+- **The hero:** `face: {age: 0.08}` and no `grounded: false`. His skeleton is the same. Below the head, all but about 46 of 14,761 triangles are identical; those were cut a little differently when the budget was shared out again. Paint on the clothes differs by 0.4% at the median, from repacking the atlas. All 7 clips measure as before. The judge passed him, and called his stubble faint.
+- **The carter's nose** stands out 0.249 of his face's height (was 0.314). Men may go to 0.252 (was 0.320), still past the survey's 0.232 because the craggy head alone has 0.239, and the weaver the user approved wears that head too.
+- **Features check** (`cast.py`): nose, mouth, eyes and brow must differ by 0.35 by themselves. The alewife and the herb seller scored 0.29; now 0.8. She has a broad, short nose, a wide mouth and heavy brows; the herb seller a thin, straight nose and a small mouth.
+- **The miller:** a slightly shorter nose.
+- **Idrenna** rebuilds byte for byte. Grounded, she looks gaunter and sterner than the woman the user approved.
+- **Still soft:** cheeks and foreheads of the young seen from the side, because so few triangles carry them; hair and brows are `hair-kit`'s.
