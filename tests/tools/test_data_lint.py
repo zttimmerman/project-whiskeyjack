@@ -126,6 +126,10 @@ class WorldNames(unittest.TestCase):
         self.assertEqual(names("Iron Sword", title=True), [])
         self.assertIn("Varneth", names("Sword of Varneth", title=True)[0])
 
+    def test_menu_label_is_checked_for_listed_names_only(self):
+        self.assertEqual(names("F  Continue", title=None), [])
+        self.assertEqual(len(names("To Greywatch", title=None)), 1)
+
     def test_i_and_listed_words_pass(self):
         self.assertEqual(names("Nobody walks, and I'm at 30 HP. That's iron."), [])
 
