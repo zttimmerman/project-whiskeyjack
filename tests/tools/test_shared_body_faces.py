@@ -174,13 +174,53 @@ class Skin(unittest.TestCase):
             self.assertGreater(np.std(out[:, 1] / flat[:, 1]), 0.06)
             self.assertLess(abs(np.median(out) / np.median(flat) - 1), 0.12)
 
-    def test_a_young_woman_is_painted_softer_than_an_old_one(self):
-        young, old = (np.std(self.painted(face)[1][:, 1]) for face in ({}, {"age": 0.8}))
-        self.assertLess(young, 0.8 * old)
+    def shade(self, face, x, z, body="female"):
+        """How much darker than the bare skin a spot is painted."""
+        flat, out = self.painted(face, body)
+        at = 141 * round((z - 1.54) / 0.001) + round((x + 0.07) / 0.001)
+        return 1 - out[at].mean() / flat[at].mean()
+
+    def test_what_makes_skin_real_is_at_full_strength_at_twenty(self):
+        for body in catalog.SKELETONS:
+            for spot, (x, z) in {"nostril": (0.0205, 1.615), "between the lips": (0.014, 1.5845), "under the lip": (0.0, 1.571)}.items():
+                with self.subTest(body=body, spot=spot):
+                    self.assertGreater(self.shade({}, x, z, body), 0.8 * self.shade({"age": 0.8}, x, z, body))
+                    self.assertGreater(self.shade({}, x, z, body), 0.10)
+
+    def test_what_makes_skin_old_is_not_there_at_twenty(self):
+        for body in catalog.SKELETONS:
+            for spot, (x, z) in {"nose to mouth": (0.029, 1.598), "bag": (0.030, 1.640), "temple": (0.067, 1.690), "cheek": (0.056, 1.609)}.items():
+                with self.subTest(body=body, spot=spot):
+                    self.assertLess(self.shade({"head": "long"}, x, z, body), 0.05)
+                    self.assertGreater(self.shade({"head": "long", "age": 0.6}, x, z, body), self.shade({"head": "long"}, x, z, body) + 0.05)
+
+    def test_age_cues_come_with_the_years(self):
+        shares = [skin.aged({"age": skin.age_at(years)}) for years in (20, 25, 40, 60)]
+        self.assertEqual(shares[0], 0)
+        self.assertLess(shares[1], 0.1)
+        self.assertGreater(shares[2], 0.5)
+        self.assertEqual(shares[3], 1)
+
+    def test_young_skin_is_not_greyer_than_the_packs(self):
+        flat, out = self.painted({})
+        self.assertGreater(np.median(np.ptp(out, axis=1) / out.max(axis=1)), 0.98 * np.ptp(flat[0]) / flat[0].max())
+
+    def test_freckles_are_for_the_fair_and_young(self):
+        self.assertGreater(skin.freckled({"skin": "pale"}), skin.freckled({"skin": "fair"}))
+        self.assertGreater(skin.freckled({"skin": "fair"}), 0)
+        self.assertEqual(skin.freckled({}), 0)
+        self.assertEqual(skin.freckled({"skin": "pale", "age": 0.6}), 0)
+
+    def test_a_young_mans_beard_is_lighter(self):
+        self.assertLess(skin.beard_shadow({"grounded": True}, False), 0.6 * skin.beard_shadow({"grounded": True, "age": 0.6}, False))
+        self.assertLess(skin.beard_shadow({"grounded": True}, True), 0.75)
+        self.assertGreater(skin.beard_shadow({"grounded": True}, True), 2 * skin.beard_shadow({"grounded": True}, False))
+        self.assertEqual(skin.beard_shadow({}, True), 1)
+        self.assertEqual(skin.beard_shadow({}, False), 0)
 
     def test_a_full_face_has_no_hollow_under_the_cheekbone(self):
-        flat, full = self.painted({"head": "round"}, "male")
-        _, lean = self.painted({"head": "craggy"}, "male")
+        flat, full = self.painted({"head": "round", "age": 0.6}, "male")
+        _, lean = self.painted({"head": "craggy", "age": 0.6}, "male")
         spot = 141 * 69 + 126  # beside the mouth's corner, under the cheekbone
         self.assertGreater(full[spot].mean(), lean[spot].mean() * 1.1)
 
