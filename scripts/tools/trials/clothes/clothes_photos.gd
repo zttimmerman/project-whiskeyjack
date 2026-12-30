@@ -95,7 +95,7 @@ func _near(path: String, camera: Camera3D, target: Vector3) -> void:
 	var image := Image.load_from_file(path)
 	var scale := float(image.get_width()) / get_viewport().get_visible_rect().size.x
 	var size := Vector2i(270, 360)
-	var corner := Vector2i(camera.unproject_position(target) * scale) - size / 2
+	var corner := Vector2i(camera.unproject_position(target) * scale - Vector2(size) * 0.5)
 	image = image.get_region(Rect2i(corner.clamp(Vector2i.ZERO, image.get_size() - size), size))
 	image.resize(size.x * 3, size.y * 3, Image.INTERPOLATE_NEAREST)
 	image.save_png(path.replace(".png", "_near.png"))
