@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/trials/hair/hair_photos.gd" id="1"]
+
+[node name="HairPhotos" type="Node"]
+script = ExtResource("1")
