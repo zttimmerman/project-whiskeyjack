@@ -1,7 +1,7 @@
 ---
 id: apron-clipping
 title: "Aprons don't cut into themselves or the tunic on slim people"
-status: in-review
+status: done
 kind: fix
 targets: []
 after: [skirts-on-slim-people]

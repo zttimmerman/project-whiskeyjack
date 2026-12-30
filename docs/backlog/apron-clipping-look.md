@@ -1,7 +1,7 @@
 ---
 id: apron-clipping-look
 title: "Is the clipping on the slim aprons gone, and may the belt go under a bib?"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: [apron-clipping]
@@ -10,7 +10,7 @@ branch: fix/apron-clipping
 pr: 105
 updated: 2026-12-30
 ---
-## Question
+## Goal
 
 The slim man's waist and both edges of the slim woman's apron are fixed (before and after photos). Do they look right?
 
@@ -24,3 +24,7 @@ One thing changes on purpose: an apron with a bib no longer shows the tunic's ow
 ## Recommendation
 
 Good as it is: two belts, one on the other, was part of what looked wrong at the slim man's waist.
+
+## Outcome
+
+**Good as it is** (the user, 2026-12-30, from the photo page: "looks good!"). The tunic's belt stays hidden under an apron with a bib.
