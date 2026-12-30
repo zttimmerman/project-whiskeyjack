@@ -35,6 +35,7 @@ DROP, WRAPS = (1.80, 2.10), 0.16  # radians from the front between which it fall
 HEM, SHORTEST, LONGEST = 0.83, 1.00, 0.62  # below the seat; at the waist; mid-thigh: any lower, and a heel swings it out behind
 CORNER = 0.035  # the hem climbs this much to its corners
 SKIN_FROM = 0.115  # metres under the shoulders where the arms stop holding it out sideways
+EASE = (2.4, 3.0)  # columns and rows a push eases off over
 OFF = 0.011  # metres it lies off what's under it
 NARROWER, WIDER = 0.24, 0.12  # share of its width the back loses below the shoulders, and what `width` gives back
 FOLDS, MORE = 11, 4
@@ -225,7 +226,7 @@ class Fitted:
         trees = [(m, body.bvh(pieces, m)) for m in body.frames]
         amount = np.ones(bind.shape[:2])
         height, worst = np.zeros(bind.shape[:2]), []
-        for _ in range(6):
+        for _ in range(8):
             need = np.zeros(height.shape)
             for mats, bvh in trees:
                 d = np.einsum("...ij,...j->...i", cloth._blend(w, mats)[0], rest_way)
@@ -235,7 +236,7 @@ class Fitted:
             worst.append(round(float(need.max()), 3))
             if need.max() < 0.002:
                 break
-            height = np.maximum(height, cloth.spread_height(height + need))
+            height = np.maximum(height, eased(np.where(need > 0, height + need, 0)))
         print("cloak: worst push each round", worst, "highest", round(float(height.max()), 3))
         return bind + rest_way * height[..., None]
 
@@ -278,6 +279,16 @@ def through(bvh, p, way, amount, clear):
     ways /= np.linalg.norm(ways, axis=-1, keepdims=True)
     fine = np.pad(cloth.through(bvh, between(p), ways, between(amount), clear), 1)
     return np.max([fine[1 + i: fine.shape[0] - 1 + i, 1 + j: fine.shape[1] - 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)[::2, ::2]
+
+
+def eased(h):
+    """The heights with the cloth beside them drawn along, over less of it than cloth.spread_height takes: a push for one
+    elbow mustn't widen the whole shoulder."""
+    for axis, ease in ((1, EASE[0]), (0, EASE[1])):
+        n = np.arange(h.shape[axis])
+        fall = np.exp(-(((n[:, None] - n) / ease) ** 2) / 2)
+        h = np.moveaxis((np.moveaxis(h, axis, -1)[..., None, :] * fall).max(axis=-1), -1, axis)
+    return h
 
 
 def tiles(rows, cols):
