@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Tests for the QuestManager member check in ci/data_lint.py (stdlib unittest).
+"""Tests for ci/data_lint.py: the QuestManager member check and the world's names (stdlib unittest).
 
     python3 tests/tools/test_data_lint.py
 
 Dialogue Manager evaluates `QuestManager.<name>(...)` in a .dialogue condition or mutation only at
 runtime, so a typo in the method name would otherwise ship (backlog dialogue-questmanager-lint).
 The lint requires every `QuestManager.<name>` to be a func, var, const or signal of the autoload.
+
+The names half (ci/lore_names.py) plants one mistake of each kind and expects it to be caught, and
+expects today's data to pass.
 """
+import json
 import os
 import sys
 import tempfile
@@ -16,6 +20,7 @@ from pathlib import Path
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "ci"))
 import data_lint  # noqa: E402
+import lore_names  # noqa: E402
 
 QUESTS = {"clear_eastern_road": {"talk_to_elder", "clear_road"}}
 
@@ -55,6 +60,125 @@ class QuestManagerMembers(unittest.TestCase):
 
     def test_comment_is_ignored(self):
         self.assertEqual(lint('~ start\n# QuestManager.not_a_method()\n=> END\n'), [])
+
+
+CANON = {
+    "ordinary": ["HP"],
+    "names": [
+        {"name": "Hollow Choir", "also": ["Choir"], "status": "canon"},
+        {"name": "Keeper", "status": "canon"},
+        {"name": "Idrenna", "status": "canon"},
+        {"name": "Throne", "status": "canon"},
+        {"name": "Elder", "status": "canon", "pending": "retired"},
+        {"name": "Greywatch", "status": "retired", "use": "Fort Dremmel"},
+        {"name": "the Tread", "status": "author"},
+        {"name": "the Kept", "status": "proposed"},
+        {"name": "Empty Throne", "status": "banned"},
+        {"name": "chosen one", "status": "banned", "any_case": True},
+    ],
+}
+WORDS = {"iron", "sword", "walk", "nobody", "the", "that's", "of", "tread"}
+
+
+def names(text, title=False):
+    return lore_names.check_text(text, lore_names.Canon(CANON), WORDS, title=title)
+
+
+class WorldNames(unittest.TestCase):
+    def test_canon_names_pass(self):
+        for text in ("Walk to the Hollow Choir.", "The Choir's louder. Nobody told the Keepers.", "THE HOLLOW CHOIR"):
+            self.assertEqual(names(text), [], text)
+
+    def test_retired_name_fails_and_names_the_replacement(self):
+        problems = names("Walk to Greywatch.")
+        self.assertEqual(len(problems), 1)
+        self.assertIn("Fort Dremmel", problems[0])
+
+    def test_name_only_proposed_for_retirement_still_passes(self):
+        self.assertEqual(names("Walk to the Elder."), [])
+
+    def test_banned_phrase_fails_in_any_case(self):
+        self.assertEqual(len(names("Nobody is the Chosen One.")), 1)
+        self.assertEqual(len(names("nobody is a chosen one.")), 1)
+
+    def test_longest_name_wins(self):
+        self.assertIn("banned", names("Walk to the Empty Throne.")[0])
+
+    def test_authors_word_fails(self):
+        self.assertIn("never said aloud", names("Nobody leaves the Tread.")[0])
+
+    def test_ordinary_use_of_an_authors_word_passes(self):
+        self.assertEqual(names("Tread the iron."), [])
+
+    def test_unapproved_name_fails(self):
+        self.assertIn("not approved", names("Nobody fights the Kept.")[0])
+
+    def test_unknown_name_in_a_sentence_fails(self):
+        self.assertIn("Varneth", names("Walk to Varneth.")[0])
+
+    def test_unknown_name_that_opens_a_sentence_fails(self):
+        self.assertIn("Varneth", names("Varneth walks.")[0])
+
+    def test_ordinary_word_capitalised_mid_sentence_fails(self):
+        self.assertIn("Iron", names("Walk to the Iron.")[0])
+
+    def test_titles_allow_ordinary_words_only(self):
+        self.assertEqual(names("Iron Sword", title=True), [])
+        self.assertIn("Varneth", names("Sword of Varneth", title=True)[0])
+
+    def test_i_and_listed_words_pass(self):
+        self.assertEqual(names("Nobody walks, and I'm at 30 HP. That's iron."), [])
+
+
+class PlayerText(unittest.TestCase):
+    """Every kind of file a player reads is looked at."""
+
+    def texts(self, name, body):
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            path = Path(tmp) / name
+            path.write_text(body)
+            return [t for _, t, _ in lore_names.player_text(path)]
+
+    def test_dialogue_speech_speakers_and_choices(self):
+        body = (
+            "~ start\n# a comment\nif QuestManager.get_flag(\"x\")\n\tIdrenna: Hello [b]there[/b].\n"
+            "- Go on. => start\n- [if x] Leave.\n$> QuestManager.set_flag(\"y\")\n=> END\n"
+        )
+        self.assertEqual(self.texts("a.dialogue", body), ["Idrenna", "Hello there.", "Go on.", "Leave."])
+
+    def test_quest(self):
+        quest = {"title": "T", "description": "D", "stages": [{"id": "s", "description": "S"}]}
+        self.assertEqual(self.texts("q.json", json.dumps(quest)), ["T", "D", "S"])
+
+    def test_item(self):
+        self.assertEqual(self.texts("i.tres", 'id = "x"\nname = "N"\ndescription = "Two\nlines"\n'), ["N", "Two\nlines"])
+
+    def test_scene(self):
+        self.assertEqual(self.texts("s.tscn", 'npc_name = "Elder"\ntext = ""\ntext = "Quit"\n'), ["Elder", "Quit"])
+
+
+class CanonFile(unittest.TestCase):
+    def problems(self, entry):
+        return lore_names.check_canon({"ordinary": [], "names": [entry]}, glossary=None)
+
+    def test_unknown_status_fails(self):
+        self.assertTrue(self.problems({"name": "Throne", "status": "maybe", "source": "06-glossary.md"}))
+
+    def test_canon_name_missing_from_its_source_fails(self):
+        self.assertTrue(self.problems({"name": "Varneth", "status": "canon", "source": "06-glossary.md"}))
+        self.assertEqual(self.problems({"name": "Tethrane", "status": "canon", "source": "06-glossary.md"}), [])
+
+    def test_glossary_over_its_cap_fails(self):
+        text = "# Glossary (cap: 1 entries)\n1. **Tethrane**: a\n2. **Oskett**: b\n"
+        data = {"ordinary": [], "names": [{"name": n, "status": "canon", "source": "06-glossary.md"} for n in ("Tethrane", "Oskett")]}
+        self.assertTrue(any("cap" in p for p in lore_names.check_canon(data, glossary=text)))
+
+    def test_glossary_entry_missing_from_canon_fails(self):
+        text = "# Glossary (cap: 25 entries)\n1. **Varneth**: a\n"
+        self.assertTrue(any("Varneth" in p for p in lore_names.check_canon({"ordinary": [], "names": []}, glossary=text)))
+
+    def test_todays_canon_and_data_pass(self):
+        self.assertEqual(lore_names.lint(), [])
 
 
 if __name__ == "__main__":
