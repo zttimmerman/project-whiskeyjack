@@ -113,7 +113,7 @@ class Faces(unittest.TestCase):
     def test_firmer_planes_turn_the_light_faster_at_a_ridge(self):
         for body in catalog.SKELETONS:
             v, n = self.ridge(body)
-            firm = faces.firmer(v, n, body)
+            firm = faces.firmer(v, n, body, 0.5)
             np.testing.assert_allclose(np.linalg.norm(firm, axis=1), 1, atol=1e-6)
             side = np.isclose(v[:, 0], 0.008)
             self.assertGreater(np.abs(firm[side, 0]).mean(), np.abs(n[side, 0]).mean() * 1.05)
@@ -122,8 +122,8 @@ class Faces(unittest.TestCase):
     def test_firmer_planes_leave_flat_skin_and_the_neck(self):
         v, n = self.ridge()
         flat = np.tile([0.0, -1.0, 0.0], (len(v), 1))
-        np.testing.assert_allclose(faces.firmer(v, flat, "female"), flat, atol=1e-6)
-        np.testing.assert_allclose(faces.firmer(v - [0, 0, 0.15], n, "female"), n, atol=1e-6)
+        np.testing.assert_allclose(faces.firmer(v, flat, "female", 1), flat, atol=1e-6)
+        np.testing.assert_allclose(faces.firmer(v - [0, 0, 0.15], n, "female", 1), n, atol=1e-6)
 
     def test_heavy_lashes_are_only_for_the_made_up(self):
         self.assertFalse(aging.lashes({"grounded": True}))

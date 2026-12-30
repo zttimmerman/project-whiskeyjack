@@ -39,7 +39,7 @@ SURVEY = {
     "jaw_width": ((0.632, 1.046), (0.624, 1.006), ("head", "jaw")),
     "nose_length": ((0.321, 0.527), (0.321, 0.529), ("nose", "nose_hook", "head")),
     "nose_width": ((0.178, 0.333), (0.169, 0.323), ("nose_width", "head")),
-    "nose_depth": ((0.112, 0.320), (0.111, 0.240), ("nose_hook", "nose", "head")),  # men * (0.232)
+    "nose_depth": ((0.112, 0.252), (0.111, 0.240), ("nose_hook", "nose", "head")),  # men * (0.232): the craggy head's
     "mouth_width": ((0.271, 0.441), (0.269, 0.442), ("mouth", "head")),
     "eye_spacing": ((0.367, 0.532), (0.373, 0.543), ("eye_spacing", "head")),
 }
