@@ -370,19 +370,18 @@ class Cloak(unittest.TestCase):
     def test_the_build_refuses_a_back_like_a_shell_and_cloth_through_itself(self):
         good = {"hem_to_shoulders": 0.98, "cuts_itself_cm": {"idle": 0.0, "walk": 0.0}}
         self.assertEqual(cloak.through_errors({"cloak": good}), [])
-        self.assertIn("shell", cloak.through_errors({"cloak": good | {"hem_to_shoulders": 0.62}})[0])
+        self.assertIn("shell", cloak.through_errors({"cloak": good | {"hem_to_shoulders": 0.51}})[0])
         cut = clothes.fit_errors({"cloak": good | {"cuts_itself_cm": {"idle": 0.0, "walk": 2.1}}}, [])
         self.assertIn("itself", cut[0])
 
-    def test_a_back_is_as_wide_at_the_hem_as_at_the_shoulders(self):
-        rows, cols = 15, cloak.COLS
-        across = np.interp(np.arange(cols), [0, cols - 1], [0.26, -0.26])
-        plumb = np.stack([np.broadcast_to(across, (rows, cols)), np.zeros((rows, cols)),
-                          np.linspace(1.4, 0.8, rows)[:, None] * np.ones(cols)], axis=-1)
+    def test_a_back_that_narrows_to_the_hem_measures_as_a_shell(self):
+        x, y = 0.26 * np.sin(cloak.ANGLES), -0.15 * np.cos(cloak.ANGLES)
+        z = np.linspace(1.4, 0.8, cloak.ROWS)[:, None] * np.ones(cloak.COLS)
+        plumb = np.stack([np.broadcast_to(x, z.shape), np.broadcast_to(y, z.shape), z], axis=-1)
         shell = plumb.copy()
-        shell[..., 0] *= np.interp(np.linspace(0, 1, rows), [0, 0.4, 1], [0.8, 1.1, 0.6])[:, None]
-        self.assertAlmostEqual(cloak.hem_to_shoulders(plumb), 1.0, 2)
-        self.assertLess(cloak.hem_to_shoulders(shell), 0.7)
+        shell[..., 0] *= np.interp(np.linspace(0, 1, cloak.ROWS), [0, 0.4, 1], [0.8, 1.1, 0.6])[:, None]
+        self.assertGreater(cloak.hem_to_shoulders(plumb), 0.8)
+        self.assertLess(cloak.hem_to_shoulders(shell), cloak.SHELL)
 
     def test_wear_muddies_the_hem_and_not_the_shoulders(self):
         def light(wear, above):

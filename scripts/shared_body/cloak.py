@@ -25,28 +25,29 @@ CLOTH, COLLAR, PIN = 0, 1, 2  # piece numbers for the painter
 # Columns run from the pin round the left side, the back and the right side to the pin again, 0 in front. They stand close
 # together where the edge drops from the arm to the hem, and closest behind, where the folds are.
 OVERLAP = 0.05  # radians one front edge lies over the other
-HALF = np.r_[np.linspace(-OVERLAP, 1.70, 13), np.linspace(1.80, 2.10, 6), np.linspace(2.17, np.pi, 14)]
+HALF = np.r_[np.linspace(-OVERLAP, 1.44, 11), np.linspace(1.53, 2.10, 8), np.linspace(2.17, np.pi, 14)]
 ANGLES = np.r_[HALF, (TURN - HALF[:-1])[::-1]]
 COLS = len(ANGLES)
 ROUND = np.minimum(np.abs(ANGLES), np.abs(TURN - ANGLES))  # how far round from the front, on either side
 
 BEHIND_NECK = 0.045  # metres the axis it's laid round stands behind the neck's joint
 NECKLINE = (-0.017, 0.034)  # its upper edge in front, from the neck's joint, and how much higher that is behind
-NECK_WIDE = 0.097  # no further out than this at the neckline
-FRONT, OVER_ARM, ARM = -0.043, 0.030, 0.058  # the edge at the pin, for the shoulders' height, and how it falls to the arm
+NECK_WIDE, OFF_NECK = 0.100, 0.016  # no further out than this at the neckline, and how far off the neck itself
+FRONT, OVER_ARM, ARM = -0.043, 0.030, -0.020  # the edge at the pin, for the shoulders' height, and how it falls to the arm
 DROP = (1.80, 2.10)  # radians from the front between which its edge falls to the hem
 HEM, SHORTEST, LONGEST = 0.83, 1.00, 0.62  # below the seat; at the waist; mid-thigh: any lower, and a heel swings it out behind
+HANGS = (1.50, 1.95)  # and between which the cloth goes from lying on the arm to hanging
 CORNER = 0.045  # the hem climbs this much to its corners
 SKIN_FROM = 0.115  # metres under the shoulders where the arms stop holding it out sideways
 EASE = (2.4, 3.0)  # columns and rows a push eases off over
 STAYS = 0.95  # share of a push the row below keeps, where it hangs
 OFF = 0.011  # metres it lies off what's under it
-WIDE, WIDER = 0.94, 0.06  # the back's width as a share of the shoulders', and what `width` adds
+WIDE, WIDER = 0.94, 0.07  # the back's width as a share of the shoulders', and what `width` adds
 FLARE = 0.05  # and the share it gains to the hem
-ACROSS = ((1.70, 1.10), (1.80, 1.05), (2.10, 0.93), (np.pi, 0.0))  # where a column hangs: radians round, share of half that width
+ACROSS = ((1.70, 1.10), (1.80, 1.05), (2.10, 0.88), (np.pi, 0.0))  # where a column hangs: radians round, share of half that width
 FOLDS, MORE = 15, 1
 FOLD_DEEP, DEEPER = 0.040, 0.005
-SHELL = 0.93  # least the hem may be of the widest part above: the first cloak, which looked like a shell, was 0.81 to 0.87
+SHELL = 0.60  # least the hem may be of the widest part: the first cloak, which looked like a shell, was 0.46 to 0.51
 LAP = 0.014  # metres one front lies over the other
 PULLED = 0.009  # the creases that run up from the pin over the shoulders
 BEHIND = 0.012  # metres it hangs clear of the arms and the seat
@@ -75,7 +76,7 @@ class Cut:
     @property
     def hangs(self):
         """0 where it lies over a shoulder or the chest, 1 where it hangs behind, for each column."""
-        return smooth(ROUND, self.drop[0] - 0.18, self.drop[1] + 0.02)
+        return smooth(ROUND, *HANGS)
 
     def edge(self, shoulders):
         """The height of its lower edge at each column, for shoulder joints at `shoulders`."""
@@ -104,6 +105,7 @@ class Fitted:
         self.over = [(who.tunic, []), *((n, low) for n, _ in arms)]  # what holds it out over the shoulders
         self.trunk = [(who.tunic, body.bones("upperarm", "lowerarm", "hand")), (who.trousers, [])]
         self.arms, self.clothes = arms, [(who.tunic, []), (who.trousers, []), (who.boots, [])]
+        self.skin = [(n, []) for n in ("head", "f_head") if n in who.parts]
         self.neck, self.shoulders = clothes.JOINTS[who.kind]["neck_01"], clothes.JOINTS[who.kind]["upperarm_l"]
         self.hangs = np.broadcast_to(cut.hangs, (ROWS, COLS))
         self.wide = self._shoulders(self.square(body.fit)[0]) * cut.wide
@@ -138,7 +140,7 @@ class Fitted:
         fine = np.arange(neck + 0.065, self.cut.hem - 0.06, -0.009)
         raw = self._reach(mats, fine, shoulders - SKIN_FROM)
         begin = self._neckline(raw, fine, begin)
-        out = self._drape(raw, fine, begin)
+        out = self._drape(raw, fine, begin, self._neck_at(mats, begin))
         p, down = np.zeros((ROWS, COLS, 3)), np.zeros((ROWS, COLS))
         xs, back = self._back(mats, fine)
         side = np.interp(ROUND, *zip(*ACROSS)) * np.where(ANGLES > np.pi, -1, 1) * self.wide
@@ -160,8 +162,8 @@ class Fitted:
             down[:, j] = np.linspace(0, far[-1], ROWS)
             p[:, j] = np.stack([np.interp(down[:, j], far, line[:, k]) for k in range(3)], axis=-1)
         turning = (smooth(ROUND, 1.35, 1.65) * (1 - smooth(ROUND, 2.15, 2.45)) * smooth(down, 0.0, 0.03))[..., None]
-        even = np.stack([smoothed(p[..., k], 1.4, 1.2) for k in range(3)], axis=-1)
-        even[-1] = np.stack([smoothed(p[-1:, :, k], 1.4)[0] for k in range(3)], axis=-1)
+        even = np.stack([smoothed(p[..., k], 2.0, 1.2) for k in range(3)], axis=-1)
+        even[-1] = np.stack([smoothed(p[-1:, :, k], 2.0)[0] for k in range(3)], axis=-1)
         p = p + (even - p) * turning  # its columns turn from out over the arm to straight down there, and may cross
         return self._behind(self._folded(p, down), mats), down
 
@@ -190,7 +192,14 @@ class Fitted:
         slope = np.where(wide.any(axis=0), fine[wide.argmax(axis=0)], begin)
         return smoothed(np.maximum(begin, slope)[None], 1.5)[0]
 
-    def _drape(self, raw, fine, begin):
+    def _neck_at(self, mats, begin):
+        """How far out the bare neck is at the neckline."""
+        bvh = self.body.bvh(self.skin, mats)
+        r = np.array([cloth.last_hit(bvh, (0, -BEHIND_NECK, z), (np.sin(a), -np.cos(a), 0), 0.20) for z, a in zip(begin, ANGLES)])
+        r = np.where(r > 0, r, 1.0) + BEHIND_NECK * np.cos(ANGLES)  # seen from the axis, which is behind the neck
+        return smoothed(np.maximum(r, 0.045)[None], 1.5)[0]
+
+    def _drape(self, raw, fine, begin, neck):
         """Cloth over that: across hollows, never narrower further down, and close round the neck."""
         least = cloth.never_narrower(raw)
         beside = np.max([np.roll(least, k, axis=1) for k in range(-3, 4)], axis=0)
@@ -204,9 +213,10 @@ class Fitted:
         r = both_fronts(r)
         near = np.array([np.interp(-begin[j], -fine, least[:, j]) for j in range(COLS)])
         near = np.minimum(smoothed(np.maximum(near, smoothed(near[None], 1.5)[0])[None], 1.0)[0] + 0.012, NECK_WIDE)
+        near = np.minimum(near, neck + OFF_NECK)  # a tunic's neckline may be wide: the collar goes in over it
         below = np.maximum(begin - fine[:, None], 0)
         r = np.minimum(r, near + (0.9 + smooth(ROUND, 0.3, 1.1)) * below)
-        return np.where(below > 0.02, np.maximum(r, least + 0.008), r)
+        return np.where(below > 0.006, np.maximum(r, least + 0.008), r)
 
     def _folded(self, p, down):
         """The back's folds, no two alike, from the shoulders and deeper all the way down; creases from the pin over the
@@ -241,7 +251,7 @@ class Fitted:
     def away(self):
         """The way each point is pushed, seen square to the chest."""
         out = np.stack([np.sin(ANGLES), -np.cos(ANGLES), 0 * ANGLES], axis=-1)
-        back = smooth(ROUND, 1.60, 2.00)[None, :, None] * np.ones((ROWS, 1, 1))  # sooner than it hangs, or a corner juts out at the elbow
+        back = smooth(ROUND, 1.40, 1.80)[None, :, None] * np.ones((ROWS, 1, 1))  # sooner than it hangs, or a corner juts out at the elbow
         way = out * (1 - back) + np.array([0, 1.0, 0]) * back
         return way / np.linalg.norm(way, axis=-1, keepdims=True)
 
@@ -314,10 +324,9 @@ class Fitted:
 
 
 def hem_to_shoulders(p):
-    """How wide the back is at the hem, as a share of its widest: seen square from behind."""
-    behind = p[:, ROUND >= DROP[1] - 1e-6]
-    wide = behind[..., 0].max(axis=1) - behind[..., 0].min(axis=1)
-    return float(wide[-2:].min() / wide.max())
+    """How wide it is at the hem, as a share of the whole cloak's widest: seen square from behind."""
+    hem = p[-2:, ROUND >= 2.10 - 1e-6, 0]
+    return float((hem.max(axis=1) - hem.min(axis=1)).min() / (p[..., 0].max() - p[..., 0].min()))
 
 
 def _level(y, across):
@@ -443,7 +452,7 @@ def dress(parts, names, poses, kind, spec, build):
     sheet.measured = fitted.through(bind, w)
     print("cloak:", sheet.measured)
     lift = cloth.down_blur(_stands_out(p), 1.0)
-    lift = np.clip(0.42 + 13 * lift, 0.05, 0.88)
+    lift = np.clip(0.42 + 24 * lift, 0.05, 0.88)
     near = to_edge(p)
     torn = cloth.ragged(np.random.default_rng(SEED), COLS, 0.007, 4, (0.012, 0.028)) * cut.wear * fitted.hangs[-1]
     bind[-1, :, 2] -= torn
