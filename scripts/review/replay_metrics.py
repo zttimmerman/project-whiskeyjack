@@ -352,6 +352,15 @@ def _reach_distance(check, events):
     return {"value": math.dist(end, point), "detail": {"end_position": end, "point": point}}
 
 
+def _dialogue_counts(check, events):
+    """Conversations started and ended, lines said, and quests started, over the whole run."""
+    def count(kind):
+        return len(of(events, "dialogue", kind=kind))
+    lines = [e.get("text") for e in of(events, "dialogue", kind="line")]
+    return {"value": {"started": count("started"), "lines": len(lines), "ended": count("ended"),
+                      "quests": len(of(events, "quest", kind="started"))}, "detail": {"texts": lines}}
+
+
 def _frame_stamps(check, events):
     """Probe events (tests/replay/probe/frame_probe.gd) whose stamp isn't their tick minus one."""
     probes = of(events, "probe")
@@ -385,6 +394,8 @@ METRICS = {
     "search_post_m": _search_leg("search_return"),
     # Not a §9 target ID: how far from "point" the player ends the run (a walk-through gets there)
     "reach_distance_m": _reach_distance,
+    # Not a §9 target ID: a conversation ran once, to its end (tests/scenarios/talk_to_idrenna.json)
+    "dialogue_counts": _dialogue_counts,
     # Not a design target: the harness's own frame stamps (tests/scenarios/replay_frame_stamps.json)
     "replay_frame_stamps": _frame_stamps,
 }

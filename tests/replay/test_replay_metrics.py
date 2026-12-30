@@ -230,6 +230,15 @@ class SyntheticLogs(unittest.TestCase):
         self.assertEqual(rm.compute(check, stale)["value"], 2)
         self.assertIsNone(rm.compute(check, [])["value"])
 
+    def test_dialogue_counts_talks_and_the_quests_they_start(self):
+        events = [ev(5, "dialogue", kind="started", dialogue_id="elder"),
+                  ev(5, "dialogue", kind="line", speaker="Idrenna", text="One.", choices=2),
+                  ev(90, "dialogue", kind="line", speaker="Idrenna", text="Two.", choices=0),
+                  ev(90, "quest", kind="started", quest_id="q", stage=""),
+                  ev(150, "dialogue", kind="ended")]
+        r = rm.compute({"id": "dialogue_counts"}, events)
+        self.assertEqual(r["value"], {"started": 1, "lines": 2, "ended": 1, "quests": 1})
+
     def test_reach_distance_needs_a_point(self):
         events = [ev(300, "scenario_end", player_position=[0.0, 0.0, 0.0])]
         with self.assertRaises(ValueError):

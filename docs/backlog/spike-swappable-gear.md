@@ -1,12 +1,12 @@
 ---
 id: spike-swappable-gear
 title: "Spike: the hero wears separate, swappable pieces of gear"
-status: ready
+status: in-progress
 kind: spike
 targets: []
 after: []
 phase: C
-branch: null
+branch: spike/swappable-gear
 pr: null
 updated: 2026-12-30
 ---

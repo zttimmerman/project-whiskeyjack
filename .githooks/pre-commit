@@ -28,4 +28,6 @@ if git diff --cached --name-only --diff-filter=ACMR -- 'data/dialogues/*.json' '
 	python3 ci/data_lint.py || fail=1
 fi
 
+python3 ci/repo_weight.py --staged || fail=1
+
 exit $fail

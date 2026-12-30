@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://duki5mhq4d5kg"
+path="res://.godot/imported/ui_fixture.dialogue-de386b03e813ea2fa00a990775f6513b.tres"
+
+[deps]
+
+source_file="res://tests/fixtures/dialogue/ui_fixture.dialogue"
+dest_files=["res://.godot/imported/ui_fixture.dialogue-de386b03e813ea2fa00a990775f6513b.tres"]
+
+[params]
+
+defaults=true

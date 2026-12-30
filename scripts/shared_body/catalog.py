@@ -116,6 +116,8 @@ GARMENT_DYES = {"cloth": "oak", "mantle": "peat", "cord": "oak"}  # what a garme
 SHAPE_TAKES = ("length", "width", "folds", "wear", "loose")
 ROBE_TAKES = (*SHAPE_TAKES, "patches", "stitched", "mantle", "cord")
 APRON_TAKES = (*SHAPE_TAKES, "flour", "bib", "cord")
+CLOAK_TAKES = ("length", "width", "folds", "wear")
+SIDES = {"belt_pouch": "right", "herb_bundles": "left"}  # the hip each thing at the belt hangs on without a `side`
 
 # kind: skin, hair and eyes are painted as themselves; soft is cloth (its stretch is measured); hard is leather and
 # metal. made: the script that generates the part instead of a pack file, over the parts it `needs`; its stretch is held to
@@ -175,6 +177,13 @@ PARTS = {
                     needs=("f_loose_tunic", "f_loose_trousers", "f_boots")),
     "apron": dict(made="apron", body="male", kind="soft", instead_of="peasant_tunic", takes=APRON_TAKES,
                   needs=("peasant_tunic", "peasant_trousers", "peasant_boots")),
+    "f_cloak": dict(made="cloak", body="female", kind="soft", instead_of="f_loose_tunic", takes=CLOAK_TAKES,
+                    needs=("f_loose_tunic", "f_loose_trousers", "f_boots")),
+    "cloak": dict(made="cloak", body="male", kind="soft", instead_of="peasant_tunic", takes=CLOAK_TAKES,
+                  needs=("peasant_tunic", "peasant_trousers", "peasant_boots")),
+    **{f"{pre}{thing}": dict(made="belt_goods", body=body, kind="hard", rigid=True, takes=("side", "cord"), needs=needs)
+       for pre, body, needs in (("f_", "female", ("f_loose_tunic", "f_loose_trousers")), ("", "male", ("peasant_tunic", "peasant_trousers")))
+       for thing in SIDES},
 }
 ROBES = ("f_robe", "robe")
 
@@ -200,7 +209,7 @@ FLAGS = ("quilt", "stubble", "stitched", "bib", "loose")
 GROWN = ("hair", "f_hair")  # these also take a `style` and a `way` of making it
 HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_over", "framed_thick"), ("locks", "broad2")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
-KIT_ONLY = (*SETTINGS, "patches", "stitched", "bib", "loose", "cord")  # keys only a garment made by script has
+KIT_ONLY = (*SETTINGS, "patches", "stitched", "bib", "loose", "cord", "side")  # keys only a garment made by script has
 
 
 def dye_order(name, area):
@@ -293,6 +302,20 @@ def garment_errors(p):
     return errors
 
 
+def worn_together_errors(parts):
+    """Script-made things that can't be worn with each other, in words."""
+    names = [str(p.get("part")).removeprefix("f_") for p in parts]
+    errors = [f"cloak: not with a {n}: it's laid over the tunic and closes round the neck" for n in ("robe", "ranger_hood", "hood")
+              if "cloak" in names and n in names]
+    if "cloak" in names and "hair_long" in names:
+        errors.append("cloak: not with hair_long: it hangs down the back, and the cloak isn't fitted over it. Try hair pinned up or short")
+    sides = {n: p.get("side", SIDES[n]) for n, p in zip(names, parts) if n in SIDES}
+    errors += [f"{n}: side must be left or right (got {side!r})" for n, side in sides.items() if side not in ("left", "right")]
+    if len(sides) > 1 and len(set(sides.values())) == 1:
+        errors.append(f"{' and '.join(sides)} hang on the same side: give one of them the other `side`")
+    return errors
+
+
 def part_errors(parts, skeleton):
     """What's wrong with a brief's `parts` for its `skeleton` (a path), in words."""
     if not (isinstance(parts, list) and parts and all(isinstance(p, dict) for p in parts)):
@@ -320,6 +343,7 @@ def part_errors(parts, skeleton):
             errors.append(f"{name}: keep must be a share from 0 to 1 (got {keep!r})")
         errors += [f"{name}: {k} dye {p[k]!r} isn't one of {sorted(DYES)}" for k in DYE_KEYS if k in p and p[k] not in DYES]
         errors += [f"{name}: {k} must be true or false" for k in FLAGS if k in p and not isinstance(p[k], bool)]
+    errors += worn_together_errors(parts)
     if "f_hair_buns" in seen and any("hood" in str(n) for n in seen):
         errors.append("f_hair_buns: the buns stick out through a hood; use f_hair_up, the same style without them")
     return errors

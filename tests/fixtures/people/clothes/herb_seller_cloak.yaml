@@ -1,0 +1,31 @@
+# The herb seller in her cloak, with a pouch and dried herbs at her belt (docs/backlog/clothing-kit.md, part 3). Not in the game.
+asset_id: herb_seller_cloak
+type: character
+source: shared_body
+brief: |
+  A herb seller of about twenty: slight and quick, a broad brow over a small pointed chin, red-brown hair pinned up off her neck. She wears a short olive cloak over an undyed linen tunic, and a pouch and bundles of dried herbs hang at her belt.
+triangle_budget: 15000
+texture_size: 1024
+target_size_m: 1.8
+height: 1.65
+skeleton: assets/shared_body/female_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/villager_woman_library.tres
+animations: [idle, walk]
+palette: [Peat Black, Barrow Oak]
+face: {head: wedge, brow: -0.5, ears: 0.3, nose: 0.2, lips: -0.2, cheeks: 0.3, jaw: 0.2, uneven: 0.3, skin: fair}
+build: -0.7
+parts:
+  - {part: f_head}
+  - {part: f_hands, keep: 0.7}
+  - {part: f_hair_up, keep: 0.6, dye: red_hair}
+  - {part: f_brows, keep: 0.4, dye: red_hair}
+  - {part: f_eyes, keep: 0.5}
+  - {part: f_sleeves, keep: 0.85, cloth: linen, leather: linen}
+  - {part: f_loose_tunic, cloth: linen, leather: oak, metal: linen}
+  - {part: f_loose_trousers, cloth: oak, leather: oak}
+  - {part: f_boots, keep: 0.6, cloth: peat, leather: peat, metal: peat}
+  - {part: f_cloak, cloth: olive, metal: iron}
+  - {part: f_belt_pouch, leather: oak, metal: iron}
+  - {part: f_herb_bundles, cord: oak}

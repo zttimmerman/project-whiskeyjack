@@ -53,6 +53,8 @@ var _luminance_shots: String = ""  # a directory: each sample's frame and its su
 func _ready() -> void:
 	# Last in every physics frame: it applies the next frame's inputs after gameplay has read this one's
 	process_physics_priority = 1000
+	# A conversation or a menu pauses the game; the replay keeps pressing keys through it
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	# macOS throttles a covered vsynced window's swaps and a render run crawls (scripts/review/*)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var path := _arg("--scenario")
@@ -110,6 +112,7 @@ func _ready() -> void:
 			return
 		node.get_parent().remove_child(node)
 		node.free()
+	_level.process_mode = Node.PROCESS_MODE_PAUSABLE  # as when the level is the running scene
 	add_child(_level)
 	_player = get_tree().get_first_node_in_group("player") as CharacterBody3D
 	if _player == null:

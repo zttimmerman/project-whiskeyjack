@@ -62,7 +62,9 @@ CI runs the same checks on every PR; `--no-verify` skips the hooks, never CI.
 ### Interaction & UI
 | Action | Keyboard | Controller |
 |---|---|---|
-| Interact (talk to NPC) | F | Button 3 (Y/Triangle) |
+| Interact (talk, take, use; a prompt shows when it would) | F | Button 3 (Y/Triangle) |
+| In a conversation: continue, or pick the marked choice | F, Enter or click | Button 3 (Y/Triangle) |
+| In a conversation: mark a choice | Up/Down, W/S or the mouse; 1-9 picks one | Left stick or D-pad |
 | Inventory | I | Select/Back |
 | Quest log | L | L1/LB |
 | Pause | Escape | Start/Options |

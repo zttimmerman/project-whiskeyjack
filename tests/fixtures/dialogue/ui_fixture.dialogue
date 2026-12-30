@@ -1,0 +1,11 @@
+# DialogueUI's fixture (tests/unit/test_dialogue_ui.gd): a line, then three choices, each with its own last line.
+~ start
+Tester: First line.
+Tester: Pick one.
+- Alpha
+	Tester: You said alpha.
+- Beta
+	Tester: You said beta.
+- Gamma
+	Tester: You said gamma.
+=> END

@@ -1,4 +1,7 @@
-"""Draws the world diagrams page (ages, Reaches, the melt). Usage: diagrams.py <out.html>"""
+"""Draws the world diagrams page (ages, Reaches, the melt). Usage: diagrams.py <out.html>
+
+New versions go in new files. docs/world/diagrams/ages-and-reaches.html is the page the user approved: never overwrite it.
+"""
 import sys
 
 HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Steps and Reaches</title>
