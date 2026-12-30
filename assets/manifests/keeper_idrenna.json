@@ -3,7 +3,7 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-30T16:25:17+00:00",
+      "timestamp": "2026-12-30T18:35:14+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
@@ -39,7 +39,7 @@
         },
         {
           "path": "scripts/shared_body/apron.py",
-          "sha256": "6c42d59dd826a0fe5a93e81a922955a7ea993e77ebfa43992d3ae243a188dc1e"
+          "sha256": "6b358fb5313e0408843f47b7f9cdae179445b7e43656dd4f5ba06e619191f714"
         },
         {
           "path": "scripts/shared_body/bakekit.py",
@@ -55,11 +55,11 @@
         },
         {
           "path": "scripts/shared_body/cloth.py",
-          "sha256": "fd118e4292c7d1dd6c8b430350ed25d959794e5fa2e1a82f09cb6fecac3b7329"
+          "sha256": "f4ca12cd51eb315cff848f4c1f535917cec30e92313daa30ef09c034fddfb645"
         },
         {
           "path": "scripts/shared_body/clothes.py",
-          "sha256": "7ee8b2c458e63a43052af02a8c4ddac821407f7c05bf92ffa1889f3421fc1ac3"
+          "sha256": "0ae6902f06c300e4ca3c1d39f74f3ea1211e619eda15d415d403de12ea22fd68"
         },
         {
           "path": "scripts/shared_body/faces.py",
@@ -259,6 +259,10 @@
               "walk": 10.9
             },
             "fold_depth_cm": 5.4,
+            "cuts_itself_cm": {
+              "idle": 0.0,
+              "walk": 0.0
+            },
             "stands_off_cm": {
               "hips": 10.3,
               "hem": 14.8
@@ -3512,7 +3516,7 @@
     "sha256": "c244e3cc212dbf02310e404df8784709a6b783da245401f4da21fe9326293b42"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T16:25:23+00:00",
+  "updated_at": "2026-12-30T18:35:14+00:00",
   "judgments": [
     {
       "kind": "verdict",

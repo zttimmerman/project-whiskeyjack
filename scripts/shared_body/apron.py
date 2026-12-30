@@ -31,7 +31,8 @@ SLIM_BELOW = 0.08
 APART = 1.6
 THIGH_SLIM = 0.2  # the front of the loose trousers under it, which nobody sees: it would lift the apron off the knees
 VALLEY = 0.018  # metres a fold may go in
-THIGH_INNER = 0.3  # and of their inner side
+BESIDE = 0.8  # the share of a fold's depth that goes, right beside a free side
+THIGH_INNER = 0.3  # the share left of the thighs' inner side
 KNEE = 0.55  # a hem above this takes nothing from the shins
 
 BIB_TOP, BIB_ROWS, BIB_COLS = 1.32, 9, 17  # its top for clothes.SHOULDERS
@@ -86,6 +87,9 @@ def gathered(under, on):
     def shape(p, s):
         in_ = np.minimum(cloth.stands_out(p) + VALLEY, 0) * smooth(s, 0.1, 0.4)  # a deep fold would need as much room before the knee
         p = p - out * (in_ * on)[..., None]
+        # No big fold beside a free side: up at the tie it laps over itself when the thigh lifts, and lower down it hides the border
+        beside = 1 - smooth(np.minimum(np.arange(COLS) - first, last - np.arange(COLS)), 5, 9)
+        p = p - out * (cloth.stands_out(p) * beside * (1 - (1 - BESIDE) * smooth(s, 0.05, 0.3)) * on)[..., None]
         p = p + cloth.normals(cloth.round_blur(p, 2)) * (
             0.0045 * np.sin(27 * ANGLES + 2.2 * wave(ANGLES, 0.9)) * (1 - smooth(s, 0.05, 0.42)) * smooth(s, -0.05, 0.05))[..., None]
         p = p + cloth.normals(cloth.round_blur(p, 2)) * (
@@ -286,10 +290,10 @@ def bow(sheet, under, middle, out, w):
 
 def dress(parts, names, poses, kind, spec, build):
     """The apron over the assembled parts. It takes nothing away: what it covers goes when the build drops hidden faces."""
-    cut, on = Cut(spec, kind, build), panel(spec)
+    cut, on, wraps = Cut(spec, kind, build), panel(spec), np.radians(WRAPS + WRAPS_MORE * spec.get("width", 0))
     clothes.slim_legs(parts, kind, THIGH_SLIM, cut.hem - SLIM_BELOW, THIGH_INNER)
     if not cut.loose:
-        clothes.tuck(parts, kind, cut.waist, np.radians(WRAPS + WRAPS_MORE * spec.get("width", 0)))
+        clothes.tuck(parts, kind, cut.waist, wraps)
     who = clothes.Wearer(parts, names, poses, kind, build)
     under, body = Under(who), who.body
     sheet = cloth.Sheet(body)
@@ -303,14 +307,26 @@ def dress(parts, names, poses, kind, spec, build):
     bind[-1, :, 2] -= drop * cut.wear
     v = np.where(depth > 0, cut.waist - (cut.waist - cut.hem) * depth, cut.waist)
     _sew(sheet, bind[:, on], w[:, on], np.broadcast_to(ANGLES * SPACE, v.shape)[:, on], v[:, on], SKIRT, lift[:, on])
-    if spec.get("bib", True):
-        _sew_bib(sheet, under, cut)
+    q = _sew_bib(sheet, under, cut) if spec.get("bib", True) else None
     path, out = tie(under, fit[0], cut.waist)
     held = cloth.nearest(body, [(who.tunic, [])], path)
     cloth.move_weights(body.names, held, body.bones("upperarm", "lowerarm", "hand", "clavicle", "neck", "Head"), "spine_03")
     cloth.tape(sheet, body, path, out, held, TAPE + 0.003 * np.sin(np.arange(len(path)) * 1.8), THICK, TIES + 0.40)
     bow(sheet, under, path[0], out[0], held[0])
+    if q and not cut.loose:
+        clothes.belt_off(who)
+    sheet.measured |= under_it(who, [(bind, w, (np.arange(len(bind)) > 0)[:, None] * on)]  # its first row is under the tie
+                               + ([(*q, np.ones(q[0].shape[:2]))] if q else []), cut.waist, wraps)
     return sheet
+
+
+def under_it(who, grids, waist, wraps):
+    """What comes through the panel and the bib, `grids` of (rest pose, weights, where it counts): the tunic through them, and
+    the trousers through the tunic beside them."""
+    arms = who.body.bones("upperarm", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")
+    found = [clothes.comes_through(who.body, [(who.tunic, arms)], *grid[:2], [0, 0.03], grid[2]) for grid in grids]
+    return {"tunic_through_cm": {clip: max(f[clip] for f in found) for clip in who.body.clips},
+            "trousers_through_tunic_cm": clothes.tail_through(who, waist, wraps - 0.25)}
 
 
 def _sew(sheet, p, w, u, v, code, lift):
@@ -323,6 +339,7 @@ def _sew(sheet, p, w, u, v, code, lift):
 
 
 def _sew_bib(sheet, under, cut):
+    """The bib and its loop, put on the sheet. Returns the hemmed bib in the rest pose, and its weights."""
     who, body = under.who, under.who.body
     p = bib(under, cut.waist, BIB_TOP + who.shoulders)
     w = cloth.nearest(body, [(who.tunic, [])], p)
@@ -331,9 +348,11 @@ def _sew_bib(sheet, under, cut):
     out = np.linalg.norm(p[..., :2] - [0, 0.03], axis=-1)
     lift = np.clip(0.42 + 16 * (out - cloth.round_blur(np.concatenate([out, out[:, ::-1]], axis=1), 2.5)[:, :BIB_COLS]), 0.05, 0.88)
     across = np.broadcast_to(np.linspace(-1, 1, BIB_COLS), out.shape)
-    _sew(sheet, cloth.unposed(p, w, body.fit), w, across * np.linspace(0.12, 0.26, BIB_ROWS)[:, None], p[..., 2], BIB, lift)
+    bind = cloth.unposed(p, w, body.fit)
+    _sew(sheet, bind, w, across * np.linspace(0.12, 0.26, BIB_ROWS)[:, None], p[..., 2], BIB, lift)
     path, faces = loop(under, [((p[1, j] + p[1, k]) / 2, p[0, j]) for j, k in ((-2, -3), (1, 2))])
     cloth.tape(sheet, body, path, faces, cloth.nearest(body, under.worn, path), 0.024, 0.004, TIES + 0.40)
+    return hemmed(bind, w)[:2]
 
 
 # ---------- paint ----------

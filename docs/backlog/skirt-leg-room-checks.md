@@ -1,13 +1,13 @@
 ---
 id: skirt-leg-room-checks
 title: "Fail a build whose leg comes through a skirt, and stop widening it for nothing"
-status: ready
+status: done
 kind: fix
 targets: []
 after: [skirts-on-slim-people]
 phase: C
-branch: null
-pr: null
+branch: fix/apron-clipping
+pr: 105
 updated: 2026-12-30
 ---
 ## Goal
@@ -24,6 +24,12 @@ Two weak spots in `cloth.make_room` found by `skirts-on-slim-people`.
 - A test shows the build refusing a leg that comes through
 - The slim woman's apron stands off less than 5.0 cm, with no leg through on any fit
 - Idrenna's files don't change by a byte
+
+## Outcome
+
+- A leg through a skirt fails the build (`clothes.THROUGH_MOST`, 0.0 cm), and a test shows it
+- `make_room` stops when a round gains nothing. Garments marked `loose` keep the old rounds, so Idrenna's files are unchanged
+- The slim woman's apron stands 4.6 cm off the hips instead of 5.0, with no leg through on any of the fits tried
 
 ## Serves
 
