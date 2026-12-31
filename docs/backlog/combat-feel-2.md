@@ -1,13 +1,13 @@
 ---
 id: combat-feel-2
 title: "A dark-red flash on the hero, hits that cut a light attack short, and fists"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: [hit-feedback, held-weapon-follows-slot]
 phase: gameplay-2
 branch: feature/combat-feel-2
-pr: null
+pr: 122
 updated: 2026-12-30
 ---
 ## Goal
