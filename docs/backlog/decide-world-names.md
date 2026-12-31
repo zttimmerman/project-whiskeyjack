@@ -14,23 +14,23 @@ updated: 2026-12-31
 
 These are marked PROPOSED in `docs/world/08-ages.md`, or are gaps in it. Are they right?
 
-1. **The fallen steal the setting, not the melt.** A melt drops the barriers, and their world lands on the Tread before a new age can set
-2. **What the Empire gets wrong.** It thinks the elder race failed because other peoples' Reaches pulled at their age, so it means to leave no others. But one god swallowing the rest is how a melt starts. Only the throne could stop it
-3. **The rope is elastic.** It thins and tightens, pulls once, and snaps. Each of the fallen who climbs strengthens it, and so does any elf brought to the throne
-4. **The stair falls because their world brings its own weight,** and the last age is only a floor over a pit
-5. **Undeath doesn't freeze things, it stops them finishing.** So their rot never ends, and a worn man of the Watch is never let go
-6. **Can the first ending have no magic at all?** Fire, healing and Death are too old for any god to swallow
-7. **If the rope snaps, can the fallen die at last?** And does the Watch fail with it?
-8. **Each layer of a lasting Reach opens on its own age's step** (your tell). So Fire and Death have an elves' layer that opens on the gap, and nothing can come up that way without a rope
+1. **Those who build upward.** You liked the idea; these parts are ours: their faith brings down the stair they're building; they help the Empire gather the Reaches, then turn on it; your sealed gap is the one ending that suits them; early on they look harmless, climbing the Longsteps and collecting what falls from the sky
+2. **Why would they help the Empire at all?** It wants no more ages, and they want more
+3. **Everything the Empire pours away lands on the fallen, and on what waits below.** Is that a cost its people never see, or does the story need another way?
+4. **What was the last age made from,** when the elder age's Reaches fell with it?
+5. **Below the step where Death was made, is Death's magic strongest or missing?**
+6. **Smaller ones:** rot and worn souls never finish; only Death's own magic ends anything in Stillreach; the commander held the throne against the fallen in the last melt; an elf brought to the throne strengthens the threads
 
 ## Options
 
-6. The held age has those three old magics left and no others; or people forget how to use them; or the Empire is wrong, and its age only lasts a very long time
-7. The snap frees them, and the Watch holds by its own refusal; or both ends fail together; or leave it open
+2. They use it: only the Empire's god can gather the Reaches, and the melt they want is one betrayal away. Or they're split, and some fight it openly
+3. Leave it as a dark thread nobody in the game follows; or a character warns of it; or the Reaches are destroyed on the way out
+4. The other peoples' Reaches stayed when Stillreach's half fell, and melted; or leave it as a mystery
+5. Strongest down to the step where it was made, and only what the hero carries below that
 
 ## Recommendation
 
-Yes to 1 to 5 and 8. For 6, the age only lasts a very long time: Death still pulls, and holding on always tires. For 7, leave it open until the endings are written.
+Yes to 1 and 6. For 2, they use it. For 3, a character warns of it and isn't believed. For 4, the other Reaches stayed and melted. For 5, as in the options.
 
 ## Answered (2026-12-30, the user)
 
@@ -50,3 +50,7 @@ Yes to 1 to 5 and 8. For 6, the age only lasts a very long time: Death still pul
 ## Answered (2026-12-31, the user)
 
 - **The Reach is called Stillreach again:** "yes rename back to stillreach". The Long Wake and Palewatch are retired. It was dropped for sounding like stopped time. It fits now because nothing there can finish, so "still" means "not over yet" as much as "motionless"
+- **The world so far, "a good foundation":** Stillreach torn in two; the fallen land outside the stair; every age adds weight; the four endings, with the gap sealed by the hero; the Empire empties the Reaches into the Drop; nothing new begins on older steps; the first step as a myth; no school weakened on old steps
+- **If the threads snap it's no release:** the fallen are lost to the Drop
+- **How long the Empire's age lasts** is never said: far longer than any before
+- **Things fall from above, and some want to build up to it:** the user's own idea, "another force to contend with"
