@@ -57,9 +57,8 @@ func test_he_starts_with_the_blade_in_his_hand_and_in_its_slot() -> void:
 
 
 func test_the_iron_sword_waits_in_the_pack_as_an_upgrade() -> void:
-	var before: int = player.stats.attack
 	player.inventory.equip_item(_item("sword_iron"), player.stats)
-	assert_int(player.stats.attack).is_greater(before)
+	assert_int(player.stats.attack).is_equal(STARTING_ATTACK + 5)
 	assert_dict(_held(model)).is_equal({"hand_r": "res://scenes/props/HeldArmingSword.tscn"})
 
 
