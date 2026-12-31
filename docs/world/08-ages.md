@@ -152,7 +152,7 @@ The Hessane song was the soldiers' own order, *stand easy:* rest at your post, a
 
 The schools, and what each does in play, are in `03-magic.md`.
 
-There are three depths. **Touch:** you borrow. **Carry:** it comes when you call. **Walk:** you go inside, and you earn your place by force, bargain or sacrifice. Ordinary spells have ordinary game limits and cost nothing of yourself. Only the deepest forms do.
+There are three depths. **Touch:** you borrow. **Carry:** it comes when you call. **Walk:** you go inside, and you earn your place by force, bargain or sacrifice. Ordinary spells have ordinary game limits and cost nothing of yourself. Only the deepest forms do. Surviving one killing blow with Necromancy is an ordinary spell. Refusing to die for good is not, and it wears your soul.
 
 **The Kept.** Go deep enough and a Reach keeps you. You stop ageing. You may use several Reaches, but only one can keep you. Some of the Kept are fighters who never cast a spell. One can be killed by another, by being cut off from their Reach, or through its weakness. Mortals flee, kneel, or come in numbers.
 
@@ -171,7 +171,7 @@ A direction, not a decision.
 
 **The twist comes near the end of Act I: there are older steps, and the player stands on one.** It's proved by going there, not by being told. For example, a dwarf's statue as tall as a tower, beside a door built to fit it. After that the player learns this age may end soon.
 
-**Ordinary people** think the Tread is all that ever was or will be, and the Empire teaches it. Speak of an older age, and they think you mean the past, or a Reach. **Those who know** are dragons, elves, a few of the Kept, and half-mad scholars. None says it before commoners or mortal kings.
+**Ordinary people** think the Tread is all that ever was or will be, and the Empire teaches it. Speak of an older age, and they think you mean the past, or a Reach. **Those who know** are dragons, elves, a few of the Kept, and half-mad scholars. Dwarves don't: they forgot what they were, as everyone forgets. None says it before commoners or mortal kings.
 
 | Before the twist | |
 |---|---|
