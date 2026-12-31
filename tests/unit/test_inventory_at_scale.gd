@@ -219,10 +219,11 @@ func test_the_hints_follow_the_keys() -> void:
 
 # The key names on screen
 func _hints() -> Array:
-	var caps := ui.find_children("*", "Label", true, false).filter(
-		func(l: Label) -> bool: return l.theme_type_variation == &"KeyCap" and l.is_visible_in_tree()
+	var caps := ui.find_children("*", "Control", true, false).filter(
+		func(c: Control) -> bool:
+			return c.theme_type_variation in [&"KeyCap", &"KeyCapButton"] and c.is_visible_in_tree()
 	)
-	return caps.map(func(l: Label) -> String: return l.text)
+	return caps.map(func(c: Control) -> String: return c.get("text"))
 
 
 # `count` different items much like one another, four weapons to three of armour, two draughts and a key

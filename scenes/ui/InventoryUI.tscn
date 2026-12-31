@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bdgt410qv3nq3" path="res://scenes/ui/InventoryUI.gd" id="1_invui"]
 [ext_resource type="Script" path="res://scripts/ui/KeyButton.gd" id="2_keybutton"]
 [ext_resource type="Script" path="res://scenes/ui/HeroView.gd" id="3_hero"]
+[ext_resource type="Script" path="res://scenes/ui/InventoryDrag.gd" id="4_drag"]
 
 [node name="InventoryUI" type="Control"]
 process_mode = 3
@@ -75,6 +76,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 10
 
 [node name="Carried" type="PanelContainer" parent="Halves/Pack/VBox/Body"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Well"
@@ -277,6 +279,16 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Hint"
 
+[node name="Room" type="Control" parent="Halves/Pack/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="MouseHint" type="Label" parent="Halves/Pack/VBox/Footer"]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Double-click, or drag to a slot"
+
 [node name="Man" type="PanelContainer" parent="Halves"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -367,3 +379,24 @@ autowrap_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 24
+
+[node name="Drag" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("4_drag")
+
+[node name="Refusal" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+theme_type_variation = &"Prompt"
+
+[node name="RefusalText" type="Label" parent="Refusal"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Fact"
