@@ -30,7 +30,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBarrelB.tscn" id="28_cryptbarrelb"]
 [ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptBarrelC.tscn" id="29_cryptbarrelc"]
 [ext_resource type="PackedScene" path="res://scenes/world/crypt/CryptTorch.tscn" id="30_crypttorch"]
-[ext_resource type="PackedScene" path="res://scenes/props/HeldArmingSword.tscn" id="31_heldarmingsword"]
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="32_player"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/BaseEnemy.tscn" id="33_baseenemy"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="34_hud"]
@@ -247,9 +246,6 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.9, 3.3, 6.4)
 
 [node name="Player" parent="." instance=ExtResource("32_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.5)
-held_props = {
-"hand_r": ExtResource("31_heldarmingsword")
-}
 
 [node name="EnemyDais" parent="." instance=ExtResource("33_baseenemy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8.4)

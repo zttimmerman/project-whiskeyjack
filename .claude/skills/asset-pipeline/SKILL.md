@@ -322,7 +322,7 @@ Built by a committed, seeded Blender generator in `scripts/scripted_props/`. No 
 3. **Look first:** `build.py [ids]` writes to `.replay-out/scripted/`, `check.py --dir .replay-out/scripted` checks it, and `shots.tscn` photographs it in the level lighting (command in `shots.gd`, always through `quiet_godot.sh`; add a new piece to a sheet in `SHEETS` first). Look at every sheet, then at the piece in a room from the gameplay camera. At most three fix rounds.
 4. **Ship:** `pipeline.py <id> --stage all`. The clean stage builds the mesh, validate adds the numeric checks, and the manifest records the hashes of the brief, generator and helper. Changing `atlas.py` or `builder.py` makes every scripted asset stale, so re-run them all.
 5. **Determinism:** `check.py --rebuild` rebuilds every piece and compares it byte for byte. CI has no Blender, so it only runs the checks and the hashes.
-6. **Put it in the game:** a level piece gets a wrapper scene in `scenes/world/crypt/` (a StaticBody3D with the mesh and box or cylinder collision that spans it, like `CryptChest.tscn`), and is placed by the level-building skill. A held prop gets a `Held*.tscn` from `make_held_props.gd`.
+6. **Put it in the game:** a level piece gets a wrapper scene in `scenes/world/crypt/` (a StaticBody3D with the mesh and box or cylinder collision that spans it, like `CryptChest.tscn`), and is placed by the level-building skill. A held prop gets a `Held*.tscn` from `make_held_props.gd`; one the hero can equip, see Things he holds (below).
 
 ### Shared-body characters (`source: shared_body`)
 
@@ -593,10 +593,20 @@ The hero is one nude body, `hero_body`, and a mesh for each piece he wears (`sou
 3. **Fit it, only if it needs it,** in `gear()` and `seat()` in `scripts/gear/build_gear.py`: to the body and the shared lines (neck, belt line, waistband, knee, elbow), never to another piece. A chest piece gets the neck and belt line from `seat()`: add its part's name there.
 4. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all`. That also rewrites `data/gear/pieces.json`, which the game reads.
 5. **Measure:** `python3 scripts/gear/gear.py check` (about a minute). It tries every full outfit in every clip and compares it with the one-mesh hero the user approved. Each number names the parts and the height on him where it's worst.
-6. **Look:** `python3 scripts/gear/gear.py photos [stand] [close] [collar] [move] [bare] [only=<outfit>]`, in `.replay-out/gear/photos/`. `collar` follows the neck through every clip; `cost` times him instead. Check the collar from behind, the waist, the hems and the knees at full size.
+6. **Look:** `python3 scripts/gear/gear.py photos [stand] [close] [collar] [move] [bare] [held] [only=<outfit>]`, in `.replay-out/gear/photos/`. `collar` follows the neck through every clip; `cost` times him instead. Check the collar from behind, the waist, the hems and the knees at full size.
 7. **Make the item** in `data/items/`: `type = 1`, `slot`, `gear = "<asset id>"`. Then its picture (`make_item_icons.gd`): a skinned piece goes in as it is, arms out, so turn one with sleeves 45 to 58 degrees or it comes out tiny.
 
-**A new slot** is one word in `data/gear/slots.json` (and `needs`, if it can't be worn without another). The inventory, saves, menu and checks read it from there. In the menu it also needs a symbol (`scripts/tools/ui_symbols.py`) and a line in `BODY_PLACES` and `SLOT_KINDS` (`InventoryUI.gd`). The joined shader has room for 8 albedos, body included.
+**Things he holds** (weapons, shields) aren't joined into him. The item names a scene, `held = <Held*.tscn>`, and `Player.show_gear()` hangs it on the socket its slot has under `sockets` in `data/gear/slots.json`; the bone behind a socket is only in `data/rigs/player_sockets.tres`. To add one:
+
+1. Make the model (Scripted assets, above; worked example `generators/shield.py`) and its entry in `make_held_props.gd`. The offsets are in the bone's own frame, and **the forearm's frame is a quarter turn from the hand's**: print the bone's rest before guessing.
+2. **Anything on the arm: measure the turn about the bone, don't judge it by eye.** Pose every clip, skin his mesh, and count the points inside the shield's volume at each 15 degrees. A round shield of 62 cm clears him in every clip at one turn only, 30 degrees from the back of the arm towards the little finger; straight off the back of the arm it cut into him in both attacks and the run. A long shield would also point sideways whenever the arm bends, which a round one hides. A long blade needs the same count: straight along the thumb the arming sword cut into his jaw as he ran, and 15 degrees towards the back of the hand cleared it. The game's camera, behind him, hides both faults.
+3. The item in `data/items/`, its picture (`make_item_icons.gd`), then `gear.py photos held`: each thing standing, running and attacking, and everything he can drop on the floor.
+
+**A dropped item** shows its own model: `Item.model` if it has one, else what it is held or worn as. It lies on its back if it's less than half as deep as it's tall.
+
+**A new slot** is one word in `data/gear/slots.json` (and `needs`, if it can't be worn without another; and `sockets`, if it's held). The inventory, saves, menu and checks read it from there. In the menu it also needs a symbol (`scripts/tools/ui_symbols.py`) and a line in `BODY_PLACES` and `SLOT_KINDS` (`InventoryUI.gd`). The joined shader has room for 8 albedos, body included.
+
+**Moving an item to another slot, or adding one he always seemed to have, changes old saves.** `SaveManager` puts each saved item where it goes now; a key missing from the saved slots dates the save. Add a case to `tests/unit/test_old_saves.gd` first.
 
 **CI fails** a piece that's stale, over budget or over a limit, an outfit nobody measured, and armour whose item and piece disagree. A miss that's known and reported goes in `data/gear/pending.json` with its number: it may not get worse, and must be dropped once it's fixed. Never put one there to get past the check.
 

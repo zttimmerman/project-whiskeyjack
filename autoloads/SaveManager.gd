@@ -1,5 +1,6 @@
 extends Node
 
+const PackList := preload("res://scripts/inventory/PackList.gd")
 const SAVE_PATH := "user://save.json"
 ## Bump when the save layout changes; saves with another version are ignored, not half-applied
 const SAVE_FORMAT_VERSION := 2
@@ -349,11 +350,23 @@ func _deserialize_player(player: Node, data: Dictionary) -> void:
 				continue
 			for item in inventory.items:
 				if item.id == item_id:
-					inventory.equipment[slot] = item
+					# Where it goes now, which may not be where it went when this was saved
+					var home := inventory.slot_for(item)
+					if not home.is_empty():
+						inventory.equipment[home] = item
 					break
 		# Saves from before he could undress: his clothes weren't items, but their defence is in the saved stats
 		if stats and not eq_data.has("legs"):
 			inventory.dress(stats, true)
+		# From before the off-hand slot: the blade in his hand was part of his model, and his shield went on his chest
+		if stats and not eq_data.has("off_hand"):
+			inventory.arm(stats, true)
+			if inventory.equipment["chest"] == null and inventory.equipment["off_hand"]:
+				var chest_pieces := PackList.for_slot("chest", inventory)
+				if chest_pieces.is_empty():
+					inventory.unequip_item("chest", stats)  # and with it a belt, which needs something under it
+				else:
+					inventory.equip_item(chest_pieces[0], stats)
 		if player.has_method("show_gear"):
 			player.show_gear()
 

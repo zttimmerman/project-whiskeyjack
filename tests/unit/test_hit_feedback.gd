@@ -135,6 +135,38 @@ func test_flash_covers_what_the_hero_wears() -> void:
 	assert_float(layers[0].get_shader_parameter(&"strength")).is_greater(0.0)
 
 
+func _equip(id: String) -> void:
+	var item := load("res://data/items/%s.tres" % id) as Item
+	_player.inventory.add_item(item)
+	_player.inventory.equip_item(item, _player.stats)
+
+
+# What he holds is made anew whenever his slots change
+func test_flash_covers_a_new_weapon_and_the_shield() -> void:
+	_equip("levy_blade")
+	_equip("shield_wooden")
+	var held := _player.find_children("Socket_*", "BoneAttachment3D", true, false)
+	assert_int(held.size()).is_equal(2)
+	var lit: Array[bool] = []
+	_player.hurtbox.hurt.connect(
+		func(_hitbox: HitboxComponent, _amount: int) -> void:
+			for hook in held:
+				lit.append(_flashing(hook))
+	)
+	await _strike(_player.position)
+	assert_array(lit).is_equal([true, true])
+
+
+# The menu opens on a pause, and the flash runs on through it: what he held may be gone when it ends
+func test_changing_weapons_in_a_flash_leaves_nothing_lit() -> void:
+	await _strike(_player.position)
+	_equip("levy_blade")
+	_equip("shield_wooden")
+	await get_tree().create_timer(0.3, true, false, true).timeout
+	for mesh: MeshInstance3D in _player.find_children("*", "MeshInstance3D", true, false):
+		assert_object(mesh.material_overlay).is_null()
+
+
 # A material made afresh for each hit compiles its shader each time, a 0.1 s freeze: all use one, first drawn at load
 func test_every_flash_uses_the_one_shader_drawn_at_load() -> void:
 	var player: Node = auto_free((load(PLAYER) as PackedScene).instantiate())

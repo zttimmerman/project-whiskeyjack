@@ -4,7 +4,7 @@ extends GdUnitTestSuite
 # names, a belt needs something on the chest, and swapping keeps what still fits.
 
 const Actions := preload("res://scripts/inventory/InventoryActions.gd")
-const SLOTS := ["weapon", "helmet", "chest", "legs", "boots", "belt"]  # the user, 2026-12-30
+const SLOTS := ["weapon", "helmet", "chest", "legs", "boots", "belt", "off_hand"]  # the user, 2026-12-30
 
 var inventory: Inventory
 var stats: CharacterStats
@@ -30,11 +30,11 @@ func test_the_slots_are_the_ones_decided() -> void:
 
 
 func test_each_piece_goes_in_the_slot_it_names() -> void:
-	for slot: String in ["helmet", "chest", "legs", "boots", "belt"]:
+	for slot: String in ["helmet", "chest", "legs", "boots", "belt", "off_hand"]:
 		var item := _armour(slot)
 		inventory.equip_item(item, stats)
 		assert_object(inventory.equipment[slot]).override_failure_message(slot).is_same(item)
-	assert_int(stats.defense).is_equal(10)
+	assert_int(stats.defense).is_equal(11)
 
 
 func test_armour_that_names_no_slot_goes_on_the_chest() -> void:
@@ -80,12 +80,13 @@ func test_changing_the_chest_keeps_the_belt() -> void:
 	assert_int(stats.defense).is_equal(11)
 
 
-# Every piece of armour in the game names its slot and shows a model made for that slot
+# Every piece of armour in the game names its slot and shows a model made for that slot. What goes on the off hand is
+# held, not worn (test_held_gear.gd)
 func test_every_armour_item_shows_a_piece_of_its_slot() -> void:
 	var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/gear/pieces.json"))
 	for file in DirAccess.get_files_at("res://data/items"):
 		var item := load("res://data/items/" + file.trim_suffix(".remap")) as Item
-		if item.type != Item.Type.ARMOR:
+		if item.type != Item.Type.ARMOR or item.slot == "off_hand":
 			continue
 		(
 			assert_bool(pieces.has(item.gear))

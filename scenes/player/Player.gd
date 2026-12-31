@@ -18,8 +18,6 @@ const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull m
 @export var stats: CharacterStats
 ## Bone names for this model's rig; the only place socket bones are named
 @export var socket_map: SocketMap
-## Props to hold, keyed by socket name, e.g. {"hand_r": PackedScene}
-@export var held_props: Dictionary = {}
 @export var inventory: Inventory
 @export var move_speed: float = 5.0
 @export var dodge_speed: float = 8.4  # 4.2 m over the dodge, as before
@@ -52,6 +50,9 @@ const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull m
 @onready var _sfx_footstep: AudioStreamPlayer3D = $SFXFootstep
 # The model may have no clips yet (animation comes from the shared library)
 @onready var _anim_player: AnimationPlayer = get_node_or_null("PlayerModel/AnimationPlayer")
+
+## What he holds, by socket, e.g. {"hand_r": PackedScene}: his weapon and off-hand slots decide it (show_gear)
+var held_props: Dictionary = {}
 
 var _is_dodging: bool = false
 var _dodge_timer: float = 0.0
@@ -92,11 +93,6 @@ var _playing_oneshot: bool = false  # True while a non-looping anim plays
 
 func _ready() -> void:
 	add_to_group("player")
-	# CameraRig/FillLight only lights render layer CHARACTER_LIGHT_LAYER, so it separates the player
-	# from dark interiors without lighting walls or enemies
-	HeldProps.attach($PlayerModel, socket_map, held_props, name)
-	for mesh in $PlayerModel.find_children("*", "VisualInstance3D", true, false):
-		(mesh as VisualInstance3D).layers |= 1 << (CHARACTER_LIGHT_LAYER - 1)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_cam_yaw = rotation.y
 	_cam_pitch = 0.0
@@ -121,10 +117,18 @@ func _ready() -> void:
 	show_gear()
 
 
-## Puts what his slots hold on his model. A loaded save fills them without a signal
+## Puts what his slots hold on his model and in his hands. A loaded save fills them without a signal
 func show_gear() -> void:
 	if inventory and $PlayerModel.has_method("wear"):
 		$PlayerModel.wear(inventory.get_gear())
+	if inventory:
+		held_props = inventory.get_held()
+	HeldProps.clear($PlayerModel)
+	HeldProps.attach($PlayerModel, socket_map, held_props, name)
+	# CameraRig/FillLight only lights render layer CHARACTER_LIGHT_LAYER, so it separates the player
+	# from dark interiors without lighting walls or enemies
+	for mesh in $PlayerModel.find_children("*", "VisualInstance3D", true, false):
+		(mesh as VisualInstance3D).layers |= 1 << (CHARACTER_LIGHT_LAYER - 1)
 
 
 func _populate_starting_items() -> void:
@@ -136,6 +140,7 @@ func _populate_starting_items() -> void:
 		inventory.add_item(sword)
 	if potion:
 		inventory.add_item(potion)
+	inventory.arm(stats)
 	inventory.dress(stats)
 	for spare: String in ["tunic_wool", "low_boots"]:
 		inventory.add_item(load("res://data/items/%s.tres" % spare))
@@ -317,7 +322,7 @@ func _can_act() -> bool:
 
 
 func _can_attack() -> bool:
-	return _can_act() and _attack_timer <= 0.0
+	return _is_armed() and _can_act() and _attack_timer <= 0.0
 
 
 func _try_attack(attack: StringName) -> void:
@@ -327,6 +332,11 @@ func _try_attack(attack: StringName) -> void:
 		_attack_heavy()
 	else:
 		_attack_light()
+
+
+# An empty hand has nothing to swing
+func _is_armed() -> bool:
+	return inventory == null or inventory.equipment["weapon"] != null
 
 
 # ── Camera ────────────────────────────────────────────────────────────────────
