@@ -1,0 +1,41 @@
+{
+	"gear_belt": {
+		"slot": "belt",
+		"hides": []
+	},
+	"gear_gambeson": {
+		"slot": "chest",
+		"hides": [
+			"throat",
+			"torso",
+			"upper_arms",
+			"forearms",
+			"hands"
+		]
+	},
+	"gear_greaves": {
+		"slot": "boots",
+		"hides": [
+			"feet"
+		]
+	},
+	"gear_low_boots": {
+		"slot": "boots",
+		"hides": [
+			"feet"
+		]
+	},
+	"gear_trousers": {
+		"slot": "legs",
+		"hides": [
+			"legs"
+		]
+	},
+	"gear_tunic": {
+		"slot": "chest",
+		"hides": [
+			"torso",
+			"upper_arms"
+		]
+	}
+}

@@ -84,6 +84,16 @@ class CommittedOutfits(unittest.TestCase):
         self.assertIn("stretch", " ".join(G.outfit_errors(report, G.load_pieces(), 1.15, 20000)))
         self.assertIn("triangles", " ".join(G.outfit_errors(json.loads(G.OUTFITS.read_text()), G.load_pieces(), 1.15, 9000)))
 
+    def test_a_known_miss_may_not_get_worse_or_outlive_its_fix(self):
+        report = json.loads(G.OUTFITS.read_text())
+        name = next(iter(report["outfits"]))
+        for measured, said in ((9.0, ""), (9.5, "worse than the known miss"), (0.0, "drop it")):
+            report["outfits"][name]["dodge_roll"]["cloth"] = measured
+            errors = G.outfit_errors(report, {n: p for n, p in G.load_pieces().items()}, 1.15, 20000, {name: {"dodge_roll": {"cloth": 9.0}}})
+            found = [e for e in errors if e.startswith(f"{name}: cloth in dodge_roll")]
+            self.assertEqual(bool(said), bool(found))
+            self.assertIn(said, " ".join(found))
+
     def test_an_outfit_nobody_measured_fails(self):
         report = json.loads(G.OUTFITS.read_text())
         report["outfits"].pop(next(iter(report["outfits"])))

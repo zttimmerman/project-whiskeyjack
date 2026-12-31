@@ -1,0 +1,60 @@
+{
+	"why": "Percent of him, in both gambeson outfits (docs/backlog/gambeson-collar.md). Nearly all of it is the standing collar coming through the hood; the rest is the skirt over the belt as he dies, and the low boots' open tops.",
+	"outfits": {
+		"gambeson+trousers+greaves+belt": {
+			"attack_heavy": {
+				"skin": 0.369,
+				"cloth": 1.771,
+				"inside": 2.056
+			},
+			"attack_light": {
+				"cloth": 2.978,
+				"inside": 0.976
+			},
+			"death": {
+				"cloth": 2.079
+			},
+			"dodge_roll": {
+				"skin": 0.757,
+				"cloth": 3.182
+			},
+			"idle": {
+				"cloth": 1.178
+			},
+			"run": {
+				"cloth": 2.1,
+				"inside": 0.991
+			}
+		},
+		"gambeson+trousers+low_boots+belt": {
+			"attack_heavy": {
+				"skin": 0.371,
+				"cloth": 1.804,
+				"inside": 2.639
+			},
+			"attack_light": {
+				"cloth": 2.613,
+				"inside": 1.054
+			},
+			"death": {
+				"cloth": 2.188
+			},
+			"dodge_roll": {
+				"skin": 0.771,
+				"cloth": 2.566
+			},
+			"idle": {
+				"cloth": 0.847,
+				"inside": 0.639
+			},
+			"idle_guard": {
+				"inside": 0.818
+			},
+			"run": {
+				"skin": 0.16,
+				"cloth": 2.296,
+				"inside": 1.026
+			}
+		}
+	}
+}

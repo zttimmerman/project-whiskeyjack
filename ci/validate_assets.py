@@ -12,6 +12,7 @@ with an allowed licence (CC0 only) and provenance matching the brief; with no id
 manifest is checked too (entries without a brief, pack licences, committed shared atlases).
 Scripted assets (brief `source: scripted`) must also pass their numeric checks (scripts/scripted_props/check.py)
 and match the generator, brief and atlas painter they were built from.
+The hero's gear (brief `source: gear`) the same, and its outfits must be measured and inside their limits.
 Exit code: 0 all pass, 2 any validate failure, 1 usage or tool error.
 """
 
@@ -52,6 +53,7 @@ def validate(asset_id, tmp):
     # A shared-body character must keep the stretch limit, its provenance and the scripts it was built from
     src_errs = (pipeline.scripted_errors(brief, m) if pipeline.is_scripted(brief) else
                 pipeline.shared_body_errors(brief, m) if pipeline.is_shared_body(brief) else
+                pipeline.gear_errors(brief, m) if pipeline.is_gear(brief) else
                 pipeline.source_errors(brief, check_files=False))
     report.setdefault("errors", []).extend(src_errs)
     passed = report.get("status") == "pass" and not src_errs
@@ -78,6 +80,13 @@ def main():
         print(f"sources: assets/sources.json {'FAIL' if errs else 'PASS'} "
               f"({len(pipeline.load_sources()['assets'])} sourced assets, licences allowed: {', '.join(pipeline.ALLOWED_LICENSES)})")
         manifest_errs = errs
+        gear_errs = pipeline.gear_list_errors() + pipeline.gear_outfit_errors()
+        for e in gear_errs:
+            print(f"::error::gear {e}")
+        known = pipeline.gear_catalog.load_pending()
+        print(f"gear: the hero's outfits {'FAIL' if gear_errs else 'PASS'}"
+              + (f", with known misses in {', '.join(known)} (data/gear/pending.json)" if known else ""))
+        manifest_errs = errs + gear_errs
     try:
         with tempfile.TemporaryDirectory() as d:
             results = {aid: validate(aid, Path(d)) for aid in ids}

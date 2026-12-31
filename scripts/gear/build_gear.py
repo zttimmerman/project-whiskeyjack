@@ -1,19 +1,24 @@
-"""Swappable gear trial: build the body and every piece of gear, each to its own GLB on the shared skeleton.
-gear.py runs it, then check.py:
+"""The hero's gear: build his body, or one piece he can put on, on the shared skeleton. scripts/pipeline.py runs this as the
+clean stage of a brief with `source: gear`:
 
-    blender -b --factory-startup -P scripts/tools/trials/gear/build_gear.py -- --poses <json> --out <dir>
+    blender -b --factory-startup -P scripts/gear/build_gear.py -- --params <json> --poses <json> --output <glb> --report <json>
 
-It uses the shared body's own steps (scripts/shared_body/) and changes none of them. What's new is that nothing is fitted
-to the other clothes it happens to be worn with, only to the body and to four shared lines:
+It uses the shared body's own steps (scripts/shared_body/). What's different is that nothing is fitted to the clothes it
+happens to be worn with, only to the body and to shared lines:
 
-- the neck: a collar goes round the hero's neck, and never moves it
+- the neck: a chest piece's neckline stands just off his neck and moves with it
 - the belt line: a chest piece lies inside the belt, and moves with it there
 - the waistband: his own waist is inside the trousers' top
+- the knee: trousers follow his leg from the knee down to one clean hem, which every pair of boots covers
 - the elbow: his upper arms end as the sleeves' own shape, so sleeve, cuff and bare arm agree
+
+Beside the report it leaves parts.blend, the finished piece with its layers still apart, for check_gear.py.
 """
 import argparse
 import json
 import sys
+import traceback
+from dataclasses import dataclass
 from pathlib import Path
 
 import bpy
@@ -21,45 +26,36 @@ import numpy as np
 from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]
+ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "scripts" / "shared_body"), str(ROOT / "scripts")]
 import bakekit as bk  # noqa: E402
 import build  # noqa: E402
 import catalog  # noqa: E402
 import cloth  # noqa: E402
+import gear_catalog as G  # noqa: E402
 import hair  # noqa: E402
+import measure  # noqa: E402
 import meshkit as mk  # noqa: E402
 import paint  # noqa: E402
-import pieces as P  # noqa: E402
 import skin  # noqa: E402
-
-# Two parts the shipped catalogue doesn't have: his body below the neck, and the tunic's belt on its own
-catalog.PARTS["bare_body"] = {**catalog.PARTS["head"], "importance": 0.55}
-catalog.PARTS["belt"] = {**catalog.PARTS["peasant_tunic"], "kind": "hard", "importance": 1.0}
-BODY = [  # line_soldier's own head, hair and hands
-    dict(part="head", keep=0.85, stubble=True), dict(part="bare_body", keep=0.35), dict(part="bare_arms", keep=0.6),
-    dict(part="hair_parted", keep=0.8, dye="dark_hair"), dict(part="brows", keep=0.3, dye="dark_hair"), dict(part="eyes", keep=0.5)]
-BODY_TRIANGLES, BODY_TEXTURE = 8200, 1024
-FACE = {"age": 0.08, "grounded": True, "painted_hair": True}
 
 BELT_PIECES = (1408, 112)  # triangles of the tunic's belt and its buckle in the pack
 # The skin an open collar shows: this far round the neck's middle, and down to a line that's low in front and high behind
 NECK_RADIUS, NECK_AXIS, NECK_LINE = 0.125, (0.0, 0.03), ((-0.09, 0.06), (1.455, 1.53))
 CHIN, JAW = 1.565, 1.605  # above the first it's his head; a collar stands off the neck up to the second
-ARM_BLEND = (0.30, 0.44)  # his upper arm takes the sleeves' shape from here to here (metres from the middle)
-ARM_END = 0.455
+ARM_BLEND = (0.30, 0.45)  # his upper arm takes the sleeves' shape from here to here (metres from the middle)
+ARM_END = 0.485  # past the red shade the pack paints where a sleeve would end
 NECKLINE = (1.35, 1.46)  # a chest piece moves with his neck and stays off it above the second height, near the neck only:
 NECK_NEAR = (0.08, 0.18)  # wholly this close to the neck's middle, not at all this far (metres)
 NECK_OFF = 0.007  # how far off the skin it stays
 WAISTBAND = (1.06, 1.20)  # his waist is inside the trousers' top below the first, his own past the second
 SHIN, WRIST, SHOULDER = 0.47, 0.79, 0.19
 FINGERS = 0.0015  # metres off the pack's own bare fingers, after reducing
-BELT_THICK, BELT_EDGE, BELT_FADE = 0.008, 0.008, 0.05  # a chest piece keeps this far under the belt's face (its edges are round), and moves as it likes again this far past it
+BELT_THICK, BELT_EDGE, BELT_FADE = 0.008, 0.008, 0.12  # a chest piece keeps this far under the belt's face (its edges are round), and moves as it likes again this far past it
 BELT_FLARE = 1.2  # and it may widen by this much for each metre above or below the belt
 # The body, this much thinner, stands in for whatever is worn when a piece's hidden faces are dropped. His shoulders are wider
 # than the clothes, and his hands and feet too thin to make thinner, so there's none of it there: it hid parts that show
 CORE, CORE_SHOULDER, CORE_HAND, CORE_FOOT = 0.03, (0.13, 0.30), 0.72, 0.12  # metres from the middle, and up from the floor
-paint.SKIRT_TOP = 1.13  # the gambeson's own waist is cloth down from here: its leather band looked like a second belt
 
 
 def only(o, keep):
@@ -71,28 +67,48 @@ def centres(o):
     return mk.positions(o)[mk.triangles(o)].mean(axis=1)
 
 
+@dataclass
+class Lines:
+    """The body as pieces are fitted to it. An `_at` is mk.nearest_weights of a surface; the rest are surfaces to cast at."""
+    neck_at: object
+    neck: object
+    leg_at: object
+    leg: object
+    leg_points: np.ndarray
+    arm: object
+    waistband: object  # the trousers his own waist is inside
+    belt: object = None  # BeltLine
+
+
 # ---------- the body ----------
 
 
 def nude(src):
-    """{part: object}: his head with the neck, the rest of his body, and the arms from the elbow (the sleeves' own shape)."""
+    """({part: object}: his head with the neck, the rest of his body, and the arms from the elbow (the sleeves' own shape);
+    the Lines pieces are fitted to)."""
     whole = src.take("head")
     whole.name = "whole"
     sleeves, trousers = src.take("ranger_sleeves"), src.take("ranger_trousers")
     elbows(whole, sleeves)
-    mk.tuck(whole, trousers, src.names, lambda p: p[2] if p[2] > 0.95 and abs(p[0]) < 0.25 else 9, *WAISTBAND)
+    leg_at, leg, leg_points = mk.nearest_weights(whole, src.names), mk.tree(whole), mk.positions(whole)
+    in_waistband(whole, trousers, src.names)
     v = centres(whole)
     top = (v[:, 2] > CHIN) | ((v[:, 2] > np.interp(v[:, 1], *NECK_LINE)) & (np.hypot(v[:, 0], v[:, 1] - NECK_AXIS[1]) < NECK_RADIUS))
     # before the cut, so that a neckline finds skin on both sides of it
     neck = only(mk.copy(whole, "neck"), v[:, 2] < JAW)
-    skin_at = (mk.nearest_weights(neck, src.names), mk.tree(neck))
+    neck_at, neck_skin = mk.nearest_weights(neck, src.names), mk.tree(neck)
     parts = {"head": only(mk.copy(whole, "head"), top), "bare_body": only(mk.copy(whole, "bare_body"), ~top & (np.abs(v[:, 0]) < ARM_END))}
-    for o in (whole, sleeves, trousers, neck):
+    trousers.hide_render, trousers.name = True, "waistband"
+    for o in (whole, sleeves, neck):
         bpy.data.objects.remove(o)
     for name in ("bare_arms", "hair_parted", "eyes"):
         parts[name] = src.take(name)
     parts["bare_arms"] = only(parts["bare_arms"], np.abs(centres(parts["bare_arms"])[:, 0]) > ARM_END - 0.02)
-    return parts, skin_at
+    return parts, Lines(neck_at, neck_skin, leg_at, leg, leg_points, mk.tree(parts["bare_arms"]), trousers)
+
+
+def in_waistband(o, trousers, names):
+    mk.tuck(o, trousers, names, lambda p: p[2] if p[2] > 0.95 and abs(p[0]) < 0.25 else 9, *WAISTBAND)
 
 
 def elbows(o, sleeves):
@@ -104,12 +120,19 @@ def elbows(o, sleeves):
     mk.set_positions(o, v)
 
 
-def off_neck(o, skin_at, names):
+def on_neck(p, standing):
+    """How much of a chest piece at `p` belongs to his neck, 0 to 1: a flat neckline, or only the collar standing on it."""
+    if standing:
+        return float(cloth.smooth(p[2] - np.interp(p[1], *NECK_LINE), 0, COLLAR_RISE))
+    return float(cloth.smooth(p[2], *NECKLINE))
+
+
+def off_neck(o, lines, names, standing):
     """Lay a neckline round his neck, which stays as it is: the cloth near it moves as the skin under it does."""
-    v, w, (nearest, neck) = mk.positions(o), mk.weights(o, names), skin_at
+    v, w, nearest, neck = mk.positions(o), mk.weights(o, names), lines.neck_at, lines.neck
     for i, p in enumerate(v):
         away = np.hypot(p[0], p[1] - NECK_AXIS[1])
-        share = float(cloth.smooth(p[2], *NECKLINE) * (1 - cloth.smooth(away, *NECK_NEAR)))
+        share = on_neck(p, standing) * (1 - float(cloth.smooth(away, *NECK_NEAR)))
         if share <= 0:
             continue
         _, _, distance, theirs = nearest(p)
@@ -132,7 +155,8 @@ def region_of(name, at, fingers):
     if name in ("eyes",):
         return np.full(len(at), "head")
     if name == "head":
-        return np.where(z > CHIN, "head", "neck")
+        column = (z > COLUMN[0]) & (np.hypot(at[:, 0], at[:, 1] - NECK_AXIS[1]) < COLUMN[1])
+        return np.where(z > CHIN, "head", np.where(column, "neck", "throat"))
     if name == "bare_arms":  # the fingers a fingerless glove leaves bare; the rest of the hand is the glove's own shape
         bare = [fingers.find_nearest(Vector(p))[3] < FINGERS for p in at]
         return np.where(bare, "fingers", np.where(x > WRIST, "hands", "forearms"))
@@ -196,11 +220,22 @@ class BeltLine:
 # ---------- the gear ----------
 
 
-def gear(src, name):
+COLLAR_NEAR, COLLAR_RISE = 0.135, 0.04  # the vest's standing collar: this near the neck's middle, and wholly it this far above NECK_LINE
+COLLAR_TURN = 0.35  # it's moved off the neck a whole side at a time: this many radians, so it keeps its shape
+CHEST_BUCKLE = 200  # faces: the straps painted on the vest have one modelled buckle, in pieces smaller than this
+CUFF_INNER = 0.24  # the tunic's cuffs start here, well under its short sleeves
+CUFF_TUCK = (0.27, 0.32)
+KNEE, HEM = (0.66, 0.54), 0.432  # trousers take the leg's own shape between these heights, and end at the last
+LEG_EASE = ((0.45, 0.53), (0.005, 0.013))  # by height, how far off the leg they hang there: tight where boots go over them
+COLUMN = (1.5, 0.085)  # `neck` is above this height and this near its middle, and fits a standing collar; the rest is `throat`
+BOOT_TOP, BOOT_OFF = (0.385, 0.425), 0.007  # a low boot closes in between these heights, to this far off the leg
+SMOOTHINGS = 6
+
+
+def gear(src, slot, wanted, lines):
     """{part: object} of one piece, fitted to the shared lines. Nothing here looks at another piece."""
     parts = {}
-    for spec in P.PIECES[name]["parts"]:
-        part = spec["part"]
+    for part in wanted:
         if part == "belt":
             o = src.take("peasant_tunic")
             split_belt(o, True)
@@ -211,23 +246,119 @@ def gear(src, name):
     if "peasant_tunic" in parts:
         split_belt(parts["peasant_tunic"], False)
         mk.drop_small_pieces(parts["peasant_tunic"], build.BUCKLE_SIZE)
+    if "peasant_cuffs" in parts:
+        cuffs = parts["peasant_cuffs"]
+        only(cuffs, np.abs(centres(cuffs)[:, 0]) > CUFF_INNER)
+        even_weights(cuffs, src.names)
     if "ranger_collar" in parts:
         collar = parts["ranger_collar"]
         mk.cut(collar, [build.COLLAR_CUT])
         mk.move_weight(collar, src.names, "Head", "neck_01", build.COLLAR_FROM_HEAD / 2)
         mk.move_weight(collar, src.names, "Head", "spine_03", build.COLLAR_FROM_HEAD / (2 - build.COLLAR_FROM_HEAD))
+    if "ranger_vest" in parts:
+        mk.drop_small_pieces(parts["ranger_vest"], CHEST_BUCKLE)
+    if slot == "legs":
+        for o in parts.values():
+            follow_leg(o, lines.leg_at)
+    if "peasant_boots" in parts:
+        close_tops(parts["peasant_boots"], lines)
+    if "ranger_vest" in parts:
+        stand_collar(parts["ranger_vest"], lines.neck)
     return parts
 
 
-def seat(src, name, parts, line, skin_at):
-    """Again after reducing, which moves the surfaces a little. Returns how far the belt line moved each (cm)."""
+def even_weights(o, names):
+    """Spread each vertex's weights among its neighbours', so no edge takes a whole joint's turn."""
+    w, n = mk.weights(o, names), len(o.data.vertices)
+    e = np.array([x.vertices[:] for x in o.data.edges])
+    count = np.bincount(e.ravel(), minlength=n)[:, None]
+    for _ in range(SMOOTHINGS):
+        around = np.zeros_like(w)
+        np.add.at(around, e[:, 0], w[e[:, 1]])
+        np.add.at(around, e[:, 1], w[e[:, 0]])
+        w = (w + around / np.maximum(count, 1)) / 2
+    mk.set_weights(o, names, w)
+
+
+def follow_leg(o, leg):
+    """From the knee down the trousers hang close to the leg, down to one level hem. They keep the artist's weights: with the
+    skin's own, the cloth behind a bent knee turned inside out."""
+    v = mk.positions(o)
+    for i, p in enumerate(v):
+        share = 1 - float(cloth.smooth(p[2], KNEE[1], KNEE[0]))
+        if share <= 0:
+            continue
+        hit, normal = leg(p)[:2]
+        v[i] = p + (hit + normal * np.interp(p[2], *LEG_EASE) - p) * share
+    mk.set_positions(o, v)
+    mk.cut(o, [((0, 0, HEM), (0, 0, -1))])
+
+
+def draw_in(o, chosen, axis, core, off, share):
+    """Move the `chosen` rim of a piece, level, until its inside stands `off` the `core` surface round `axis` (x, y)."""
+    v = mk.positions(o)
+    turn, away = np.arctan2(v[:, 0] - axis[0], v[:, 1] - axis[1]), np.hypot(v[:, 0] - axis[0], v[:, 1] - axis[1])
+    out = v.copy()
+    for i in np.flatnonzero(chosen):
+        beside = chosen & (np.abs((turn - turn[i] + np.pi) % (2 * np.pi) - np.pi) < 0.25)
+        way = np.array([np.sin(turn[i]), np.cos(turn[i]), 0])
+        reach = core.ray_cast(Vector((*axis, v[i, 2])), Vector(way), 0.2)[3]
+        if reach is not None:
+            wanted = reach + off + away[i] - away[beside].min()
+            out[i] = v[i] + way * (min(wanted, away[i] + 0.02) - away[i]) * share(v[i])
+    mk.set_positions(o, out)
+
+
+def stand_collar(o, neck):
+    """Move the vest's standing collar off the neck. Point by point it would crumple, so a whole side moves by what its
+    tightest point needs."""
+    v = mk.positions(o)
+    turn, away = np.arctan2(v[:, 0], v[:, 1] - NECK_AXIS[1]), np.hypot(v[:, 0], v[:, 1] - NECK_AXIS[1])
+    near = np.flatnonzero((away < COLLAR_NEAR) & (v[:, 2] > np.interp(v[:, 1], *NECK_LINE)))
+    ways = np.stack([np.sin(turn), np.cos(turn), np.zeros(len(v))], axis=1)
+    lack = np.zeros(len(v))
+    for i in near:
+        reach = neck.ray_cast(Vector((*NECK_AXIS, min(v[i, 2], JAW - 0.004))), Vector(ways[i]), 0.2)[3]
+        lack[i] = max(reach + NECK_OFF - away[i], 0) if reach is not None else 0
+    for i in near:
+        beside = np.abs((turn[near] - turn[i] + np.pi) % (2 * np.pi) - np.pi)
+        need = (lack[near] * (1 - cloth.smooth(beside, COLLAR_TURN / 2, COLLAR_TURN))).max()
+        v[i] += ways[i] * need * on_neck(v[i], True)
+    mk.set_positions(o, v)
+
+
+def close_tops(o, lines):
+    """A low boot's top drawn in round the trousers, on each leg."""
+    v, legs = mk.positions(o), lines.leg_points
+    for side in (-1, 1):
+        at = legs[(legs[:, 0] * side > 0) & (np.abs(legs[:, 2] - BOOT_TOP[1]) < 0.03)][:, :2]
+        axis = (at.min(axis=0) + at.max(axis=0)) / 2
+        chosen = (v[:, 0] * side > 0) & (v[:, 2] > BOOT_TOP[0])
+        draw_in(o, chosen, axis, lines.leg, BOOT_OFF, lambda p: float(cloth.smooth(p[2], *BOOT_TOP)))
+
+
+def off_arm(o, arm, clearance=0.009):
+    """The cuffs' ends keep off his bare forearms."""
+    v = mk.positions(o)
+    for i, p in enumerate(v):
+        hit, normal, _, away = arm.find_nearest(Vector(p))
+        if hit is not None and away < 0.03 and (gap := (Vector(p) - hit).dot(normal)) < clearance:
+            v[i] = p + np.array(normal) * (clearance - gap)
+    mk.set_positions(o, v)
+
+
+def seat(src, slot, parts, lines):
+    """Onto the shared lines; again after reducing, which moves the surfaces a little. Returns how far the belt line moved each (cm)."""
     moved = {}
-    if P.PIECES[name]["slot"] == "chest":
+    if slot == "chest":
         for part in ("ranger_vest", "peasant_tunic"):
             if part in parts:
-                moved[part] = line.seat(parts[part], src.names)
-                off_neck(parts[part], skin_at, src.names)
+                moved[part] = lines.belt.seat(parts[part], src.names)
+                off_neck(parts[part], lines, src.names, part == "ranger_vest")
     build.seat_sleeves(parts, src.names)
+    if "peasant_cuffs" in parts:
+        mk.tuck(parts["peasant_cuffs"], parts["peasant_tunic"], src.names, lambda p: abs(p[0]), *CUFF_TUCK)
+        off_arm(parts["peasant_cuffs"], lines.arm)
     return moved
 
 
@@ -268,7 +399,7 @@ def drop_hidden(parts, core, names, frames):
         mk.keep_faces(o, seen[owner == i])
 
 
-def atlas(src, parts, recipe, size, path, px_per_m):
+def atlas(src, parts, recipe, size, path, px_per_m, face=None):
     """Pack, bake and save one albedo, with every other object out of the light."""
     objects = list(parts.values())
     for o in bpy.data.objects:
@@ -281,7 +412,7 @@ def atlas(src, parts, recipe, size, path, px_per_m):
     for o in objects:
         px_per_m[o.name] = round(texels(o, size))
     px = paint.bake(objects, recipe, lambda n: src.texture("peasant_tunic" if n == "belt" else "head" if n == "bare_body" else n),
-                    size * build.SUPERSAMPLE, FACE if "head" in parts else None, "male", "head" in parts and "shift" in parts["head"].data.attributes)
+                    size * build.SUPERSAMPLE, face if "head" in parts else None, "male", "head" in parts and "shift" in parts["head"].data.attributes, first=0 if "head" in parts else 1)
     bk.save(bk.halve(px, build.SUPERSAMPLE // 2), path)
 
 
@@ -361,60 +492,62 @@ def hold_normals(o):
     me.attributes.new("held", "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", n.ravel())
 
 
-def run(poses_path, out):
-    report = {"triangles": {}, "texels_per_m": {}, "belt_line_moved_cm": {}}
+def run(args, report):
+    params = json.loads(args.params.read_text())
+    face = {**params["face"], "grounded": True, "painted_hair": True}
+    recipe = {p["part"]: p for p in params["parts"]}
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    src = build.Sources({"skeleton": catalog.SKELETONS["male"]})
-    poses = mk.load_poses(poses_path, ROOT / "data/rigs/quaternius_bone_map.tres", src.names)
+    src = build.Sources(params)
+    poses = mk.load_poses(args.poses, ROOT / params["bone_map"], src.names)
     frames = [poses[c][f] for c, fs in build.VISIBILITY_FRAMES.items() if c in poses for f in fs]
+    report["texels_per_m"], albedo = {}, args.report.parent / "albedo.png"
 
-    body, skin_at = nude(src)
-    build.shape_person(body, FACE, 0, "male")
-    hair.prepare(body["hair_parted"], catalog.PARTS["hair_parted"]["grows"], "male", body["head"])
-    core = thin(body, src.names)
-    drop_hidden([body["eyes"]], (*joined([body["head"]], src.names),), src.names, frames)
-    recipe = {p["part"]: p for p in BODY}
-    atlas(src, body, recipe, BODY_TEXTURE, out / "body.png", report["texels_per_m"])
-    build.reduce_to(list(body.values()), recipe, BODY_TRIANGLES)
-    build.firm_planes(body, "male", skin.between(*skin.FIRMER, FACE))
-    regions, kept, fingers = {}, [], mk.tree(src.take("hands"))
-    for name, o in body.items():
-        where = region_of(name, centres(o), fingers)
-        for r in set(where.tolist()):
-            regions.setdefault(r, []).append((o, where == r))
-    counts = export(src, {f"region_{r}": regions[r] for r in P.REGIONS}, out / "gear_body.glb", out / "body.png")
-    report["triangles"]["body"] = {r: counts[f"region_{r}"] for r in P.REGIONS}
-    for r, sources in regions.items():
-        for i, (o, faces) in enumerate(sources):
-            kept.append(only(mk.copy(o, f"skin_{r}_{i}"), faces))
-    for o in body.values():
-        bpy.data.objects.remove(o)
-
-    belt = src.take("peasant_tunic")
-    split_belt(belt, True)
-    line = BeltLine(belt, src.names)
-    bpy.data.objects.remove(belt)
-    for name, piece in P.PIECES.items():
-        parts = gear(src, name)
-        moved = seat(src, name, parts, line, skin_at)
-        if moved:
-            report["belt_line_moved_cm"][name] = moved
+    body, lines = nude(src)
+    if params["slot"] == "body":
+        build.shape_person(body, face, 0, "male")
+        hair.prepare(body["hair_parted"], catalog.PARTS["hair_parted"]["grows"], "male", body["head"])
+        drop_hidden([body["eyes"]], (*joined([body["head"]], src.names),), src.names, frames)
+        atlas(src, body, recipe, params["texture_size"], albedo, report["texels_per_m"], face)
+        build.reduce_to(list(body.values()), recipe, params["triangle_budget"])
+        in_waistband(body["bare_body"], lines.waistband, src.names)
+        build.firm_planes(body, "male", skin.between(*skin.FIRMER, face))
+        regions, fingers, kept = {}, mk.tree(src.take("hands")), []
+        for name, o in body.items():
+            where = region_of(name, centres(o), fingers)
+            for r in set(where.tolist()):
+                regions.setdefault(r, []).append((o, where == r))
+        counts = export(src, {f"region_{r}": regions[r] for r in G.REGIONS}, args.output, albedo)
+        report["regions"] = {r: counts[f"region_{r}"] for r in G.REGIONS}
+        for r, sources in regions.items():
+            for i, (o, faces) in enumerate(sources):
+                kept.append(only(mk.copy(o, f"skin_{r}_{i}"), faces))
+    else:
+        core = thin(body, src.names)
+        belt = src.take("peasant_tunic")
+        split_belt(belt, True)
+        belt.name = "belt_line"
+        lines.belt = BeltLine(belt, src.names)
+        parts = gear(src, params["slot"], recipe, lines)
+        report["belt_line_moved_cm"] = seat(src, params["slot"], parts, lines)
         drop_hidden(list(parts.values()), core, src.names, frames)
-        recipe = {p["part"]: p for p in piece["parts"]}
-        atlas(src, parts, recipe, piece["texture"], out / f"{name}.png", report["texels_per_m"])
-        build.reduce_to(list(parts.values()), recipe, piece["triangles"])
-        seat(src, name, parts, line, skin_at)
-        counts = export(src, {name: [(o, None) for o in parts.values()]}, out / f"gear_{name}.glb", out / f"{name}.png")
-        report["triangles"].update(counts)
-        kept += parts.values()
-    report["outfits"] = {n: triangles_of(report, w) for n, w in P.OUTFITS.items()}
-    (out / "pieces.json").write_text(json.dumps({"regions": P.REGIONS, "outfits": P.OUTFITS, "pieces": {
-        n: {k: p[k] for k in ("slot", "hides", "fills")} for n, p in P.PIECES.items()}}, indent=1) + "\n")
-    (out / "report.json").write_text(json.dumps(report, indent=1) + "\n")
-    print("BUILT", json.dumps(report))
+        atlas(src, parts, recipe, params["texture_size"], albedo, report["texels_per_m"])
+        build.reduce_to(list(parts.values()), recipe, params["triangle_budget"])
+        seat(src, params["slot"], parts, lines)
+        kept = list(parts.values())
+        counts = export(src, {params["asset_id"]: [(o, None) for o in kept]}, args.output, albedo)
+        report["parts"] = {o.name: len(o.data.polygons) for o in kept}
+        soft = measure.soft(kept)
+        if soft:
+            report["stretch_p99_worst_clip_by_part"] = {o.name: max(measure.stretch([o], src.names, poses).values()) for o in soft}
+    report["triangle_count"] = sum(counts.values())
+    report["textures"] = [{"name": "albedo", "size_after": [params["texture_size"]] * 2}]
+    report["joint_gaps"] = src.gaps
+    if report["triangle_count"] > params["triangle_budget"]:
+        report["errors"].append(f"{report['triangle_count']} triangles, over the budget of {params['triangle_budget']}")
     for o in [o for o in bpy.data.objects if o not in kept]:
         bpy.data.objects.remove(o)
-    bpy.ops.wm.save_as_mainfile(filepath=str(out / "worn.blend"), check_existing=False)  # what check.py measures
+    bpy.data.orphans_purge(do_recursive=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(args.report.parent / "parts.blend"), check_existing=False)
 
 
 def joined(objects, names):
@@ -427,13 +560,21 @@ def joined(objects, names):
     return np.vstack(v), np.vstack(t), np.vstack(w)
 
 
-def triangles_of(report, worn):
-    return sum(report["triangles"][n] for n in worn) + sum(report["triangles"]["body"][r] for r in P.bare(worn))
+def main():
+    ap = argparse.ArgumentParser()
+    for name in ("params", "poses", "output", "report"):
+        ap.add_argument(f"--{name}", type=Path, required=True)
+    args = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.output, args.report = args.output.resolve(), args.report.resolve()
+    report = {"errors": [], "warnings": []}
+    try:
+        run(args, report)
+    except (Exception, SystemExit) as e:
+        traceback.print_exc()
+        report["errors"].append(str(e) or repr(e))
+    report["status"] = "fail" if report["errors"] else "pass"
+    args.report.write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--poses", type=Path, required=True)
-    ap.add_argument("--out", type=Path, required=True)
-    args = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    run(args.poses, args.out.resolve())
+    main()

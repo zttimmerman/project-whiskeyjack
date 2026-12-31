@@ -1,0 +1,253 @@
+{
+ "measured": {
+  "assets/meshes/hero_body.glb": "2ed157a1bc899e0d6a072e93fc95f0966b201ca8b34f972fce42db29a610a9d3",
+  "assets/meshes/gear_belt.glb": "13186b79ac95706664451be54341b1f1cfaba390a92153b9df732a3d10cf316d",
+  "assets/meshes/gear_gambeson.glb": "2c9af13f834eb1c19452c2e2e35b8c844eb9192cf16e08ed9a28837da1d69949",
+  "assets/meshes/gear_greaves.glb": "cf8e5c88b0725a542e4e620f2b25a884aa8e1494cf327380b9e9da42b0655cd8",
+  "assets/meshes/gear_low_boots.glb": "500b8542cde8d18b5233c51ee5204f64978309f8cef4b541c586c344fc5fd5bd",
+  "assets/meshes/gear_trousers.glb": "02122240340c47a5b170f430dbd988e697769b244d95c61f84f0ea5bbfcf9ff3",
+  "assets/meshes/gear_tunic.glb": "9d9800947504f0ce944ad1a8782836e84727836f93b23f1f071660d67e35742e"
+ },
+ "triangles": {
+  "gear_belt": 688,
+  "gear_gambeson": 6890,
+  "gear_greaves": 2067,
+  "gear_low_boots": 2067,
+  "gear_trousers": 1082,
+  "gear_tunic": 3330,
+  "hero_body": {
+   "head": 2596,
+   "hair": 1033,
+   "neck": 134,
+   "throat": 106,
+   "torso": 576,
+   "upper_arms": 348,
+   "forearms": 1134,
+   "hands": 260,
+   "fingers": 898,
+   "legs": 456,
+   "feet": 630
+  }
+ },
+ "today": {
+  "attack_heavy": {
+   "skin": 0.153,
+   "cloth": 1.513,
+   "inside": 1.884
+  },
+  "attack_light": {
+   "skin": 0.134,
+   "cloth": 2.15,
+   "inside": 0.803
+  },
+  "death": {
+   "skin": 0.054,
+   "cloth": 1.967,
+   "inside": 2.51
+  },
+  "dodge_roll": {
+   "skin": 0.462,
+   "cloth": 2.221,
+   "inside": 3.891
+  },
+  "idle": {
+   "skin": 0.023,
+   "cloth": 0.607,
+   "inside": 0.338
+  },
+  "idle_guard": {
+   "skin": 0.023,
+   "cloth": 1.622,
+   "inside": 0.464
+  },
+  "run": {
+   "skin": 0.053,
+   "cloth": 1.993,
+   "inside": 0.632
+  }
+ },
+ "outfits": {
+  "gambeson+trousers+greaves+belt": {
+   "attack_heavy": {
+    "skin": 0.369,
+    "cloth": 1.771,
+    "inside": 2.056,
+    "stretch": 1.034
+   },
+   "attack_light": {
+    "skin": 0.182,
+    "cloth": 2.978,
+    "inside": 0.976,
+    "stretch": 1.053
+   },
+   "death": {
+    "skin": 0.047,
+    "cloth": 2.079,
+    "inside": 2.361,
+    "stretch": 1.087
+   },
+   "dodge_roll": {
+    "skin": 0.757,
+    "cloth": 3.182,
+    "inside": 3.894,
+    "stretch": 1.038
+   },
+   "idle": {
+    "skin": 0.022,
+    "cloth": 1.178,
+    "inside": 0.36,
+    "stretch": 0.976
+   },
+   "idle_guard": {
+    "skin": 0.046,
+    "cloth": 1.348,
+    "inside": 0.539,
+    "stretch": 1.025
+   },
+   "run": {
+    "skin": 0.129,
+    "cloth": 2.1,
+    "inside": 0.991,
+    "stretch": 0.996
+   }
+  },
+  "gambeson+trousers+low_boots+belt": {
+   "attack_heavy": {
+    "skin": 0.371,
+    "cloth": 1.804,
+    "inside": 2.639,
+    "stretch": 1.034
+   },
+   "attack_light": {
+    "skin": 0.179,
+    "cloth": 2.613,
+    "inside": 1.054,
+    "stretch": 1.053
+   },
+   "death": {
+    "skin": 0.048,
+    "cloth": 2.188,
+    "inside": 2.353,
+    "stretch": 1.087
+   },
+   "dodge_roll": {
+    "skin": 0.771,
+    "cloth": 2.566,
+    "inside": 3.936,
+    "stretch": 1.038
+   },
+   "idle": {
+    "skin": 0.023,
+    "cloth": 0.847,
+    "inside": 0.639,
+    "stretch": 0.976
+   },
+   "idle_guard": {
+    "skin": 0.048,
+    "cloth": 1.157,
+    "inside": 0.818,
+    "stretch": 1.025
+   },
+   "run": {
+    "skin": 0.16,
+    "cloth": 2.296,
+    "inside": 1.026,
+    "stretch": 0.996
+   }
+  },
+  "tunic+trousers+greaves+belt": {
+   "attack_heavy": {
+    "skin": 0.037,
+    "cloth": 0.515,
+    "inside": 0.718,
+    "stretch": 1.024
+   },
+   "attack_light": {
+    "skin": 0.031,
+    "cloth": 0.369,
+    "inside": 0.701,
+    "stretch": 1.032
+   },
+   "death": {
+    "skin": 0.14,
+    "cloth": 0.695,
+    "inside": 1.854,
+    "stretch": 1.082
+   },
+   "dodge_roll": {
+    "skin": 0.115,
+    "cloth": 0.896,
+    "inside": 2.2,
+    "stretch": 1.109
+   },
+   "idle": {
+    "skin": 0.0,
+    "cloth": 0.477,
+    "inside": 0.183,
+    "stretch": 0.959
+   },
+   "idle_guard": {
+    "skin": 0.0,
+    "cloth": 0.402,
+    "inside": 0.24,
+    "stretch": 1.006
+   },
+   "run": {
+    "skin": 0.0,
+    "cloth": 0.317,
+    "inside": 0.522,
+    "stretch": 1.013
+   }
+  },
+  "tunic+trousers+low_boots+belt": {
+   "attack_heavy": {
+    "skin": 0.061,
+    "cloth": 0.297,
+    "inside": 0.867,
+    "stretch": 1.024
+   },
+   "attack_light": {
+    "skin": 0.033,
+    "cloth": 0.272,
+    "inside": 0.79,
+    "stretch": 1.032
+   },
+   "death": {
+    "skin": 0.145,
+    "cloth": 0.579,
+    "inside": 1.854,
+    "stretch": 1.082
+   },
+   "dodge_roll": {
+    "skin": 0.115,
+    "cloth": 0.434,
+    "inside": 2.218,
+    "stretch": 1.109
+   },
+   "idle": {
+    "skin": 0.0,
+    "cloth": 0.126,
+    "inside": 0.363,
+    "stretch": 0.959
+   },
+   "idle_guard": {
+    "skin": 0.0,
+    "cloth": 0.19,
+    "inside": 0.514,
+    "stretch": 1.006
+   },
+   "run": {
+    "skin": 0.0,
+    "cloth": 0.191,
+    "inside": 0.73,
+    "stretch": 1.013
+   }
+  }
+ },
+ "outfit_triangles": {
+  "gambeson+trousers+greaves+belt": 15388,
+  "gambeson+trousers+low_boots+belt": 15388,
+  "tunic+trousers+greaves+belt": 13328,
+  "tunic+trousers+low_boots+belt": 13328
+ }
+}

@@ -1,0 +1,4 @@
+{
+	"slots": ["weapon", "helmet", "chest", "legs", "boots", "belt"],
+	"needs": {"belt": "chest"}
+}
