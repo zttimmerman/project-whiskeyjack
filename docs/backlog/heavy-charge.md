@@ -1,13 +1,13 @@
 ---
 id: heavy-charge
 title: "A heavy attack that charges, with its own motion"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: []
 phase: gameplay-2
 branch: feature/heavy-charge
-pr: null
+pr: 131
 updated: 2026-12-31
 ---
 ## Goal
