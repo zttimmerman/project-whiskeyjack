@@ -21,6 +21,7 @@ Use the first row that fits. Decided by the user on 2026-12-23, 2026-12-28 and 2
 |---|---|---|
 | Anything repeated, sized to the grid or needed in variants: walls, floors, ceilings, doors, furniture, clutter, racks, simple weapons | **Scripted:** a seeded Blender generator (Scripted assets, below). Free | `docs/trials/scripted-crypt-set.md` |
 | A human: the player, an NPC, a human enemy | **Shared body:** one body and locked skeleton, artist-made outfits and hair, chosen and dyed in the brief (`source: shared_body`). Free | `docs/trials/shared-base-body.md` |
+| Something the hero puts on and takes off | **Gear:** a body region he hides and a piece fitted to shared lines (`source: gear`; Clothes the hero can take off, below). Free | `docs/trials/swappable-gear.md` |
 | A one-off sculpted hero piece: an ornate helmet, a statue, a carved altar, the shape of a garment | **Live first** in the user's open Blender (live-blender skill), if it's open and they've been told; otherwise a script. It ships as a committed script either way. Free | `docs/backlog/spike-helmet-two-ways.md` |
 | Other rigid armour on a human (plain plate, a bracer) | A script-made or sourced piece | the same item |
 | A creature, or anything the rows above can't do | A sourced CC0 mesh first, then **Tripo** (paid, through the tripo skill) | None shipped yet; `gobkit_Boar` is a stand-in |
@@ -577,15 +578,31 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 
 #### Clothes the hero can take off
 
-A trial so far (`docs/trials/swappable-gear.md`, `scripts/tools/trials/gear/`); villagers stay one mesh. What it taught:
+The hero is one nude body, `hero_body`, and a mesh for each piece he wears (`source: gear`). `scenes/player/GearModel.gd` joins what's worn into one surface. Villagers stay one mesh. Why it works this way: `docs/trials/swappable-gear.md`.
 
-- **Fit each piece to the body and the shared lines** (neck, belt line, waistband, elbow), never to another piece. Then a new piece doesn't reopen the old ones.
-- **Hide skin by whole regions,** switched off by the piece over them. Split hands from fingers: a glove and the hand under it are the same shape and flicker.
-- **Never drop a face because another garment covers it:** that one can come off. Drop it against the piece itself and a thinned body, with none of that body at the shoulders, hands and feet, where it's wider than the clothes or too thin and punches holes.
-- **Push a collar level, away from the neck's middle.** Along the skin's normals it goes ragged under the jaw.
-- **Join what's worn into one surface** at each change of clothes. Godot charges about 0.25 ms a frame for every skinned surface, so eight pieces cost six times one mesh.
-- **Two pieces that fill the same space** (long cuffs, bracers) are a rule in `pieces.py`, not a fitting job.
-- **Godot exits 0 after a script error.** A photo run has to look for `SCRIPT ERROR` in its output.
+**Adding a piece:**
+
+1. **Get the packs** (next section), and run `python3 scripts/gear/gear.py build` once: checking needs every piece built on this machine.
+2. **Copy the nearest `assets/briefs/gear_*.yaml`.** Set `slot`, the body regions it `hides`, its `parts` and dyes, and the budget from the art bible (the dressed hero). `gear_catalog.REGIONS` lists the regions. Hide a region only if the piece covers all of it.
+3. **Fit it, only if it needs it,** in `gear()` and `seat()` in `scripts/gear/build_gear.py`: to the body and the shared lines (neck, belt line, waistband, knee, elbow), never to another piece. A chest piece gets the neck and belt line from `seat()`: add its part's name there.
+4. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all`. That also rewrites `data/gear/pieces.json`, which the game reads.
+5. **Measure:** `python3 scripts/gear/gear.py check` (about a minute). It tries every full outfit in every clip and compares it with the one-mesh hero the user approved. Each number names the parts and the height on him where it's worst.
+6. **Look:** `python3 scripts/gear/gear.py photos [stand] [close] [move] [bare] [only=<outfit>]`, in `.replay-out/gear/photos/`. Check the collar from behind, the waist, the hems and the knees at full size.
+7. **Make the item** in `data/items/`: `type = 1`, `slot`, `gear = "<asset id>"`.
+
+**A new slot** is one word in `data/gear/slots.json` (and `needs`, if it can't be worn without another). The inventory, saves, menu and checks read it from there. The joined shader has room for 8 albedos, body included.
+
+**CI fails** a piece that's stale, over budget or over a limit, an outfit nobody measured, and armour whose item and piece disagree. A miss that's known and reported goes in `data/gear/pending.json` with its number: it may not get worse, and must be dropped once it's fixed. Never put one there to get past the check.
+
+**Traps:**
+
+- **Never drop a face because another garment covers it:** that one can come off. Drop it against the piece itself and a thinned body.
+- **Metal came out nearly white** when a piece's atlas had no head in it: the empty atlas counted as part 0. `paint.bake(first=1)`.
+- **Cloth that stretches at an elbow** may only have lost its hidden, unstretched faces, which moves the 99th percentile. Cut what's always covered, then even out the weights (`even_weights`): the tunic went from 1.22 to 1.11 times the artist's.
+- **Trousers over a shin keep the artist's weights.** With the skin's own they turned inside out behind a bent knee.
+- **A standing collar has no room between his full neck and a hood.** Moved off the skin point by point it crumples; moved a side at a time it comes through the hood. The one-mesh hero slims the neck instead (`build.seat_neck`): `gambeson-collar`.
+- **Godot exits 0 after a script error.** `gear.py photos` looks for `SCRIPT ERROR` itself.
+- **Mesh edits in `scripts/gear/` don't touch the villagers;** any edit in `scripts/shared_body/` does.
 
 ### Getting the outfit packs
 

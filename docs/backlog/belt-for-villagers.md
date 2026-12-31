@@ -16,7 +16,7 @@ One belt for the hero and the villagers, so pouches and herbs hang from it and `
 
 ## Scope
 
-- `belt` in `catalog.PARTS`, split from the loose tunic; the tunics lose theirs and sit on the belt line (`BeltLine` in `scripts/tools/trials/gear/build_gear.py`)
+- `belt` in `catalog.PARTS`, split from the loose tunic; the tunics lose theirs and sit on the belt line (`BeltLine` in `scripts/gear/build_gear.py`)
 - `belt` in every tunic brief except those with a bib apron; delete `clothes.belt_off`
 - The women's belt line, which the trial didn't try
 

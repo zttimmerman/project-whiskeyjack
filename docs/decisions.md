@@ -68,6 +68,7 @@ Settled choices with their one-line reasons. Read this before re-opening any of 
 
 Moved from the session handoff on 2026-10-02. Each one-off item it created is named in brackets.
 
+- **2026-12-30: the hero's gear is swappable,** in six slots: weapon, helmet, chest, legs, boots, belt. He may wear up to 20,000 triangles, dressed; everyone else keeps 15,000. Villagers stay one mesh. Gloves, a cloak, jewellery and a shirt wait in `gear-later-slots` (`decide-gear-slots`, `docs/trials/swappable-gear.md`).
 - **2026-12-29:** kinds of head come from MakeHuman's CC0 shape data, carried onto our heads by position (`people-variety`); none of its code is used.
 - **2026-12-29:** ordinary, living Hessane villagers may wear dark olive, and undyed linen as the main cloth of a shirt or tunic; never linen on the old or the hooded, who would read as skeletons from a distance. Keepers stay in peat and oak (`decide-hessane-commoner-dyes`).
 - **2026-12-29:** roofed crypt interiors use a dimmed warm key (`decide-crypt-lighting`). The player is `line_soldier` at 15,000 triangles, upright, with the guard only while locked on (`decide-player-detail-and-stance`). Artist-made clothes are judged against the artist's own stretch (`decide-outfit-edge-stretch`). Shared-body characters leave Fix Silhouette off, because their skeleton is the animation packs' own.

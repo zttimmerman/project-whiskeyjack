@@ -1,12 +1,12 @@
 ---
 id: gear-to-ship
 title: "Put the swappable gear in the game"
-status: proposed
+status: in-progress
 kind: feature
 targets: []
 after: [decide-gear-slots, inventory-menu]
 phase: C
-branch: null
+branch: feature/gear-to-ship
 pr: null
 updated: 2026-12-30
 ---

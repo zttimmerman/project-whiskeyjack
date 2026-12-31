@@ -1,7 +1,7 @@
 ---
 id: decide-gear-slots
 title: "Which gear slots does the hero get, and how many triangles may he wear?"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: [spike-swappable-gear]
@@ -10,22 +10,15 @@ branch: null
 pr: null
 updated: 2026-12-30
 ---
-## Question
+## Goal
 
-1. Which slots does the hero have, besides the weapon?
-2. His limit is 15,000 triangles. In the gambeson he's at 14,953, so a helmet or a cloak goes over it. Does the hero get a higher limit?
+Settle the hero's slots and his triangle limit before the swappable gear ships.
 
-## Options
+## Outcome
 
-**Slots**
-- **A:** helmet, chest, legs, boots, belt now; gloves and cloak later
-- **B:** all seven at once
-- **C:** today's three (helmet, chest, boots), with trousers and belt fixed
+The user, 2026-12-30, from the trial's photo page ("Swappable gear looks incredible!"):
 
-**Triangles**
-- **A:** a higher limit for the hero only, for example 20,000. There's one of him, and villagers keep 15,000
-- **B:** keep 15,000 and thin the gambeson and boots to make room, which costs detail
+1. **Slots:** weapon, helmet, chest, legs, boots and belt now. "cloaks and gloves are fine to descope as long as they sit on an epic/milestone somewhere": `gear-later-slots`.
+2. **Triangles:** 20,000 for the dressed hero only; everyone else keeps 15,000. "Yes raise the detail limit if need to be account for clothing. We're trying to maintain graphical consistency (late PS2 early PS3 era), not be so rigid we drop good gameplay features." The number lives in `docs/art-bible.md`.
 
-## Recommendation
-
-A and A. Gloves can't be worn with the tunic, whose long cuffs fill the forearm, so they'd often be greyed out. The cloak doesn't sit right on men yet (`cloaks-on-men`). Both fit in later without redoing anything. Numbers: `docs/trials/swappable-gear.md`.
+Necklaces, rings, earrings and a shirt slot were asked about, not decided: `gear-later-slots`.
