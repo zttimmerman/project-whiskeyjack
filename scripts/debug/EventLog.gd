@@ -10,7 +10,10 @@ extends Node
 ##
 ## Events and their fields (besides "frame" and "event"):
 ##   attack_started  actor, kind (light | heavy | melee | ranged), combo_index and damage (player)
-##                   and contact_frame (player: the frame its clip says it lands on)
+##                   and contact_frame (a player's light: the frame its clip says it lands on)
+##   attack_released actor, held_s, damage, contact_frame   (the player lets go of a heavy. A light whose
+##                   button stays down starts a second attack, the heavy, 0.15 s after its own)
+##   charge_full     actor
 ##   attack_cut      actor                   (a hit cut the player's attack short)
 ##   attack_windup   actor                   (an enemy's tell begins: logged with its attack_started)
 ##   attack_release  actor, kind (ranged)    (the arrow leaves; the draw is windup to release)

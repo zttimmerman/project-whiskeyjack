@@ -167,7 +167,10 @@ def _hitbox_sync(check, events):
         if not opens:
             continue
         swing = {"kind": start.get("kind"), "press": start["frame"], "open": opens[0]["frame"]}
-        if "contact_frame" in start:
+        released = [e for e in of(events, "attack_released", actor=PLAYER) if start["frame"] <= e["frame"] < until]
+        if released:  # a heavy lands when he lets go
+            swing["contact"] = released[0]["contact_frame"]
+        elif "contact_frame" in start:
             swing["contact"] = start["contact_frame"]
         elif start.get("kind") in contact_frames:
             swing["contact"] = start["frame"] + int(contact_frames[start["kind"]])
