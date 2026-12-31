@@ -1,7 +1,7 @@
 # CLAUDE.md — 3D Low-Poly Action RPG (Godot 4)
 
 ## Project Overview
-This is a 3D open-world RPG built in Godot 4. **Gameplay** follows the Elder Scrolls, Fallout (gameplay, not setting) and The Witcher: exploration, quests with choices, character growth, hub-and-spoke areas built to open up later. **Combat** is Witcher-style third-person action: lock-on, dodge, light and heavy attacks, RPG stats underneath. **The look** draws on early PS1/PS2-era games (early Final Fantasy, Legend of Dragoon, early Zelda 3D): stylized low-poly with generous budgets in a dark epic fantasy after the Souls series and The Witcher: restrained earthy colour with saturated accents, readable silhouettes, and simple albedo-only textures over realism. **`docs/design-bible.md` governs how it plays** (camera, combat, encounters, levels, RPG systems, with measurable targets). `docs/art-bible.md` governs how it looks, and `docs/world/` governs what it's about.
+This is a 3D open-world RPG built in Godot 4. **Gameplay** follows the Elder Scrolls, Fallout (gameplay, not setting) and The Witcher: exploration, quests with choices, character growth, hub-and-spoke areas built to open up later. **Combat** is Witcher-style third-person action: lock-on, dodge, light and heavy attacks, RPG stats underneath. **The look** draws on early PS1/PS2-era games (early Final Fantasy, Legend of Dragoon, early Zelda 3D): stylized low-poly with generous budgets in a dark epic fantasy after the Souls series and The Witcher: restrained earthy colour with saturated accents, readable silhouettes, and simple albedo-only textures over realism. **`docs/design-bible.md` governs how it plays** (camera, combat, encounters, levels, RPG systems, with measurable targets). `docs/art-bible.md` governs how it looks, and `docs/world/` governs what it's about. **Before writing any quest, dialogue, item text, name, place, creature or character, read the `lore` skill.** `docs/world/08-ages.md` is the author's truth, and `docs/world/canon.json` is the only list of names.
 
 ---
 
@@ -95,7 +95,7 @@ res://
     ├── fonts/
     └── sources.json         # provenance of every downloaded asset (CC0 only)
 ```
-Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blender, tripo, godot-mcp, playtest-branch), `.claude/agents/` (asset-judge, package-worker), `.claude/hooks/` (the Godot MCP guard), `.mcp.json` (the Godot MCP server), `.github/workflows/ci.yml` and `ci/` (CI and its baselines), `.githooks/` (pre-commit and pre-push), `tests/` (gdUnit4 suites, replay scenarios, critical paths), and the gitignored `.tripo-out/` (raw Tripo downloads, spend records, scratch work), `.downloads/` (CC0 packs) and `.replay-out/` and `reports/` (replay and test output).
+Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blender, tripo, godot-mcp, playtest-branch, lore), `.claude/agents/` (asset-judge, package-worker), `.claude/hooks/` (the Godot MCP guard), `.mcp.json` (the Godot MCP server), `.github/workflows/ci.yml` and `ci/` (CI and its baselines), `.githooks/` (pre-commit and pre-push), `tests/` (gdUnit4 suites, replay scenarios, critical paths), and the gitignored `.tripo-out/` (raw Tripo downloads, spend records, scratch work), `.downloads/` (CC0 packs) and `.replay-out/` and `reports/` (replay and test output).
 
 ---
 
