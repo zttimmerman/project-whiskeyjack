@@ -10,6 +10,7 @@ The lint requires every `QuestManager.<name>` to be a func, var, const or signal
 The names half (ci/lore_names.py) plants one mistake of each kind and expects it to be caught, and
 expects today's data to pass.
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -71,6 +72,7 @@ CANON = {
         {"name": "Idrenna", "status": "canon"},
         {"name": "Throne", "status": "canon"},
         {"name": "Elder", "status": "canon", "pending": "retired"},
+        {"name": "Stillreach", "status": "retired", "use": "Palewatch"},
         {"name": "Greywatch", "status": "retired", "use": "Fort Dremmel"},
         {"name": "the Tread", "status": "author"},
         {"name": "the Kept", "status": "proposed"},
@@ -194,17 +196,37 @@ class CanonFile(unittest.TestCase):
         text = "# Glossary (cap: 25 entries)\n1. **Varneth**: a\n"
         self.assertTrue(any("Varneth" in p for p in lore_names.check_canon({"ordinary": [], "names": []}, glossary=text)))
 
+    def test_glossary_may_hold_a_proposed_name(self):
+        text = "# Glossary (cap: 25 entries)\n1. **Tethrane**: a\n"
+        data = {"ordinary": [], "names": [{"name": "Tethrane", "status": "proposed", "source": "06-glossary.md"}]}
+        self.assertEqual(lore_names.check_canon(data, glossary=text), [])
+
+    def test_retired_name_in_the_world_docs_fails(self):
+        problems = lore_names.check_docs({"a.md": "It lies.\nThe Stillreach raises them."}, lore_names.Canon(CANON))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("a.md:2", problems[0])
+
+    def test_stillreach_and_elder_are_refused_in_game_text(self):
+        canon = lore_names.Canon(json.loads(lore_names.CANON.read_text()))
+        for text in ("the Stillreach", "ask the Elder"):
+            self.assertIn("retired", lore_names.check_text(text, canon, WORDS)[0], text)
+
     def test_todays_canon_and_data_pass(self):
         self.assertEqual(lore_names.lint(), [])
 
 
-class DraftPage(unittest.TestCase):
+class WorldPages(unittest.TestCase):
+    PAGES = Path(ROOT) / "docs" / "world" / "diagrams"
+
     def test_committed_page_matches_its_generator(self):
-        draft = Path(ROOT) / "docs" / "world" / "draft"
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "page.html"
-            subprocess.run([sys.executable, str(draft / "diagrams.py"), str(out)], check=True)
-            self.assertEqual(out.read_bytes(), (draft / "ages-and-reaches-draft.html").read_bytes())
+            subprocess.run([sys.executable, str(self.PAGES / "diagrams.py"), str(out)], check=True)
+            self.assertEqual(out.read_bytes(), (self.PAGES / "the-stair-and-the-rope.html").read_bytes())
+
+    def test_the_users_frozen_page_never_changes(self):
+        page = (self.PAGES / "ages-and-reaches.html").read_bytes()
+        self.assertEqual(hashlib.sha256(page).hexdigest(), "1338d66e018433085103033945d9a48d65248718409d5e51719f4b1b435c6eca")
 
 
 if __name__ == "__main__":
