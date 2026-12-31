@@ -72,7 +72,7 @@ CANON = {
         {"name": "Idrenna", "status": "canon"},
         {"name": "Throne", "status": "canon"},
         {"name": "Elder", "status": "canon", "pending": "retired"},
-        {"name": "Stillreach", "status": "retired", "use": "Palewatch"},
+        {"name": "Stillreach", "status": "retired", "use": "the Long Wake"},
         {"name": "Greywatch", "status": "retired", "use": "Fort Dremmel"},
         {"name": "the Tread", "status": "author"},
         {"name": "the Kept", "status": "proposed"},
@@ -206,9 +206,9 @@ class CanonFile(unittest.TestCase):
         self.assertEqual(len(problems), 1)
         self.assertIn("a.md:2", problems[0])
 
-    def test_stillreach_and_elder_are_refused_in_game_text(self):
+    def test_replaced_names_are_refused_in_game_text(self):
         canon = lore_names.Canon(json.loads(lore_names.CANON.read_text()))
-        for text in ("the Stillreach", "ask the Elder"):
+        for text in ("the Stillreach", "ask the Elder", "the Palewatch", "under Palewatch"):
             self.assertIn("retired", lore_names.check_text(text, canon, WORDS)[0], text)
 
     def test_todays_canon_and_data_pass(self):
