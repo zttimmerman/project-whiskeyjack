@@ -1,7 +1,7 @@
 ---
 id: decide-flinch-weight
 title: "How much a hit interrupts the hero"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: [hit-feedback]
@@ -10,16 +10,11 @@ branch: null
 pr: null
 updated: 2026-12-30
 ---
-## Question
+## Goal
 
-When an enemy hits him, how much does it cost besides health? The design bible says a flinch of 0.2 s, at most once a second, that never cancels a dodge. It doesn't say what happens to his swing.
+Choose what a hit costs the hero besides health: only a held step, or his swing too.
 
-## Options
+## Outcome
 
-- **A. As built.** For 0.2 s his feet stop. A swing under way finishes, an attack pressed in that moment comes as the flinch ends, and he can always dodge
-- **B. It also cuts his swing short.** Trading blows gets worse, and dodging matters more, closer to The Witcher
-- **C. Only the look.** His body jolts and he keeps full control
-
-## Recommendation
-
-A. Play it, and go to B if trading blows with a levy feels too safe.
+**It cuts his swing short** (user, 2026-12-30: "Leaning towards interrupt"). The details are the orchestrator's: a light attack is cut while its blow hasn't landed, a heavy goes through once it's
+committed, once a second at most, and a dodge is never cancelled. Built by `combat-feel-2`; the rule is in design bible §3.

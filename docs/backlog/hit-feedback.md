@@ -1,7 +1,7 @@
 ---
 id: hit-feedback
 title: "Hit flash, enemy health bar, player flinch; no hit effects on dodged hits"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: []
@@ -14,18 +14,7 @@ updated: 2026-12-30
 
 Every hit reads (§3 feedback, proposed).
 
-## Scope
+## Outcome
 
-- hit flash on the target, 0.08–0.12 s
-- a health bar on the locked or recently damaged enemy
-- a player flinch when hit, 0.2 s, at most one per second
-- hit-stop and hit effects never fire on an i-framed hit (today they do)
-
-## Acceptance
-
-- tests first for the flinch limit and the i-framed case
-- a playtest for the read
-
-## Serves
-
-§3 feedback on every hit.
+Merged as PR #118: the flash, the enemies' health bar, the hero's flinch, and no effects on a dodged hit. The user played it: the bar and the idea of a flash stay, the flash on the hero looks "a bit too ghosty", and a hit should
+interrupt his swing. Both are in `combat-feel-2`.
