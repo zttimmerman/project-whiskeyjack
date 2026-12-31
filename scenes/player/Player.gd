@@ -6,6 +6,11 @@ signal inventory_toggled
 const HeldProps := preload("res://scripts/combat/HeldProps.gd")
 const WorldRay := preload("res://scripts/combat/WorldRay.gd")
 const InteractFinder := preload("res://scripts/interaction/InteractFinder.gd")
+const FlinchPose := preload("res://scripts/combat/FlinchPose.gd")
+## A hit holds his feet and his next attack this long, at most this often, so he can't be stun-locked (§3). A swing or
+## a roll under way goes on, and he can always dodge
+const FLINCH_TIME := 0.2
+const FLINCH_INTERVAL := 1.0
 const SIGHT_HEIGHT := 0.8  # lock-on sight runs between both bodies at this height, as EventLog.line_of_sight
 const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull mask (value 2 = layer 2)
 
@@ -53,6 +58,11 @@ var _dodge_dir: Vector3 = Vector3.FORWARD
 var _dodge_elapsed: float = 0.0
 var _recovery_timer: float = 0.0
 
+var _flinch_timer: float = 0.0
+var _flinch_wait: float = 0.0  # until a hit may make him flinch again
+var _flinch_pose: FlinchPose = null
+var _waiting_attack: StringName = &""  # pressed during a flinch: it comes as the flinch ends
+
 var _lock_on_target: Node3D = null
 var _lock_on_candidates: Array[Node3D] = []
 var _lock_on_index: int = 0
@@ -94,6 +104,12 @@ func _ready() -> void:
 		stats.died.connect(die)
 	if is_instance_valid(hitbox):
 		hitbox.hit.connect(_on_hitbox_hit)
+	if is_instance_valid(hurtbox):
+		hurtbox.hurt.connect(_on_hurt)
+	for skeleton in $PlayerModel.find_children("*", "Skeleton3D", true, false):
+		_flinch_pose = FlinchPose.new()
+		skeleton.add_child(_flinch_pose)
+		break
 	if _anim_player:
 		_anim_player.animation_finished.connect(_on_animation_finished)
 		_play_anim("idle")
@@ -154,17 +170,19 @@ func _poll_gameplay_actions() -> void:
 	if Input.is_action_just_pressed("interact"):
 		interact()
 
-	if Input.is_action_just_pressed("attack_light") and _can_act() and _attack_timer <= 0.0:
-		_attack_light()
-
-	if Input.is_action_just_pressed("attack_heavy") and _can_act() and _attack_timer <= 0.0:
-		_attack_heavy()
+	for attack: StringName in [&"attack_light", &"attack_heavy"]:
+		if Input.is_action_just_pressed(attack):
+			if is_flinching():
+				_waiting_attack = attack
+			else:
+				_try_attack(attack)
 
 
 func _physics_process(delta: float) -> void:
 	_poll_gameplay_actions()
 	_validate_lock_on()
 	_apply_gravity(delta)
+	_tick_flinch(delta)
 
 	if _is_dodging:
 		_tick_dodge(delta)
@@ -172,7 +190,11 @@ func _physics_process(delta: float) -> void:
 		_tick_swing(delta)
 	else:
 		_recovery_timer = maxf(_recovery_timer - delta, 0.0)
-		_move(delta)
+		if is_flinching():
+			_slow_to_a_stop(delta)
+			_face_lock_on_target(delta)
+		else:
+			_move(delta)
 
 	_tick_attack(delta)
 	move_and_slide()
@@ -209,11 +231,14 @@ func _move(delta: float) -> void:
 		if not _lock_on_target:
 			rotation.y = lerp_angle(rotation.y, atan2(-move_dir.x, -move_dir.z), 10.0 * delta)
 	else:
-		# Decelerate
-		velocity.x = move_toward(velocity.x, 0.0, move_speed * 10.0 * delta)
-		velocity.z = move_toward(velocity.z, 0.0, move_speed * 10.0 * delta)
+		_slow_to_a_stop(delta)
 
 	_face_lock_on_target(delta)
+
+
+func _slow_to_a_stop(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, move_speed * 10.0 * delta)
+	velocity.z = move_toward(velocity.z, 0.0, move_speed * 10.0 * delta)
 
 
 # Always face lock-on target regardless of movement
@@ -248,6 +273,7 @@ func _dodge() -> void:
 	# A dodge past the active frames cancels the rest of the swing
 	_swing_timer = 0.0
 	_lunge_timer = 0.0
+	_end_flinch()
 	_is_dodging = true
 	_dodge_timer = dodge_duration
 	_dodge_elapsed = 0.0
@@ -286,6 +312,19 @@ func _tick_dodge(delta: float) -> void:
 # Not mid-roll and past the recovery after it: a dodge or an attack may start
 func _can_act() -> bool:
 	return not _is_dodging and _recovery_timer <= 0.0
+
+
+func _can_attack() -> bool:
+	return _can_act() and _attack_timer <= 0.0
+
+
+func _try_attack(attack: StringName) -> void:
+	if not _can_attack():
+		return
+	if attack == &"attack_heavy":
+		_attack_heavy()
+	else:
+		_attack_light()
 
 
 # ── Camera ────────────────────────────────────────────────────────────────────
@@ -482,6 +521,43 @@ func _on_hitbox_hit(_target: Node, _damage: int) -> void:
 		camera_shake(0.05, 0.3)
 
 
+func _on_hurt(_hitbox: HitboxComponent, _amount: int) -> void:
+	if _is_dodging or _flinch_wait > 0.0 or (stats and stats.current_hp <= 0):
+		return
+	_flinch_timer = FLINCH_TIME
+	_flinch_wait = FLINCH_INTERVAL
+	if _flinch_pose:
+		_flinch_pose.progress = 0.0
+		_flinch_pose.active = true
+	if EventLog.enabled:
+		EventLog.log_event("flinch", {"actor": EventLog.label(self), "duration_s": FLINCH_TIME})
+
+
+func is_flinching() -> bool:
+	return _flinch_timer > 0.0
+
+
+func _tick_flinch(delta: float) -> void:
+	_flinch_wait = maxf(_flinch_wait - delta, 0.0)
+	if not is_flinching():
+		return
+	_flinch_timer -= delta
+	if _flinch_pose:
+		_flinch_pose.progress = clampf(1.0 - _flinch_timer / FLINCH_TIME, 0.0, 1.0)
+	if _flinch_timer <= 0.0001:  # float steps of 1/60 mustn't add a frame
+		var attack := _waiting_attack
+		_end_flinch()
+		if attack:
+			_try_attack(attack)
+
+
+func _end_flinch() -> void:
+	_flinch_timer = 0.0
+	_waiting_attack = &""
+	if _flinch_pose:
+		_flinch_pose.active = false
+
+
 func camera_shake(intensity: float, duration: float) -> void:
 	camera_rig.shake(intensity, duration)
 
@@ -632,6 +708,7 @@ func die() -> void:
 		EventLog.log_event("death", {"actor": EventLog.label(self)})
 	emit_signal("died")
 	_interact_target = null
+	_end_flinch()
 	set_physics_process(false)
 	set_process_input(false)
 	velocity = Vector3.ZERO

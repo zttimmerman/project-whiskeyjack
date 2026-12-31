@@ -12,9 +12,13 @@ const PLAYER_HURT_LAYER := 1
 const ENEMY_HURT_LAYER := 4
 
 var _player: CharacterBody3D
+var _world: Node3D  # the running scene, which particles and sounds are added to
 
 
 func before_test() -> void:
+	_world = Node3D.new()
+	get_tree().root.add_child(_world)
+	get_tree().current_scene = _world
 	var ground := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
@@ -38,6 +42,8 @@ func after_test() -> void:
 		Input.action_release(action)
 	# A hit-stop still running would freeze the next test's first frames
 	await get_tree().create_timer(0.2, true, false, true).timeout
+	get_tree().current_scene = null
+	_world.free()
 
 
 func _frames(count: int) -> void:
@@ -114,6 +120,7 @@ func test_flash_covers_what_the_hero_wears() -> void:
 func test_flash_lasts_a_tenth_of_a_second() -> void:
 	for heavy: bool in [false, true]:
 		var levy := _levy(Vector3(5, BODY_Y, 0))
+		await _frames(5)  # past the long frame that loaded it
 		_strike(levy.position, ENEMY_HURT_LAYER, heavy, 1)
 		for _i in 60:
 			if _flashing(levy):
@@ -192,12 +199,14 @@ func test_player_flinch_lasts_a_fifth_of_a_second() -> void:
 	while Engine.time_scale == 0.0:
 		await _frames(1)
 	var ran := 0
+	var slowest := INF
 	while _player.is_flinching() and ran < 60:
+		slowest = minf(slowest, Vector2(_player.velocity.x, _player.velocity.z).length())
 		await _frames(1)
 		ran += 1
 	assert_float(ran / HZ).is_between(0.2 - 2.0 / HZ, 0.2 + 2.0 / HZ)
 	# His feet stopped, and go again
-	assert_float(Vector2(_player.velocity.x, _player.velocity.z).length()).is_less(0.5)
+	assert_float(slowest).is_less(0.5)
 	await _frames(3)
 	assert_float(Vector2(_player.velocity.x, _player.velocity.z).length()).is_greater(4.0)
 
@@ -244,6 +253,22 @@ func test_he_can_dodge_out_of_a_flinch() -> void:
 	assert_bool(_player.is_flinching()).is_false()
 
 
+# The hit holds his answer back; it doesn't swallow the press
+func test_an_attack_pressed_in_a_flinch_comes_as_it_ends() -> void:
+	await _strike(_player.position)
+	while Engine.time_scale == 0.0:
+		await _frames(1)
+	Input.action_press("attack_light")
+	await _frames(2)
+	Input.action_release("attack_light")
+	assert_bool(_player.is_flinching()).is_true()
+	assert_bool(_player.hitbox.is_active()).is_false()
+	while _player.is_flinching():
+		await _frames(1)
+	await _frames(1)
+	assert_bool(_player.hitbox.is_active()).override_failure_message("the press was lost").is_true()
+
+
 # The flinch lays over the clip that plays: a swing goes on, and his head and chest jolt
 func test_flinch_moves_the_body_and_leaves_the_clip_alone() -> void:
 	var skeleton := _player.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
@@ -254,17 +279,14 @@ func test_flinch_moves_the_body_and_leaves_the_clip_alone() -> void:
 	await _strike(_player.position)
 	assert_bool(_player.is_flinching()).is_true()
 	assert_str(_player._anim_player.current_animation).is_equal("attack_light")
-	var most := [0.0]
-	skeleton.skeleton_updated.connect(
-		func() -> void:
-			var clip := skeleton.get_bone_pose_rotation(chest)
-			var parent := skeleton.get_bone_global_pose(skeleton.get_bone_parent(chest)).basis
-			var drawn := (parent.inverse() * skeleton.get_bone_global_pose(chest).basis).get_rotation_quaternion()
-			most[0] = maxf(most[0], rad_to_deg(clip.angle_to(drawn)))
-	)
+	var most := 0.0
+	var drawn: Array[Quaternion] = [skeleton.get_bone_pose_rotation(chest)]
+	skeleton.skeleton_updated.connect(func() -> void: drawn[0] = skeleton.get_bone_pose_rotation(chest))
 	while _player.is_flinching():
 		await get_tree().process_frame
-	assert_float(most[0]).override_failure_message("his chest moved %.1f degrees" % most[0]).is_greater(4.0)
+		# Between frames the skeleton holds the clip's own pose again
+		most = maxf(most, rad_to_deg(drawn[0].angle_to(skeleton.get_bone_pose_rotation(chest))))
+	assert_float(most).override_failure_message("his chest moved %.1f degrees" % most).is_greater(4.0)
 
 
 func test_a_killing_blow_is_no_flinch() -> void:

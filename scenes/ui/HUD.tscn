@@ -4,11 +4,14 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sting_you_died.ogg" id="2_sting"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LockOnReticle.tscn" id="3_reticle"]
 [ext_resource type="PackedScene" path="res://scenes/ui/InteractPrompt.tscn" id="4_prompt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EnemyHealthBars.tscn" id="5_enemy_bars"]
 
 [node name="HUD" type="Control"]
 script = ExtResource("1_hud")
 anchor_right = 1.0
 anchor_bottom = 1.0
+
+[node name="EnemyHealthBars" parent="." instance=ExtResource("5_enemy_bars")]
 
 [node name="LockOnReticle" parent="." instance=ExtResource("3_reticle")]
 

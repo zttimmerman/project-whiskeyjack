@@ -272,6 +272,18 @@ border_width_bottom = 2
 border_color = Color(0.451, 0.4196, 0.4, 1)
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="enemy_health"]
+bg_color = Color(0.03, 0.025, 0.022, 0.9)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="enemy_health_fill"]
+bg_color = Color(0.7804, 0.1216, 0.0784, 1)
+anti_aliasing = false
+
 [resource]
 default_font = SubResource("font_text")
 default_font_size = 23
@@ -443,3 +455,6 @@ PlateTitle/colors/font_color = Color(1, 0.8, 0.502, 1)
 PlateTitle/constants/line_spacing = -6
 PlateTitle/font_sizes/font_size = 25
 PlateTitle/fonts/font = SubResource("font_strong")
+EnemyHealth/base_type = &"ProgressBar"
+EnemyHealth/styles/background = SubResource("enemy_health")
+EnemyHealth/styles/fill = SubResource("enemy_health_fill")

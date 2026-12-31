@@ -59,5 +59,6 @@ func _on_area_entered(area: Area3D) -> void:
 					"iframed": (area as HurtboxComponent).invincible
 				}
 			)
-		emit_signal("hit", area.get_parent(), damage)
-		GameManager.trigger_hit_stop(0.12 if is_heavy else 0.06)
+		# A blow met by i-frames didn't land (§3): no shake, and an arrow flies on. The hurtbox does the rest
+		if not (area as HurtboxComponent).invincible:
+			emit_signal("hit", area.get_parent(), damage)
