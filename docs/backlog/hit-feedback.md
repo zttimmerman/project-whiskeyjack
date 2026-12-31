@@ -1,14 +1,14 @@
 ---
 id: hit-feedback
 title: "Hit flash, enemy health bar, player flinch; no hit effects on dodged hits"
-status: proposed
+status: in-progress
 kind: feature
 targets: []
 after: []
 phase: gameplay-2
-branch: null
+branch: feature/hit-feedback
 pr: null
-updated: 2026-10-02
+updated: 2026-12-30
 ---
 ## Goal
 

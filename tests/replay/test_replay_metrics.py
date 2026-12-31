@@ -355,6 +355,29 @@ class Evaluate(unittest.TestCase):
             self.assertEqual(rm.main(["--scenario", scenario, "--log", log, "--quiet"]), 1)
 
 
+class HitFeedback(unittest.TestCase):
+    def value(self, name, events):
+        return rm.compute({"id": name}, events)["value"]
+
+    def test_a_dodged_blow_sets_nothing_off(self):
+        block = ev(9, "iframe_block", target="Player", attacker="A")
+        self.assertIsNone(self.value("dodged_hit_effects", []))
+        self.assertEqual(self.value("dodged_hit_effects", [block, ev(8, "hit_stop", duration_s=0.06)]), 0)
+        self.assertEqual(self.value("dodged_hit_effects", [block, ev(9, "hit_stop", duration_s=0.06)]), 1)
+        self.assertEqual(self.value("dodged_hit_effects", [block, ev(9, "flinch", actor="Player")]), 1)
+
+    def test_another_blow_landing_on_the_same_frame_is_its_own(self):
+        events = [ev(9, "iframe_block", target="Player", attacker="A"), ev(9, "hit_stop", duration_s=0.06),
+                  ev(9, "damage_taken", target="A", attacker="Player"), ev(9, "hit_flash", target="A")]
+        self.assertEqual(self.value("dodged_hit_effects", events), 0)
+
+    def test_every_landed_blow_flashes_its_target(self):
+        events = [ev(3, "damage_taken", target="A", attacker="Player"), ev(3, "hit_flash", target="A"),
+                  ev(7, "damage_taken", target="Player", attacker="A"), ev(7, "hit_flash", target="A")]
+        self.assertIsNone(self.value("landed_hits_unshown", []))
+        self.assertEqual(self.value("landed_hits_unshown", events), 1)
+
+
 class CompareLogs(unittest.TestCase):
     """Determinism: two runs of one scenario must log the same events on the same frames."""
 
