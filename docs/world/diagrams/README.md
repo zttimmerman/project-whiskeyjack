@@ -4,4 +4,4 @@
 
 **Never edit or overwrite it, here or online.** A test checks it byte for byte. A later version is a new file and a new page.
 
-`the-stair-and-the-rope.html` is the current version, for the approved lore in `../08-ages.md`. Change it only through its generator: `python3 docs/world/diagrams/diagrams.py docs/world/diagrams/the-stair-and-the-rope.html`. **Both pages give away the story.**
+`the-torn-reach.html` is the current version, for the lore as it stands in `../08-ages.md`. Change it only through its generator: `python3 docs/world/diagrams/diagrams.py docs/world/diagrams/the-torn-reach.html`. **Both pages give away the story.**

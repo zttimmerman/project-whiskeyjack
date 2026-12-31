@@ -26,16 +26,17 @@ This skill holds the questions to answer. The answers are in `docs/world/`; don'
 
 ### The pictures, in short
 
-We explain this world with pictures, and each has been misread. The full list is `08-ages.md`, section 2; the drawings are `docs/world/diagrams/the-stair-and-the-rope.html`.
+We explain this world with pictures, and each has been misread. The full list is `08-ages.md`, section 2; the drawings are `docs/world/diagrams/the-torn-reach.html`.
 
 | Picture | It means | It doesn't mean |
 |---|---|---|
-| **The stair** | each age is a real world, built from the one below | a timeline, or smaller and smaller worlds. You can go there, not back in time |
+| **The stair** | each age is a real world, set on the one before. Every age adds weight, and the stair can't bear another | a timeline, or smaller and smaller worlds. You can go there, not back in time |
 | **The melt, the setting** | an age ends as its Reaches run together, then harden into a new world | lava, or magic being lost: it becomes nature |
+| **Older steps** | our world with things missing. Nothing new can begin there: no seed, no child, no new Reach. Stranger the lower you go, a little at a time | a Reach, which is a place with its own law; or a place that's rotting or hostile |
 | **The shaft** | a Reach that lasts, running beside several ages | a tunnel through them |
-| **The tell** | the shaft seen from inside: one law all the way through, with a layer from each people that used it, oldest at the bottom | the steps. A layer is one people's part of one Reach, not a world |
-| **The rope** | the tie of blood between the fallen people and the Reach they made, Stillreach. It thins and tightens as they fall. They want to climb it and land on top of our world | the Reach itself, which stays put; a rope anyone can cut; or a way back into the gap |
-| **The gap / the dropped step / the Drop** | the hole / the world that fell from it / the outside it's falling through | one place with three names, or an unfinished world |
+| **The tell** | the shaft seen from inside: one law all the way through, and a layer from each people, beside that people's own age | the steps. A layer is one people's part of one Reach, not a world |
+| **The torn Reach, and its threads (the rope)** | Stillreach tore in two when the elves' world fell. Up here: the human layer, then broken pieces of the elves' city hanging in the gap, with the throne on one. The threads are the Reach itself, stretched. The fallen climb them, and want to pull the halves together and land on top of our world | a whole shaft; a tie of blood only; or a way back into the gap |
+| **The gap / the dropped step / the Drop** | the hole, where reality isn't / the world that fell from it, now lower than the first step / the outside it's falling through, with no floor | one place with three names, or an unfinished world |
 | **The three kinds of undead** | husks: old bones with nobody inside, attacking whatever moves. The Watch: soldiers with their souls, holding a line deep down. Others with souls: anyone held at the moment of dying, who can speak and want things. Everything met so far is a husk | that every risen skeleton guards something, that a soul makes one evil, or that burial sends a soul to Stillreach |
 | **Holding on against a pull** | undeath tires, and Death doesn't | two equal powers, or stopped time |
 | **Souls wearing thin** | waking and fighting use up the Watch; sleep slows it. Undeath freezes nothing: it stops things finishing, so in Stillreach a worn man is never let go | that bare bones are worn out. A husk has nothing to wear |
@@ -79,6 +80,7 @@ The game hides something about the world until near the end of Act I. **Everythi
 - **May be shown and said freely:** elves, dwarves and other non-humans, and the Empire driving them out. Few live in the March.
 - **Never, in any words:** that there is or was another world like this one; that this one could end; what the Empire is really doing, or why it banned the song; what the elves are ashamed of; that dwarves were giants. (That giants cut the Longsteps is a common theory, and may be said as one.)
 - **Never hint that some of the dead still have their souls,** or that any of them guard anything. Clearing the husks on the road harms nobody, and a Keeper may say so. The ones that stand in ranks and don't attack may be seen, and nobody explains them.
+- **Two secrets are never explained, before the twist or after:** what waits far down, and what may be above. Never name, show or describe either, or link them.
 - No commoner's saying, soldier's joke or mad old man may hint at any of it.
 - In a PR or a report, mark anything that comes near the line, and say what an ordinary player would think it means.
 
