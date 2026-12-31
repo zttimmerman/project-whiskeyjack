@@ -35,3 +35,17 @@ The user, 2026-12-30, after playing `inventory-menu`:
 ## Serves
 
 Gear that matters (design bible, "Gear"); `spike-swappable-gear`, `held-weapon-follows-slot`, loot and traders.
+
+## Decided (the user, 2026-12-30)
+
+- Layout B: the details beside a full-height list, looking like a different thing from the list
+- Slots as pictures round the hero, the name on pointing at one
+- Plain key hints: "What he wears" said nothing
+
+## Outcome
+
+- Any item is marked within 6 key presses among 60 (3.8 on average) and 10 among 200 (5.6): `test_any_item_is_found_within_a_few_presses` marks every one of them by real keys. The targets, set first, were 6 and 12; pages of 8 rows missed the first by one, pages of 7 meet it
+- 16 rows in view with 60 items (the rough layout had 13), and the hero's picture no smaller
+- The rough layout failed eight menu tests. Seven expected the old order or the old slot click; one was a real fault: long details squeezed to one line. The plate now holds the fullest item with a name of 30 characters and a description of 120, and a test keeps the game's items to that
+- The new-item dot isn't saved: it lasts until the menu closes or the game is left
+- Capacity stays 20. Recommended when loot arrives: 60, which this list was measured for
