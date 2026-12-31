@@ -8,7 +8,7 @@ after: []
 phase: C
 branch: null
 pr: null
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 ## Question
 
@@ -46,3 +46,7 @@ Yes to 1 to 5 and 8. For 6, the age only lasts a very long time: Death still pul
 - **Today's elves feel the tie,** and "maybe there are sub races that feel more affinity to their fallen brethren than others" (`name-the-elven-peoples`)
 - **The fallen want to land on top of the Tread,** not go back into the gap
 - **The Empire wants the throne** to use undeath on the age itself, and to avoid the elder race's mistake
+
+## Answered (2026-12-31, the user)
+
+- **The Reach is called Stillreach again:** "yes rename back to stillreach". The Long Wake and Palewatch are retired. It was dropped for sounding like stopped time. It fits now because nothing there can finish, so "still" means "not over yet" as much as "motionless"

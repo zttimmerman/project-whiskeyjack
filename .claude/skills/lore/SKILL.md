@@ -34,11 +34,11 @@ We explain this world with pictures, and each has been misread. The full list is
 | **The melt, the setting** | an age ends as its Reaches run together, then harden into a new world | lava, or magic being lost: it becomes nature |
 | **The shaft** | a Reach that lasts, running beside several ages | a tunnel through them |
 | **The tell** | the shaft seen from inside: one law all the way through, with a layer from each people that used it, oldest at the bottom | the steps. A layer is one people's part of one Reach, not a world |
-| **The rope** | the tie of blood between the fallen people and the Reach they made, the Long Wake. It thins and tightens as they fall. They want to climb it and land on top of our world | the Reach itself, which stays put; a rope anyone can cut; or a way back into the gap |
+| **The rope** | the tie of blood between the fallen people and the Reach they made, Stillreach. It thins and tightens as they fall. They want to climb it and land on top of our world | the Reach itself, which stays put; a rope anyone can cut; or a way back into the gap |
 | **The gap / the dropped step / the Drop** | the hole / the world that fell from it / the outside it's falling through | one place with three names, or an unfinished world |
-| **The three kinds of undead** | husks: old bones with nobody inside, attacking whatever moves. The Watch: soldiers with their souls, holding a line deep down. Others with souls: anyone held at the moment of dying, who can speak and want things. Everything met so far is a husk | that every risen skeleton guards something, that a soul makes one evil, or that burial sends a soul to the Long Wake |
+| **The three kinds of undead** | husks: old bones with nobody inside, attacking whatever moves. The Watch: soldiers with their souls, holding a line deep down. Others with souls: anyone held at the moment of dying, who can speak and want things. Everything met so far is a husk | that every risen skeleton guards something, that a soul makes one evil, or that burial sends a soul to Stillreach |
 | **Holding on against a pull** | undeath tires, and Death doesn't | two equal powers, or stopped time |
-| **Souls wearing thin** | waking and fighting use up the Watch; sleep slows it. Undeath freezes nothing: it stops things finishing, so in the Long Wake a worn man is never let go | that bare bones are worn out. A husk has nothing to wear |
+| **Souls wearing thin** | waking and fighting use up the Watch; sleep slows it. Undeath freezes nothing: it stops things finishing, so in Stillreach a worn man is never let go | that bare bones are worn out. A husk has nothing to wear |
 
 ## 2. Answer these before writing
 

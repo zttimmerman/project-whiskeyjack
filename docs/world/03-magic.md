@@ -13,7 +13,7 @@ Magic is **reaching**: opening yourself to a **Reach**, a place a people makes b
 | **Fire** | Lowfire | burning; staggers the dead and stops them rising | |
 | **Frost** | the Sleet | slowing, freezing, fog, ice walls | |
 | **Death** | Death | drain life, curse, weaken, wither, fear; one top spell kills the nearly dead | minions, or plain heavy damage |
-| **Necromancy** | the Long Wake | raise old bones for a short time, survive a killing blow, fight on wounded | stopping time; commanding the Watch (`08-ages.md`) |
+| **Necromancy** | Stillreach | raise old bones for a short time, survive a killing blow, fight on wounded | stopping time; commanding the Watch (`08-ages.md`) |
 | **Earth** | the Understair | stone armour, walls, quakes | gravity |
 | **Healing** | unnamed; as old as Fire | closes wounds, cures sickness | |
 | **Nature** | none: old magic that has become part of the world | beasts, weather, roots; shamans ask it | |
@@ -36,7 +36,7 @@ The Reach of banked heat. At its deepest it spends your own warmth.
 
 A blade edge glowing Torch Amber, trailing slow sparks upward through grey rain. Heat haze bends the air around the wielder's hands, and their breath steams. Blackened Iron shows through the glow like coal.
 
-## Necromancy: the Long Wake *(enemy and environment)*
+## Necromancy: Stillreach *(enemy and environment)*
 
 The Reach of refused death. It lies close under the terraces, and the Hessane rites kept it quiet. With the rites gone and barrows breached, it leaks into the graves and gets the bones up. Their souls went long ago, and nobody is inside.
 **Still-pools:** pale ground patches around breached barrows, where nothing dead lies still. A levy killed inside one re-forms after a delay unless it's Kindled or warded. The Choir-warden can skip the delay.
