@@ -156,7 +156,7 @@ func _long() -> void:
 	for slot in LATER_SLOTS:
 		_inventory.equipment[slot] = null
 	for i in 20:
-		var mods := {"attack": 25 - i, "defense": -1 - i / 10, "max_hp": 10 + i}
+		var mods := {"attack": 25 - i, "defense": -1 - i % 3, "max_hp": 10 + i}
 		_add("Tarnished Fourth-Watch Longsword".left(30), Item.Type.WEAPON, mods, LONG_TEXT.left(120))
 	for slot: String in _inventory.equipment:
 		_inventory.equipment[slot] = _inventory.items[0]

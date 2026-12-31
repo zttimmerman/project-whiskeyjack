@@ -10,8 +10,8 @@ const ROWS_IN_VIEW := 15  # at least, without scrolling; the rough layout had 13
 
 # ── Finding one among many ────────────────────────────────────────────────────
 
-
 # Every item in turn, by real key presses along the shortest way: a filter, then pages and steps, from either end
+@warning_ignore("unused_parameter")  # gdUnit4 reads it
 func test_any_item_is_found_within_a_few_presses(count: int, test_parameters := [[60], [200]]) -> void:
 	Engine.physics_ticks_per_second = 1200  # thousands of presses, and the menu counts frames
 	_fill(count)
@@ -248,7 +248,7 @@ func _route_to(wanted: Item) -> Array[Key]:
 	for from_end: bool in [false, true]:
 		var way := pack.size() - 1 - at if from_end else at
 		var keys: Array = [KEY_R, KEY_W, KEY_S] if from_end else [KEY_V, KEY_S, KEY_W]
-		for pages in range(way / page, way / page + 2):
+		for pages in range(floori(float(way) / page), floori(float(way) / page) + 2):
 			if pages * page >= pack.size():
 				continue
 			var route: Array[Key] = []
