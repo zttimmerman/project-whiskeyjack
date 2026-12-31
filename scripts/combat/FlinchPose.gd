@@ -11,7 +11,7 @@ const BONES: Array[String] = [
 	"Chest", "UpperChest", "Neck", "Head", "LeftUpperArm", "LeftLowerArm", "RightUpperArm", "RightLowerArm"
 ]
 ## The clip is a soldier's small start; at the gameplay camera it needs more
-const STRENGTH := 1.6
+const STRENGTH := 2.2
 const FADE_FROM := 0.5  # the share of the flinch after which it lets go
 
 ## 0 to 1 through the flinch

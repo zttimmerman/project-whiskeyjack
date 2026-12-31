@@ -6,6 +6,7 @@ signal inventory_toggled
 const HeldProps := preload("res://scripts/combat/HeldProps.gd")
 const WorldRay := preload("res://scripts/combat/WorldRay.gd")
 const InteractFinder := preload("res://scripts/interaction/InteractFinder.gd")
+const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 const FlinchPose := preload("res://scripts/combat/FlinchPose.gd")
 ## A hit holds his feet and his next attack this long, at most this often, so he can't be stun-locked (§3). A swing or
 ## a roll under way goes on, and he can always dodge
@@ -106,6 +107,7 @@ func _ready() -> void:
 		hitbox.hit.connect(_on_hitbox_hit)
 	if is_instance_valid(hurtbox):
 		hurtbox.hurt.connect(_on_hurt)
+	HitFlash.warm_up(self)
 	for skeleton in $PlayerModel.find_children("*", "Skeleton3D", true, false):
 		_flinch_pose = FlinchPose.new()
 		skeleton.add_child(_flinch_pose)

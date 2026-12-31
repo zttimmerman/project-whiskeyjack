@@ -116,6 +116,22 @@ func _top_of(levy: Node3D) -> Vector3:
 	return Vector3(levy.global_position.x, top, levy.global_position.z)
 
 
+# In a group a far enemy's bar mustn't spread over its neighbours'
+func test_a_far_bar_is_shorter_and_still_readable() -> void:
+	var widths: Array[float] = []
+	for distance: float in [2.0, 6.0, 14.0]:
+		var levy := _levy(Vector3(0.6, BODY_Y, -distance))
+		await _frames(2)
+		levy.stats.take_damage(5)
+		await _frames(2)
+		widths.append(_shown()[0].size.x)
+		levy.free()
+		await _frames(1)
+	assert_float(widths[1]).is_less(widths[0])
+	assert_float(widths[2]).is_less(widths[1]).is_greater_equal(40.0)
+	assert_float(widths[0]).is_less_equal(90.0)
+
+
 func test_no_bar_through_a_wall() -> void:
 	var levy := _levy(Vector3(0.5, BODY_Y, -6))
 	await _frames(2)

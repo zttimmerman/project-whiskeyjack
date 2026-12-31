@@ -8,9 +8,13 @@ const WorldRay := preload("res://scripts/combat/WorldRay.gd")
 
 const SHOWN_S := 4.0
 const DEAD_S := 0.6  # the emptied bar stays this long after the killing blow
-const BAR_SIZE := Vector2(88, 7)
+const THICK := 7.0
+## About as wide as its shoulders, so in a group each bar is over its own enemy; far off, still long enough to read
+const WIDTH_M := 0.7
+const WIDTH_MIN := 40.0
+const WIDTH_MAX := 88.0
 const HEAD_HEIGHT := 0.8  # above the body's origin (its capsule's centre)
-const BAR_HEIGHT := 1.15
+const BAR_HEIGHT := 1.08
 const EDGE := 10.0  # pixels kept from the top of the screen, when a close enemy's head is at it
 
 var _player: Node = null
@@ -61,8 +65,12 @@ func _show_bar(id: int, enemy: Node3D, stats: CharacterStats, wanted: bool) -> v
 	var bar := _bars[id]
 	bar.max_value = stats.max_hp
 	bar.value = stats.current_hp
-	var at := camera.unproject_position(spot) - Vector2(BAR_SIZE.x * 0.5, BAR_SIZE.y)
-	bar.position = Vector2(at.x, maxf(at.y, EDGE))
+	var at := camera.unproject_position(spot)
+	var across := camera.unproject_position(spot + camera.global_basis.x * WIDTH_M).distance_to(at)
+	var width := roundf(clampf(across, WIDTH_MIN, WIDTH_MAX))
+	bar.size = Vector2(width, THICK)
+	bar.position = Vector2(at.x - width * 0.5, maxf(at.y - THICK, EDGE)).round()
+	bar.z_index = -mini(int(camera.global_position.distance_to(spot) * 10.0), 1000)  # the nearest in front
 	bar.show()
 
 
@@ -79,5 +87,4 @@ func _make_bar() -> ProgressBar:
 	bar.show_percentage = false
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bar)
-	bar.size = BAR_SIZE
 	return bar

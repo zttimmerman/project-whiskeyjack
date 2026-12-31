@@ -12,6 +12,7 @@ const PLAYER_HURT_LAYER := 1
 const ENEMY_HURT_LAYER := 4
 
 var _player: CharacterBody3D
+var _landed: Array[Dictionary] = []  # per landed blow, as it lands: who, whether time stopped, who flashes
 var _world: Node3D  # the running scene, which particles and sounds are added to
 
 
@@ -34,7 +35,17 @@ func before_test() -> void:
 	_player.position = Vector3(0, BODY_Y, 0)
 	add_child(auto_free(_player))
 	_player.apply_view_state({"facing": 0.0, "camera_yaw": 0.0, "camera_pitch": -0.2})
+	_watch(_player)
 	await _frames(3)
+
+
+# Looks at the instant of the blow: a slow machine's next frame can come after the hit-stop
+func _watch(who: Node) -> void:
+	who.get_node("HurtboxComponent").hurt.connect(
+		func(_hitbox: HitboxComponent, _amount: int) -> void:
+			var flashing := get_children().filter(func(node: Node) -> bool: return _flashing(node))
+			_landed.append({"who": who, "stopped": Engine.time_scale == 0.0, "flashing": flashing})
+	)
 
 
 func after_test() -> void:
@@ -42,6 +53,7 @@ func after_test() -> void:
 		Input.action_release(action)
 	# A hit-stop still running would freeze the next test's first frames
 	await get_tree().create_timer(0.2, true, false, true).timeout
+	_landed.clear()
 	get_tree().current_scene = null
 	_world.free()
 
@@ -56,6 +68,7 @@ func _levy(at: Vector3) -> CharacterBody3D:
 	levy.position = at
 	add_child(levy)
 	levy.set_physics_process(false)
+	_watch(levy)
 	return levy
 
 
@@ -82,7 +95,9 @@ func _strike(at: Vector3, layer: int = PLAYER_HURT_LAYER, heavy: bool = false, d
 
 func _flashing(who: Node) -> bool:
 	return who.find_children("*", "MeshInstance3D", true, false).any(
-		func(mesh: MeshInstance3D) -> bool: return mesh.material_overlay != null
+		func(mesh: MeshInstance3D) -> bool:
+			var layer := mesh.material_overlay as ShaderMaterial
+			return layer != null and layer.get_shader_parameter(&"strength") > 0.0
 	)
 
 
@@ -105,15 +120,37 @@ func test_flash_is_on_the_one_who_is_hit() -> void:
 	var hit := _levy(Vector3(5, BODY_Y, 0))
 	var other := _levy(Vector3(8, BODY_Y, 0))
 	await _strike(hit.position, ENEMY_HURT_LAYER)
-	assert_bool(_flashing(hit)).override_failure_message("the levy that was hit doesn't flash").is_true()
-	assert_bool(_flashing(other)).override_failure_message("a levy sharing its material flashes too").is_false()
-	assert_bool(_flashing(_player)).is_false()
+	assert_int(_landed.size()).is_equal(1)
+	assert_array(_landed[0].flashing).contains([hit]).not_contains([other, _player])
 
 
 func test_flash_covers_what_the_hero_wears() -> void:
-	await _strike(_player.position)
 	var worn := _player.find_children("Worn", "MeshInstance3D", true, false)[0] as MeshInstance3D
-	assert_object(worn.material_overlay).is_not_null()
+	var layers: Array[Material] = []
+	_player.hurtbox.hurt.connect(
+		func(_hitbox: HitboxComponent, _amount: int) -> void: layers.append(worn.material_overlay)
+	)
+	await _strike(_player.position)
+	assert_int(layers.size()).is_equal(1)
+	assert_float(layers[0].get_shader_parameter(&"strength")).is_greater(0.0)
+
+
+# A material made afresh for each hit compiles its shader each time, a 0.1 s freeze: all use one, first drawn at load
+func test_every_flash_uses_the_one_shader_drawn_at_load() -> void:
+	var player: Node = auto_free((load(PLAYER) as PackedScene).instantiate())
+	add_child(player)
+	var worn := player.find_children("Worn", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var at_load := worn.material_overlay as ShaderMaterial
+	assert_object(at_load).is_not_null()
+	assert_bool(_flashing(player)).is_false()
+	var levy := _levy(Vector3(5, BODY_Y, 0))
+	var mesh := levy.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var shaders: Array[Shader] = []
+	levy.get_node("HurtboxComponent").hurt.connect(
+		func(_hitbox: HitboxComponent, _amount: int) -> void: shaders.append(mesh.material_overlay.shader)
+	)
+	await _strike(levy.position, ENEMY_HURT_LAYER)
+	assert_array(shaders).is_equal([at_load.shader])
 
 
 # On the clock, not game time, which the hit-stop freezes
@@ -127,10 +164,14 @@ func test_flash_lasts_a_tenth_of_a_second() -> void:
 				break
 			await get_tree().process_frame
 		var start := Time.get_ticks_usec()
+		var longest := 1.0 / HZ
+		var last := start
 		while _flashing(levy):
 			await get_tree().process_frame
+			longest = maxf(longest, (Time.get_ticks_usec() - last) / 1e6)
+			last = Time.get_ticks_usec()
 		# A frame either side
-		assert_float((Time.get_ticks_usec() - start) / 1e6).is_between(0.08 - 1.0 / HZ, 0.12 + 1.0 / HZ)
+		assert_float((last - start) / 1e6).is_between(0.08 - longest, 0.12 + longest)
 		await _frames(10)
 		levy.queue_free()
 		await _frames(2)
@@ -141,7 +182,7 @@ func test_a_landed_hit_stops_time_and_shows() -> void:
 	var hp: int = _player.stats.current_hp
 	await _strike(_player.position)
 	assert_int(_player.stats.current_hp).is_less(hp)
-	assert_float(Engine.time_scale).is_equal(0.0)
+	assert_bool(_landed[0].stopped).is_true()
 	assert_int(_effects()).is_greater(before)
 
 
