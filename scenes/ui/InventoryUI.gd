@@ -26,7 +26,7 @@ const ACTION_NAMES := {
 	Actions.Kind.EQUIP: "Equip", Actions.Kind.UNEQUIP: "Unequip", Actions.Kind.USE: "Use", Actions.Kind.NONE: ""
 }
 ## The stats that can change, by CharacterStats property. Not speed: the player's movement doesn't read it yet
-const STATS := {&"attack": "Attack", &"defense": "Defence"}  # and health, which has two numbers
+const STATS := {&"defense": "Defence"}  # and health, which has two numbers, and attack, which his empty hand changes
 ## After the mark moves by itself (the item it was on is gone), acting is ignored for this long, so a hasty second
 ## press never lands on the next item
 const GUARD_FRAMES := 18  # physics frames, 0.3 s
@@ -547,6 +547,7 @@ func _show_item(item: Item) -> void:
 		_add_change("Max health", _stats.max_hp, after.stats.max_hp)
 	else:
 		_add_change("Health", _stats.current_hp, after.stats.current_hp)
+	_add_change("Attack", _inventory.attack_with(_stats), after.attack)
 	for stat: StringName in STATS:
 		_add_change(STATS[stat], _stats.get(stat), after.stats.get(stat))
 	_worn.visible = replaces != null
@@ -585,8 +586,6 @@ func _add_change(stat_name: String, now: int, then: int) -> void:
 
 
 func _note_for(item: Item, action: Actions.Kind, replaces: Item) -> String:
-	if action == Actions.Kind.UNEQUIP and item.type == Item.Type.WEAPON:
-		return "You can't attack unarmed."
 	if replaces and _changes.get_child_count() == 0:
 		return "No better and no worse."
 	if action == Actions.Kind.NONE:
@@ -668,7 +667,7 @@ func _build_stats() -> void:
 	(%Level as Label).text = "Level %d" % _stats.level
 	for stat: Array in [
 		["Health", "%d/%d" % [_stats.current_hp, _stats.max_hp]],
-		["Attack", "%d" % _stats.attack],
+		["Attack", "%d" % _inventory.attack_with(_stats)],
 		["Defence", "%d" % _stats.defense],
 	]:
 		var pair := HBoxContainer.new()
