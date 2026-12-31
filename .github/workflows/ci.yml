@@ -128,14 +128,14 @@ jobs:
         run: python3 scripts/tools/make_ui_textures.py --check
 
   data-lint:
-    name: data-lint (dialogues, quests and the backlog)
+    name: data-lint (dialogues, quests, world names and the backlog)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Lint data/dialogues (.dialogue) and data/quests (baseline ci/data-lint-baseline.txt)
+      - name: Lint data/dialogues and data/quests (baseline ci/data-lint-baseline.txt), and every name a player reads (docs/world/canon.json)
         run: python3 ci/data_lint.py
-      - name: Test the dialogue lint's QuestManager member check (ci/data_lint.py)
+      - name: Test the dialogue lint's QuestManager member check and the name checks (ci/data_lint.py, ci/lore_names.py)
         run: python3 tests/tools/test_data_lint.py
       - name: Test the backlog tool (scripts/tools/backlog.py)
         run: python3 tests/tools/test_backlog.py

@@ -16,7 +16,7 @@ The user chose the Frontier Line's shield for Idrenna's reward (`docs/world/02-f
 
 ## Scope
 
-- A rectangular shield by script, old and worn, clear of him in every clip and readable from behind; its picture for the menu. Same item id, name and text
+- A rectangular shield by script, old and worn, clear of him in every clip and readable from behind; its picture for the menu. Same item id; its name and text follow the model
 - Play Idrenna's quest to its end: he gets the shield, and the screen says so
 
 ## Acceptance

@@ -16,10 +16,10 @@ Idrenna: They sent one of you, then. One.
 - Just on patrol. => farewell
 
 ~ offer
-Idrenna: The dead are walking your road again. Will you put them down?
+Idrenna: The dead are up on your road again, and there's nobody left inside them. Will you put them down?
 - I'll see to it.
 	$> QuestManager.start_quest("clear_eastern_road")
-	Idrenna: Walk soft past the barrows. They listen.
+	Idrenna: Walk soft past the barrows. Not all of them are up.
 - Not in my orders.
 	$> QuestManager.set_flag("idrenna_turned_down")
 	=> farewell
