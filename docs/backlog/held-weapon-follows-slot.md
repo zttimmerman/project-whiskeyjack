@@ -1,12 +1,12 @@
 ---
 id: held-weapon-follows-slot
 title: "What he holds and wears is what the slots say"
-status: proposed
+status: in-progress
 kind: feature
 targets: []
 after: [spike-swappable-gear]
 phase: gameplay-2
-branch: null
+branch: feature/held-weapon-follows-slot
 pr: null
 updated: 2026-12-30
 ---

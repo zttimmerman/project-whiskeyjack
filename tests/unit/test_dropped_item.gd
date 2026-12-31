@@ -58,6 +58,31 @@ func test_it_lies_on_the_floor_in_front_and_can_be_taken_back() -> void:
 	assert_bool(player.inventory.has_item("sword_iron")).is_true()
 
 
+# Each item lies there as itself, on the floor, and small enough round its spot to be seen as one thing
+func test_it_shows_its_own_model() -> void:
+	var seen := {}
+	for file in DirAccess.get_files_at("res://data/items"):
+		var dropped := _drop("res://data/items/" + file.trim_suffix(".remap"))
+		var looks := dropped.find_children("*", "MeshInstance3D", true, false)
+		assert_int(looks.size()).override_failure_message(file).is_equal(1)
+		var mesh := looks[0] as MeshInstance3D
+		var others: String = seen.get(mesh.mesh, "")
+		assert_str(others).override_failure_message("%s looks like %s" % [file, others]).is_empty()
+		seen[mesh.mesh] = file
+		var box := mesh.global_transform * mesh.get_aabb()
+		assert_float(box.position.y).override_failure_message(file).is_between(-0.02, 0.05)
+		assert_float(box.size.y).override_failure_message("%s stands up" % file).is_less(0.6)
+		var off := (box.get_center() - dropped.global_position) * Vector3(1, 0, 1)
+		assert_float(off.length()).override_failure_message(file).is_less(0.1)
+		dropped.free()
+
+
+# A made-up item has no model: it's a small case, never nothing
+func test_an_item_without_a_model_is_a_case() -> void:
+	var dropped: Node3D = load(DROPPED).drop(Item.new(), player)
+	assert_int(dropped.find_children("*", "MeshInstance3D", true, false).size()).is_equal(1)
+
+
 func test_it_blocks_nobody() -> void:
 	var dropped := _drop(SWORD) as CollisionObject3D
 	assert_int(dropped.collision_layer & (1 | 4 | 8 | 16)).is_equal(0)
