@@ -74,6 +74,7 @@ func test_a_and_d_go_between_the_pack_and_the_man() -> void:
 	assert_str(first).is_not_empty()
 	await _press(KEY_S)
 	assert_str(ui.get_marked_slot()).is_not_equal(first)
+	await _press(KEY_W)
 	await _press(KEY_RIGHT)
 	assert_str(ui.get_marked_slot()).is_equal("weapon")
 	# On the man, the item's own keys do nothing
