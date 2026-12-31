@@ -272,6 +272,8 @@ These steps are the Tripo route. Scripted and shared-body assets have their own 
 5. Run `--stage all` until it exits 0. Read the manifest's `clean.report` and `validate.report`.
 6. Wire the asset in. Characters need a `SocketMap` (`data/rigs/<rig>_sockets.tres`) and a BoneMap in the GLB's import settings; props go into `held_props`.
 
+**If it's an item he can carry,** give it a picture for the inventory: a line in `MODELS` in `scripts/tools/make_item_icons.gd`, run it (a quiet window; 192 x 192), and set `icon` in the item's `.tres`. A long thin model leans 45 degrees to fill the square. Without a model, leave `icon` empty and the menu shows its slot's symbol. A new gear slot needs a symbol in `scripts/tools/ui_symbols.py`.
+
 ### Sourced assets (downloaded CC0 kits)
 
 Kit pieces (KayKit, Quaternius, Kenney) go through the same clean and validate stages as generated assets. There's no spend and no concept.
@@ -588,9 +590,9 @@ The hero is one nude body, `hero_body`, and a mesh for each piece he wears (`sou
 4. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all`. That also rewrites `data/gear/pieces.json`, which the game reads.
 5. **Measure:** `python3 scripts/gear/gear.py check` (about a minute). It tries every full outfit in every clip and compares it with the one-mesh hero the user approved. Each number names the parts and the height on him where it's worst.
 6. **Look:** `python3 scripts/gear/gear.py photos [stand] [close] [move] [bare] [only=<outfit>]`, in `.replay-out/gear/photos/`. Check the collar from behind, the waist, the hems and the knees at full size.
-7. **Make the item** in `data/items/`: `type = 1`, `slot`, `gear = "<asset id>"`.
+7. **Make the item** in `data/items/`: `type = 1`, `slot`, `gear = "<asset id>"`. Then its picture (`make_item_icons.gd`): a skinned piece goes in as it is, arms out, so turn one with sleeves 45 to 58 degrees or it comes out tiny.
 
-**A new slot** is one word in `data/gear/slots.json` (and `needs`, if it can't be worn without another). The inventory, saves, menu and checks read it from there. The joined shader has room for 8 albedos, body included.
+**A new slot** is one word in `data/gear/slots.json` (and `needs`, if it can't be worn without another). The inventory, saves, menu and checks read it from there. In the menu it also needs a symbol (`scripts/tools/ui_symbols.py`) and a line in `BODY_PLACES` and `SLOT_KINDS` (`InventoryUI.gd`). The joined shader has room for 8 albedos, body included.
 
 **CI fails** a piece that's stale, over budget or over a limit, an outfit nobody measured, and armour whose item and piece disagree. A miss that's known and reported goes in `data/gear/pending.json` with its number: it may not get worse, and must be dropped once it's fixed. Never put one there to get past the check.
 

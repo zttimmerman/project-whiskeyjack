@@ -66,6 +66,11 @@ CI runs the same checks on every PR; `--no-verify` skips the hooks, never CI.
 | In a conversation: continue, or pick the marked choice | F, Enter or click | Button 3 (Y/Triangle) |
 | In a conversation: mark a choice | Up/Down, W/S or the mouse; 1-9 picks one | Left stick or D-pad |
 | Inventory | I | Select/Back |
+| In the inventory: mark an item or a slot | W/S or Up/Down, or a click | Left stick or D-pad |
+| In the inventory: skip 7 items | R/V or Page Up/Down | L2/LT and R2/RT |
+| In the inventory: all, weapons, armour, supplies, keys | Q/E, or a click | |
+| In the inventory: go to what he wears, and back | D/A or Right/Left | Left stick or D-pad |
+| In the inventory: equip, use, or show what fits the slot | F or Enter, or a click | Button 3 (Y/Triangle) |
 | Drop the marked item (in the inventory) | X | Button 10 (R1/RB) |
 | Quest log | L | L1/LB |
 | Pause | Escape | Start/Options |
@@ -101,8 +106,10 @@ CI runs the same checks on every PR; `--no-verify` skips the hooks, never CI.
 
 ### Inventory & Equipment
 - Starting items: Iron Sword (+5 attack) and a Health Potion (restores 30 HP)
-- Open with **I**. Up and down (W and S, arrows) or a click show an item and what it would change; **F** equips, unequips or uses it, **X** drops it, **I** or **Esc** closes
-- Worn items say "Equipped" in the list and fill their slot beside it; dropped items lie on the floor and are saved there
+- Open with **I**; **I** or **Esc** closes. Left is the pack, right is the hero in what he wears
+- **W**/**S** or a click mark an item, and the leather plate shows what it would change. **F** equips, unequips or uses it, **X** drops it; dropped items lie on the floor and are saved there
+- **Q**/**E** narrow the list to one kind, best first; **R**/**V** skip 7 rows. A green or red number compares with what's worn, a dot marks what he picked up since the menu was last open
+- **D** goes to his gear slots and **A** back. **F** or a click on a slot shows only what fits it; **Q** shows everything again
 
 ### Dialogue
 - Interact with the **Village Elder** (NPC near origin) using **F**
