@@ -788,6 +788,7 @@ func _watch_button() -> void:
 func _turn_into_charge() -> void:
 	_charge_from = _attack_elapsed
 	_sfx_swing.stop()  # it began on the press, and gets loud as the light lands
+	_set_clip_speed(0.0)  # or the light's swing would go on under the blend: a blow that reaches out and misses
 	if _is_armed():
 		_attack_heavy()
 	else:

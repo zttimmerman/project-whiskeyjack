@@ -11,7 +11,7 @@ void vertex() {
 
 void fragment() {
 	vec2 p = abs(UV * 2.0 - 1.0) / max(strength, 0.001);
-	float star = pow(p.x, 0.5) + pow(p.y, 0.5);
+	float star = pow(p.x, 0.36) + pow(p.y, 0.36);
 	ALBEDO = color;
-	ALPHA = strength * (1.0 - smoothstep(0.85, 1.0, star));
+	ALPHA = strength * (1.0 - smoothstep(0.7, 1.0, star));
 }

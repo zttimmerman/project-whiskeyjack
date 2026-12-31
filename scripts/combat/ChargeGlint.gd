@@ -5,7 +5,7 @@ extends MeshInstance3D
 const SHADER := preload("res://scripts/combat/charge_glint.gdshader")
 const SECONDS := 0.3
 const PEAK := 0.07  # seconds until it's biggest
-const SIZE := 0.8  # metres, point to point
+const SIZE := 0.6  # metres, point to point
 const WARM_FRAMES := 4
 
 var _tween: Tween
