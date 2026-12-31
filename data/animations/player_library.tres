@@ -1,26 +1,34 @@
 [gd_resource type="AnimationLibrary" format=3]
 
-[ext_resource type="Animation" path="res://data/animations/clips/Punch_Cross_0.07-0.80_fingers.res" id="1_l0yl3"]
-[ext_resource type="Animation" path="res://data/animations/clips/Sword_Regular_C_fingers.res" id="2_3rlwd"]
-[ext_resource type="Animation" path="res://data/animations/clips/Melee_Hook_x0.80_then_Melee_Hook_Rec_inplace_fingers.res" id="3_42fhu"]
-[ext_resource type="Animation" path="res://data/animations/clips/Punch_Jab_0.00-0.80_fingers.res" id="4_x2ly6"]
-[ext_resource type="Animation" path="res://data/animations/clips/Sword_Regular_A_fingers.res" id="5_wwn6n"]
-[ext_resource type="Animation" path="res://data/animations/clips/Death01_inplace_fingers.res" id="6_6hgi7"]
-[ext_resource type="Animation" path="res://data/animations/clips/Roll_x1.80_0.12-1.02_fingers.res" id="7_g1sm7"]
-[ext_resource type="Animation" path="res://data/animations/clips/Idle_Loop_loop_fingers.res" id="8_inv6t"]
-[ext_resource type="Animation" path="res://data/animations/clips/Sword_Idle_loop_fingers.res" id="9_lihhg"]
-[ext_resource type="Animation" path="res://data/animations/clips/Jog_Fwd_Loop_x0.82_loop_fingers.res" id="10_6gqk8"]
+[ext_resource type="Animation" path="res://data/animations/clips/Sword_Regular_C_x0.75_0.30-1.10_fingers.res" id="1_wwn6n"]
+[ext_resource type="Animation" path="res://data/animations/clips/Punch_Cross_0.07-0.80_fingers.res" id="2_6hgi7"]
+[ext_resource type="Animation" path="res://data/animations/clips/Sword_Regular_A_0.07-0.50_then_Sword_Regular_A_Rec_fingers.res" id="3_g1sm7"]
+[ext_resource type="Animation" path="res://data/animations/clips/Sword_Regular_B_0.07-0.50_fingers.res" id="4_inv6t"]
+[ext_resource type="Animation" path="res://data/animations/clips/Sword_Regular_C_0.50-1.00_fingers.res" id="5_lihhg"]
+[ext_resource type="Animation" path="res://data/animations/clips/Sword_Regular_C_fingers.res" id="6_6gqk8"]
+[ext_resource type="Animation" path="res://data/animations/clips/Melee_Hook_x0.80_then_Melee_Hook_Rec_inplace_fingers.res" id="7_sbxtg"]
+[ext_resource type="Animation" path="res://data/animations/clips/Punch_Jab_0.00-0.80_fingers.res" id="8_7p6pn"]
+[ext_resource type="Animation" path="res://data/animations/clips/Sword_Regular_A_fingers.res" id="9_0wumb"]
+[ext_resource type="Animation" path="res://data/animations/clips/Death01_inplace_fingers.res" id="10_64niy"]
+[ext_resource type="Animation" path="res://data/animations/clips/Roll_x1.80_0.12-1.02_fingers.res" id="11_b2i36"]
+[ext_resource type="Animation" path="res://data/animations/clips/Idle_Loop_loop_fingers.res" id="12_xy1d7"]
+[ext_resource type="Animation" path="res://data/animations/clips/Sword_Idle_loop_fingers.res" id="13_o4pt2"]
+[ext_resource type="Animation" path="res://data/animations/clips/Jog_Fwd_Loop_x0.82_loop_fingers.res" id="14_0nqti"]
 
 [resource]
 _data = {
-&"attack_cross": ExtResource("1_l0yl3"),
-&"attack_heavy": ExtResource("2_3rlwd"),
-&"attack_hook": ExtResource("3_42fhu"),
-&"attack_jab": ExtResource("4_x2ly6"),
-&"attack_light": ExtResource("5_wwn6n"),
-&"death": ExtResource("6_6hgi7"),
-&"dodge_roll": ExtResource("7_g1sm7"),
-&"idle": ExtResource("8_inv6t"),
-&"idle_guard": ExtResource("9_lihhg"),
-&"run": ExtResource("10_6gqk8")
+&"attack_cleave": ExtResource("1_wwn6n"),
+&"attack_cross": ExtResource("2_6hgi7"),
+&"attack_cut_1": ExtResource("3_g1sm7"),
+&"attack_cut_2": ExtResource("4_inv6t"),
+&"attack_cut_3": ExtResource("5_lihhg"),
+&"attack_heavy": ExtResource("6_6gqk8"),
+&"attack_hook": ExtResource("7_sbxtg"),
+&"attack_jab": ExtResource("8_7p6pn"),
+&"attack_light": ExtResource("9_0wumb"),
+&"death": ExtResource("10_64niy"),
+&"dodge_roll": ExtResource("11_b2i36"),
+&"idle": ExtResource("12_xy1d7"),
+&"idle_guard": ExtResource("13_o4pt2"),
+&"run": ExtResource("14_0nqti")
 }

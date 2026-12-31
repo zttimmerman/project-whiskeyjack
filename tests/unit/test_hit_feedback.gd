@@ -233,7 +233,7 @@ func test_an_attack_pressed_in_a_flinch_comes_as_it_ends() -> void:
 	while _player.is_flinching():
 		await _frames(1)
 	await _frames(1)
-	assert_bool(_player.hitbox.is_active()).override_failure_message("the press was lost").is_true()
+	assert_float(_player._attack_timer).override_failure_message("the press was lost").is_greater(0.0)
 
 
 # The flinch lays over the clip that plays: a committed heavy goes on, and his head and chest jolt
@@ -244,7 +244,7 @@ func test_flinch_moves_the_body_and_leaves_the_clip_alone() -> void:
 	await _frames(COMMIT_FRAMES)
 	await _strike(_player.position)
 	assert_bool(_player.is_flinching()).is_true()
-	assert_str(_player._anim_player.current_animation).is_equal("attack_heavy")
+	assert_str(_player._anim_player.current_animation).is_equal("attack_cleave")
 	var most := 0.0
 	var drawn: Array[Quaternion] = [skeleton.get_bone_pose_rotation(chest)]
 	skeleton.skeleton_updated.connect(func() -> void: drawn[0] = skeleton.get_bone_pose_rotation(chest))

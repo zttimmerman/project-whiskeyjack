@@ -2,7 +2,7 @@ extends GdUnitTestSuite
 
 # Attacks commit (design bible §3, §11 decision 3): movement is locked for the swing, with a short forward
 # lunge (0.3–0.5 m) toward a locked target, and a dodge can cancel an attack only after its active frames.
-# The swing is the attack's clip (Sword_Regular_A, 0.43 s, for the light attack). Real Player scene on
+# The swing is the attack's clip (attack_cut_1, 0.43 s, for the first light attack). Real Player scene on
 # flat ground, driven through the Input Map like a replay, with a stand-in enemy to lock on to.
 
 const PLAYER_SCENE := "res://scenes/player/Player.tscn"
@@ -93,7 +93,7 @@ func test_attack_lunge_toward_locked_target() -> void:
 	# Backing away is ignored: the swing lunges toward the target regardless of input
 	Input.action_press("move_backward")
 	await _press("attack_light")
-	# Measured inside the swing, past the lunge (its active frames), before the input frees him
+	# Measured inside the swing, past the lunge (it ends as the blow lands), before the input frees him
 	await _frames(int(0.35 * HZ))
 	Input.action_release("move_backward")
 	var step := _flat(_player.global_position - start)
@@ -111,11 +111,14 @@ func test_attack_light_dodge_cancel_after_active_frames() -> void:
 	_arena()
 	await _frames(2)
 	await _press("attack_light")
-	# Inside the light attack's active frames (0.2 s), a dodge is refused
+	# Before the light attack's blow lands (0.18 s) and while its hitbox is open (0.1 s), a dodge is refused
+	await _press("dodge")
+	assert_bool(_dodging()).override_failure_message("a dodge cancelled the swing's windup").is_false()
+	await _frames(int(0.22 * HZ) - 4)
 	await _press("dodge")
 	assert_bool(_dodging()).override_failure_message("a dodge cancelled the swing's active frames").is_false()
 	# Past them, still in the swing, a dodge cancels it
-	await _frames(int(0.22 * HZ) - 4)
+	await _frames(int(0.07 * HZ))
 	await _press("dodge")
 	assert_bool(_dodging()).override_failure_message("no dodge cancel after the active frames").is_true()
 
@@ -124,8 +127,8 @@ func test_attack_heavy_dodge_cancel_after_active_frames() -> void:
 	_arena()
 	await _frames(2)
 	await _press("attack_heavy")
-	# Late in the heavy's active frames (0.35 s), still refused
-	await _frames(int(0.28 * HZ) - 2)
+	# Late in the heavy's active frames (it lands at 0.51 s, and its hitbox is open 0.15 s), still refused
+	await _frames(int(0.6 * HZ) - 2)
 	await _press("dodge")
 	assert_bool(_dodging()).override_failure_message("a dodge cancelled the heavy's active frames").is_false()
 	await _frames(int(0.1 * HZ))

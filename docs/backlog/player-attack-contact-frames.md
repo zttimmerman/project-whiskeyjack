@@ -1,14 +1,14 @@
 ---
 id: player-attack-contact-frames
 title: "Measure the player's attack contact frames at the blade's furthest reach"
-status: ready
+status: in-review
 kind: feature
 targets: [atk_hitbox_sync]
 after: []
 phase: gameplay-2
-branch: null
-pr: null
-updated: 2026-10-02
+branch: feature/blade-contact
+pr: 124
+updated: 2026-12-30
 ---
 ## Goal
 
@@ -28,3 +28,7 @@ Give each player attack clip a `contact` marker, so the hitbox can open on conta
 ## Serves
 
 `atk_hitbox_sync`.
+
+## Outcome
+
+Marked in the library's generator, from the blade tip's path at 30 fps on his rig: `Sword_Regular_A` 0.25 s, `B` 0.25 s, `C` 0.20 and 0.683 s (it holds two swings).
