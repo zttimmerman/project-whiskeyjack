@@ -13,7 +13,7 @@ Magic is **reaching**: opening yourself to a **Reach**, a place a people makes b
 | **Fire** | Lowfire | burning; staggers the dead and stops them rising | |
 | **Frost** | the Sleet | slowing, freezing, fog, ice walls | |
 | **Death** | Death | drain life, curse, weaken, wither, fear; one top spell kills the nearly dead | minions, or plain heavy damage |
-| **Necromancy** | the Palewatch | raise the dead for a short time, survive a killing blow, fight on wounded | stopping time; commanding the Barrow-levies |
+| **Necromancy** | the Palewatch | raise old bones for a short time, survive a killing blow, fight on wounded | stopping time; commanding the Watch (`08-ages.md`) |
 | **Earth** | the Understair | stone armour, walls, quakes | gravity |
 | **Healing** | unnamed; as old as Fire | closes wounds, cures sickness | |
 | **Nature** | none: old magic that has become part of the world | beasts, weather, roots; shamans ask it | |
@@ -38,7 +38,7 @@ A blade edge glowing Torch Amber, trailing slow sparks upward through grey rain.
 
 ## Necromancy: the Palewatch *(enemy and environment)*
 
-The Reach of refused death. It holds on to souls that should have gone. It lies close under the terraces, and the Hessane rites kept its dead asleep. With the rites gone and barrows breached, they wake.
+The Reach of refused death. It lies close under the terraces, and the Hessane rites kept it quiet. With the rites gone and barrows breached, it leaks into the graves and gets the bones up. Their souls went long ago, and nobody is inside.
 **Still-pools:** pale ground patches around breached barrows, where nothing dead lies still. A levy killed inside one re-forms after a delay unless it's Kindled or warded. The Choir-warden can skip the delay.
 
 A patch of ground where cut reeds stand upright, and birds that fell there are on their feet. The mud is bleached Old Bone, with loose bones arranged in rank order. Nothing inside it casts a shadow.

@@ -23,7 +23,7 @@ Soldiers in rain-darkened Garrison Teal wool tunics over Saddle Leather harness 
 ## The Hessane *(the March's people)*
 
 Terrace farmers and hereditary barrow-keepers. Their **Keepers'** rites and lit **ward-stones** kept the dead asleep until the Empire banned the rites thirty-eight years ago. A few Keepers still practice them in secret.
-**Aims:** keep the dead asleep, restore the rites, and see the Empire leave, but only once the dead are quiet.
+**Aims:** keep the graves still, restore the rites, and see the Empire leave, but only once the dead are quiet.
 **Conflicts:** they defy the Line's ban and sabotage the Charter's digs.
 **Gameplay hook:** Keepers give quests. A **ward-stone**, once lit with the player's Kindle, stops fallen Barrow-levies within its radius from rising again. Relighting stones is how cleared ground stays cleared.
 **Visual signature:** tall peaked hood, a fringe of bone charms, a staff · Peat Black, Old Bone, Barrow Oak · felted wool, oilskin, carved bone · insignia: three stacked horizontal soot lines (the terraces) on doors, stones and brows.
@@ -43,6 +43,6 @@ Delvers in long Rain Stone canvas coats and wide dripping hats, bent under pack 
 ## Elves, dwarves and other peoples *(outside the March; post-MVP)*
 
 Non-humans live openly in the world, and the Empire is driving them out, elves first. People give reasons: they pay no tithe, they swear no oath, they think they're better than us. Few live in the March, so meeting one there is unusual, not a secret.
-**Elves** call themselves the **Ossaren** (OSS-ah-ren; the name is proposed). They're long-lived but mortal. Humans think them proud and cold.
+**Elves** call themselves the **Ossaren** (OSS-ah-ren). They're long-lived but mortal. Humans think them proud and cold.
 **Dwarves** are builders in stone, few and settled far from the Empire's roads.
 **Dragons** are almost never seen, and many people think there are none left.

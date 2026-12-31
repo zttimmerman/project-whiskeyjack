@@ -2,7 +2,7 @@
 
 **Almost nobody in the world knows what's on this page.** It's for whoever writes the story. Section 9 says what may be shown or said, and when. Files `00`–`07` describe what people see; this one says why.
 
-**OPEN** marks what the user hasn't decided. Don't answer an open question in a quest, a line or another doc.
+**OPEN** marks what the user hasn't decided. Don't answer an open question in a quest, a line or another doc. **PROPOSED** marks an idea they haven't seen yet: it may change, so build nothing that depends on it. One exception is already in the game: Idrenna says there's nobody left inside the dead on the road.
 
 Drawings: `diagrams/the-stair-and-the-rope.html`.
 
@@ -38,17 +38,19 @@ These pictures are how we explain the world to each other. Each stands for somet
 - **Mistake already made:** saying melted magic is lost. It becomes nature in the next age, and can still be drawn on.
 
 ### The shaft
-- **Stands for:** a Reach that didn't melt. It runs beside several ages at once, like a lift shaft beside the floors of a building, so it's also a road between them.
+- **Stands for:** a Reach that didn't melt. It runs beside several ages at once, like a lift shaft beside the floors of a building, so it's also a road between them. The **Palewatch** is one: it reaches from the edge of the gap, past the last age, up to the March.
 - **Doesn't mean:** a hole through the steps, or a tunnel dug by anyone.
 - **Mistake already made:** thinking every lasting Reach was held by one person. Some are held. Fire, healing and Death are simply too old for a melt to touch.
 
 ### The rope
-- **Stands for:** the elder race's Reach, the **Palewatch.** The rope and the shaft are **the same thing.** From our end it's a shaft that touches the last age and ours. From the other end it's a rope, because the world it's tied to is falling. It has the three habits of a rope under load:
+- **Stands for:** the tie of blood between the fallen people and the Reach they made. **The Palewatch stays where it is. Only their world is falling,** and the rope is what still joins the two. It has the three habits of a rope under load:
   - **It stretches.** The world falls farther every year.
   - **It thins.** Each year less can climb it. A few things still can. The whole world can't.
   - **It pulls both ways.** Haul that world up by it, and the weight drags the whole stair down.
-- **Doesn't mean:** a rope anyone can see, cut or tie. Nobody threw it. It's what is left of a whole Reach.
-- **Mistake already made:** counting it as a second Reach beside the shaft.
+- **What it does to the Palewatch:** rot travels up it. The Reach is corrupted because its makers are, and they're still tied to it.
+- **Doesn't mean:** a rope anyone can see, cut or tie. Nobody threw it.
+- **Mistakes already made:** calling the shaft and the rope the same thing. Saying the Palewatch is falling.
+- **PROPOSED:** today's elves share the blood, so they feel the tie faintly. Both villains have a use for one.
 
 ### The gap, the dropped step and the Drop
 Three different things:
@@ -61,10 +63,23 @@ Three different things:
 
 - **Mistakes already made:** calling the dropped step unfinished. It was finished, and at its height. Putting the gap in the March: only the top of the shaft is there. Calling the Drop a hell, or a realm with rulers.
 
-### The guard along the shaft
-- **Stands for:** the commander's soldiers. They stand in ranks inside the Palewatch, all the way from the March down to the gap. The barrows are the **rear ranks.** The oldest and strongest, and the commander, are at the bottom, at the edge of the gap.
-- **Doesn't mean:** guards around a tomb. **Nobody guards the dead. The dead are the guard.**
-- **In play:** the game goes down rank by rank.
+### The two kinds of dead
+**PROPOSED,** except that the Watch guards the gap.
+
+Undeath can hold a soul only at the moment of dying. A body whose soul has already gone can still be got up, but nobody is inside.
+
+| | The Watch | Husks |
+|---|---|---|
+| **Who** | the soldiers who died under the commander, as the last age ended | old bones, people or beasts, from the terraces or anywhere |
+| **Soul** | still inside | gone to Death, long ago |
+| **Where** | in ranks, deep along the shaft, down to the gap | in the barrows and on the road |
+| **What they do** | hold a line. They don't hunt. They fight whoever crosses it | attack whatever moves. The body remembers the drill, not whom to fight |
+| **Being awake** | wears them out | wears out nothing |
+
+- **The dead in ranks that Act I may show** are the Watch's last rank, where the shaft comes nearest the surface: deep in the Hollow Choir, or under a breached barrow. Never on the open road.
+- **Doesn't mean:** guards around a tomb. **Nobody guards the dead. The Watch is the guard,** and husks guard nothing.
+- **Mistakes already made:** calling every risen skeleton a guard. Thinking that burying someone sends their soul to the Palewatch: it goes to Death, like anyone's.
+- **"Husk" is our word, not a name.** Four big games have an enemy called that. In the game they're Barrow-levies, or "the dead".
 
 ### Holding on against a pull
 - **Stands for:** undeath against Death. Death is a pull that never stops, with everything that ever lived behind it. Undeath is holding on. You can hold for a long time, but only one side gets tired.
@@ -72,8 +87,8 @@ Three different things:
 - **Mistake already made:** asking who has to send souls to Death. Nobody does. It happens by itself, unless something refuses.
 
 ### Souls wearing thin
-- **Stands for:** what holding on costs. A soul held back wears, like cloth. Waking and fighting wear it fast; sleep slows it. When it's gone the body drops, and there's nothing left to raise.
-- **Doesn't mean:** rot. A clean skeleton may have a nearly whole soul.
+- **Stands for:** what holding on costs. A soul held back wears, like cloth. Waking and fighting wear it fast; sleep slows it. When it's gone the body drops.
+- **Doesn't mean:** rot. A clean skeleton in the Watch may have a nearly whole soul. A husk has none to wear.
 - **For the elder race** it's worse: they've been awake the whole time.
 
 ### Who may use these words
@@ -81,8 +96,8 @@ Three different things:
 | | Words |
 |---|---|
 | **Anyone, at any time** | the Tread, a Reach, "the old people", "before" |
-| **Only after the twist** | step, age, the stair, the Drop, the gap, "the world that fell" |
-| **Authors only** | melt, setting, shaft, rope, dropped step, overlap, elder race. Characters need words of their own |
+| **Only after the twist** | step, age, the stair, the Drop, the gap, the Watch, "the world that fell" |
+| **Authors only** | melt, setting, shaft, rope, dropped step, overlap, husk, elder race. Characters need words of their own |
 
 ## 3. How an age ends
 
@@ -111,42 +126,51 @@ Nobody in the world has this list. **OPEN:** what the first step was, and who ma
 
 **4. The elder race's age.** They were the elves at their height. Their step was whole, majestic and beautiful, and so was their Reach. Their kings would not die, and would not give up their crowns. Over centuries that refusal, by a whole people, became **undeath,** and the Reach of it is the Palewatch. Its throne stood at the upper end.
 
-When they learned that ages end, they tried the same refusal on their entire world. It tore loose from the stair and fell into the Drop. The kings fell with it, and their throne stayed up here, out of their grasp. They've been falling ever since, awake and unable to die. Their souls have worn into something else, and their shapes no longer hold. All that beauty has gone to decay and horror, and it gets worse the farther it falls. The Reach has decayed with them. Most had no say in what their kings did.
+When they learned that ages end, they tried the same refusal on their entire world. It tore loose from the stair and fell into the Drop. The people fell with it, and the throne stayed up here, out of their grasp. They've been falling ever since, awake and unable to die. Their souls have worn into something else, and their shapes no longer hold. All that beauty has gone to decay and horror, and it gets worse the farther it falls. Most had no say in what their kings did.
+
+**PROPOSED: their god.** It sat on that throne. It died when the world tore loose, and they wouldn't let it go either. It's with them in the Drop, dead, and kept moving. So the seat the commander took was a god's.
 
 **A few had refused undeath, and left before the fall.** Their descendants are the elves of the Tread. They call themselves the **Ossaren.** They're long-lived and mortal, and people think them proud and cold. In truth they're ashamed. They know the monsters below are their kin, and they have told nobody.
 
-**5. The last age.** It set in the fallen world's place, drawn a second time from the giants' step, which was drained twice. The gap underneath it is as old as this age was. At first nobody guarded it. Things climbed out, and stronger peoples left that land. **Humans,** a minor people, settled what nobody wanted, and learned to keep watch. That's why they built terraces, and why they buried their soldiers standing, in file. It was only a custom, and those dead stayed dead.
+**5. The last age.** Nobody planned it. When the elder race's step tore loose it left a hole, and the giants' step beneath, still soft from its own melt, was drawn on again. What came up set across the hole like a floor laid over a pit, and that was the last age. So the giants' step was drained twice, and it's the emptiest of them all. The gap is still there, under the floor.
 
-Then the age ended. Nobody can fight a melt, but every barrier fails in one, so the gap opened wider than it ever had. The last commander was an ordinary man, with the families behind his line and his soldiers dying in front of him. The empty throne was within his reach. It answers to whoever most refuses to let go, not to strength: great kings and mages had tried, and failed. He took it to buy time, not knowing whose it was. His soldiers couldn't die, and the old ranks rose out of the ground to stand with them. The families lived. He can never leave.
+At first nobody guarded it. Things climbed out, and stronger peoples left that land. **Humans,** a minor people, settled what nobody wanted, and learned to keep watch. That's why they built terraces, and why they buried their soldiers standing, in file. It was only a custom. Those souls went to Death, like anyone's.
 
-**6. The Tread.** When the new step set above the old one, the Palewatch ran on up beside it, and its rear ranks came out in the March. Every human alive descends from those families. The **Hessane** stayed. The rest wandered off, forgot, and in time became Tethrane.
+Then the age ended. Nobody can fight a melt, but every barrier fails in one, so the gap opened wider than it ever had. The last commander was an ordinary man, with the families behind his line and his soldiers dying in front of him. The empty throne was within his reach. It answers to whoever most refuses to let go, not to strength: great kings and mages had tried, and failed. He took it to buy time, not knowing whose it was. **From that moment his soldiers' souls couldn't leave them.** They became the Watch, and the families lived. He can never leave.
 
-The Hessane song was the soldiers' own order, *stand easy:* rest at your post, and wake if something comes. The Hessane have forgotten that. They sing out of respect, and because the waking dead kill people.
+**6. The Tread.** The new step set above the old one. The Palewatch ran on up beside it, and kept the old terraces and barrows whole. They stand in the March today. Every human alive descends from those families. The **Hessane** stayed. The rest wandered off, forgot, and in time became Tethrane.
 
-**7. Now.** Thirty-eight years ago the Empire banned the song. The dead woke, and they attack travellers, taking them for things from the gap. Every year awake wears them away. When the last is used up, nobody guards the way up.
+The Hessane song was the soldiers' own order, *stand easy:* rest at your post, and wake if something comes. It let the Watch sleep, and it kept the Palewatch quiet. The Hessane have forgotten the first half of that. They sing to keep the graves still.
+
+**7. Now.** Thirty-eight years ago the Empire banned the song. Two things followed:
+- **Seen:** the Palewatch's power leaks up into the graves, and husks rise and kill people.
+- **Unseen:** the Watch is awake, far below, and wearing out. When the last is used up, nobody holds the way up.
 
 ## 5. What each side wants
 
-**The heads of the Empire** mean to refuse the end of an age, using undeath. It's the elder race's own mistake. They are building a god on purpose, which no people has done before: one language, one law, one plan for roads, one oath, and no other faith. Non-humans are driven out, elves first, because elves would recognise the plan. They want an ordered, human, permanent world, and for that they need the throne. They banned the song because they were told the waking dead would lead them to it. Most who enforce all this think it's only government.
+**The heads of the Empire** mean to refuse the end of an age, using undeath. It's the elder race's own mistake. They are building a god on purpose, which no people has done before: one language, one law, one plan for roads, one oath, and no other faith. Non-humans are driven out, elves first, because elves would recognise the plan. They want an ordered, human, permanent world, and for that they need the throne. They banned the song because they were told that waking the dead would lead them to it: a leak can be followed down to where it starts. Most who enforce all this think it's only government.
 
-**The elder race** told them that. They know it burns out the guard. The rope is thinning, so they're running out of time. A whole world can't climb it unless a melt drops every barrier at once, **so they need the Empire to start one.** Most of the fallen believe they're only going home. Their great powers know the weight would bring down every step.
+**The elder race** told them that. They know it burns out the Watch. The rope is thinning, so they're running out of time. A whole world can't climb it unless a melt drops every barrier at once, **so they need the Empire to start one.** Most of the fallen believe they're only going home. Their great powers know the weight would bring down every step.
 
-**OPEN: is something waiting farther down in the Drop?** The user has been told of the idea and hasn't answered. If it's there, the fallen are climbing away from it as well as towards home, and one or two of them are afraid to look down. **No quest, line or doc may name it, show it, explain it, or say that it isn't there.**
+**Something waits farther down in the Drop.** The fallen are climbing away from it as well as towards home, and one or two of them are afraid to look down. That's all anyone will ever know, authors included. **No quest, line or doc may name it, show it, describe it or explain it.** It's not the fallen's dead god, and it didn't make them what they are.
 
 **Neither side is one thing.** The Empire has honest judges, and the fallen have kind monsters. The heads of the Empire are lawful evil. The fallen's great powers are chaotic evil. Everyone else is somewhere between.
 
 **The hero** is a soldier with no powers. Kindle is his first magic. He may end as one of the Kept, very late.
 
-### A consequence for quest writers
+### Consequences for quest writers
 
-**Every one of the dead the player puts down is one less on the guard.** The first quest, asked for in good faith, does harm. Idrenna doesn't know. Bringing back the song really does protect the world. This is a late discovery, and nothing in Act I may hint at it.
+- **The dead on the Eastern Road are husks.** Clearing them harms nobody, and Idrenna is right to ask. She says there's nobody left inside them, and she's telling the truth.
+- **The harm comes later,** when the hero first crosses the Watch's line. They fight like the ones on the road, and they look the same. He cuts down men who are still in there, and every one of them is a loss to the guard.
+- **Bringing back the song really does protect the world,** twice over: it quiets the graves, and it lets the Watch rest.
 
 ## 6. The dead, and who rules them
 
-- **Undeath is one power: refusing to let a soul go.** Used on yourself, you don't die. Used on a corpse, it gets up.
-- **It loses to Death,** in the lore and in play. Death's magic puts the raised down for good, and so do fire and a lit ward-stone.
-- **The throne decides who may use the way up.** Left empty, the way is open.
-- **Nobody ever commands the commander's soldiers:** not the hero, not the Empire, not whoever takes the throne next. A necromancer can raise other fallen, for a short time.
+- **Undeath is one power: refusing to let a soul go.** It has to catch the soul at the moment of dying. After that it can only get the body up.
+- **It loses to Death,** in the lore and in play. Death's magic puts the raised down for good, and so do fire and a lit ward-stone. For one of the Watch, that means his soul goes at last.
+- **Two thrones.** "The Throne", with a capital, is the Empire's government. The seat in the Palewatch is "the commander's throne", and nobody in Act I mentions it.
+- **The way up** is the rope, then the gap, then the shaft. The throne sits where the shaft meets the gap, and whoever holds it decides who may pass. Left empty, the way is open.
+- **Nobody ever commands the commander's soldiers:** not the hero, not the Empire, not whoever takes the throne next. A necromancer, the hero included, can raise husks for a short time.
 
 ## 7. Magic
 
@@ -165,7 +189,7 @@ A direction, not a decision.
 1. **The Empire wins.** The cycle stops. Non-humans are gone for good, and magic drains out of the land. What's left is a world very like ours.
 2. **The Empire forces the melt and loses control of it.** The Tread ends, and a new age sets that no one chose.
 3. **The fallen climb.** Their weight pulls down the whole stair, and every age, living and dead, goes into the Drop.
-4. **Both fail, and the cycle goes on.** Then the commander's throne is the hero's to decide: take his watch and never leave, leave him to it until his soldiers are used up, or let him and them go to Death, with nobody left on guard.
+4. **Both fail, and the cycle goes on.** Then the commander's throne is the hero's to decide: take his watch and never leave, leave him to it until the Watch is used up, or let him and them go to Death, with nobody left on guard. **OPEN:** what becomes of the husks in each.
 
 ## 9. Who knows, and when the player does
 
@@ -175,27 +199,26 @@ A direction, not a decision.
 
 | Before the twist | |
 |---|---|
-| **May be shown, never explained** | the Longsteps' size; the dead in ranks; the name "the Tread"; rites in a dead language, sung facing east |
+| **May be shown, never explained** | the Longsteps' size; some dead that stand in ranks and don't attack; the name "the Tread"; rites in a dead language, sung facing east |
 | **May be shown and said freely** | elves, dwarves and other non-humans, living in the world and driven off by the Empire. People have theories about the Longsteps, and one is that giants cut them |
 | **May be said, and misread** | "before", "the old people", "the builders", which everyone takes to mean the past |
-| **Never** | another step or age; the melt; the gap or the Drop; the fallen; the built god; why the song was really banned; that dwarves were giants; what elves are ashamed of; **that putting down the dead does harm, or that they guard anything** |
+| **Never** | another step or age; the melt; the gap or the Drop; the fallen; the built god; why the song was really banned; that dwarves were giants; what elves are ashamed of; **that some of the dead still have their souls, or that any of them guard anything** |
 
-**In Oskett,** the player learns that the dead were soldiers, that the Hessane sang them down until the Empire stopped it, and that the road let them out. The area's one wrong guess is that the dead want their land back.
+**In Oskett,** the player learns that the dead were soldiers, that the Hessane sang them down until the Empire stopped it, and that the road let them out. The area's one wrong guess, from anyone but Idrenna, is that the dead want their land back.
 
 ## 10. What today's facts turn out to be
 
 | Fact in `00`–`07` | The truth |
 |---|---|
-| Barrows in rows "too regular for a village graveyard" | The rear ranks of a guard |
-| "The dead repeat their last order" | They hold the way up |
-| Back-file archers and Front-file blades | Drilled to stop what climbs |
-| Rites in a dead language, "given", sung facing east | *Stand easy,* in the soldiers' own tongue, sung towards their commander |
+| Barrows in rows "too regular for a village graveyard" | A people whose whole life was keeping watch. Those in them died in their own time, and are husks now |
+| Levies who fight in file, blades in front and bows behind | The body remembers the drill |
+| Rites in a dead language, "given", sung facing east | *Stand easy,* in the soldiers' own tongue, sung towards the commander |
 | Kindle stops a levy rising again | Fire is far older than undeath |
 | "Nobody alive knows what lay east worth securing" | The throne. The heads of the Empire know |
 | The capital last wrote two years ago | Its god has begun to answer |
-| The Charter's writ to open the barrows | It wakes the dead, and leads down |
+| The Charter's writ to open the barrows | Digging follows the leak down |
 
-**OPEN:** what the Choir is counting, and what the Choir-warden is.
+**OPEN:** what the Choir is counting, and what the Choir-warden is. Take care with the warden in Act I: it must not look like a guard.
 
 ## 11. Close neighbours
 
@@ -203,12 +226,13 @@ A quick search, not a legal check. **The first three are close. Keep the differe
 
 | Setting | What it shares | What keeps ours apart |
 |---|---|---|
-| **Tolkien's Númenor** | kings who refuse death, badly advised, and lose their land to an abyss | Ours succeeded: they can't die, and that's the horror. No god punished them. Never drown them, and never send a fleet |
-| **Warcraft's naga** | a proud elven court that sank and turned monstrous | No bargain with a deeper god, no sea, no serpents. The change is wear, and it hasn't stopped. **If the thing farther down is approved, it must never be shown giving them their power** |
+| **Tolkien's Númenor** | kings who refuse death, badly advised, and lose their land to an abyss | Ours succeeded: they can't die, and that's the horror. No god punished them; theirs died with their world. Never drown them, and never send a fleet |
+| **Warcraft's naga** | a proud elven court that sank and turned monstrous | No bargain with a deeper god, no sea, no serpents. The change is wear, and it hasn't stopped. **The thing farther down must never be seen to give them their power** |
 | **Dragon Age** | ancient elven rulers shut away, elves who lost immortality, a truth hidden from the world | Nobody sealed ours away, and they weren't gods. The elves of today gave immortality up by choice, and they know the truth |
 | **Tolkien's elves** | long-lived, proud, thought to be fading | Ours die, and are ashamed, not wistful. No homeland across the sea |
 | **The Elder Scrolls** | a vanished people who built a god to escape mortality | Our dwarves never vanished. The people who fell and the people building a god are different, and one is using the other |
-| **Malazan** | elder races, a realm of dragons, an undead army that chose not to die, realms of ice, fire and dark | One man's choice in a retreat, not a people's ritual for a war. Nobody commands them. Reaches are made by deeds |
+| **Malazan** | elder races, a realm of dragons, an undead army that chose not to die, realms of ice, fire and dark | The Watch is one man's choice in a retreat, not a people's ritual for a war. Nobody commands them. Reaches are made by deeds |
+| **Dark Souls' Hollows, Mass Effect's husks** | empty bodies that attack | Theirs were changed. Ours are only old bones, and the ones that matter aren't empty |
 | **Elden Ring** | death taken out of the world, and people who can't truly die | There, someone removed death. Here, someone made it, and one people refused it |
 | **Dark Souls** | an age ending, fire, lands falling together | No ending is about fire |
 | **Warcraft's dwarves** | larger beings made small | No curse and no makers: they hid, and lived |
@@ -223,4 +247,7 @@ Known, and not smoothed over. Raise them with the user before writing anything t
 
 - **How did the Ossaren live through the end of the last age?** Dwarves had the Understair, and humans had the commander. Elves had refused the only Reach we know was theirs.
 - **In the first ending, magic drains away.** The Empire needed the Palewatch to make its age last, so does that go too?
-- **How do the elder race speak to the heads of the Empire,** past the guard? Something small may have climbed.
+- **How do the elder race speak to the heads of the Empire,** past the Watch? Something small may have climbed.
+- **If the rope snapped, would the Watch fail?** A Reach is as strong as the people behind it, and the Palewatch's people are at the other end. Cutting them off might end the threat and the guard together.
+- **What does a plain sword do to one of the Watch?** Fire and Death free his soul for good. If a broken body can stand up again with the soul still in it, killing him does less harm than section 5 says.
+- **How was the giants' step still soft?** A whole age had passed since its melt. Perhaps a melted step never hardens all the way.
