@@ -22,7 +22,7 @@ This skill holds the questions to answer. The answers are in `docs/world/`; don'
 | A creature | `05-bestiary.md` |
 | What's in scope now | `07-mvp-slice.md`. If the request is outside it, write it anyway and say so |
 
-**`08-ages.md` is author's truth.** Read it so you don't write something it would break. Its section 9 says what the game may show or say, and when; until the twist, nothing else in it may reach the player. Anything marked **OPEN** there, or listed under its "Gaps in the story", isn't yours to answer. Names marked *proposed* in the glossary can't go in the game yet.
+**`08-ages.md` is author's truth.** Read it so you don't write something it would break. Its section 9 says what the game may show or say, and when; until the twist, nothing else in it may reach the player. Anything marked **OPEN** or **PROPOSED** there, or listed under its "Gaps in the story", isn't yours to settle. Names marked *proposed* in the glossary can't go in the game yet.
 
 ### The pictures, in short
 
@@ -33,11 +33,11 @@ We explain this world with pictures, and each has been misread. The full list is
 | **The stair** | each age is a real world, built from the one below | a timeline, or smaller and smaller worlds. You can go there, not back in time |
 | **The melt, the setting** | an age ends as its Reaches run together, then harden into a new world | lava, or magic being lost: it becomes nature |
 | **The shaft** | a Reach that lasts, running beside several ages | a tunnel through them |
-| **The rope** | **the same Reach as the shaft,** seen from the world that fell. It stretches, thins and pulls both ways | a second Reach, or a rope anyone can cut |
+| **The rope** | the tie of blood between the fallen people and the Reach they made, the Palewatch. Only the rope stretches and thins, and it pulls both ways | the Reach itself, which stays put; or a rope anyone can cut |
 | **The gap / the dropped step / the Drop** | the hole / the world that fell from it / the outside it's falling through | one place with three names, or an unfinished world |
-| **The guard** | the dead stand watch along the shaft; the barrows are the rear ranks | people guarding the dead |
+| **The two kinds of dead** | the Watch: soldiers with their souls still in them, holding a line deep down. Husks: old bones with nobody inside, attacking whatever moves. Everything met so far is a husk | that every risen skeleton guards something, or that burial sends a soul to the Palewatch |
 | **Holding on against a pull** | undeath tires, and Death doesn't | two equal powers, or stopped time |
-| **Souls wearing thin** | waking and fighting use up the dead; sleep saves them | rot |
+| **Souls wearing thin** | waking and fighting use up the Watch; sleep saves them | rot. A husk has nothing to wear out |
 
 ## 2. Answer these before writing
 
@@ -77,7 +77,7 @@ The game hides something about the world until near the end of Act I. **Everythi
 - **May be said, and misread:** "before", "the old people", "the builders". Everyone takes these to mean the past.
 - **May be shown and said freely:** elves, dwarves and other non-humans, and the Empire driving them out. Few live in the March.
 - **Never, in any words:** that there is or was another world like this one; that this one could end; what the Empire is really doing, or why it banned the song; what the elves are ashamed of; that dwarves were giants. (That giants cut the Longsteps is a common theory, and may be said as one.)
-- **Never hint that putting down the dead does harm,** or that they guard anything. It does, and it's a late discovery. A Keeper may pity them. She may not say they're needed.
+- **Never hint that some of the dead still have their souls,** or that any of them guard anything. Clearing the husks on the road harms nobody, and a Keeper may say so. The ones that stand in ranks and don't attack may be seen, and nobody explains them.
 - No commoner's saying, soldier's joke or mad old man may hint at any of it.
 - In a PR or a report, mark anything that comes near the line, and say what an ordinary player would think it means.
 
