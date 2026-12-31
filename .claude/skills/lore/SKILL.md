@@ -56,7 +56,7 @@ Keep the answers in your notes or the PR, not in the game text.
 - **From the bottom of the chain:** boots, rations, weather, whose watch it is. Big events arrive as rumour.
 - **Show what was left behind,** not the event: an empty boot, a repaired strap.
 - **Limits:** 2 sentences per spoken line. Quest objectives start with a verb and have 12 words or fewer. An item description is 1 or 2 short sentences, and any number the player needs comes last. Its name is plain, 1 to 3 words: what a soldier would call it.
-- **Guesses about the deep past:** at most one per area, and it's wrong. Check what the area already says, in `data/` and in `08-ages.md`, section 9: Oskett's guess is that the dead want their land back.
+- **Guesses about the deep past:** at most one per area, and it's wrong. The Longsteps are the exception: people argue over them, so a right guess may sit among wrong ones. Check what the area already says, in `data/` and in `08-ages.md`, section 9: Oskett's guess is that the dead want their land back.
 - **Tone is grim and plain.** The end of an age is serious: peoples are exterminated and gods die. Gallows humour belongs only in a character's mouth, from someone frightened or tired. Narration, item text, docs and place descriptions never joke.
   - Bad, the author being droll: "The world ended on a Tuesday, which was inconvenient."
   - Good, the author: "Almost everyone died. No one is left to say their names."
@@ -76,7 +76,7 @@ The game hides something about the world until near the end of Act I. **Everythi
 - **May be shown, never explained:** things too large, too old or too orderly, and rites nobody can translate.
 - **May be said, and misread:** "before", "the old people", "the builders". Everyone takes these to mean the past.
 - **May be shown and said freely:** elves, dwarves and other non-humans, and the Empire driving them out. Few live in the March.
-- **Never, in any words:** that there is or was another world like this one; that this one could end; what the Empire is really doing, or why it banned the song; what the elves are ashamed of; that dwarves were giants, except as one theory among several.
+- **Never, in any words:** that there is or was another world like this one; that this one could end; what the Empire is really doing, or why it banned the song; what the elves are ashamed of; that dwarves were giants. (That giants cut the Longsteps is a common theory, and may be said as one.)
 - **Never hint that putting down the dead does harm,** or that they guard anything. It does, and it's a late discovery. A Keeper may pity them. She may not say they're needed.
 - No commoner's saying, soldier's joke or mad old man may hint at any of it.
 - In a PR or a report, mark anything that comes near the line, and say what an ordinary player would think it means.
@@ -90,7 +90,7 @@ The game hides something about the world until near the end of Act I. **Everythi
 1. Use a name that's already there.
 2. If you need a new one: search the web for it (the name alone, no project details), and drop it if a known setting uses it. Add it as `proposed`, with its source file, and ask the user. **The check refuses proposed names in game text,** so write around it until then.
 3. When the user approves it, it goes into its source file and becomes `canon`. The glossary is full at its cap of 30: folding one entry into another makes room. Raising the cap is the user's call.
-4. **An ordinary word can fail too,** when a sentence or title starts with it and `docs/` never uses it in lower case ("Tinker"). That isn't a name: add it to `ordinary` in `canon.json`, or reword.
+4. **An ordinary word can fail too,** when a sentence or title starts with it and `docs/` never uses it in lower case ("Tinker"). That isn't a name: add it to `ordinary` in `canon.json`, or reword. The command line reads text as a sentence, so try an item's name there in lower case; in its `.tres` file, capitals are fine. Only world names need an entry, not every item.
 5. To replace a name, mark the old one `retired` with `use`, and fix whatever the check then finds, in the game text and the world docs. `git grep -il <old name>` finds the skill, the drawings and the backlog.
 
 ## 5. Check it
