@@ -1,7 +1,7 @@
 ---
 id: gear-pictures
 title: "Pictures of the clothes in the inventory"
-status: in-review
+status: done
 kind: asset
 targets: []
 after: [inventory-at-scale, gear-to-ship]

@@ -49,6 +49,7 @@ const FINGERS := ["Thumb", "Index", "Middle", "Ring", "Little"]
 # code name -> [pack, clip, options]. Options: loop (bool), speed (playback multiplier baked in),
 # trim ([start, end] seconds of the source), in_place (bool: hold Hips/Root horizontal position at
 # the first frame, so a clip with travel baked in (Death01 falls backward) plays on the spot),
+# then (a clip of the same pack to play on into, from its first frame; not with trim),
 # fingers (bool: keep the finger rotations, for characters with finger bones),
 # posture (a name from POSTURES: a body carried differently from the pack's, the same on every frame).
 const LIBRARIES := {
@@ -62,6 +63,12 @@ const LIBRARIES := {
 		"dodge_roll": ["UAL1", "Roll", {"trim": [0.12, 1.02], "speed": 1.8, "fingers": true}],
 		"attack_light": ["UAL2", "Sword_Regular_A", {"fingers": true}],
 		"attack_heavy": ["UAL2", "Sword_Regular_C", {"fingers": true}],
+		# With nothing in his hand. Trimmed so a blow lands 0.17 s after the press, and to end back in his guard
+		"attack_jab": ["UAL1", "Punch_Jab", {"trim": [0.0, 0.8], "fingers": true}],
+		"attack_cross": ["UAL1", "Punch_Cross", {"trim": [0.07, 0.8], "fingers": true}],
+		# the pack ends it in the lunge; its second half brings him back up
+		"attack_hook":
+		["UAL2", "Melee_Hook", {"then": "Melee_Hook_Rec", "in_place": true, "speed": 0.8, "fingers": true}],
 		"death": ["UAL1", "Death01", {"in_place": true, "fingers": true}],
 	},
 	# Standing poses to choose from (scenes/world/trials/PlayerCompare.tscn, N key); no character plays these
@@ -154,6 +161,10 @@ const POSTURES := {
 # A clip swap re-measures them here; the windup lengths are gameplay constants and don't move with it.
 const MARKERS := {
 	"Sword_Regular_A": {"tell": 0.17, "contact": 0.25},  # the player's light attack (for atk_hitbox_sync)
+	# The hero's punches: the arm is all but straight. The hook's fist covers 1 m in 0.03 s, so its mark is just after
+	"Punch_Jab": {"contact": 0.17},
+	"Punch_Cross": {"contact": 0.23},
+	"Melee_Hook": {"contact": 0.28},
 	"Sword_Attack": {"tell": 0.32, "contact": 0.38},  # blade overhead, then the downward cut
 	"Spell_Simple_Enter": {"tell": 0.47, "contact": 0.53},  # STAND-IN draw: bow arm raised and aimed
 }
@@ -231,6 +242,8 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 			"_loop" if opts.get("loop", false) else ""
 		]
 	)
+	if opts.has("then"):
+		key += "_then_" + opts["then"]
 	if opts.get("in_place", false):
 		key += "_inplace"
 	if opts.get("fingers", false):
@@ -247,8 +260,9 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 		quit(1)
 		return null
 	var src: Animation = player.get_animation(src_name)
+	var next: Animation = player.get_animation(opts["then"]) if opts.has("then") else null
 	var t0: float = trim[0] if trim else 0.0
-	var t1: float = trim[1] if trim else src.length
+	var t1: float = trim[1] if trim else src.length + (next.length if next else 0.0)
 	var out := Animation.new()
 	out.length = (t1 - t0) / speed
 	out.loop_mode = Animation.LOOP_LINEAR if opts.get("loop", false) else Animation.LOOP_NONE
@@ -274,9 +288,15 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 		for f in frames + 1:
 			var u: float = minf(f / SAMPLE_FPS, out.length)
 			var s: float = t0 + u * speed
+			var from := src
+			var track := i
+			if next and s > src.length:
+				from = next
+				track = next.find_track(path, type)
+				s -= src.length
 			match type:
 				Animation.TYPE_POSITION_3D:
-					var pos := src.position_track_interpolate(i, s)
+					var pos := from.position_track_interpolate(track, s)
 					if hold_xz:
 						if f == 0:
 							first = pos
@@ -284,9 +304,9 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 						pos = Vector3(first.x, pos.y, first.z)
 					out.position_track_insert_key(t, u, pos)
 				Animation.TYPE_ROTATION_3D:
-					out.rotation_track_insert_key(t, u, src.rotation_track_interpolate(i, s))
+					out.rotation_track_insert_key(t, u, from.rotation_track_interpolate(track, s))
 				Animation.TYPE_SCALE_3D:
-					out.scale_track_insert_key(t, u, src.scale_track_interpolate(i, s))
+					out.scale_track_insert_key(t, u, from.scale_track_interpolate(track, s))
 		if hold_xz:
 			print(
 				(

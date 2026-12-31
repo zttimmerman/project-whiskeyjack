@@ -62,8 +62,10 @@ The third-person camera behind the player is the lens for everything else. Most 
 - **Attacks commit (settled):**
   - Movement is locked for the swing, with a short forward lunge (0.3–0.5 m) toward a locked target.
   - A dodge can cancel an attack only after its active frames.
-  - **Current:** met. The swing is the attack clip (light 0.43 s, heavy 2.0 s); the lunge is 0.4 m over the active frames, only with a lock (`test_attack_commitment.gd`).
-- **Hitboxes sync to the animation:** a swing's hitbox opens within ±2 physics frames of the clip's contact frame (`atk_hitbox_sync`). **Current:** it opens on the press frame, regardless of the clip.
+  - **A hit interrupts a light attack** while its blow hasn't landed: until it hits someone, or its clip's contact mark passes. **A heavy goes through** from 0.15 s after the press, when its clip has blended in and he's seen to be swinging. At most once a second, with the flinch; a dodge is never cancelled, and always open out of it (user, 2026-12-30).
+  - **Current:** met. The swing is the attack clip (light 0.43 s, heavy 2.0 s); the lunge is 0.4 m over the active frames, only with a lock (`test_attack_commitment.gd`, `test_attack_interrupt.gd`). Until `atk-hitbox-sync`, a blade's light attack lands within 2 frames of the press on anyone in reach, so only one that's short of its target can be cut.
+- **Fists (user, 2026-12-30):** with an empty weapon slot he jabs, crosses, and throws a hook as his heavy. They reach 1.0 m to a blade's 1.1 m and use 40% of his attack: 4, 6 and 8 at level 1, so even the hook does less than any blade's light swing. **Current:** met (`test_fists.gd`).
+- **Hitboxes sync to the animation:** a swing's hitbox opens within ±2 physics frames of the clip's contact frame (`atk_hitbox_sync`). **Current:** met for his fists (`test_atk_hitbox_sync_fists`). A blade's opens on the press frame, regardless of the clip.
 - **The light combo reads as three distinct hits:**
   - `Sword_Regular_A`, `B` and `C`, one per hit (already in the backlog);
   - roughly 0.35–0.45 s per hit;
@@ -73,10 +75,10 @@ The third-person camera behind the player is the lens for everything else. Most 
 **Feedback on every hit:**
 - **Keep:** hit-stop (60 ms light, 120 ms heavy), the particle burst and the impact SFX.
 - **Add:**
-  - a **hit flash** on the target, 0.08–0.12 s;
+  - a **hit flash** on the target, 0.08–0.12 s: pale on enemies, a thin dark red on the hero, whose clothes and face stay readable;
   - a **health bar** on the locked or recently damaged enemy;
   - a **player flinch** when hit, 0.2 s, at most one per second, so you can't be stun-locked.
-  - **Current:** met (`test_hit_feedback.gd`, `test_enemy_health_bars.gd`). The flash lasts 0.1 s on the clock, through the hit-stop. The bar stays 4 s after a hit. The flinch holds his feet, and keeps an attack pressed in it until it ends; a swing or a roll under way goes on, and he can always dodge.
+  - **Current:** met (`test_hit_feedback.gd`, `test_enemy_health_bars.gd`). The flash lasts 0.1 s on the clock, through the hit-stop. The bar stays 4 s after a hit. The flinch holds his feet, and keeps an attack pressed in it until it ends; what it does to an attack under way is above.
 - **Hit-stop and hit effects never fire on a dodged (i-framed) hit.** **Current:** met (`dodged_hit_effects` in the `hit_feedback` replay). Nor on a corpse, and an arrow he rolls through flies on.
 
 **Enemy tells and fairness (pillar 1):**
@@ -195,7 +197,7 @@ Units are metres; the player is 1.8 m tall.
 | `cam_player_in_frame` | 1.0 | fraction of sampled frames with the player's head and torso fully in frame | 1.0 in every scenario (was 0.58 in `camera_stress`) |
 | `cam_wall_fill` | ≤ 0.6 | the largest fraction of the frame covered by one wall surface, counting only wall between the camera and the player or beside him (no deeper along the view than his axis), so a wall he deliberately faces close up doesn't count (user, 2026-10-01) | 0.00–0.47 (was 0.01–0.57) |
 | `cam_lock_both_in_frame` | ≥ 0.95 | while locked, fraction of frames with both player and target in frame | 1.0 (was 0.36–1.0) |
-| `atk_hitbox_sync` | ±2 frames | hitbox open frame vs the clip's contact frame | hitbox opens on the press |
+| `atk_hitbox_sync` | ±2 frames | hitbox open frame vs the clip's contact frame | fists on the contact frame; a blade on the press |
 | `enemy_melee_telegraph` | ≥ 0.5 s | windup from the tell's start to the hitbox opening | 0.6 s |
 | `enemy_ranged_telegraph` | ≥ 0.8 s | draw start to release | 0.9 s |
 | `enemy_attackers_max` | 2 melee, 1 archer per 2 s | simultaneous attackers in the scripted group fight | 2 melee, 1 archer per 2 s |

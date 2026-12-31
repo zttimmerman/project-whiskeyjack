@@ -1,7 +1,7 @@
 ---
 id: gear-to-ship
 title: "Put the swappable gear in the game"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [decide-gear-slots, inventory-menu]

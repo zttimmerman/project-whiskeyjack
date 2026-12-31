@@ -1,7 +1,7 @@
 ---
 id: spike-swappable-gear
 title: "Spike: the hero wears separate, swappable pieces of gear"
-status: in-review
+status: done
 kind: spike
 targets: []
 after: []

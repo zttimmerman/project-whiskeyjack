@@ -1,7 +1,7 @@
 ---
 id: line-shield
 title: "The son's shield looks like the Line's, and the player is told he has it"
-status: in-review
+status: done
 kind: asset
 targets: []
 after: [held-weapon-follows-slot, decide-elders-shield-look]

@@ -154,23 +154,30 @@ func test_it_shows_what_the_item_would_change() -> void:
 	assert_str(_text("%WornName")).is_equal("Iron Sword")
 	assert_bool((ui.get_node("%Worn") as Control).is_visible_in_tree()).is_true()
 	await _press(KEY_DOWN)
-	assert_array(ui.get_changes()).contains_exactly(["Attack 15 → 10"])
+	assert_array(ui.get_changes()).contains_exactly(["Attack 15 → 4"])  # his fists
 	assert_bool((ui.get_node("%Worn") as Control).is_visible_in_tree()).is_false()
 	await _press(KEY_DOWN)
 	assert_array(ui.get_changes()).contains_exactly(["Health 40 → 70"])
 
 
-func test_a_worn_weapon_says_he_cant_fight_without_it() -> void:
-	sword.description = LONG_TEXT.left(TEXT_LIMIT)
-	sword.stats_modifier = {"attack": 5, "defense": 1, "max_hp": 10}
+# His own attack stays 10 underneath: only what an empty hand does with it changes
+func test_attack_is_his_fists_when_his_hand_is_empty() -> void:
 	_carry([sword])
-	inventory.equip_item(sword, stats)
 	await _open()
-	assert_str(_text("%Note")).contains("can't attack")
-	var words := ui.get_node("%Description") as RichTextLabel
-	assert_int(words.get_content_height()).is_less_equal(ceili(words.size.y))
+	assert_array(ui.get_changes()).contains_exactly(["Attack 4 → 15"])
+	assert_array(_shown_stats()).contains(["Attack 4"])
 	await _press(KEY_F)
+	assert_array(_shown_stats()).contains(["Attack 15"])
 	assert_str(_text("%Note")).is_empty()
+	await _press(KEY_F)
+	assert_array(_shown_stats()).contains(["Attack 4"])
+	assert_int(stats.attack).is_equal(10)
+
+
+func _shown_stats() -> Array:
+	return ui._stat_row.get_children().map(
+		func(pair: Node) -> String: return "%s %s" % [pair.get_child(0).text, pair.get_child(1).text]
+	)
 
 
 func test_copies_share_a_row() -> void:

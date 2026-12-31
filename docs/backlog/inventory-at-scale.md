@@ -1,7 +1,7 @@
 ---
 id: inventory-at-scale
 title: "An inventory split into the pack and the man, that finds things fast among many"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [inventory-menu]

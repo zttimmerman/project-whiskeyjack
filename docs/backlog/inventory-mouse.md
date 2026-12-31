@@ -1,7 +1,7 @@
 ---
 id: inventory-mouse
 title: "The inventory works as well by mouse as by keys"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [inventory-at-scale, gear-to-ship]

@@ -1,14 +1,17 @@
 extends RefCounted
 
-## The flash on whoever is hit (design bible §3): a flat pale layer over every mesh of theirs, held, then faded, in
-## SECONDS on the clock, because the hit-stop freezes game time. It is drawn as each instance's material_overlay, so it
-## fits any material (the levies' shared one, the hero's joined gear, a held weapon) and changes none of them.
+## The flash on whoever is hit (design bible §3): a flat layer over every mesh of theirs, pale on enemies and dark red
+## on the hero, held, then faded, in SECONDS on the clock, because the hit-stop freezes game time. It is drawn as each
+## instance's material_overlay, so it fits any material (the levies' shared one, the hero's joined gear, a held weapon)
+## and changes none of them.
 
 const SHADER := preload("res://scripts/combat/hit_flash.gdshader")
 const SECONDS := 0.1  # 0.08-0.12
 const HOLD_SECONDS := 0.06
 const COLOR := Color("#ffe9c4")  # a warm white: Old Bone would vanish on a skeleton
-const STRENGTH := 0.5
+const STRENGTH := 0.35  # still plain on bare bone, and his belt and blade show through
+const HERO_COLOR := Color("#8c1f10")  # he's always on screen, and pale over all of him looked like a ghost
+const HERO_STRENGTH := 0.18  # his clothes and face stay readable (frames at the game camera, 0.12 to 0.55)
 const WARM_FRAMES := 4
 const META := &"hit_flash"
 
@@ -16,7 +19,8 @@ const META := &"hit_flash"
 static func flash(target: Node) -> void:
 	if target.has_meta(META):
 		(target.get_meta(META) as Tween).kill()
-	var layer := _layer(STRENGTH)
+	var is_hero := target.is_in_group("player")
+	var layer := _layer(HERO_COLOR if is_hero else COLOR, HERO_STRENGTH if is_hero else STRENGTH)
 	var meshes := _lay(target, layer)
 	# Runs on through a pause too: a menu opened on the blow would copy him mid-flash
 	var tween := target.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
@@ -31,7 +35,7 @@ static func flash(target: Node) -> void:
 ## Lays the flash unseen for a few frames, so its shader is compiled as the level opens: the first draw takes about
 ## 0.1 s, which would freeze the first hit. `target` has to be on screen
 static func warm_up(target: Node) -> void:
-	var layer := _layer(0.0)
+	var layer := _layer(COLOR, 0.0)
 	var meshes := _lay(target, layer)
 	var tree := target.get_tree()
 	for _i in WARM_FRAMES:  # not seconds: the first frame of a level can take longer than any flash
@@ -39,10 +43,10 @@ static func warm_up(target: Node) -> void:
 	_clear(meshes, layer)
 
 
-static func _layer(strength: float) -> ShaderMaterial:
+static func _layer(color: Color, strength: float) -> ShaderMaterial:
 	var layer := ShaderMaterial.new()
 	layer.shader = SHADER
-	layer.set_shader_parameter(&"color", COLOR)
+	layer.set_shader_parameter(&"color", color)
 	layer.set_shader_parameter(&"strength", strength)
 	return layer
 
