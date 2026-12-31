@@ -18,7 +18,7 @@ extends RefCounted
 #   the same time (the previous move must be gone).
 # A looping "from" clip is handed over at four phases (a quarter, half, three quarters and all of its
 # length), the worst kept; a one-shot hands over when it finishes, from its animation_finished signal,
-# as the game does, unless the game cuts it short (CUTS: a stagger, dodge or death mid-attack, a levy's
+# as the game does, unless the game cuts it short (CUTS: a stagger, a hit, dodge or death mid-attack, a levy's
 # swing handed back to the chase when its active time ends), which is measured at the loop phases.
 # An enemy's windup (the scene's _windup_time(), BaseEnemy) is driven as BaseEnemy drives it, through
 # scripts/combat/AttackWindup.gd: posed by seek() at speed 0 through the tell, then played on from the

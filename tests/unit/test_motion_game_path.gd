@@ -42,10 +42,10 @@ func _model() -> PackedScene:
 
 
 # idle (looping) holds the left hand at rest; the one-shots (attack, which the game can cut short and
-# which has a tell, and attack_light) hold it JUMP metres to the side
+# which has a tell, and dodge_roll, which nothing cuts) hold it JUMP metres to the side
 func _library() -> AnimationLibrary:
 	var lib := AnimationLibrary.new()
-	for clip_name in ["idle", "attack", "attack_light"]:
+	for clip_name in ["idle", "attack", "dodge_roll"]:
 		var a := Animation.new()
 		var one_shot: bool = clip_name != "idle"
 		a.length = 0.5 if one_shot else 1.0
@@ -90,7 +90,7 @@ func test_the_expected_clip_plays_and_settles_on_its_own_pose() -> void:
 
 
 func test_a_one_shot_hands_over_when_it_finishes() -> void:
-	var r := _pair("attack_light", "idle", {})
+	var r := _pair("dodge_roll", "idle", {})
 	assert_float(r["snap_excess_mps"]).is_between(JUMP * FPS - 1.0, JUMP * FPS + 1.0)
 	assert_int(r["wrong_clip_frames"]).is_equal(0)
 	assert_int(r["phases"]).is_equal(1)
