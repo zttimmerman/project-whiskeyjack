@@ -70,6 +70,7 @@ Moved from the session handoff on 2026-10-02. Each one-off item it created is na
 
 - **2026-12-30, the user: a hit interrupts his light attacks, he fights with fists when unarmed, and dual wielding comes later, through progression.** Our design: a heavy goes through from 0.15 s, once a second at most, and a dodge is never cancelled. Fists use 40% of his attack. His hit flash is a thin dark red.
 - **2026-12-31, the user: Skyrim-like hands.** Left click is the weapon hand, held for a charged heavy. Right click is the off hand: it blocks with a shield or an empty hand, and later swings a second blade or casts a spell. The camera, lock-on and dodge stay as they are.
+- **2026-12-31, the user: the world's larger revision is approved** (`docs/world/08-ages.md`): Stillreach is torn in two, every age adds weight, and the stair can't bear another unless the gap is sealed.
 - **2026-12-31, the user: the Reach of undeath is Stillreach again.** The Long Wake and Palewatch are retired. Nothing there can finish, so "still" means "not over yet"; time isn't stopped.
 - **2026-12-30, the user: the Reach of undeath is the Long Wake;** it replaces Palewatch. (Replaced on 2026-12-31, above.)
 - **2026-12-30: what he holds follows his slots.** An `Item`'s `held` scene hangs on the socket `data/gear/slots.json` gives its slot.
