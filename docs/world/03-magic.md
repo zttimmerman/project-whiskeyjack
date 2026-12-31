@@ -19,6 +19,8 @@ Magic is **reaching**: opening yourself to a **Reach**, a place a people makes b
 | **Nature** | none: old magic that has become part of the world | beasts, weather, roots; shamans ask it | |
 | **Storm** | unnamed | lightning, gusts, wind-carried leaps | true flight, which belongs to dragons and gods |
 
+**No school is ever switched off or weakened by where the player goes.** Why, and which grow stronger in very old places, is in `08-ages.md`, section 7.
+
 **Death and Necromancy are opposites.** Death takes; Necromancy won't let go. Death's magic puts the raised down for good.
 
 **Gameplay split:** the **player** starts with no magic. *Kindle* (Fire) is his first, limited by a **cooldown**, with no resource. He may learn other schools much later. **Mages, enemies and the environment** carry the rest.

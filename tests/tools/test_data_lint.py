@@ -227,7 +227,7 @@ class WorldPages(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "page.html"
             subprocess.run([sys.executable, str(self.PAGES / "diagrams.py"), str(out)], check=True)
-            self.assertEqual(out.read_bytes(), (self.PAGES / "the-stair-and-the-rope.html").read_bytes())
+            self.assertEqual(out.read_bytes(), (self.PAGES / "the-torn-reach.html").read_bytes())
 
     def test_the_users_frozen_page_never_changes(self):
         page = (self.PAGES / "ages-and-reaches.html").read_bytes()
