@@ -1,0 +1,343 @@
+{
+  "asset_id": "round_shield",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-31T01:12:00+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: scripted)",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-31T01:12:01+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: scripted)",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-31T01:12:01+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: scripted)",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-31T01:25:48+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/round_shield.yaml",
+          "sha256": "f165b7ded9b9486e5ce5da179207604ea215957e3132819906afa5a9ed76694e"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "776a800607c82eda7f962db60b9e7421bc11e3469205eb88d1a69b9bd439cfff"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "cac32fc069d2b782bbc782ed870e92a1aa8273d5593d049bd34244424f326c94"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/shield.py",
+          "sha256": "7a38d887e5de90785d7cf8d53baed3dec614cfc47bbbdbe79f685ed77905f086"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/round_shield.glb",
+          "sha256": "ccdd80385e5e3ffa84a604f535ea5385be194878987547cd2e5c8b0cf8822618"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/round_shield.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "shield",
+        "variant": "plain",
+        "seed": 5,
+        "atlas": "clutter"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 984,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "984 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "0.644 x 0.644 x 0.247 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y 0.0000 to 0.644, centre x 0.000 z -0.021"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 16 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "16 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 155 px/m, 5-95% 63 to 346"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-31T01:25:54+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/round_shield.yaml",
+          "sha256": "f165b7ded9b9486e5ce5da179207604ea215957e3132819906afa5a9ed76694e"
+        },
+        {
+          "path": "assets/meshes/round_shield.glb",
+          "sha256": "ccdd80385e5e3ffa84a604f535ea5385be194878987547cd2e5c8b0cf8822618"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/round_shield/front.png",
+          "sha256": "a6749db9f95c7bafe9f41829867c4b83e9984213780c1d2325e8a1d453c5f6b2"
+        },
+        {
+          "path": "assets/manifests/round_shield/right.png",
+          "sha256": "ffcb8964e3bfaee9767fae250c07f42a93708236fb11ebbc1c11a0adb214dbad"
+        },
+        {
+          "path": "assets/manifests/round_shield/back.png",
+          "sha256": "c751a3e487a40cd3824df9ae53bfcb9141f136a8c456f4b564cfb4e9fc123361"
+        },
+        {
+          "path": "assets/manifests/round_shield/top.png",
+          "sha256": "c15d33b2b86a6f67f5c912541688d22fb8aadfa8ecec448753789cd0f1d34d98"
+        },
+        {
+          "path": "assets/manifests/round_shield/clay_front.png",
+          "sha256": "a2203974ec31096b8466412d5389f4be12a4cf8f3e6c95f8a6967a12713e03ff"
+        },
+        {
+          "path": "assets/manifests/round_shield/wireframe_front.png",
+          "sha256": "c115045ae23ef873fc838d7d457c3433bfd3fe633ca2d7098a5b84d5d5f460b1"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "round_shield",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "base",
+        "palette": [
+          "Barrow Oak",
+          "Blackened Iron",
+          "Saddle Leather",
+          "Wet Slate"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 984
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "round_shield",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 984.0,
+          "budget": 1320,
+          "count": 984
+        },
+        "vertex_metrics": {
+          "gpu_count": 1166,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/round_shield/front.png",
+              "coverage": 0.6347
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/round_shield/right.png",
+              "coverage": 0.0829
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/round_shield/back.png",
+              "coverage": 0.6347
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/round_shield/top.png",
+              "coverage": 0.0756
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/round_shield/clay_front.png",
+              "coverage": 0.6347
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/round_shield/wireframe_front.png",
+              "coverage": 0.1543
+            }
+          },
+          "errors": [],
+          "triangles": 984,
+          "pieces_welded": 16
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/round_shield.yaml",
+    "sha256": "f165b7ded9b9486e5ce5da179207604ea215957e3132819906afa5a9ed76694e"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-31T01:25:54+00:00"
+}

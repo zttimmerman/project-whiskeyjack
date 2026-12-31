@@ -160,6 +160,19 @@ func test_it_shows_what_the_item_would_change() -> void:
 	assert_array(ui.get_changes()).contains_exactly(["Health 40 → 70"])
 
 
+func test_a_worn_weapon_says_he_cant_fight_without_it() -> void:
+	sword.description = LONG_TEXT.left(TEXT_LIMIT)
+	sword.stats_modifier = {"attack": 5, "defense": 1, "max_hp": 10}
+	_carry([sword])
+	inventory.equip_item(sword, stats)
+	await _open()
+	assert_str(_text("%Note")).contains("can't attack")
+	var words := ui.get_node("%Description") as RichTextLabel
+	assert_int(words.get_content_height()).is_less_equal(ceili(words.size.y))
+	await _press(KEY_F)
+	assert_str(_text("%Note")).is_empty()
+
+
 func test_copies_share_a_row() -> void:
 	_carry([potion, sword, potion, potion])
 	await _open()

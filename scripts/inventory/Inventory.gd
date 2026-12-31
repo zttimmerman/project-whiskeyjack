@@ -5,10 +5,13 @@ signal item_added(item: Item)
 signal item_removed(item: Item)
 signal equipment_changed(slot: String, item)  # item is Item or null
 
-## The slots, and which slot needs another filled first. The one place they're listed
+## The slots, which slot needs another filled first, and which of his sockets (data/rigs/player_sockets.tres) holds
+## what's in a slot. The one place they're listed
 const RULES := "res://data/gear/slots.json"
 ## What the hero has on at the start, in the order it goes on
 const STARTING_CLOTHES: Array[String] = ["gambeson", "trousers", "greaves", "belt"]
+## The blade in his hand at the start. It was part of his model once, so it adds nothing to his own attack
+const STARTING_WEAPON := "levy_blade"
 
 static var _rules := {}
 
@@ -51,8 +54,6 @@ func equip_item(item: Item, stats: CharacterStats) -> void:
 
 # Unequip the item in slot, reversing its stats_modifier. What needs that slot comes off with it: a belt with the chest.
 func unequip_item(slot: String, stats: CharacterStats) -> void:
-	if equipment.get(slot) == null:
-		return
 	var needs: Dictionary = _slot_rules()["needs"]
 	for other: String in needs:
 		if needs[other] == slot:
@@ -82,11 +83,33 @@ func get_gear() -> Array[String]:
 	return gear
 
 
+## What his slots put in his hands, for his model: socket -> scene
+func get_held() -> Dictionary:
+	var held := {}
+	var sockets: Dictionary = _slot_rules()["sockets"]
+	for slot: String in sockets:
+		var item: Item = equipment[slot]
+		if item and item.held:
+			held[sockets[slot]] = item.held
+	return held
+
+
+## Puts the blade he starts with in his pack and in his hand. `counted` as in dress(): a hand that's taken keeps what it
+## has
+func arm(stats: CharacterStats, counted := false) -> void:
+	var blade := _load_item(STARTING_WEAPON)
+	items.append(blade)
+	if not counted:
+		equip_item(blade, stats)
+	elif equipment["weapon"] == null:
+		equipment["weapon"] = blade
+
+
 ## Puts the clothes he starts with in his pack and on him. With `counted`, the stats have their modifiers already, as an
 ## old save's do: a piece whose slot is taken stays in the pack, and its modifiers are taken back out
 func dress(stats: CharacterStats, counted := false) -> void:
 	for id in STARTING_CLOTHES:
-		var item := load("res://data/items/%s.tres" % id) as Item
+		var item := _load_item(id)
 		items.append(item)
 		if not counted:
 			equip_item(item, stats)
@@ -94,6 +117,10 @@ func dress(stats: CharacterStats, counted := false) -> void:
 			equipment[item.slot] = item
 		else:
 			_apply_modifier(item.stats_modifier, stats, -1)
+
+
+func _load_item(id: String) -> Item:
+	return load("res://data/items/%s.tres" % id) as Item
 
 
 func _take_off(slot: String, stats: CharacterStats) -> void:

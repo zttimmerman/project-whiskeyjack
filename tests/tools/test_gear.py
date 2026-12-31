@@ -22,7 +22,7 @@ PIECES = {
 
 class GearRules(unittest.TestCase):
     def test_the_slots_are_the_ones_decided(self):
-        self.assertEqual(["weapon", "helmet", "chest", "legs", "boots", "belt"], G.SLOTS)
+        self.assertEqual(["weapon", "helmet", "chest", "legs", "boots", "belt", "off_hand"], G.SLOTS)
 
     def test_one_piece_to_a_slot(self):
         self.assertIn("chest", " ".join(G.errors(["gear_coat", "gear_shirt"], PIECES)))

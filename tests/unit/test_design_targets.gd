@@ -12,7 +12,7 @@ const PLAYER_SCENE := "res://scenes/player/Player.tscn"
 const LEVY_SCENE := "res://scenes/enemies/BaseEnemy.tscn"  # front-file levy (melee)
 const ARCHER_SCENE := "res://scenes/enemies/ArcherEnemy.tscn"  # back-file levy (archer)
 const PROJECTILE_SCENE := "res://scenes/enemies/Projectile.tscn"  # the back-file's arrow
-const STARTING_WEAPON := "res://data/items/sword_iron.tres"
+const STARTING_WEAPON := "res://data/items/levy_blade.tres"
 
 
 # The stats resource a scene ships with, copied, without running the scene's _ready()

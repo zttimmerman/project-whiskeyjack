@@ -10,6 +10,8 @@ extends SceneTree
 # SkeletonProfileHumanoid character: +Y runs along the hand to the fingers, +X is the thumb side
 # (forward with the palm down), +Z is the palm side. Props are cleaned with their long axis on +Y:
 # the blade's pommel is at its origin, the bow's grip at its origin.
+# The shield hangs on the forearm, whose frame is a quarter turn from the hand's: +Y still runs to the
+# fingers, but -X is the back of the arm and +Z the thumb side.
 
 const PROPS := {
 	"res://scenes/props/HeldLevyBlade.tscn":
@@ -21,8 +23,10 @@ const PROPS := {
 	"res://scenes/props/HeldArmingSword.tscn":
 	{
 		"glb": "res://assets/meshes/crypt_sword.glb",
-		"rotation_deg": Vector3(0, 0, -90),
-		"offset": Vector3(-0.105, 0.08, 0.02),  # grip centre, 10.5 cm from the pommel
+		# Leant 15 degrees towards the back of the hand: straight along the thumb, a blade this long cut into his jaw as
+		# he ran
+		"rotation_deg": Vector3(0, 15, -90),
+		"offset": Vector3(-0.1014, 0.08, 0.0472),  # grip centre, 10.5 cm from the pommel, in the fist
 	},
 	"res://scenes/props/HeldLevyBow.tscn":
 	{
@@ -31,6 +35,15 @@ const PROPS := {
 		# in a fist; the string (+X, 10 cm off the limbs) faces back along the arm (-Y), toward the archer.
 		"basis": [Vector3(0, -1, 0), Vector3(-1, 0, 0), Vector3(0, 0, -1)],
 		"offset": Vector3(0, 0.08, 0.02),  # the grip (the bow's origin) in the fist
+	},
+	"res://scenes/props/HeldRoundShield.tscn":
+	{
+		"glb": "res://assets/meshes/round_shield.glb",
+		# Its top (+Y) towards the elbow, its face (+Z) out from the back of the arm, turned 30 degrees to the little
+		# finger: of every 15 degrees, only there does it clear the rest of him in every clip
+		"basis": [Vector3(0.5, 0, -0.866025), Vector3(0, -1, 0), Vector3(-0.866025, 0, -0.5)],
+		# The shield's middle (RADIUS up it, generators/shield.py) 13 cm down the forearm, its back ARM off it
+		"offset": Vector3(-0.0589, 0.44, -0.034),
 	},
 }
 

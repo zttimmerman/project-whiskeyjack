@@ -3,8 +3,9 @@ extends Node
 # Photos of the hero's gear (scripts/gear/gear.py photos runs it), in the crypt room under its own lights and the
 # player's fill light: the game's own player, changing clothes between photos. `today` is the one-mesh hero the user
 # approved.
-#   gear_photos.tscn -- <out dir> [stand] [move] [close] [collar] [bare] [cost] [only=<outfit>]
+#   gear_photos.tscn -- <out dir> [stand] [move] [close] [collar] [bare] [held] [cost] [only=<outfit>]
 # <outfit>_<shot>.png, one outfit for each allowed full set of data/gear/pieces.json; play_* is the game's own camera.
+# `held` puts each thing for his hands in its slot, and lays everything he can drop on the floor.
 # `collar` follows his neck through every clip, from behind and both sides. `cost`, only when asked for, takes no
 # photos: it prints the time to draw him, against the one-mesh hero, and to change his clothes.
 
@@ -60,6 +61,19 @@ const BARE := {
 	"nothing": [],
 }
 
+## Shot name -> what's in his hands
+const HELD := {
+	"levy_blade": ["levy_blade"],
+	"iron_sword": ["sword_iron"],
+	"iron_sword_and_shield": ["sword_iron", "shield_wooden"],
+	"empty_hands": [],
+}
+const DROPPED := [
+	["weapons", ["sword_iron", "levy_blade", "shield_wooden", "potion_health"]],
+	["clothes", ["trousers", "gambeson", "greaves", "belt"]],
+]
+const DroppedItem := preload("res://scenes/items/DroppedItem.gd")
+
 var _out := ""
 var _outfits := {}
 var _player: CharacterBody3D
@@ -78,7 +92,7 @@ func _ready() -> void:
 			only = word.trim_prefix("only=")
 			sets.erase(word)
 	if sets.is_empty():
-		sets = PackedStringArray(["stand", "move", "close", "collar", "bare"])
+		sets = PackedStringArray(["stand", "move", "close", "collar", "bare", "held"])
 	_find_outfits()
 	var room := (load(ROOM) as PackedScene).instantiate()
 	add_child(room)
@@ -117,9 +131,42 @@ func _ready() -> void:
 			_dress(outfit)
 			for shot: Array in STAND:
 				await _take(outfit, shot)
+	if "held" in sets:
+		await _hold_each()
 	if "cost" in sets:
 		await _cost()
 	get_tree().quit()
+
+
+func _hold_each() -> void:
+	_today.visible = false
+	_model.visible = true
+	var inventory: Inventory = _player.inventory
+	for hands: String in HELD:
+		for slot: String in ["weapon", "off_hand"]:
+			inventory.unequip_item(slot, _player.stats)
+		for id: String in HELD[hands]:
+			inventory.equip_item(load("res://data/items/%s.tres" % id), _player.stats)
+		_player.show_gear()  # the outfits above were put straight on his model
+		for shot: Array in STAND:
+			await _take(hands, shot)
+		for i in MOVES.size():
+			for view: Array in MOVE_VIEWS:
+				var shot := ["%s_%d_%s" % [MOVES[i][0], i, view[0]], view[1], MOVES[i][0], MOVES[i][1], 0.85, 3.0]
+				await _take(hands, shot)
+		for played: Array in [["idle", 0.0], ["run", 0.2], ["attack_light", 0.2], ["attack_heavy", 0.45]]:
+			await _play(hands, played[0], played[1])
+	_model.visible = false
+	for shown: Array in DROPPED:
+		for i: int in shown[1].size():
+			var at := Vector3(-1.5 + i, 0.05, 1.2)
+			DroppedItem.place(load("res://data/items/%s.tres" % shown[1][i]), _player.get_parent(), at)
+		_player.global_position = Vector3(0, 0.95, 3.0)
+		_camera.look_at_from_position(Vector3(0, 2.3, 4.0), Vector3(0, 0.05, 1.3), Vector3.UP)
+		await _save("dropped_%s" % shown[0], _camera, 0.0)
+		for dropped in get_tree().get_nodes_in_group("dropped_item"):
+			dropped.free()
+	_model.visible = true
 
 
 func _collar(outfit: String) -> void:

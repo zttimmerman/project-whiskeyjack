@@ -1,9 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/items/DroppedItem.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://assets/meshes/crypt_bottle.glb" id="2_bottle"]
-[ext_resource type="PackedScene" path="res://assets/meshes/crypt_sword.glb" id="3_sword"]
-[ext_resource type="PackedScene" path="res://assets/meshes/crypt_case.glb" id="4_case"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_reach"]
 size = Vector3(0.5, 1, 0.5)
@@ -12,14 +9,6 @@ size = Vector3(0.5, 1, 0.5)
 collision_layer = 1024
 collision_mask = 0
 script = ExtResource("1_script")
-
-[node name="Bottle" parent="." instance=ExtResource("2_bottle")]
-
-[node name="Weapon" parent="." instance=ExtResource("3_sword")]
-transform = Transform3D(0.7071, 0.7071, 0, 0, 0, 1, 0.7071, -0.7071, 0, -0.32, 0.03, 0.32)
-
-[node name="Case" parent="." instance=ExtResource("4_case")]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
 [node name="Reach" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
