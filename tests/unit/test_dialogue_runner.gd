@@ -169,10 +169,11 @@ func test_elder_offers_the_quest_on_first_meeting() -> void:
 	)
 	runner.advance(0)
 	await _wait_for_events(3)
+	assert_str(events[2][2]).contains("nobody left inside them")  # why a Keeper asks for this at all
 	runner.advance(0)
 	await _wait_for_events(4)
 	assert_bool(quests.is_quest_active(QUEST)).is_true()
-	assert_str(events[3][2]).is_equal("Walk soft past the barrows. They listen.")
+	assert_str(events[3][2]).is_equal("Walk soft past the barrows. Not all of them are up.")
 
 
 func test_elder_remembers_being_turned_down() -> void:
