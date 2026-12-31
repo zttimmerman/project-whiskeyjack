@@ -1,12 +1,12 @@
 ---
 id: sound-sources-spike
 title: "Where the game gets its sounds: free libraries, or generated"
-status: ready
+status: in-progress
 kind: spike
 targets: []
 after: []
 phase: gameplay-2
-branch: null
+branch: docs/sound-sources
 pr: null
 updated: 2026-12-31
 ---
@@ -31,3 +31,7 @@ The user, 2026-12-31: "add a spike to look into sound libraries (license risk) o
 ## Serves
 
 `hit-sounds`, `enemy-tell-sounds`, every later scene
+
+## Outcome
+
+`docs/trials/sound-sources.md`: CC0 covers every sound effect and human noise, at $0. ElevenLabs' sound effects can't sit in a public repository, by its own terms. Voices wait for `decide-sound-sources`, the 30 candidates for `decide-sound-picks`, and record-keeping for `audio-provenance`.
