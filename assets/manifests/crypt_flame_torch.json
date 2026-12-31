@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T17:39:09+00:00",
+      "timestamp": "2026-12-31T02:47:26+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_flame_torch.yaml",
@@ -53,7 +53,7 @@
         },
         {
           "path": "scripts/scripted_props/atlas.py",
-          "sha256": "776a800607c82eda7f962db60b9e7421bc11e3469205eb88d1a69b9bd439cfff"
+          "sha256": "5e006443c06ec8f8323e3ab87e8d9628c893546b940f2ea6d58c9b2e79a27290"
         },
         {
           "path": "scripts/scripted_props/builder.py",
@@ -166,7 +166,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T17:39:14+00:00",
+      "timestamp": "2026-12-31T02:47:32+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_flame_torch.yaml",
@@ -188,27 +188,27 @@
       "outputs": [
         {
           "path": "assets/manifests/crypt_flame_torch/front.png",
-          "sha256": "d02966639dd45bbb7d57cfd68292389839602acf840702ee92877c5eb2d48b5f"
+          "sha256": "f019e713fb7ec3cc74469b87865c2a34fcea25954294ca6c5e83b8aa46580bbe"
         },
         {
           "path": "assets/manifests/crypt_flame_torch/right.png",
-          "sha256": "ec52242115633ecda51f9f4b776b956b8b461d9d294e07caff820a9838ca8a53"
+          "sha256": "de536e6861ae17096c498beb35e5ee97b6099bd48e2fc328bf8b4a2e72eaac7e"
         },
         {
           "path": "assets/manifests/crypt_flame_torch/back.png",
-          "sha256": "703790b73bb40489b7acfe49baf4b5abcad41a4a7dec17f22feaae5b3a92d726"
+          "sha256": "82cf7efcc5f9ea15129976ec1ee6f1b2beb53f597381e4a8824c3b2e60e63913"
         },
         {
           "path": "assets/manifests/crypt_flame_torch/top.png",
-          "sha256": "81d63b6a7f87d451784f86803a0d5271029621a649ae521b2157cd2695909f9e"
+          "sha256": "5495f7b8e58a98c16dfb0e8f04822d8fa309333726994bd5b8360cdde29d6d5d"
         },
         {
           "path": "assets/manifests/crypt_flame_torch/clay_front.png",
-          "sha256": "1de2cdc14f8fe95a3cf8b03dbbc9270e25815de7b41c43f5cbb14a0205b5216b"
+          "sha256": "a7a741ad7f1028f78c0d6910b2a06bd4d55116168288202b15b22020d9d937d4"
         },
         {
           "path": "assets/manifests/crypt_flame_torch/wireframe_front.png",
-          "sha256": "1d9d4f712c1aa02cd55c2e2450963536487a093c4e4d51f7b737904fd37a897a"
+          "sha256": "3b5684c0525cfe21f62dad2bd0707af18c3256749dc10a1c7d4400beac17d831"
         }
       ],
       "tool_versions": {
@@ -300,27 +300,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_flame_torch/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_flame_torch/front.png",
               "coverage": 0.2093
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_flame_torch/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_flame_torch/right.png",
               "coverage": 0.163
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_flame_torch/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_flame_torch/back.png",
               "coverage": 0.2092
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_flame_torch/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_flame_torch/top.png",
               "coverage": 0.4069
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_flame_torch/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_flame_torch/clay_front.png",
               "coverage": 0.2093
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_flame_torch/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_flame_torch/wireframe_front.png",
               "coverage": 0.065
             }
           },
@@ -337,5 +337,5 @@
     "sha256": "2519c88b3bea13db377036620e7c19853958c0d0de54d7e99f8c97e878d7313c"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T17:39:14+00:00"
+  "updated_at": "2026-12-31T02:47:32+00:00"
 }

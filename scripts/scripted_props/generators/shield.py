@@ -56,8 +56,9 @@ def plank(b, x0, x1, region):
     b._part(verts, faces, uvs)
 
 
-def strap(b, z, wide, half, deep, tilt=0.0):
-    """A leather band from the boards round his arm and back, `half` to each side of it and `deep` behind the boards."""
+def strap(b, z, wide, half, deep, tilt=0.0, sink=dome):
+    """A leather band from the boards round his arm and back, `half` to each side of it and `deep` behind the boards.
+    sink: how far the boards stand forward of y 0 at (x, z), so the ends reach into them."""
     rings = []
     for q in np.linspace(0, math.pi, 9):
         c, s = math.cos(q), math.sin(q)
@@ -68,7 +69,7 @@ def strap(b, z, wide, half, deep, tilt=0.0):
     # Its two ends run into the boards
     for ring in (rings[0], rings[-1]):
         x, z0 = ring[0][0], ring[0][2]
-        ring[:] = [(p[0], -dome(x, z0) - 0.006, p[2]) for p in ring]
+        ring[:] = [(p[0], -sink(x, z0) - 0.006, p[2]) for p in ring]
     # Between two turns of the atlas's wrapped leather, or the band comes out striped
     b.loft(rings, [("leather", 0.27, 0.73)] * 4, ("leather", "leather"), (0.075, 0.12))
 

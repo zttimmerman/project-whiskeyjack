@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: line_shield
+type: prop
+source: scripted
+generator: line_shield
+variant: worn
+seed: 5
+brief: "The Frontier Line's rectangular oak shield, iron-rimmed, with the Notch (a teal square, one corner cut away) chipped and repainted. Idrenna's son's."
+triangle_budget: 1320
+texture_size: 256
+atlas: arms
+size_m: [0.425, 0.625, 0.17]
+size_tolerance_m: 0.03
+pivot: base
+palette: [Garrison Teal, Barrow Oak, Blackened Iron, Saddle Leather, Wet Slate]

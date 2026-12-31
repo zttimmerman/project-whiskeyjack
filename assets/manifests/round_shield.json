@@ -45,15 +45,15 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-31T01:25:48+00:00",
+      "timestamp": "2026-12-31T02:52:26+00:00",
       "inputs": [
         {
           "path": "assets/briefs/round_shield.yaml",
-          "sha256": "f165b7ded9b9486e5ce5da179207604ea215957e3132819906afa5a9ed76694e"
+          "sha256": "a7aa477d1729e51587bf8e43680567f324feb264f7d21c7d34167d66f3d800b5"
         },
         {
           "path": "scripts/scripted_props/atlas.py",
-          "sha256": "776a800607c82eda7f962db60b9e7421bc11e3469205eb88d1a69b9bd439cfff"
+          "sha256": "5e006443c06ec8f8323e3ab87e8d9628c893546b940f2ea6d58c9b2e79a27290"
         },
         {
           "path": "scripts/scripted_props/builder.py",
@@ -69,7 +69,7 @@
         },
         {
           "path": "scripts/scripted_props/generators/shield.py",
-          "sha256": "7a38d887e5de90785d7cf8d53baed3dec614cfc47bbbdbe79f685ed77905f086"
+          "sha256": "dc4492465eb351573a0d3478a84ecc5a2a83f540967839dccac7afd38df09fbd"
         }
       ],
       "outputs": [
@@ -166,11 +166,11 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-31T01:25:54+00:00",
+      "timestamp": "2026-12-31T02:52:31+00:00",
       "inputs": [
         {
           "path": "assets/briefs/round_shield.yaml",
-          "sha256": "f165b7ded9b9486e5ce5da179207604ea215957e3132819906afa5a9ed76694e"
+          "sha256": "a7aa477d1729e51587bf8e43680567f324feb264f7d21c7d34167d66f3d800b5"
         },
         {
           "path": "assets/meshes/round_shield.glb",
@@ -188,27 +188,27 @@
       "outputs": [
         {
           "path": "assets/manifests/round_shield/front.png",
-          "sha256": "a6749db9f95c7bafe9f41829867c4b83e9984213780c1d2325e8a1d453c5f6b2"
+          "sha256": "aa95224ebe6979f159af11437db4c1a01506e81c644fefd042aa54c2f5bda739"
         },
         {
           "path": "assets/manifests/round_shield/right.png",
-          "sha256": "ffcb8964e3bfaee9767fae250c07f42a93708236fb11ebbc1c11a0adb214dbad"
+          "sha256": "7baa87a9dbdafd2ddf2e6786c4fc1639acd084b4810059112eb7bad9ef3ccf85"
         },
         {
           "path": "assets/manifests/round_shield/back.png",
-          "sha256": "c751a3e487a40cd3824df9ae53bfcb9141f136a8c456f4b564cfb4e9fc123361"
+          "sha256": "43059924b6ee9ffdcb1c6ceec6426d5d022f0d483226d1ec79e64b59486ebed7"
         },
         {
           "path": "assets/manifests/round_shield/top.png",
-          "sha256": "c15d33b2b86a6f67f5c912541688d22fb8aadfa8ecec448753789cd0f1d34d98"
+          "sha256": "27c552b8fc94c779bbd6784b6455ef7da3924ce8f5b8351393da197243a1b0c8"
         },
         {
           "path": "assets/manifests/round_shield/clay_front.png",
-          "sha256": "a2203974ec31096b8466412d5389f4be12a4cf8f3e6c95f8a6967a12713e03ff"
+          "sha256": "cfbcc244936b6b5553df2271d248b215c496ad31a82ea2dfdbcf7db730165e25"
         },
         {
           "path": "assets/manifests/round_shield/wireframe_front.png",
-          "sha256": "c115045ae23ef873fc838d7d457c3433bfd3fe633ca2d7098a5b84d5d5f460b1"
+          "sha256": "064119675de9aafa90d947dabf783446ea7a0f0d1a41ad6c47faf85684a852a7"
         }
       ],
       "tool_versions": {
@@ -336,8 +336,8 @@
   },
   "brief": {
     "path": "assets/briefs/round_shield.yaml",
-    "sha256": "f165b7ded9b9486e5ce5da179207604ea215957e3132819906afa5a9ed76694e"
+    "sha256": "a7aa477d1729e51587bf8e43680567f324feb264f7d21c7d34167d66f3d800b5"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-31T01:25:54+00:00"
+  "updated_at": "2026-12-31T02:52:31+00:00"
 }

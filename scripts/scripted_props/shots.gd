@@ -56,6 +56,9 @@ const SHEETS := {
 	],
 	"shield":
 	[
+		["line shield, front", ["line_shield"], [Vector3(0.2, 0.45, 1.1), Vector3(0, 0.3, 0)]],
+		["line shield, side", ["line_shield"], [Vector3(1.0, 0.45, 0.45), Vector3(0, 0.3, 0)]],
+		["line shield, back", ["line_shield"], [Vector3(0.45, 0.6, -0.95), Vector3(0, 0.3, 0)]],
 		["round shield, front", ["round_shield"], [Vector3(0.35, 0.55, 1.15), Vector3(0, 0.31, 0)]],
 		["round shield, side", ["round_shield"], [Vector3(1.15, 0.45, 0.15), Vector3(0, 0.31, 0)]],
 		["round shield, back", ["round_shield"], [Vector3(0.45, 0.6, -1.05), Vector3(0, 0.31, 0)]],
