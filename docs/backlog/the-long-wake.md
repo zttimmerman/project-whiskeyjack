@@ -1,13 +1,13 @@
 ---
 id: the-long-wake
 title: "Rename the Reach to the Long Wake, and write in the user's answers on the climax and endings"
-status: in-progress
+status: in-review
 kind: docs
 targets: []
 after: [world-ages-and-reaches]
 phase: C
 branch: docs/the-long-wake
-pr: null
+pr: 123
 updated: 2026-12-30
 ---
 ## Goal
