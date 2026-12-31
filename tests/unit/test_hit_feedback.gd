@@ -183,7 +183,7 @@ func test_a_landed_hit_stops_time_and_shows() -> void:
 	await _strike(_player.position)
 	assert_int(_player.stats.current_hp).is_less(hp)
 	assert_bool(_landed[0].stopped).is_true()
-	assert_int(_effects()).is_greater(before)
+	assert_int(_effects()).is_greater(effects_before)
 
 
 func test_a_dodged_hit_does_nothing() -> void:
@@ -208,7 +208,7 @@ func test_a_dodged_hit_does_nothing() -> void:
 		assert_bool(_flashing(_player)).override_failure_message("a dodged hit flashes").is_false()
 	assert_bool(hitbox.overlaps_area(_player.hurtbox)).override_failure_message("the blow missed him").is_true()
 	assert_int(_player.stats.current_hp).is_equal(hp)
-	assert_int(_effects()).override_failure_message("a dodged hit makes particles or a sound").is_equal(before)
+	assert_int(_effects()).override_failure_message("a dodged hit makes particles or a sound").is_equal(effects_before)
 	(
 		assert_array(landed)
 		. override_failure_message("a dodged hit reports itself landed (it shakes the camera)")
@@ -226,7 +226,7 @@ func test_a_blow_on_a_corpse_does_nothing() -> void:
 	await _strike(levy.position, ENEMY_HURT_LAYER)
 	assert_bool(_flashing(levy)).is_false()
 	assert_float(Engine.time_scale).is_equal(1.0)
-	assert_int(_effects()).is_equal(before)
+	assert_int(_effects()).is_equal(effects_before)
 
 
 func test_player_flinch_lasts_a_fifth_of_a_second() -> void:
