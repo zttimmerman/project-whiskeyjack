@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The 9-slice panel textures of the UI themes, iron and leather and parchment, drawn from the art bible's palette.
+"""The UI's drawn pictures, from the art bible's palette: the themes' 9-slice panels, and the slot symbols.
 
-    python3 scripts/tools/make_ui_textures.py            # write assets/textures/ui/*.png
+    python3 scripts/tools/make_ui_textures.py            # write assets/textures/ui/**/*.png
     python3 scripts/tools/make_ui_textures.py --check    # the committed ones match this script (CI, validate job)
 
 Seeded and stdlib only: the same script gives the same pixels. Each texture is a corner margin, a tile and a margin.
@@ -14,6 +14,8 @@ import struct
 import sys
 import zlib
 from pathlib import Path
+
+import ui_symbols
 
 OUT = Path(__file__).resolve().parents[2] / "assets" / "textures" / "ui"
 TILE = 128
@@ -143,7 +145,45 @@ def parchment():
     return panel(margin, pixel)
 
 
-TEXTURES = {"panel_iron.png": iron, "panel_parchment.png": parchment}
+def leather():
+    """A raised plate of saddle leather, stitched round, lit from the top left, with its shadow on what's under it."""
+    margin, size = 30, 60 + TILE
+    grain, wear, blotch = fbm(21, 32, 2), fbm(22, 8, 3), fbm(23, 4, 2)
+    hide = mix(mix(SADDLE, BARROW_OAK, 0.18), PEAT, 0.25)
+
+    def pixel(x, y, ex, ey):
+        d = min(ex, ey)
+        lit = (y if ey <= ex else x) < size / 2
+        # Its corners are cut, and the shadow fills the last 5 px round it
+        inside = min(d - 5, (ex + ey - 18) * 0.7)
+        if inside < 0:
+            return (*BLACK, 0.55 * max(0.0, 1.0 + inside / 6.0) ** 1.5)
+        c = shade(hide, 1.0 + 0.1 * wear(x, y) + 0.06 * grain(x, y) + 0.07 * blotch(x, y))
+        if inside < 1:
+            c = shade(c, 0.4)
+        elif inside < 3:
+            c = shade(mix(c, OLD_BONE, 0.16 if lit else 0.0), 1.2 if lit else 0.6)
+        elif 7 <= inside < 9:
+            along = x if ey <= ex else y
+            c = mix(c, OLD_BONE, 0.42) if (along - margin) % 8 < 5 else shade(c, 0.8)
+        elif 9 <= inside < 10:
+            c = shade(c, 0.75)
+        return (*c, 1.0)
+
+    return panel(margin, pixel)
+
+
+SYMBOL_SIZE = 128
+
+
+def symbol(name):
+    """One symbol in old bone; the menu dims it for an empty slot."""
+    rows = ui_symbols.coverage(ui_symbols.SYMBOLS[name], SYMBOL_SIZE)
+    return [[(*OLD_BONE, int(round(a * 255))) for a in row] for row in rows]
+
+
+TEXTURES = {"panel_iron.png": iron, "panel_parchment.png": parchment, "panel_leather.png": leather}
+TEXTURES.update({"symbols/%s.png" % name: (lambda name=name: symbol(name)) for name in ui_symbols.SYMBOLS})
 
 
 def write_png(path, rows):
@@ -177,7 +217,7 @@ def main():
             if not path.exists() or raw_pixels(path) != want:
                 stale.append(name)
         else:
-            OUT.mkdir(parents=True, exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             write_png(path, rows)
             print("wrote", path)
     for name in stale:

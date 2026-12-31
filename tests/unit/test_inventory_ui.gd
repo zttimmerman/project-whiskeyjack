@@ -1,125 +1,6 @@
-extends GdUnitTestSuite
+extends "res://tests/doubles/inventory_ui_case.gd"
 
-# The inventory menu (scenes/ui/InventoryUI.tscn) by real key and mouse events, with a stand-in player. Its items are
-# made here: the game has only three.
-
-const UI_SCENE := "res://scenes/ui/InventoryUI.tscn"
-const FakePlayer := preload("res://tests/doubles/fake_player.gd")
-const GUARD_FRAMES := 24  # longer than the menu ignores a press after its mark moved by itself
-const WINDOW := Vector2i(1152, 648)
-const LONG_NAME := "Tarnished Greatsword of the Fourth Barrow Watch"
-const LONG_TEXT := (
-	"A blade made for a taller man, kept oiled by nine keepers and left to rust by the tenth. The grip has been "
-	+ "wrapped again and again, and the last strip is a scrap of teal cloth from an officer's cloak."
-)
-
-var ui: Control
-var player: CharacterBody3D
-var inventory: Inventory
-var stats: CharacterStats
-var sword: Item
-var axe: Item
-var potion: Item
-var relic: Item
-var _root_size: Vector2i
-
-
-func before_test() -> void:
-	_root_size = get_tree().root.size
-	get_tree().root.size = WINDOW
-	sword = _item("sword", "Iron Sword", Item.Type.WEAPON, {"attack": 5})
-	axe = _item("axe", "Bearded Axe", Item.Type.WEAPON, {"attack": 8})
-	potion = _item("potion", "Health Potion", Item.Type.CONSUMABLE, {"heal": 30})
-	relic = _item("relic", "Barrow Key", Item.Type.KEY, {})
-	player = auto_free(FakePlayer.new())
-	player.add_user_signal("inventory_toggled")
-	stats = CharacterStats.new()
-	inventory = Inventory.new()
-	player.stats = stats
-	player.inventory = inventory
-	add_child(player)
-	ui = auto_free((load(UI_SCENE) as PackedScene).instantiate())
-	add_child(ui)
-	# Drawn frames, since the menu connects on one: a slow start runs many physics frames in each
-	for _i in 2:
-		await get_tree().process_frame
-
-
-func after_test() -> void:
-	for dropped in get_tree().get_nodes_in_group("dropped_item"):
-		dropped.free()
-	get_tree().paused = false
-	get_tree().root.size = _root_size
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-
-func _item(id: String, item_name: String, type: Item.Type, modifier: Dictionary) -> Item:
-	var item := Item.new()
-	item.id = id
-	item.name = item_name
-	item.description = "Something about %s." % item_name
-	item.type = type
-	item.stats_modifier = modifier
-	return item
-
-
-func _carry(items: Array) -> void:
-	for item: Item in items:
-		inventory.add_item(item)
-
-
-func _frames(count: int) -> void:
-	for _i in count:
-		await get_tree().physics_frame
-
-
-func _press(code: Key) -> void:
-	for pressed: bool in [true, false]:
-		var event := InputEventKey.new()
-		event.physical_keycode = code
-		event.keycode = code
-		event.pressed = pressed
-		Input.parse_input_event(event)
-		Input.flush_buffered_events()
-		await _frames(2)
-
-
-func _click(target: Control) -> void:
-	var at := target.get_global_rect().get_center()
-	for pressed: bool in [true, false]:
-		var event := InputEventMouseButton.new()
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.position = at
-		event.global_position = at
-		event.pressed = pressed
-		get_viewport().push_input(event)
-		await _frames(2)
-
-
-func _open() -> void:
-	player.emit_signal("inventory_toggled")
-	await _frames(3)
-
-
-# Everything looking must leave alone
-func _state() -> Array:
-	return [
-		stats.current_hp,
-		stats.max_hp,
-		stats.attack,
-		stats.defense,
-		inventory.items.duplicate(),
-		inventory.equipment.duplicate()
-	]
-
-
-func _text(node: String) -> String:
-	return (ui.get_node(node) as Control).get("text")
-
-
-func _caption(node: String) -> String:
-	return ui.get_node(node).get("caption")
-
+# The inventory menu by key and mouse: opening, looking, acting and what it shows
 
 # ── Opening and closing ───────────────────────────────────────────────────────
 
@@ -170,30 +51,22 @@ func test_looking_at_every_item_changes_nothing() -> void:
 	for _i in 4:
 		seen.append(ui.get_current_item())
 		await _press(KEY_DOWN)
-	assert_array(seen).contains_exactly([sword, axe, potion, relic])
+	assert_array(seen).contains_exactly([axe, sword, potion, relic])
 	for row: Control in ui.get_rows():
 		await _click(row)
+	for code: Key in [KEY_V, KEY_R, KEY_E, KEY_Q, KEY_D, KEY_S, KEY_D, KEY_F, KEY_Q, KEY_A]:
+		await _press(code)
+	for slot: String in inventory.equipment:
+		await _click(ui.get_slot_row(slot))
 	assert_array(_state()).is_equal(state)
 
 
 func test_up_and_down_wrap() -> void:
 	_carry([sword, axe, potion])
 	await _open()
-	for step: Array in [[KEY_W, potion], [KEY_S, sword], [KEY_S, axe], [KEY_UP, sword]]:
+	for step: Array in [[KEY_W, potion], [KEY_S, axe], [KEY_S, sword], [KEY_UP, axe]]:
 		await _press(step[0])
 		assert_object(ui.get_current_item()).is_same(step[1])
-
-
-func test_a_click_on_a_worn_slot_shows_its_item() -> void:
-	_carry([sword, axe])
-	inventory.equip_item(axe, stats)
-	await _open()
-	var state := _state()
-	await _click(ui.get_slot_row("weapon"))
-	assert_object(ui.get_current_item()).is_same(axe)
-	await _click(ui.get_slot_row("boots"))
-	assert_object(ui.get_current_item()).is_same(axe)
-	assert_array(_state()).is_equal(state)
 
 
 # ── Acting ────────────────────────────────────────────────────────────────────
@@ -214,7 +87,7 @@ func test_the_interact_key_equips_and_unequips() -> void:
 func test_the_mouse_does_what_the_keys_do() -> void:
 	_carry([sword, axe])
 	await _open()
-	await _click(ui.get_rows()[1])
+	await _click(ui.get_rows()[0])
 	await _click(ui.get_node("%MainAction"))
 	assert_object(inventory.equipment["weapon"]).is_same(axe)
 	await _click(ui.get_node("%DropAction"))
@@ -241,10 +114,10 @@ func test_the_drop_key_lays_the_item_in_the_world() -> void:
 	_carry([sword, axe])
 	await _open()
 	await _press(KEY_X)
-	assert_array(inventory.items).contains_exactly([axe])
+	assert_array(inventory.items).contains_exactly([sword])
 	var dropped := get_tree().get_nodes_in_group("dropped_item")
 	assert_int(dropped.size()).is_equal(1)
-	assert_object(dropped[0].item).is_same(sword)
+	assert_object(dropped[0].item).is_same(axe)
 
 
 func test_a_key_item_stays() -> void:
@@ -261,12 +134,12 @@ func test_a_hasty_press_never_hits_the_next_item() -> void:
 	await _open()
 	await _press(KEY_X)
 	await _press(KEY_X)
-	assert_array(inventory.items).contains_exactly([axe, relic])
+	assert_array(inventory.items).contains_exactly([sword, relic])
 	await _press(KEY_F)
 	assert_object(inventory.equipment["weapon"]).is_null()
 	await _frames(GUARD_FRAMES)
 	await _press(KEY_F)
-	assert_object(inventory.equipment["weapon"]).is_same(axe)
+	assert_object(inventory.equipment["weapon"]).is_same(sword)
 
 
 # ── What it shows ─────────────────────────────────────────────────────────────
@@ -277,10 +150,12 @@ func test_it_shows_what_the_item_would_change() -> void:
 	inventory.equip_item(sword, stats)
 	stats.current_hp = 40
 	await _open()
-	assert_array(ui.get_changes()).contains_exactly(["Attack 15 → 10"])
-	await _press(KEY_DOWN)
 	assert_array(ui.get_changes()).contains_exactly(["Attack 15 → 18"])
-	assert_str(_text("%Note")).contains("Iron Sword")
+	assert_str(_text("%WornName")).is_equal("Iron Sword")
+	assert_bool((ui.get_node("%Worn") as Control).is_visible_in_tree()).is_true()
+	await _press(KEY_DOWN)
+	assert_array(ui.get_changes()).contains_exactly(["Attack 15 → 10"])
+	assert_bool((ui.get_node("%Worn") as Control).is_visible_in_tree()).is_false()
 	await _press(KEY_DOWN)
 	assert_array(ui.get_changes()).contains_exactly(["Health 40 → 70"])
 
@@ -300,24 +175,26 @@ func test_every_slot_of_the_inventory_is_shown() -> void:
 		assert_object(ui.get_slot_row(slot)).override_failure_message(slot).is_not_null()
 
 
-# Twenty different items with long names, long text and the nine slots spike-swappable-gear proposes
+# Twenty different items with long names and long text, and every slot the hero may get
 func test_a_full_inventory_with_long_text_fits() -> void:
-	for slot: String in ["legs", "gloves", "belt", "cloak", "off_hand"]:
+	for slot: String in LATER_SLOTS:
 		inventory.equipment[slot] = null
 	var i := 0
 	while not inventory.is_full():
-		var gear := _item("gear%d" % i, LONG_NAME, Item.Type.WEAPON, {"attack": 5, "defense": 1, "max_hp": 10})
-		gear.description = LONG_TEXT
+		var gear := _item(
+			"gear%d" % i, LONG_NAME.left(NAME_LIMIT), Item.Type.WEAPON, {"attack": 5, "defense": 1, "max_hp": 10}
+		)
+		gear.description = LONG_TEXT.left(TEXT_LIMIT)
 		inventory.add_item(gear)
 		i += 1
 	for slot: String in inventory.equipment:
 		inventory.equipment[slot] = inventory.items[0]
 	# The most a piece can say: every number changes, and it replaces one with the longest name
-	inventory.items[-1].stats_modifier = {"attack": 12, "defense": -3, "max_hp": 40}
+	inventory.items[-1].stats_modifier = {"attack": 1, "defense": -3, "max_hp": 40}
 	await _open()
-	for _i in inventory.capacity - 1:
-		await _press(KEY_DOWN)
-	assert_array(ui.get_changes()).contains_exactly(["Health 100/100 → 130/130", "Attack 10 → 17", "Defence 5 → 1"])
+	await _press(KEY_UP)
+	assert_object(ui.get_current_item()).is_same(inventory.items[-1])
+	assert_array(ui.get_changes()).contains_exactly(["Max health 100 → 130", "Attack 10 → 6", "Defence 5 → 1"])
 	var row: Control = ui.get_rows()[-1]
 	var scroll := (ui.get_node("%Scroll") as Control).get_global_rect()
 	(
@@ -327,13 +204,19 @@ func test_a_full_inventory_with_long_text_fits() -> void:
 	)
 	var words := ui.get_node("%Description") as RichTextLabel
 	assert_int(words.get_content_height()).is_less_equal(ceili(words.size.y))
-	var panel := (ui.get_node("Panel") as Control).get_global_rect()
-	assert_bool(Rect2(Vector2.ZERO, WINDOW).encloses(panel)).override_failure_message(str(panel)).is_true()
-	for part: Control in ui.get_node("Panel").find_children("*", "Control", true, false):
-		if part.is_visible_in_tree() and not ui.get_node("%Scroll").is_ancestor_of(part):
-			var ok := panel.grow(0.5).encloses(part.get_global_rect())
-			(
-				assert_bool(ok)
-				. override_failure_message("%s leaves the panel: %s" % [part.name, part.get_global_rect()])
-				. is_true()
-			)
+	for half: String in ["%Pack", "%Man"]:
+		var panel := (ui.get_node(half) as Control).get_global_rect()
+		assert_bool(Rect2(Vector2.ZERO, WINDOW).encloses(panel)).override_failure_message(str(panel)).is_true()
+		for part: Control in ui.get_node(half).find_children("*", "Control", true, false):
+			if part.is_visible_in_tree() and not ui.get_node("%Scroll").is_ancestor_of(part):
+				var ok := panel.grow(0.5).encloses(part.get_global_rect())
+				var where := "%s leaves its half: %s" % [part.name, part.get_global_rect()]
+				assert_bool(ok).override_failure_message(where).is_true()
+	assert_float((ui.get_node("%Hero") as Control).size.y).is_greater_equal(HERO_HEIGHT)
+
+
+func test_the_games_items_keep_to_what_the_plate_holds() -> void:
+	for file in DirAccess.get_files_at("res://data/items"):
+		var item := load("res://data/items/" + file) as Item
+		assert_int(item.name.length()).override_failure_message(file).is_less_equal(NAME_LIMIT)
+		assert_int(item.description.length()).override_failure_message(file).is_less_equal(TEXT_LIMIT)

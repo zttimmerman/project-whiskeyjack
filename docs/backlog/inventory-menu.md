@@ -1,33 +1,24 @@
 ---
 id: inventory-menu
 title: "A full-screen inventory you can use by keys, that never acts on a mere look"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [talk-and-dialogue]
 phase: gameplay-2
-branch: feature/inventory-menu
+branch: null
 pr: 112
 updated: 2026-12-30
 ---
 ## Goal
 
-The user, 2026-12-30, on the inventory menu: it isn't full and it isn't usable. Selecting an item today equips or uses it at once (`InventoryUI._on_item_selected`), so clicking a potion to read about it drinks it. Nothing has keyboard focus when it opens, and what an item changes isn't shown.
+The user, 2026-12-30, on the first inventory menu: it wasn't full and it wasn't usable. Selecting an item equipped or used it at once, nothing had keyboard focus, and what an item changes wasn't shown.
 
-## Scope
+## Outcome
 
-- **Looking and acting are separate:** moving over an item shows it; a named key or button equips, uses or drops it
-- **Full screen:** the items by kind, the equipped slots, the player's stats, and what the selected item would change ("Attack 10 > 15")
-- **Keys and mouse both do everything,** with the keys on screen
-- **On the shared UI theme** from `talk-and-dialogue`
-- Slots are read from `Inventory.equipment`, not written into the menu, so `spike-swappable-gear` can add some
+PR #112, played and approved by the user on 2026-12-30: "overall much better than inventory version 1". Looking never acts, the comparison runs the real action on copies, dropped items lie in the world and are saved, and the HUD panel and pause menu are on iron and leather.
 
-## Acceptance
-
-- Tests first: selecting never changes the stats or the inventory; equip, unequip, use and drop do what they say; the comparison is right for a filled and an empty slot
-- It opens with an item selected, works with an empty inventory and with a full one, and closes back to the game with the mouse captured
-- The user sees it on a photo page, then plays it once
-
-## Serves
-
-Gear that matters (design bible, "Gear"); `spike-swappable-gear`.
+It left:
+- `inventory-at-scale`: a clearer divide between the pack and the man, and finding things among many
+- `held-weapon-follows-slot`: the hero always holds the levy blade (the user noticed it too)
+- `quest-log-parchment`, `gear-max-hp-heals`, `speed-stat-does-nothing`
