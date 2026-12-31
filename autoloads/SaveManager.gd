@@ -345,12 +345,17 @@ func _deserialize_player(player: Node, data: Dictionary) -> void:
 		var eq_data: Dictionary = inv_data.get("equipment", {})
 		for slot in eq_data:
 			var item_id: String = str(eq_data[slot])
-			if item_id.is_empty():
+			if item_id.is_empty() or not inventory.equipment.has(slot):
 				continue
 			for item in inventory.items:
 				if item.id == item_id:
 					inventory.equipment[slot] = item
 					break
+		# Saves from before he could undress: his clothes weren't items, but their defence is in the saved stats
+		if stats and not eq_data.has("legs"):
+			inventory.dress(stats, true)
+		if player.has_method("show_gear"):
+			player.show_gear()
 
 
 func _deserialize_quests(data: Dictionary) -> void:

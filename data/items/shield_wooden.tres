@@ -8,4 +8,6 @@ id = "shield_wooden"
 name = "Elder's Shield"
 description = "A sturdy wooden shield. Once carried by the elder's son."
 type = 1
+slot = "chest"
+gear = "gear_gambeson"
 stats_modifier = {"defense": 4}

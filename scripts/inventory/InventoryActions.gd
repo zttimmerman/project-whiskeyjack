@@ -14,11 +14,14 @@ static func slot_of(item: Item, inventory: Inventory) -> String:
 	return ""
 
 
-## NONE while acting would do nothing: a key item, or a potion that wouldn't help now
+## NONE while acting would do nothing: a key item, a potion that wouldn't help now, or a belt with nothing under it
 static func main_action(item: Item, inventory: Inventory, stats: CharacterStats) -> Kind:
 	match item.type:
 		Item.Type.WEAPON, Item.Type.ARMOR:
-			return Kind.EQUIP if slot_of(item, inventory).is_empty() else Kind.UNEQUIP
+			if not slot_of(item, inventory).is_empty():
+				return Kind.UNEQUIP
+			var can_wear := not inventory.slot_for(item).is_empty() and inventory.slot_needed_first(item).is_empty()
+			return Kind.EQUIP if can_wear else Kind.NONE
 		Item.Type.CONSUMABLE:
 			var after: CharacterStats = stats.duplicate()
 			return Kind.USE if item.use(after) and _numbers(after) != _numbers(stats) else Kind.NONE

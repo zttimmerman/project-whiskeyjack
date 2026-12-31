@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 # What the hero wears is what his slots say (scenes/player/GearModel.gd), in the game and in the menu's picture,
 # drawn as one surface whatever he wears.
 
-const PLAYER := preload("res://scenes/player/Player.tscn")
+const PLAYER := "res://scenes/player/Player.tscn"
 const HeroView := preload("res://scenes/ui/HeroView.gd")
 const TRIANGLES_MOST := 20000  # docs/art-bible.md, the dressed hero
 
@@ -12,8 +12,8 @@ var model: Node3D
 
 
 func before_test() -> void:
-	# Its own stats and pack: every Player.tscn shares the scene's
-	player = PLAYER.instantiate()
+	# Its own stats and pack: every Player.tscn shares the scene's, which another suite's player may have changed
+	player = (ResourceLoader.load(PLAYER, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene).instantiate()
 	player.stats = player.stats.duplicate()
 	player.inventory = Inventory.new()
 	auto_free(player)
