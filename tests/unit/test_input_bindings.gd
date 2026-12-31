@@ -70,9 +70,9 @@ func test_e_rotates_camera_right() -> void:
 	assert_array(keys).contains(["key E"])
 
 
-# The user's, 2026-12-31: a mouse player shouldn't have to let go of the mouse
-func test_heavy_is_right_click_and_k() -> void:
-	var bound: Array[String] = []
-	for event: InputEvent in _gameplay_actions()["attack_heavy"]:
-		bound.append(_binding_key(event))
-	assert_array(bound).contains(["key K", "mouse button %d" % MOUSE_BUTTON_RIGHT])
+# The user's, 2026-12-31, as in Skyrim: the right button is the off hand's (a block, later a second weapon or a spell)
+func test_right_click_is_kept_for_the_off_hand() -> void:
+	var actions := _gameplay_actions()
+	for action: String in actions:
+		for event: InputEvent in actions[action]:
+			assert_str(_binding_key(event)).override_failure_message(action).is_not_equal("mouse button 2")

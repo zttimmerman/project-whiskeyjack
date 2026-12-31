@@ -162,6 +162,7 @@ func test_he_stands_and_turns_while_he_charges() -> void:
 	_arm(LEVY_BLADE)
 	var from: Vector3 = _player.position
 	Input.action_press("attack_heavy")
+	await _frames(2)
 	Input.action_press("move_right")
 	await _frames(40)
 	assert_float(_player.position.distance_to(from)).is_less(0.05)
@@ -220,16 +221,3 @@ func test_light_blows_do_more_in_the_same_time() -> void:
 		var took := (Engine.get_physics_frames() - from) / HZ + 0.12
 		assert_float(_player.hitbox.damage / took).is_less(0.9 * lights / seconds)
 		await _until_free()
-
-
-func test_right_click_is_a_heavy() -> void:
-	_arm(LEVY_BLADE)
-	for pressed: bool in [true, false]:
-		var click := InputEventMouseButton.new()
-		click.button_index = MOUSE_BUTTON_RIGHT
-		click.pressed = pressed
-		Input.parse_input_event(click)
-		Input.flush_buffered_events()
-		await _frames(2)
-		assert_bool(_player.is_charging()).is_equal(pressed)
-	assert_str(_player._anim_player.current_animation).is_equal("attack_cleave")
