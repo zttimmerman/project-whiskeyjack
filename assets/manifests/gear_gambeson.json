@@ -3,11 +3,11 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-31T00:03:51+00:00",
+      "timestamp": "2026-12-31T00:49:48+00:00",
       "inputs": [
         {
           "path": "assets/briefs/gear_gambeson.yaml",
-          "sha256": "7274f6ba3ea1ce5f6d3042622400de60fe11e5094cb80d70a46f631e44cd288a"
+          "sha256": "4e5e45c6488714463ea3de0723ce1f67e7e55eb841c3ddf2d70349d9a7bf0def"
         },
         {
           "path": "assets/briefs/hero_body.yaml",
@@ -123,11 +123,11 @@
         },
         {
           "path": "scripts/gear/build_gear.py",
-          "sha256": "97a66c16e153041aec3d97fbd17460ee1b56dbc10daf51499505b4443fcc1c9e"
+          "sha256": "cb75c9c510ade0edacd257be36b89284d344e6dc920e4159a1f4887dff65fc7e"
         },
         {
           "path": "scripts/gear/gear_catalog.py",
-          "sha256": "2e87e022c7f063b95b7ad9d34055b40fa702601c7a4089303713d11d62272264"
+          "sha256": "05d4f0c7c0d070ec37fb3ac45ccac26373239a73fd722eea9dc52fec76efee2e"
         },
         {
           "path": "data/animations/player_library.tres",
@@ -169,7 +169,7 @@
       "outputs": [
         {
           "path": "assets/meshes/gear_gambeson.glb",
-          "sha256": "2c9af13f834eb1c19452c2e2e35b8c844eb9192cf16e08ed9a28837da1d69949"
+          "sha256": "593b4b572c689b99e89b9871d2c05d39f8f1500e2da2e7813ea8eeffa55ced9a"
         }
       ],
       "tool_versions": {
@@ -184,6 +184,7 @@
         "asset_id": "gear_gambeson",
         "slot": "chest",
         "hides": [
+          "neck",
           "throat",
           "torso",
           "upper_arms",
@@ -241,11 +242,11 @@
         "errors": [],
         "warnings": [],
         "texels_per_m": {
-          "ranger_sleeves": 710,
-          "ranger_vest": 710,
-          "ranger_collar": 710,
-          "ranger_pauldron": 710,
-          "ranger_bracers": 710
+          "ranger_sleeves": 730,
+          "ranger_vest": 730,
+          "ranger_collar": 730,
+          "ranger_pauldron": 730,
+          "ranger_bracers": 730
         },
         "belt_line_moved_cm": {
           "ranger_vest": 0.56
@@ -253,16 +254,16 @@
         "parts": {
           "ranger_sleeves": 2259,
           "ranger_vest": 2210,
-          "ranger_collar": 753,
-          "ranger_pauldron": 532,
-          "ranger_bracers": 1136
+          "ranger_collar": 744,
+          "ranger_pauldron": 538,
+          "ranger_bracers": 1138
         },
         "stretch_p99_worst_clip_by_part": {
           "ranger_sleeves": 2.034,
-          "ranger_vest": 1.656,
-          "ranger_collar": 1.636
+          "ranger_vest": 1.519,
+          "ranger_collar": 1.634
         },
-        "triangle_count": 6890,
+        "triangle_count": 6889,
         "textures": [
           {
             "name": "albedo",
@@ -341,15 +342,15 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-30T23:43:12+00:00",
+      "timestamp": "2026-12-31T00:34:34+00:00",
       "inputs": [
         {
           "path": "assets/briefs/gear_gambeson.yaml",
-          "sha256": "7274f6ba3ea1ce5f6d3042622400de60fe11e5094cb80d70a46f631e44cd288a"
+          "sha256": "4e5e45c6488714463ea3de0723ce1f67e7e55eb841c3ddf2d70349d9a7bf0def"
         },
         {
           "path": "assets/meshes/gear_gambeson.glb",
-          "sha256": "2c9af13f834eb1c19452c2e2e35b8c844eb9192cf16e08ed9a28837da1d69949"
+          "sha256": "593b4b572c689b99e89b9871d2c05d39f8f1500e2da2e7813ea8eeffa55ced9a"
         },
         {
           "path": "scripts/godot_validate.gd",
@@ -371,27 +372,27 @@
       "outputs": [
         {
           "path": "assets/manifests/gear_gambeson/front.png",
-          "sha256": "b64d5e8836f8b2d26a8888671aae740a3346628fa2d2a4f9c114838b66dea4ae"
+          "sha256": "b9d3281ba0e537dc91724156f6b3ce3b3e1d67e3db630defc3801523ee66e4e3"
         },
         {
           "path": "assets/manifests/gear_gambeson/right.png",
-          "sha256": "86d9e7d5c287035d3783500c93e315c668e4aab34966d13b2ea1a04ad272f43e"
+          "sha256": "c006f66a234a4ffa4757d25a747ce2bb45dc5c606389d3e0e823a3395c8664b4"
         },
         {
           "path": "assets/manifests/gear_gambeson/back.png",
-          "sha256": "58cd7628f64428c673a424fcc8be8220b1453727eaba627d21da7c321a408f13"
+          "sha256": "aae5bd02ae930818c5a923ca1ab8779a96bd3ebcbda20a50470898daf850360d"
         },
         {
           "path": "assets/manifests/gear_gambeson/top.png",
-          "sha256": "e7d648b4623de53ed9bb68a2705a16f7b4f6a1dbf09045697297ce246930d170"
+          "sha256": "d13fd14080e4ee00a4c2725a6604b80e5de398f95db289499148d0b095bce259"
         },
         {
           "path": "assets/manifests/gear_gambeson/clay_front.png",
-          "sha256": "de36625e3765903ff45151d20df95f0c131787402c7eb545839f5320e4087172"
+          "sha256": "dd886311217a7a55314c7d82126797a867a46e6e11b4653597964600d4b0593b"
         },
         {
           "path": "assets/manifests/gear_gambeson/wireframe_front.png",
-          "sha256": "8495e5891f9865074b3f76531517956ccfd0f4970864a69c435e35b3b417d279"
+          "sha256": "c429bb34c655f200d868fbef68200c4394884376ba4e8cabc42bd9593245205d"
         }
       ],
       "tool_versions": {
@@ -474,7 +475,7 @@
         "source": "gear",
         "source_scale": null,
         "orientation": "principal_axis",
-        "blender_triangle_count": 6890
+        "blender_triangle_count": 6889
       },
       "report": {
         "animations": {
@@ -690,12 +691,12 @@
           ]
         },
         "triangles": {
-          "blender_count": 6890.0,
+          "blender_count": 6889.0,
           "budget": 7000,
-          "count": 6890
+          "count": 6889
         },
         "vertex_metrics": {
-          "gpu_count": 6400,
+          "gpu_count": 6334,
           "note": "metrics only; the budget is in triangles"
         },
         "warnings": [
@@ -708,15 +709,15 @@
           "views": {
             "front": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_gambeson/front.png",
-              "coverage": 0.1082
+              "coverage": 0.1078
             },
             "right": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_gambeson/right.png",
-              "coverage": 0.2264
+              "coverage": 0.226
             },
             "back": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_gambeson/back.png",
-              "coverage": 0.1082
+              "coverage": 0.1078
             },
             "top": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_gambeson/top.png",
@@ -724,16 +725,16 @@
             },
             "clay_front": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_gambeson/clay_front.png",
-              "coverage": 0.1082
+              "coverage": 0.1078
             },
             "wireframe_front": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_gambeson/wireframe_front.png",
-              "coverage": 0.0941
+              "coverage": 0.0938
             }
           },
           "errors": [],
-          "triangles": 6890,
-          "pieces_welded": 65
+          "triangles": 6889,
+          "pieces_welded": 64
         },
         "gross_flags": []
       }
@@ -741,8 +742,8 @@
   },
   "brief": {
     "path": "assets/briefs/gear_gambeson.yaml",
-    "sha256": "7274f6ba3ea1ce5f6d3042622400de60fe11e5094cb80d70a46f631e44cd288a"
+    "sha256": "4e5e45c6488714463ea3de0723ce1f67e7e55eb841c3ddf2d70349d9a7bf0def"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-31T00:03:52+00:00"
+  "updated_at": "2026-12-31T00:49:49+00:00"
 }

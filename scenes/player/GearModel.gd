@@ -1,23 +1,26 @@
 extends Node3D
 
 ## The hero's model: one nude body cut into regions, and the pieces of gear he wears on its skeleton, so the clips, the
-## sockets and the held props don't notice a change of clothes. A piece switches off the regions it covers. The rest is
-## joined into one mesh with one surface, because the renderer pays for each skinned surface in every frame.
+## sockets and the held props don't notice a change of clothes. A piece switches off the regions it covers, and may
+## switch on a stand-in (a slim neck inside a standing collar). The rest is joined into one mesh with one surface,
+## because the renderer pays for each skinned surface in every frame.
 ## The pieces are built by scripts/gear/ (asset-pipeline skill -> Clothes the hero can take off).
 
 const MESHES := "res://assets/meshes/%s.glb"
 const PIECES := "res://data/gear/pieces.json"
 const SHADER := preload("res://scenes/player/gear_joined.gdshader")
 const REGION := "region_"
+const STAND_IN := "stand_in_"  # a region that shows only while a worn piece asks for it
 const SHADER_ALBEDOS := 8
 const KEPT := [
 	Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_BONES, Mesh.ARRAY_WEIGHTS, Mesh.ARRAY_INDEX
 ]
 
-static var _pieces := {}  # piece -> {slot, hides}
+static var _pieces := {}  # piece -> {slot, hides, shows}
 static var _parts := {}  # piece -> {"arrays", "albedo", "skin"}, read back from the renderer once
 
 var _regions := {}  # region -> the same as a _parts entry
+var _stand_ins := {}
 var _drawn: MeshInstance3D
 var _worn: Array[String] = []
 
@@ -30,6 +33,9 @@ func _enter_tree() -> void:
 	var skeleton := find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	for mesh: MeshInstance3D in skeleton.find_children(REGION + "*", "MeshInstance3D", true, false):
 		_regions[String(mesh.name).trim_prefix(REGION)] = _read(mesh)
+		mesh.free()
+	for mesh: MeshInstance3D in skeleton.find_children(STAND_IN + "*", "MeshInstance3D", true, false):
+		_stand_ins[String(mesh.name).trim_prefix(STAND_IN)] = _read(mesh)
 		mesh.free()
 	_drawn = MeshInstance3D.new()
 	_drawn.name = "Worn"
@@ -51,6 +57,18 @@ func get_worn() -> Array[String]:
 	return _worn.duplicate()
 
 
+## The parts of his body that show, stand-ins included
+func get_shown_regions() -> Array[String]:
+	var shown: Array[String] = []
+	for region: String in _regions:
+		if not _worn.any(func(piece: String) -> bool: return region in _pieces[piece]["hides"]):
+			shown.append(region)
+	for region: String in _stand_ins:
+		if _worn.any(func(piece: String) -> bool: return region in _pieces[piece]["shows"]):
+			shown.append(region)
+	return shown
+
+
 ## Whether a piece's bones are in the body's order, which joining relies on
 func fits(piece: String) -> bool:
 	return _binds(_part(piece)["skin"]) == _binds(_drawn.skin)
@@ -58,9 +76,8 @@ func fits(piece: String) -> bool:
 
 func _join() -> void:
 	var shown: Array[Dictionary] = []
-	for region: String in _regions:
-		if not _worn.any(func(piece: String) -> bool: return region in _pieces[piece]["hides"]):
-			shown.append(_regions[region])
+	for region in get_shown_regions():
+		shown.append(_regions[region] if _regions.has(region) else _stand_ins[region])
 	for piece in _worn:
 		shown.append(_part(piece))
 	var all := []

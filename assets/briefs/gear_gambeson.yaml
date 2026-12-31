@@ -4,7 +4,8 @@ asset_id: gear_gambeson
 type: character
 source: gear
 slot: chest
-hides: [throat, torso, upper_arms, forearms, hands]
+hides: [neck, throat, torso, upper_arms, forearms, hands]
+shows: [collar_neck]
 brief: |
   The Frontier Line's quilted teal gambeson, with short sleeves over olive ones, a leather mantle, one iron shoulder plate
   and iron bracers. It has no straps of its own: the belt is a separate piece.

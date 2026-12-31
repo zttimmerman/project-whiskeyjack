@@ -3,7 +3,7 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-31T00:03:22+00:00",
+      "timestamp": "2026-12-31T00:49:19+00:00",
       "inputs": [
         {
           "path": "assets/briefs/gear_belt.yaml",
@@ -123,11 +123,11 @@
         },
         {
           "path": "scripts/gear/build_gear.py",
-          "sha256": "97a66c16e153041aec3d97fbd17460ee1b56dbc10daf51499505b4443fcc1c9e"
+          "sha256": "cb75c9c510ade0edacd257be36b89284d344e6dc920e4159a1f4887dff65fc7e"
         },
         {
           "path": "scripts/gear/gear_catalog.py",
-          "sha256": "2e87e022c7f063b95b7ad9d34055b40fa702601c7a4089303713d11d62272264"
+          "sha256": "05d4f0c7c0d070ec37fb3ac45ccac26373239a73fd722eea9dc52fec76efee2e"
         },
         {
           "path": "data/animations/player_library.tres",
@@ -662,5 +662,5 @@
     "sha256": "6521a5b2dbe7d716d9bf5428d8f148cc876b647844850c1321b16e099827d4cf"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-31T00:03:22+00:00"
+  "updated_at": "2026-12-31T00:49:20+00:00"
 }

@@ -1,59 +1,46 @@
 {
-	"why": "Percent of him, in both gambeson outfits (docs/backlog/gambeson-collar.md). Nearly all of it is the standing collar coming through the hood; the rest is the skirt over the belt as he dies, and the low boots' open tops.",
+	"why": "Percent of him, all small (docs/backlog/gambeson-collar.md). The gambeson's collar is clean in photos of every clip. What's left: a look into the hood's open top, under a skirt and into the low boots, the skirt over the belt as he dies, the trousers over the greaves standing still, and the vest at the hood's edge and the belt as he rolls. The tunic's one is 0.025 over, since its sleeve tabs came off.",
 	"outfits": {
 		"gambeson+trousers+greaves+belt": {
-			"attack_heavy": {
-				"skin": 0.369,
-				"cloth": 1.771,
-				"inside": 2.056
-			},
 			"attack_light": {
-				"cloth": 2.978,
-				"inside": 0.976
+				"inside": 0.981
 			},
 			"death": {
 				"cloth": 2.079
 			},
 			"dodge_roll": {
-				"skin": 0.757,
-				"cloth": 3.182
+				"cloth": 2.628
 			},
 			"idle": {
-				"cloth": 1.178
+				"cloth": 0.844
 			},
 			"run": {
-				"cloth": 2.1,
-				"inside": 0.991
+				"inside": 0.873
 			}
 		},
 		"gambeson+trousers+low_boots+belt": {
 			"attack_heavy": {
-				"skin": 0.371,
-				"cloth": 1.804,
-				"inside": 2.639
+				"inside": 2.569
 			},
 			"attack_light": {
-				"cloth": 2.613,
-				"inside": 1.054
+				"inside": 1.082
 			},
 			"death": {
 				"cloth": 2.188
 			},
-			"dodge_roll": {
-				"skin": 0.771,
-				"cloth": 2.566
-			},
 			"idle": {
-				"cloth": 0.847,
-				"inside": 0.639
+				"inside": 0.641
 			},
 			"idle_guard": {
-				"inside": 0.818
+				"inside": 0.821
 			},
 			"run": {
-				"skin": 0.16,
-				"cloth": 2.296,
-				"inside": 1.026
+				"inside": 0.955
+			}
+		},
+		"tunic+trousers+low_boots+belt": {
+			"run": {
+				"inside": 0.757
 			}
 		}
 	}

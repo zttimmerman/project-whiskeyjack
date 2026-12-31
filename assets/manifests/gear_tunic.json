@@ -3,7 +3,7 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-31T00:04:37+00:00",
+      "timestamp": "2026-12-31T00:50:27+00:00",
       "inputs": [
         {
           "path": "assets/briefs/gear_tunic.yaml",
@@ -123,11 +123,11 @@
         },
         {
           "path": "scripts/gear/build_gear.py",
-          "sha256": "97a66c16e153041aec3d97fbd17460ee1b56dbc10daf51499505b4443fcc1c9e"
+          "sha256": "cb75c9c510ade0edacd257be36b89284d344e6dc920e4159a1f4887dff65fc7e"
         },
         {
           "path": "scripts/gear/gear_catalog.py",
-          "sha256": "2e87e022c7f063b95b7ad9d34055b40fa702601c7a4089303713d11d62272264"
+          "sha256": "05d4f0c7c0d070ec37fb3ac45ccac26373239a73fd722eea9dc52fec76efee2e"
         },
         {
           "path": "data/animations/player_library.tres",
@@ -169,7 +169,7 @@
       "outputs": [
         {
           "path": "assets/meshes/gear_tunic.glb",
-          "sha256": "9d9800947504f0ce944ad1a8782836e84727836f93b23f1f071660d67e35742e"
+          "sha256": "8bb5a00df28ee108fae1b67fdd34009f370a78f7846b866f0dd35ef6a567b33f"
         }
       ],
       "tool_versions": {
@@ -213,21 +213,21 @@
         "errors": [],
         "warnings": [],
         "texels_per_m": {
-          "peasant_tunic": 757,
-          "peasant_cuffs": 757
+          "peasant_tunic": 756,
+          "peasant_cuffs": 756
         },
         "belt_line_moved_cm": {
           "peasant_tunic": 0.0
         },
         "parts": {
-          "peasant_tunic": 2216,
-          "peasant_cuffs": 1114
+          "peasant_tunic": 1976,
+          "peasant_cuffs": 1112
         },
         "stretch_p99_worst_clip_by_part": {
-          "peasant_tunic": 1.676,
+          "peasant_tunic": 1.67,
           "peasant_cuffs": 1.933
         },
-        "triangle_count": 3330,
+        "triangle_count": 3088,
         "textures": [
           {
             "name": "albedo",
@@ -306,7 +306,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-30T23:53:51+00:00",
+      "timestamp": "2026-12-31T00:50:33+00:00",
       "inputs": [
         {
           "path": "assets/briefs/gear_tunic.yaml",
@@ -314,7 +314,7 @@
         },
         {
           "path": "assets/meshes/gear_tunic.glb",
-          "sha256": "9d9800947504f0ce944ad1a8782836e84727836f93b23f1f071660d67e35742e"
+          "sha256": "8bb5a00df28ee108fae1b67fdd34009f370a78f7846b866f0dd35ef6a567b33f"
         },
         {
           "path": "scripts/godot_validate.gd",
@@ -336,27 +336,27 @@
       "outputs": [
         {
           "path": "assets/manifests/gear_tunic/front.png",
-          "sha256": "2d8dafa66791036d0b5c0d418bf7dadaacc64e24514d49c792f0bc01588ec765"
+          "sha256": "84075def53add1fd779eefba3b91eaea827a1989dc9c0d98342f5da89a428ac1"
         },
         {
           "path": "assets/manifests/gear_tunic/right.png",
-          "sha256": "91ea48f373d4962934a9ff5078b3e30d7291d4bdda5b2bf927f760e384158635"
+          "sha256": "c183ae8ed3524fbe5cfe4e40b6d1d7e61f0e813037b4011b6e43b874bb85bb39"
         },
         {
           "path": "assets/manifests/gear_tunic/back.png",
-          "sha256": "a68487518dbdf5641ef294e003f5ac2c61f0c4d4924e9cfcc40311cae87ad090"
+          "sha256": "de360ab0e2f4d502f16172db05b1200511788c5afa21ab293cf8ed928d50f037"
         },
         {
           "path": "assets/manifests/gear_tunic/top.png",
-          "sha256": "12f7719118beac641bc6143ba453628c38f69e7da5e4d62c35c85b334373f12f"
+          "sha256": "4f1eaed750af47647aad61319e447896c79914153a1cd903dd3b824f7f339190"
         },
         {
           "path": "assets/manifests/gear_tunic/clay_front.png",
-          "sha256": "82c58637cc6604c3a0c5c6a592a4109a9737576ccb74d70160b88265c3baa26f"
+          "sha256": "66575f5fd2347f408214801b4e82a397cedc75e3340ff04bec814ce151ce054a"
         },
         {
           "path": "assets/manifests/gear_tunic/wireframe_front.png",
-          "sha256": "b1c837b8929694b9f341b6bc8d49a1ea18477146f25d43d4d50031d5f939313e"
+          "sha256": "64a224af7b84f54bf08e47fce2cf26e95793fae02d1b6e6aee50027bd46cac48"
         }
       ],
       "tool_versions": {
@@ -413,7 +413,7 @@
         "source": "gear",
         "source_scale": null,
         "orientation": "principal_axis",
-        "blender_triangle_count": 3330
+        "blender_triangle_count": 3088
       },
       "report": {
         "animations": {
@@ -629,12 +629,12 @@
           ]
         },
         "triangles": {
-          "blender_count": 3330.0,
+          "blender_count": 3088.0,
           "budget": 4300,
-          "count": 3330
+          "count": 3088
         },
         "vertex_metrics": {
-          "gpu_count": 2392,
+          "gpu_count": 2196,
           "note": "metrics only; the budget is in triangles"
         },
         "warnings": [
@@ -647,15 +647,15 @@
           "views": {
             "front": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_tunic/front.png",
-              "coverage": 0.2229
+              "coverage": 0.2201
             },
             "right": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_tunic/right.png",
-              "coverage": 0.2615
+              "coverage": 0.2614
             },
             "back": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_tunic/back.png",
-              "coverage": 0.2229
+              "coverage": 0.2201
             },
             "top": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_tunic/top.png",
@@ -663,15 +663,15 @@
             },
             "clay_front": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_tunic/clay_front.png",
-              "coverage": 0.2229
+              "coverage": 0.2201
             },
             "wireframe_front": {
               "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/gear_tunic/wireframe_front.png",
-              "coverage": 0.1369
+              "coverage": 0.1338
             }
           },
           "errors": [],
-          "triangles": 3330,
+          "triangles": 3088,
           "pieces_welded": 5
         },
         "gross_flags": []
@@ -683,5 +683,5 @@
     "sha256": "1a641b0e1ca31f48779227f2957cdc59c25cf968c4c8fc21bff58ceb46273249"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-31T00:04:37+00:00"
+  "updated_at": "2026-12-31T00:50:33+00:00"
 }
