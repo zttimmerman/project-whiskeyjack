@@ -643,7 +643,13 @@ func _attack_light() -> void:
 	if EventLog.enabled:
 		EventLog.log_event(
 			"attack_started",
-			{"actor": EventLog.label(self), "kind": "light", "combo_index": _combo_index, "damage": hitbox.damage}
+			{
+				"actor": EventLog.label(self),
+				"kind": "light",
+				"combo_index": _combo_index,
+				"damage": hitbox.damage,
+				"contact_frame": _contact_frame("attack_light")
+			}
 		)
 	hitbox.activate()
 	_play_anim("attack_light", true)
@@ -668,7 +674,13 @@ func _attack_heavy() -> void:
 	if EventLog.enabled:
 		EventLog.log_event(
 			"attack_started",
-			{"actor": EventLog.label(self), "kind": "heavy", "combo_index": 0, "damage": hitbox.damage}
+			{
+				"actor": EventLog.label(self),
+				"kind": "heavy",
+				"combo_index": 0,
+				"damage": hitbox.damage,
+				"contact_frame": _contact_frame("attack_heavy")
+			}
 		)
 	hitbox.activate()
 	_play_anim("attack_heavy", true)
@@ -704,6 +716,11 @@ func _punch(heavy: bool) -> void:
 	_start_swing(_attack_timer)
 	_combo_timer = 0.0 if heavy else combo_window
 	_combo_index = 0 if heavy or is_cross else 1
+
+
+# The logged frame a clip's blow should land on, if it starts now
+func _contact_frame(clip_name: String) -> int:
+	return Engine.get_physics_frames() - EventLog.frame_origin + roundi(_contact_of(clip_name) * 60.0)
 
 
 # When a clip's blow lands, or 0 for one that isn't marked
