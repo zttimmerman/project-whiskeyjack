@@ -74,9 +74,9 @@ The third-person camera behind the player is the lens for everything else. Most 
 - **The heavy attack charges (user, 2026-12-31):** hold to draw the blade overhead, let go to strike.
   - **One button, as in Skyrim:** a click is a light blow, which begins on the press. A button still down after 0.15 s turns that wind-up into the charge. K is the heavy's own key, tapped or held. Right click is kept for the off hand.
   - **Damage:** 1.75 times his attack let go at once, 3 times when full, 1 s after the press. A tap never kills a fresh enemy of his level; a full charge may.
-  - **It lands on the nearest enemy only.** Light blows sweep through everyone in reach. Otherwise one charge with the Iron Sword killed two levies at once.
+  - **It lands on one enemy:** the one he's locked on to if the blade touches him, else the nearest it touches. Nobody else is hurt or staggered. Light blows sweep through everyone in reach. Otherwise one charge with the Iron Sword killed two levies at once.
   - **It stays readable:** 0.5–0.7 s of windup even when tapped, one glint at his hand when it's full, no bar. It always staggers.
-  - **Heavies alone are never the best way to win.** `scripts/review/fight_sim.gd` plays seeded fights against two levies: opening with a charge and going on with lights wins fastest with either blade.
+  - **Heavies alone are never the best way to win.** `scripts/review/fight_sim.gd` plays seeded fights against two levies: light blows alone win fastest (3.9 s with the starting blade, 3.1 s with the Iron Sword; full charges alone 7.3 and 3.6 s).
   - **Current:** met (`test_heavy_charge.gd`, `test_hold_to_charge.gd`, `tests/scenarios/heavy_charge.json`).
 
 **Feedback on every hit:**

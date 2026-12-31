@@ -1,7 +1,7 @@
 ---
 id: heavy-charge
 title: "A heavy attack that charges, with its own motion"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: []
@@ -38,4 +38,7 @@ Design bible §3, the heavy attack
 
 - The clip is the last blow of `Sword_Heavy_Combo`, picked from photos at the game camera: his arm goes straight up, and nothing else he does looks like it. `Sword_Attack` is the levy's own swing; `TreeChopping_Loop` starts at shoulder height
 - A tap does 1.75 times his attack, a full charge 3 times. With the Iron Sword, a full charge kills a fresh levy; with the blade he starts with it doesn't
-- Added: a heavy lands on one enemy. The simulated fights showed one charge killing both levies
+- One button: a click is a light and still lands after 0.17 s; still down after 0.15 s, it turns into the charge. K charges directly. Right click stays free
+- Added, approved by the orchestrator: a heavy lands on one enemy, the one he's locked on to if the blade touches him, else the nearest it touches. The simulated fights showed one charge killing both levies
+- Two levies at once, seconds to win with the starting blade / the Iron Sword: lights 3.9 / 3.1, taps 4.5 / 4.5, full charges 7.3 / 3.6, charges mixed with lights 6.8 / 3.6. Heavies alone are never best, but the mix isn't either. It looked best until the levy a heavy spares stopped staggering
+- Known: a click held past 0.15 s becomes a quick heavy, landing about 0.67 s after the press; from the combo's second blow the blade crosses in front of him on its way up
