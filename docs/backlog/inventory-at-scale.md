@@ -1,13 +1,13 @@
 ---
 id: inventory-at-scale
 title: "An inventory split into the pack and the man, that finds things fast among many"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: [inventory-menu]
 phase: gameplay-2
 branch: feature/inventory-at-scale
-pr: null
+pr: 114
 updated: 2026-12-30
 ---
 ## Goal
