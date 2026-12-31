@@ -5,6 +5,7 @@ const UiTheme := preload("res://scripts/ui/UiTheme.gd")
 const FLASH_DURATION: float = 0.25
 const DEATH_FADE_DURATION: float = 0.6
 const DEATH_SHOW_DURATION: float = 2.0
+const NOTICE_DURATION: float = 4.0
 
 @onready var hp_bar: ProgressBar = $HPPanel/MarginContainer/VBoxContainer/HPBar
 @onready var hp_label: Label = $HPPanel/MarginContainer/VBoxContainer/HPLabel
@@ -15,10 +16,12 @@ const DEATH_SHOW_DURATION: float = 2.0
 @onready var hp_panel: PanelContainer = $HPPanel
 @onready var _sfx_death: AudioStreamPlayer = $SFXDeath
 @onready var _quest_flash_label: Label = $QuestFlashLabel
+@onready var _notice_label: Label = $NoticeLabel
 
 var _stats: CharacterStats = null
 var _flash_tween: Tween = null
 var _prev_hp: int = -1
+var _notice_tween: Tween = null
 
 
 func _ready() -> void:
@@ -54,6 +57,9 @@ func _apply_style() -> void:
 	# "Quest Complete!" — gold
 	_quest_flash_label.add_theme_font_size_override("font_size", 32)
 	_quest_flash_label.add_theme_color_override("font_color", Color(0.95, 0.85, 0.3))
+	_notice_label.add_theme_font_size_override("font_size", 24)
+	_notice_label.add_theme_constant_override("outline_size", 6)
+	_notice_label.add_theme_color_override("font_outline_color", Color.BLACK)
 
 
 func _apply_bar_style(bar: ProgressBar, fill_color: Color, bg_color: Color) -> void:
@@ -113,6 +119,20 @@ func _on_player_died() -> void:
 	tween.tween_property(you_died_label, "modulate:a", 1.0, 0.35)
 	tween.tween_interval(DEATH_SHOW_DURATION)
 	# Reload is handled by GameManager.on_player_died() which waits for this tween.
+
+
+## One line under the quest's own flash, such as what he was given. It holds while the game is paused.
+func show_notice(text: String) -> void:
+	if _notice_tween:
+		_notice_tween.kill()
+	_notice_label.text = text
+	_notice_label.modulate.a = 0.0
+	_notice_label.show()
+	_notice_tween = create_tween()
+	_notice_tween.tween_property(_notice_label, "modulate:a", 1.0, 0.3)
+	_notice_tween.tween_interval(NOTICE_DURATION)
+	_notice_tween.tween_property(_notice_label, "modulate:a", 0.0, 0.5)
+	_notice_tween.tween_callback(_notice_label.hide)
 
 
 func _on_quest_completed(_quest_id: String) -> void:

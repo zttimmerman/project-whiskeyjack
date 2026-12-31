@@ -5,8 +5,8 @@ extends Node
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 1280x720 \
 #       res://scripts/review/talk_photos.tscn -- --save-slot=photos <out dir> <720|1080>
 # Writes <shot>_<size>.png: the prompt at talking distance, a line without choices, the line with the
-# most choices, the longest line in the data, then the choices again close to a lit candle bank and in the darkest
-# spot measured in the level.
+# most choices, the longest line in the data, what the screen says he was given, then the choices again close to a lit
+# candle bank and in the darkest spot measured in the level.
 
 const LEVEL := "res://scenes/world/Level1.tscn"
 const QUEST := "clear_eastern_road"
@@ -62,6 +62,11 @@ func _ready() -> void:
 	await DialogueRunner.advance(0)
 	await _typed()
 	await _save("longest")
+	while DialogueRunner.is_active():
+		await DialogueRunner.advance()
+	for i in SETTLE:
+		await get_tree().physics_frame
+	await _save("reward")
 	QuestManager._completed_quests.clear()  # her first conversation again, with choices
 	for place: Array in PLACES:
 		DialogueRunner._end()
