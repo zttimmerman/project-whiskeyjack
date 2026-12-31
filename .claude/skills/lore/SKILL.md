@@ -38,7 +38,7 @@ We explain this world with pictures, and each has been misread. The full list is
 | **The gap / the dropped step / the Drop** | the hole / the world that fell from it / the outside it's falling through | one place with three names, or an unfinished world |
 | **The three kinds of undead** | husks: old bones with nobody inside, attacking whatever moves. The Watch: soldiers with their souls, holding a line deep down. Others with souls: anyone held at the moment of dying, who can speak and want things. Everything met so far is a husk | that every risen skeleton guards something, that a soul makes one evil, or that burial sends a soul to the Long Wake |
 | **Holding on against a pull** | undeath tires, and Death doesn't | two equal powers, or stopped time |
-| **Souls wearing thin** | waking and fighting use up the Watch; sleep saves them. Undeath freezes nothing: it stops things finishing, so in the Long Wake a worn man is never let go | that bare bones are worn out. A husk has nothing to wear |
+| **Souls wearing thin** | waking and fighting use up the Watch; sleep slows it. Undeath freezes nothing: it stops things finishing, so in the Long Wake a worn man is never let go | that bare bones are worn out. A husk has nothing to wear |
 
 ## 2. Answer these before writing
 
