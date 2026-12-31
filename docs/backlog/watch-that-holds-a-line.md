@@ -12,7 +12,7 @@ updated: 2026-12-30
 ---
 ## Goal
 
-The Watch (`docs/world/08-ages.md`, "The two kinds of dead") are soldiers who still have their souls. They hold a line and don't hunt. The first time the hero crosses it and cuts them down should feel like any other fight, and turn out to have been wrong.
+The Watch (`docs/world/08-ages.md`, "The three kinds of undead") are soldiers who still have their souls. They hold a line and don't hunt. The first time the hero crosses it and cuts them down should feel like any other fight, and turn out to have been wrong.
 
 ## Scope
 
@@ -24,7 +24,6 @@ The Watch (`docs/world/08-ages.md`, "The two kinds of dead") are soldiers who st
 
 ## Acceptance
 
-- The user approves the two kinds of dead first
 - Tests for the line, the return to rank and the count, and a replay that walks past a rank unharmed
 
 ## Serves

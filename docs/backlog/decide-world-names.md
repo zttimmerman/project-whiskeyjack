@@ -1,6 +1,6 @@
 ---
 id: decide-world-names
-title: "Five ideas in the world the user hasn't seen yet"
+title: "Ideas in the world the user hasn't seen yet"
 status: needs-user
 kind: decision
 targets: []
@@ -14,8 +14,8 @@ updated: 2026-12-30
 
 These are marked PROPOSED in `docs/world/08-ages.md`, or are gaps in it. Are they right?
 
-1. **Two kinds of dead.** The Watch are the commander's soldiers, with their souls still inside, holding a line deep down. Husks are old bones with nobody inside, and they attack whatever moves. Everything in the first area is a husk, so clearing the road harms nobody
-2. **The elder race's god** sat on the throne the commander took. It died when their world tore loose, and they keep it moving
+1. **The Palewatch as a place.** Its one law is that nothing there can finish: a candle never burns down, a wound neither kills nor closes. It was an evening that never got dark, made so its people would not die. Now it's a long way down: human trenches, then the elves' pale city, then a broken edge
+2. **The elves' god is an undeath god,** since a god is its people's belief. It didn't die when their world fell. It has been dying ever since and can't finish. The fallen elves didn't die either, and the few that climbed out are the world's demons
 3. **Today's elves feel the tie** to the fallen, faintly, and both villains have a use for one
 4. **How did the elves who left live through the end of the last age?** Dwarves had the Understair, and humans had the commander
 5. **A name better than Palewatch?** You asked for one if it turned up
@@ -35,3 +35,4 @@ Yes to 1, 2 and 3. For 4, the dwarves' debt. For 5, the Long Wake: the elder rac
 - **Something waits farther down in the Drop,** "better when it's unexplained than explained"
 - **The Reach doesn't fall, only the age does,** tied to it by a rope of blood
 - **Souls of the buried** go to Death, not to the undead realm
+- **Husks:** "Husks work." Other undead have souls, "that may or may not be malevolent and be enemies"

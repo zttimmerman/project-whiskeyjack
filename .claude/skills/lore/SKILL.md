@@ -35,7 +35,7 @@ We explain this world with pictures, and each has been misread. The full list is
 | **The shaft** | a Reach that lasts, running beside several ages | a tunnel through them |
 | **The rope** | the tie of blood between the fallen people and the Reach they made, the Palewatch. Only the rope stretches and thins, and it pulls both ways | the Reach itself, which stays put; or a rope anyone can cut |
 | **The gap / the dropped step / the Drop** | the hole / the world that fell from it / the outside it's falling through | one place with three names, or an unfinished world |
-| **The two kinds of dead** | the Watch: soldiers with their souls still in them, holding a line deep down. Husks: old bones with nobody inside, attacking whatever moves. Everything met so far is a husk | that every risen skeleton guards something, or that burial sends a soul to the Palewatch |
+| **The three kinds of undead** | husks: old bones with nobody inside, attacking whatever moves. The Watch: soldiers with their souls, holding a line deep down. Others with souls: anyone held at the moment of dying, who can speak and want things. Everything met so far is a husk | that every risen skeleton guards something, that a soul makes one evil, or that burial sends a soul to the Palewatch |
 | **Holding on against a pull** | undeath tires, and Death doesn't | two equal powers, or stopped time |
 | **Souls wearing thin** | waking and fighting use up the Watch; sleep saves them | rot. A husk has nothing to wear out |
 
