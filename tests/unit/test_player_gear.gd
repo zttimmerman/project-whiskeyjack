@@ -60,7 +60,7 @@ func test_he_is_one_surface_in_any_clothes_and_inside_his_budget() -> void:
 		assert_int(drawn.size()).is_equal(1)
 		var mesh := (drawn[0] as MeshInstance3D).mesh as ArrayMesh
 		assert_int(mesh.get_surface_count()).is_equal(1)
-		assert_int(mesh.surface_get_array_index_len(0) / 3).is_between(6000, TRIANGLES_MOST)
+		assert_float(mesh.surface_get_array_index_len(0) / 3.0).is_between(6000.0, float(TRIANGLES_MOST))
 
 
 func test_the_fill_light_reaches_what_he_wears() -> void:
