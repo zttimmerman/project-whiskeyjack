@@ -112,9 +112,9 @@ CI runs the same checks on every PR; `--no-verify` skips the hooks, never CI.
 - **D** goes to his gear slots and **A** back. **F** or a click on a slot shows only what fits it; **Q** shows everything again
 
 ### Dialogue
-- Interact with the **Village Elder** (NPC near origin) using **F**
+- Interact with **Idrenna** (NPC near origin) using **F**
 - Branching dialogue tree with choices
-- Accepting the elder's quest starts "Clear the Eastern Road"
+- Accepting her quest starts "Clear the Eastern Road"
 
 ### Quest Log
 - Open with **L** — shows active quests on the left, selected quest's current objective on the right

@@ -40,7 +40,7 @@ A square palisade of blackened Barrow Oak on a Wet Slate footing, with one stone
 
 ## The Longsteps *(post-MVP; deep time)*
 
-Beyond the Choir, the terraces turn to black, flat-faced stone, each step chest-high. No barrows, no people, no birds.
+Beyond the Choir, the terraces turn to black, flat-faced stone. Each step is chest-high at the near edge and taller than a person farther in. No barrows, no people, no birds.
 *Gameplay:* future late area with Understair puzzles.
 
-Enormous Peat Black terraces with unnaturally flat faces, every riser taller than a person. Hairline seams of Tarnished Gold run untouched by rust or moss. Fog pools on each step, dwarfing any figure.
+Enormous Peat Black terraces with unnaturally flat faces, the far risers taller than a person. Hairline seams of Tarnished Gold run untouched by rust or moss. Fog pools on each step, dwarfing any figure.

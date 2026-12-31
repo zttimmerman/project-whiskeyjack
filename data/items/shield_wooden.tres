@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_item")
 id = "shield_wooden"
-name = "Elder's Shield"
-description = "A sturdy wooden shield. Once carried by the elder's son."
+name = "Round Shield"
+description = "Plain oak, hardly marked. Her son left it behind when he went south."
 icon = ExtResource("2_icon")
 type = 1
 slot = "off_hand"
