@@ -1,7 +1,8 @@
 extends "res://tests/doubles/hit_case.gd"
 
 # A hit against his own attack (design bible §3; user, 2026-12-30): it cuts a light attack short while its blow hasn't
-# landed, a committed heavy goes through, once a second at most, and he can always dodge out of it.
+# landed, a heavy he has let go of goes through (test_heavy_charge has the charge), once a second at most, and he can
+# always dodge out of it.
 
 
 func _swinging() -> bool:
@@ -77,13 +78,6 @@ func test_a_committed_heavy_goes_through() -> void:
 				await _frames(1)
 			assert_bool(opened).override_failure_message("the hook never came").is_true()
 		await _frames(150)
-
-
-func test_a_heavy_that_has_only_begun_is_cut() -> void:
-	_empty_his_hand()
-	await _press("attack_heavy")
-	await _strike(_player.position)
-	_assert_cut()
 
 
 # He can't be stun-locked: the next blow within the second costs him health and nothing else

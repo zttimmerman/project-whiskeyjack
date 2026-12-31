@@ -93,6 +93,14 @@ class PlayerAttacksCut(unittest.TestCase):
         self.assertEqual(r["value"], 1)
         self.assertEqual(r["detail"]["swings"], 1)
 
+    def test_a_charged_blow_is_timed_from_its_release(self):
+        events = [ev(10, "attack_started", actor="Player", kind="heavy"),
+                  ev(90, "attack_released", actor="Player", contact_frame=97),
+                  ev(98, "hitbox_open", actor="Player", heavy=True, damage=30)]
+        r = rm.compute({"id": "atk_hitbox_sync"}, events)
+        self.assertEqual(r["value"], 1)
+        self.assertEqual(r["detail"]["measured_against"], "contact")
+
     def test_attacks_cut_counts_them(self):
         r = rm.compute({"id": "attacks_cut"}, self.EVENTS)
         self.assertEqual(r["value"], 1)
