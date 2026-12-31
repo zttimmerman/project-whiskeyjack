@@ -1,13 +1,13 @@
 ---
 id: inventory-mouse
 title: "The inventory works as well by mouse as by keys"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: [inventory-at-scale, gear-to-ship]
 phase: gameplay-2
 branch: feature/inventory-mouse
-pr: null
+pr: 119
 updated: 2026-12-30
 ---
 ## Goal
