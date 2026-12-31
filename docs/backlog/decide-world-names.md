@@ -14,8 +14,8 @@ updated: 2026-12-30
 
 These are marked PROPOSED in `docs/world/08-ages.md`, or are gaps in it. Are they right?
 
-1. **The Palewatch as a place.** Its one law is that nothing there can finish: a candle never burns down, a wound neither kills nor closes. It was an evening that never got dark, made so its people would not die. Now it's a long way down: human trenches, then the elves' pale city, then a broken edge
-2. **The elves' god is an undeath god,** since a god is its people's belief. It didn't die when their world fell. It has been dying ever since and can't finish. The fallen elves didn't die either, and the few that climbed out are the world's demons
+1. **What your tell implies.** Every Reach that lasts has a layer from each age that used it, and each layer opens on its own age's step. So Fire's oldest hearths lead to the oldest step
+2. **Other old Reaches should open on the gap too,** since elves used them. Suggested: nothing can come up that way without a rope, and the fallen are tied only to the Palewatch
 3. **Today's elves feel the tie** to the fallen, faintly, and both villains have a use for one
 4. **How did the elves who left live through the end of the last age?** Dwarves had the Understair, and humans had the commander
 5. **A name better than Palewatch?** You asked for one if it turned up
@@ -36,3 +36,5 @@ Yes to 1, 2 and 3. For 4, the dwarves' debt. For 5, the Long Wake: the elder rac
 - **The Reach doesn't fall, only the age does,** tied to it by a rope of blood
 - **Souls of the buried** go to Death, not to the undead realm
 - **Husks:** "Husks work." Other undead have souls, "that may or may not be malevolent and be enemies"
+- **The Palewatch as a place** where nothing can finish, **their god** who can't finish dying, and the fallen elves as the source of demon stories: approved
+- **The tell** is the user's own picture: "vertical and layered like a tell"
