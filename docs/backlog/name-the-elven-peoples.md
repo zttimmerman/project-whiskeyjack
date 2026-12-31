@@ -16,7 +16,7 @@ The user, 2026-12-30: "like most elves, maybe there are sub races that feel more
 
 ## Scope
 
-- Two or three peoples among the Ossaren, set apart by what they did when their kin refused to die and by how strongly they feel the rope (`docs/world/08-ages.md`, "The rope")
+- Two or three peoples among the Ossaren, set apart by what they did when their kin refused to die and by how strongly they feel the threads (`docs/world/08-ages.md`, "The torn Reach, and the threads")
 - Names searched for clashes, added to `canon.json` as `proposed`, and taken to the user
 - Not the usual high, wood and dark elves
 - What a stranger sees and hears before the twist, when nobody may say what elves are ashamed of

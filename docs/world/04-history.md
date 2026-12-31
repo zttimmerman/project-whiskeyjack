@@ -17,7 +17,7 @@ Years before the game starts. The Line keeps the dates; the Hessane keep the gru
 
 ## Deep-time mysteries (never resolved in the MVP)
 
-Characters may guess; text never confirms. The answers are author's truth, in `08-ages.md`. At most one wrong guess per area.
+Characters may guess; text never confirms. The answers are author's truth, in `08-ages.md`. At most one wrong guess per area; the Longsteps are the exception, since everyone has a theory.
 
 ### The chest-high stair
 The Longsteps' risers are too tall for human legs, chest-high at the near edge and higher beyond, and the black stone never weathers. The Hessane say the terraces were "cut for walking, not farming", and won't say by whom. Everyone has a theory: giants, a boastful king, or that the ground sank.

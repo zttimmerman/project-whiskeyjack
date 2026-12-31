@@ -1,7 +1,7 @@
 ---
 id: blocking
 title: "Block with a shield, a blade or bare hands"
-status: proposed
+status: ready
 kind: feature
 targets: []
 after: [heavy-charge]
@@ -16,11 +16,12 @@ The user, 2026-12-31: "Do we need a block button / animation / move? Even withou
 
 ## Scope
 
+- The input asks what's in the off hand, so a second weapon (`dual-wielding`) or a spell (`off-hand-spells`) can answer it later
 - Hold to block what comes from in front. A shield stops most of the damage, a blade less, fists least
 - What holding it costs is the open question: there's no stamina bar (design bible §1). Proposed: he walks slowly, can't strike, and a heavy blow breaks the guard
 - A well-timed block that staggers the attacker is a later step
 - Clips: the CC0 packs have `Sword_Block`, `Idle_Shield_Loop`, `Shield_OneShot` and `Idle_Shield_Break`
-- A button on the keyboard, mouse and pad. If the user wants block on right click, as in Skyrim, the heavy moves: settle it before `adjust-keybinds` part 2
+- **Right click, held** (the user, 2026-12-31: "skyrim like combat, so shield/block on right click"). It's the off hand's button: a shield there, or an empty hand, blocks. With an empty off hand he blocks with his blade, or his fists. The pad: the left trigger
 
 ## Acceptance
 

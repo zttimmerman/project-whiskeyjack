@@ -18,7 +18,7 @@ The heavy attack is only on K and the pad's X, so a mouse player has to let go o
 
 ## Scope
 
-1. **Defaults, first and small:** the heavy on right click, keeping K. Review the pad's layout as a whole: light A, heavy X, dodge B, interact Y, lock-on right stick, inventory Back
+1. **Defaults: each mouse button is a hand** (the user, 2026-12-31: Skyrim-like). Left click is the weapon hand, held for a heavy (`heavy-charge`; K stays). Right click is the off hand (`blocking`). Proposed for the pad, the same idea: right trigger the weapon hand, left trigger the off hand, which frees A and X
 2. **A Controls page in the pause menu:** every action with its key and its pad button, in the shared theme
 3. **Rebinding:** pick an action, press the new key or button. A clash is named and swapped, never silently shared; one button puts the defaults back. Saved in the player's settings, not in `save.json`
 
@@ -26,7 +26,7 @@ The heavy attack is only on K and the pad's X, so a mouse player has to let go o
 
 ## Acceptance
 
-- Tests first: right click lands a heavy; a rebinding works at once, survives a restart, and resets; a clash can't leave an action with nothing bound; `test_input_bindings.gd` still passes
+- Tests first: a rebinding works at once, survives a restart, and resets; a clash can't leave an action with nothing bound; `test_input_bindings.gd` still passes
 - On-screen key names follow the change (`scripts/ui/KeyNames.gd`)
 - Menus still open and close with whatever is bound, and Escape always gets out of the Controls page
 
