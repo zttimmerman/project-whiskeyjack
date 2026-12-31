@@ -14,7 +14,7 @@ radius = 2.0
 [node name="NPC" type="CharacterBody3D"]
 script = ExtResource("1_npc")
 dialogue_id = "village_elder"
-npc_name = "Elder"
+npc_name = "Villager"
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
 transform = Transform3D(-0.6717514, 0, 0.6717514, 0, 0.95, 0, -0.6717514, 0, -0.6717514, 0, -1, 0)

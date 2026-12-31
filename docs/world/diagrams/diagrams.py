@@ -1,6 +1,7 @@
 """Draws the world diagrams page (ages, Reaches, the melt). Usage: diagrams.py <out.html>
 
-New versions go in new files. docs/world/diagrams/ages-and-reaches.html is the page the user approved: never overwrite it.
+It writes the-stair-and-the-rope.html, beside it. ages-and-reaches.html is the user's frozen page: never overwrite it.
+The words behind the pictures: docs/world/08-ages.md, "How to picture it".
 """
 import sys
 
@@ -52,7 +53,7 @@ b+=reach(590,110,74,32,SL)+reach(735,70,86,34,EM,.75)+reach(872,120,74,32,HE)
 b+=t(590,115,"The Sleet",17)+t(735,68,"The Empire’s Reach",16)+t(735,86,"its god is waking",14)+t(872,125,"The Hessane’s",16)
 for i,(n) in enumerate(["Older still","Older","The last age"]): b+=t(X[i]+10,Y[i]-10,n,16,"start")
 b+=t(420,206,"The Tread",20,"end",w=700)+t(420,224,"our age, now",15,"end")+'<path d="M428 214H466V242" fill="none" stroke="#e9dfcd" stroke-width="1.4"/>'
-b+=t(794,350,"A Reach that refused",15,"start",ICE)+f'<path d="M788 345H600" stroke="{ICE}" stroke-width="1.2"/>'
+b+=t(794,350,"A Reach that lasted",15,"start",ICE)+f'<path d="M788 345H600" stroke="{ICE}" stroke-width="1.2"/>'
 b+=t(794,415,"Another, older one",15,"start","#a9b8c4")+'<path d="M788 410H548" stroke="#a9b8c4" stroke-width="1.2"/>'
 b+=t(664,480,"Fire, too old to melt",15,"start")+'<path d="M656 475H498" stroke="#e9dfcd" stroke-width="1.2"/>'
 b+='<path d="M70 535H900" stroke="#e9dfcd" stroke-width="2" marker-end="url(#ar)"/>'+t(485,560,"later",16)
@@ -119,8 +120,38 @@ b+='<path d="M722 292C790 306 806 340 800 404" fill="none" stroke="#d98a72" stro
 for i in (0,1,2): b+=t(GX[i]+10,GY[i]-10,GN[i],16,"start")
 b+=t(510,118,"The Tread",20,"start",w=700)+house(690,128)+house(850,128)+man(770,128)
 b+='<path d="M400 312V268M440 312V268" stroke="#e9dfcd" stroke-width="2.4" marker-end="url(#ar)"/>'+t(268,274,"drained twice",15,"end")
-b+=t(690,470,"The dropped step",18,w=700)+t(690,540,"the Drop, the space between the steps",16,c="#c9a5c4")
-gap=svg(960,560,b,"Four equal steps of a stair, with a gap where a fifth should be, between the giants’ age and the last age. The missing step hangs broken below the stair, in the Drop.","wide")
+b+=t(690,470,"The world that fell",18,w=700)+t(690,540,"the Drop: everything outside the stair",16,c="#c9a5c4")
+gap=svg(960,560,b,"Four equal steps of a stair, with a gap where a fifth should be, between the giants’ age and the last age. The world that was there has torn loose and is falling through the Drop, outside the stair.","wide")
+# the rope: the same Reach is a shaft beside the steps we have and a rope to the one that fell
+b='<rect width="960" height="700" fill="#211c19"/>'
+b+=slab(40,308,400,64,STONE[2],[(120,342,50,18,HE),(330,342,55,18,BL)])+slab(260,180,400,64,STONE[1],[(340,214,50,18,GR),(600,214,50,18,RD)])+slab(370,116,400,64,STONE[0],[(430,150,45,18,BL),(690,150,55,18,HE)])
+b+='<rect x="150" y="244" width="400" height="64" fill="none" stroke="#d98a72" stroke-width="2" stroke-dasharray="8 7"/>'+t(250,282,"the gap",18,c="#d98a72")
+b+=t(50,298,"The giants’ age",16,"start")+t(268,170,"The last age",16,"start")[:-7]+'</text>'+t(378,104,"The Tread",20,"start",w=700)
+b+=f'<rect x="486" y="116" width="48" height="136" fill="{ICE}" opacity=".88"/><path d="M489 262C500 330 505 400 507 476C507 520 504 556 498 588H524C517 556 513 520 512 476C513 400 520 330 531 262z" fill="{ICE}" opacity=".88"/>'
+for x in (474,510): b+=f'<path d="M{x-14} 116q18 -28 38 0z" fill="#59664f"/><rect x="{x+1}" y="104" width="8" height="12" fill="#211c19"/>'
+for y in (142,168,194,220):
+    for x in (498,510,522): b+=man(x,y,"#3a332e",.85)
+b+=f'<path d="M496 262V230h28V262z" fill="#3a332e"/>'+man(510,256,LF,1.05)+f'<path d="M482 262H538" stroke="{LF}" stroke-width="3"/>'
+b+=f'<g transform="rotate(6 540 620)"><path d="M340 588H740L716 606L734 622L712 652H366L346 624L362 608z" fill="{DR}"/><path d="M340 588H740" stroke="#a98aa5" stroke-width="4"/><g fill="#3a2338" opacity=".4"><ellipse cx="430" cy="622" rx="50" ry="17"/><ellipse cx="650" cy="620" rx="55" ry="16"/></g></g>'
+b+=t(540,630,"The world that fell",18,w=700)+f'<path d="M790 570V650" stroke="#a98aa5" stroke-width="2.4" marker-end="url(#ar)"/>'+t(806,604,"still falling,",15,"start",c="#c9a5c4")+t(806,624,"through the Drop",15,"start",c="#c9a5c4")
+def lead(y,x1,lines,c="#e9dfcd"):
+    return f'<path d="M{x1} {y}H784" stroke="{c}" stroke-width="1.2"/>'+"".join(t(792,y+5+19*i,l,15,"start",c) for i,l in enumerate(lines))
+b+=lead(96,532,["the barrows"])+lead(150,772,["the guard: rear","ranks nearest us"]).replace("M772 150H784","M536 150H784")
+b+=lead(256,540,["the commander, on","the kings’ lost throne"],LF)+lead(340,526,["from here down,","a rope: stretching","and thinning"],ICE)
+b+=t(470,420,"a few things climb",15,"end",c="#c9a5c4")+f'<path d="M484 452V392" stroke="#a98aa5" stroke-width="2.4" marker-end="url(#ar)"/>'
+rope=svg(960,700,b,"One Reach drawn from top to bottom. Beside the Tread and the last age it is a shaft, filled with ranks of the dead, with their commander on the throne at the edge of the gap. Below him it is a rope, thinning, tied to the world that fell and is still falling through the Drop.","wide")
+# the peoples: when each was born, and when each stood highest
+b='<rect width="960" height="430" fill="#211c19"/>'; CX=[150,310,470,630,790]
+for i,n in enumerate(["Primordial ages","The giants’ age","The elder age","The last age","The Tread"]): b+=f'<rect x="{CX[i]}" y="60" width="152" height="330" fill="{STONE[3-min(i,3)] if i<4 else STONE[0]}" opacity=".35"/>'+t(CX[i]+76,44,n,16,w=700 if i==4 else 400)
+def life(y,c,thin,peak,name):
+    return t(136,y+6,name,17,"end",w=700)+f'<rect x="{thin[0]}" y="{y-3}" width="{thin[1]-thin[0]}" height="6" rx="3" fill="{c}" opacity=".8"/><rect x="{peak[0]}" y="{y-15}" width="{peak[1]-peak[0]}" height="30" rx="4" fill="{c}"/>'
+b+=life(100,RD,(160,930),(160,296),"Dragons")+t(550,90,"most live on older steps",14)+t(866,90,"almost none left",14)
+b+=life(180,HE,(350,930),(350,452),"Giants")+t(866,170,"now the dwarves",14)
+b+=life(260,DR,(420,930),(480,612),"Elves")+t(866,250,"the few who left",14)+t(546,266,"at their height",14)
+b+=f'<path d="M590 276C606 300 612 322 612 346" fill="none" stroke="#a98aa5" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#ar)"/>'+t(612,372,"the rest fell with their world",14,c="#c9a5c4")
+b+=life(330,LF,(660,930),(800,930),"Humans")+t(710,318,"a minor people",14)
+b+=f'<path d="M306 60V390" stroke="{ICE}" stroke-width="2" stroke-dasharray="5 5"/>'+t(306,412,"Death is made",15,c=ICE)
+peoples=svg(960,430,b,"A timeline of four peoples across five ages. Dragons are oldest. Giants peak in their own age and live on as dwarves. Elves are born in the giants’ age, peak in the next, and most fall with their world. Humans begin in the last age and are at their height now.","wide")
 # who wants what: each side's aim and where it leads
 b='<rect width="960" height="470" fill="#211c19"/>'
 def box(x,y,w,h,c,head,lines):
@@ -128,27 +159,29 @@ def box(x,y,w,h,c,head,lines):
     return o+"".join(t(x+w/2,y+52+20*i,l,15) for i,l in enumerate(lines))
 b+=box(30,30,270,96,EM,"The heads of the Empire",["one last age, ordered and human,","that never ends"])
 b+=box(660,30,270,96,LF,"The hero",["a soldier, who can choose a side","or stop both"])
-b+=box(345,30,270,96,DR,"The Drop’s great powers",["bring the stair down;","their people only want to go home"])
-b+=box(345,176,270,76,ICE,"The commander’s seat",["everyone needs what he holds"])
+b+=box(345,30,270,96,DR,"The fallen’s great powers",["climb home, whatever it breaks;","most of their people don’t know the cost"])
+b+=box(345,176,270,76,ICE,"The commander’s throne",["it decides who may use the way up"])
 b+=f'<path d="M165 130L338 200" stroke="{EM}" stroke-width="2.4" marker-end="url(#ar)"/><path d="M480 130V170" stroke="{DR}" stroke-width="2.4" marker-end="url(#ar)"/><path d="M795 130L622 200" stroke="{LF}" stroke-width="2.4" marker-end="url(#ar)"/>'
-E4=[(20,EM,"1. The Empire wins",["The cycle stops.","Magic drains away: a world","very like ours."]),(255,EM,"2. The melt runs wild",["The Tread ends.","A new age sets that","no one chose."]),(490,DR,"3. The stair falls",["The dropped step wins.","Every age, living and dead,","crumbles into the Drop."]),(725,LF,"4. Both fail",["The cycle goes on.","The hero decides what","becomes of the seat."])]
+E4=[(20,EM,"1. The Empire wins",["The cycle stops.","Magic drains away: a world","very like ours."]),(255,EM,"2. The melt runs wild",["The Tread ends.","A new age sets that","no one chose."]),(490,DR,"3. The stair falls",["The fallen climb.","Every age, living and dead,","crumbles into the Drop."]),(725,LF,"4. Both fail",["The cycle goes on.","The hero decides what","becomes of the throne."])]
 for x,c,h,l in E4: b+=box(x,320,215,120,c,h,l)
 b+=f'<path d="M430 256L150 314" stroke="{EM}" stroke-width="2" marker-end="url(#ar)"/><path d="M460 256L372 314" stroke="{EM}" stroke-width="2" marker-end="url(#ar)"/><path d="M505 256L590 314" stroke="{DR}" stroke-width="2" marker-end="url(#ar)"/><path d="M535 256L815 314" stroke="{LF}" stroke-width="2" marker-end="url(#ar)"/>'
-wants=svg(960,470,b,"The Empire, the powers of the Drop and the hero all come to the commander’s seat. Four endings follow: the Empire wins, the melt runs wild, the stair falls, or both sides fail.","wide")
+wants=svg(960,470,b,"The Empire, the powers of the fallen world and the hero all come to the commander’s throne. Four endings follow: the Empire wins, the melt runs wild, the stair falls, or both sides fail.","wide")
 head=HEAD.replace("{{","{").replace("}}","}")
 import re
 head=re.sub(r'content="An illustrated.*?"','content="An illustrated explainer of a fantasy world\'s cosmology in stone and ember colours. Diagrams show ages as steps of a staircase, a four-panel storyboard of realms melting into a new world, and how a person crosses between ages. Ends with weak spots and open questions. Also: worldbuilding storyboard, magic system diagram."',head)
 html=head+f'''</head><body>
-<header><h1>Each age is made from the last</h1><p><span>Every step is a real place that still exists, living or dead. You can travel to an older one, but you can’t go back in time. <small>Sixth draft, for discussion. Nothing here is final.</small></span></p><div class="scroll">{hero}</div><p><span>Every age is the same size, and each one covers the whole world. They’re drawn fanned out, like cards, so you can see them all.</span></p></header>
+<header><h1>Each age is made from the last</h1><p><span>Every step is a real place that still exists, living or dead. You can travel to an older one, but you can’t go back in time.</span></p><div class="scroll">{hero}</div><p><span>Every age is the same size, and each one covers the whole world. They’re drawn fanned out, like cards, so you can see them all.</span></p></header>
 <section><h2>How Reaches become the next step</h2><ol class="story">{story}</ol><p><span>A Reach is one people’s picture of the world. When every picture runs together, what’s left is one picture that everybody shares, and a picture everybody shares is what “real” means here.</span></p></section>
 <section><h2>One age’s magic is the next age’s nature</h2><p><span>Whatever melts in becomes part of how the new world works. Shamans can still draw on it there. These are examples, not decisions.</span></p><dl><div><dt>A people of cold and forgetting</dt><dd>In the next age: winter, and the way old people lose names.</dd></div><div><dt>A people who counted the stars</dt><dd>In the next age: tides and seasons that keep time.</dd></div><div><dt>Our Empire of roads and orders</dt><dd>In the next age: perhaps rivers that run perfectly straight.</dd></div></dl></section>
 <section><h2>Why it isn’t a wheel</h2><div class="two"><figure>{wheel}<figcaption>A wheel comes back to where it began.</figcaption></figure><figure>{stair}<figcaption>A stair repeats the way steps are made, but each is made of different peoples, so no age ever returns.</figcaption></figure></div></section>
 <section><h2>Crossing to an older age</h2><div class="scroll">{cross}</div><p><span>You cross where the layers wear thin, or along a Reach that runs through both ages. You stay in the same spot. It’s what remains of that age, not the past itself, so its history can’t be changed. The well may be the same, the hill a mountain, and the river gone.</span></p></section>
 <section><h2>The two maps don’t line up</h2><div class="scroll">{maps}</div><dl class="pair"><div><dt>A lost region</dt><dd>It’s in the old age and not in ours. With nothing above it, there’s no way home from here: you walk back to where the maps overlap.</dd></div><div><dt>A new region</dt><dd>It’s in our age and matches nothing in any other. With nothing below it, there are no barrows and no old magic.</dd></div></dl></section>
-<section><h2>The gap in the stair</h2><div class="scroll">{gap}</div><p><span>One age began to set, far enough for its people to be born. Then it slid off the stair, unfinished. The old world was drawn on a second time, and that became the next step. Every step is the same size, and each lies partly over the one below.</span></p></section>
+<section><h2>The gap in the stair</h2><div class="scroll">{gap}</div><p><span>One step was finished, and beautiful. Its people refused to let their world end, and it tore loose. The giants’ step was drawn on a second time, and that became the last age. The gap is the hole, the Drop is what’s outside it, and the world that fell is still falling there.</span></p></section>
+<section><h2>The shaft is the rope</h2><div class="scroll">{rope}</div><p><span>This is one Reach, the Palewatch, made by a people who refused to die. Beside our steps it’s a shaft. To the world that’s falling, it’s a rope. The dead stand guard along it, from the barrows down to the gap. A few things can climb past them. A whole world can’t, unless a melt drops every barrier, and then its weight would bring the stair down.</span></p></section>
+<section><h2>When each people was born, and when it stood highest</h2><div class="scroll">{peoples}</div><p><span>The thick part is a people’s height. The thin part is the rest of its life.</span></p></section>
 <section><h2>Who wants what</h2><div class="scroll">{wants}</div><p><span>The Empire is the first people to build a god on purpose. These endings are a direction, not a decision.</span></p></section>
 <section><h2>Is this a Reach or an older age?</h2><dl class="pair"><div><dt>An older age: “I know this place”</dt><dd>Nearly the same hills and rivers, some the wrong size and some missing, under someone else’s ruins. A whole world, with weather, distance and decay.</dd></div><div><dt>A Reach: “This isn’t a place”</dt><dd>One people’s obsession, made solid. No map matches it, and one idea rules everything: only cold, only stillness, only fire.</dd></div></dl></section>
 <section><h2>What happens to a Reach’s magic</h2><dl><div><dt>Most of it melts in</dt><dd>It becomes nature in the next age, and shamans can still draw on it. If the next age has a Reach of cold, its own people made it.</dd></div><div><dt>Some of it is held</dt><dd>A Reach that someone refuses to let melt keeps its power, and runs up through every later age like a shaft through the steps.</dd></div><div><dt>A little is too old</dt><dd>Fire, healing and Death are so ancient that no god can touch them. They carry on unchanged.</dd></div></dl></section>
-<section><h2>What this explains</h2><dl><div><dt>Stillreach</dt><dd>The Reach of refused death. One man inside it refused the melt, and now it sticks up through our age like a stone in a field.</dd></div><div><dt>Lowfire</dt><dd>Fire is older than the gods who end ages, so every age has the same fire in it.</dd></div><div><dt>The Empire’s waking god</dt><dd>Built on purpose, to make this age the last. Whoever holds the seat in Stillreach decides whether it works.</dd></div></dl></section>
-<section><h2>Weak spots and open questions</h2><ul><li>Why do the hills and rivers half survive a melt when so much else changes? Suggested: the land is the slowest thing to forget its shape.</li><li>How do people survive the melt? Suggested: a few shelter in a Reach that lasts.</li><li>What was the first step made from, when there was nothing below it?</li></ul></section></body></html>'''
+<section><h2>What this explains</h2><dl><div><dt>The barrows</dt><dd>The rear ranks of a guard. They were sung to rest so they would last, and the song has been banned.</dd></div><div><dt>Fire</dt><dd>Fire is older than the gods who end ages, so every age has the same fire in it.</dd></div><div><dt>The Empire’s waking god</dt><dd>Built on purpose, to make this age the last. It’s the same mistake the fallen made.</dd></div></dl></section>
+<section><h2>Weak spots and open questions</h2><ul><li>Why do the hills and rivers half survive a melt when so much else changes? Suggested: the land is the slowest thing to forget its shape.</li><li>How do people survive the melt? Suggested: a few shelter in a Reach that lasts.</li><li>What was the first step made from, when there was nothing below it?</li><li>How did the elves who left live through the end of the last age?</li></ul></section></body></html>'''
 open(sys.argv[1],"w",encoding="utf-8").write(html)

@@ -19,6 +19,8 @@ objectives), data/items (names, descriptions) and the text set in scenes/**/*.ts
 Not judged: whether a name is used truthfully, a spoiler put in other words, text that scripts put together, a new name made only of
 ordinary words that opens a sentence or sits in a title ("Reeve says..."), a new name on a menu or sign
 in a scene, and tone. Read the lore skill.
+
+Retired names are also refused in docs/world/*.md and docs/art-bible.md.
 """
 
 import json
@@ -189,11 +191,26 @@ def check_canon(data, glossary):
             problems.append(f"{GLOSSARY}: no '(cap: N entries)' in its heading")
         elif len(terms) > int(cap.group(1)):
             problems.append(f"{GLOSSARY}: {len(terms)} entries is over its cap of {cap.group(1)}: fold one in or drop it")
-        live = {e.get("name", "").removeprefix("the ") for e in data.get("names", []) if e.get("status") == "canon"}
+        live = {
+            e.get("name", "").removeprefix("the ")
+            for e in data.get("names", [])
+            if e.get("status") in ("canon", "proposed")
+        }
         for term in terms:
             if term.removeprefix("the ") not in live:
-                problems.append(f"{GLOSSARY}: '{term}' isn't canon in canon.json")
+                problems.append(f"{GLOSSARY}: '{term}' isn't canon or proposed in canon.json")
     return problems
+
+
+def check_docs(docs, canon):
+    """Retired names left in the world docs. `docs` maps a file name to its text."""
+    return [
+        f"{name}:{n}: '{match.group(0)}' is retired; use {entry.get('use', 'something else')}"
+        for name, text in docs.items()
+        for n, line in enumerate(text.splitlines(), 1)
+        for match, entry in canon.find(line)
+        if entry["status"] == "retired"
+    ]
 
 
 def lint():
@@ -207,6 +224,8 @@ def lint():
     if any("name" not in entry for entry in data.get("names", [])):
         return problems
     canon, words = Canon(data), ordinary_words()
+    docs = [*sorted(WORLD.glob("*.md")), ROOT / "docs" / "art-bible.md"]
+    problems += check_docs({str(d.relative_to(ROOT)): d.read_text() for d in docs}, canon)
     files = [
         *(ROOT / "data" / "dialogues").glob("*.dialogue"),
         *(ROOT / "data" / "dialogues").glob("*.json"),

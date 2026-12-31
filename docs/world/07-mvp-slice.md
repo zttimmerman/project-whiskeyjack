@@ -19,7 +19,7 @@ Level 1 contains no other enemy types: all 7 enemies are the skeleton model.
 2. `defeat_monsters`: "Put down the dead on the road." All 7 levies; advanced by `Level1.gd`.
 3. `return_to_keeper`: "Report to Keeper Idrenna in Oskett." Talking to her completes the quest (a mutation in her dialogue).
 
-**Reward:** the Elder's Shield (`shield_wooden`) and 50 XP. It was her son's imperial-issue shield; he took the Line's pay and went south with the Draw. The exit door opens only once the quest is complete.
+**Reward:** the Round Shield (`shield_wooden`) and 50 XP. It was her son's own; he took the Line's pay, was issued a Line shield, and went south with the Draw. The exit door opens only once the quest is complete.
 
 **Dialogue:** implemented in `data/dialogues/village_elder.dialogue` (Dialogue Manager), one conversation that branches on the quest's state and on whether she was turned down (`idrenna_turned_down`). Idrenna greets a posted soldier, not a traveler.
 
@@ -35,5 +35,6 @@ Briefs for all three are in `docs/art-bible.md`.
 - Kindle and its cooldown, ward-stones, Still-pools, and all Reaches.
 - The Charter, Deserters and Peat-drowned.
 - Level 2, Fort Dremmel, the Longsteps.
+- Everything in `08-ages.md`. The slice comes long before the twist, so nothing in it may hint that the dead guard anything, or that putting them down does harm.
 
 **Slice visual target:** Oskett at wet dusk, Rain Stone longhouses under dripping turf with Torch Amber doorways and a lone soldier in Garrison Teal on the path. Beyond, the Eastern Road runs straight between split barrows, its Wet Slate shining with rain. Hunched Old Bone figures with short Blackened Iron blades rise out of the mounds, and red-ragged archers stand behind them.
