@@ -271,6 +271,8 @@ These steps are the Tripo route. Scripted and shared-body assets have their own 
 5. Run `--stage all` until it exits 0. Read the manifest's `clean.report` and `validate.report`.
 6. Wire the asset in. Characters need a `SocketMap` (`data/rigs/<rig>_sockets.tres`) and a BoneMap in the GLB's import settings; props go into `held_props`.
 
+**If it's an item he can carry,** give it a picture for the inventory: a line in `MODELS` in `scripts/tools/make_item_icons.gd`, run it (a quiet window; 192 x 192), and set `icon` in the item's `.tres`. A long thin model leans 45 degrees to fill the square. Without a model, leave `icon` empty and the menu shows its slot's symbol. A new gear slot needs a symbol in `scripts/tools/ui_symbols.py`.
+
 ### Sourced assets (downloaded CC0 kits)
 
 Kit pieces (KayKit, Quaternius, Kenney) go through the same clean and validate stages as generated assets. There's no spend and no concept.
