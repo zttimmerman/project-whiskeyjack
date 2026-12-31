@@ -28,3 +28,12 @@ updated: 2026-12-30
 ## Serves
 
 Design bible §6: "equipping must be visible and matter".
+
+## Outcome
+
+- He starts with the Levy Blade in his hand and in its slot, and still hits for 10. The Iron Sword waits in the pack as +5
+- The hand, the menu's picture and the slots always agree (`tests/unit/test_held_gear.gd`). An empty hand can't attack: `decide-empty-hand`
+- The Elder's Shield has a model (`round_shield`, 984 triangles, scripted) and an off-hand slot. There is no blocking: he wears it and it adds its defence
+- Old saves load with the blade in hand, or in the pack behind another weapon. A shield saved on the chest moves to his arm (`tests/unit/test_old_saves.gd`)
+- Each dropped item lies there as itself
+- Left for later: `decide-elders-shield-look`, `levy-blade-touches-chin`
