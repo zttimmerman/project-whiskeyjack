@@ -72,7 +72,7 @@ func test_the_shield_goes_on_his_other_arm_and_comes_off() -> void:
 	assert_str(player.inventory.equipment["chest"].id).is_equal("gambeson")
 	var held := _held(model)
 	assert_array(held.keys()).contains_exactly_in_any_order(["hand_r", "forearm_l"])
-	assert_str(held["forearm_l"]).is_equal("res://scenes/props/HeldRoundShield.tscn")
+	assert_str(held["forearm_l"]).is_equal("res://scenes/props/HeldLineShield.tscn")
 	player.inventory.unequip_item("off_hand", player.stats)
 	assert_array(_held(model).keys()).contains_exactly(["hand_r"])
 

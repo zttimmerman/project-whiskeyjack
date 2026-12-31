@@ -1,4 +1,4 @@
-"""Paints the shared 256 px albedo atlases, stone, clutter and wares (numpy, seeded). Colours are mixes of art-bible palette values.
+"""Paints the shared 256 px albedo atlases, stone, clutter, wares and arms (numpy, seeded). Colours are mixes of art-bible palette values.
 
 Every surface is a small height field with a fixed top-left light rubbed into the colour, the way a hand-painted
 texture is shaded, then quantised softly so it reads as brush patches. Painted at 4x and box-filtered down.
@@ -35,6 +35,11 @@ ATLASES = {
         "sealwax": [160, 64, 64, 64, 83], "cord": [0, 128, 128, 16, 84], "tag": [128, 128, 64, 64, 85],
         "dark": [224, 64, 32, 32, 13],
     },
+    "arms": {  # shields with something painted on them: the face, upright boards for the back, and fittings
+        "line_face": [0, 0, 144, 216, 90], **{f"upright{i}": [144 + 36 * i, 0, 36, 216, 91 + i] for i in range(3)},
+        "iron": [0, 216, 128, 40, 94], "leather": [128, 216, 64, 24, 27], "post0": [128, 240, 128, 16, 95],
+        "steel": [192, 216, 32, 24, 30], "dark": [224, 216, 32, 24, 13],
+    },
 }
 
 
@@ -44,7 +49,7 @@ def rgb(h):
 
 SLATE, RAIN, PEAT, IRON = rgb("736B66"), rgb("4D4740"), rgb("2E2926"), rgb("242424")
 OAK, LEATHER, BONE = rgb("8C5933"), rgb("4A2A10"), rgb("CCB484")
-AMBER, GOLD, RED = rgb("FFCC80"), rgb("9C7A2E"), rgb("C71F14")
+AMBER, GOLD, RED, TEAL = rgb("FFCC80"), rgb("9C7A2E"), rgb("C71F14"), rgb("0C5454")
 BLACK = PEAT * 0.45
 
 
@@ -414,6 +419,45 @@ def grit(rng, h, w):
     return mix(BLACK, mix(PEAT, RAIN, 0.4), soft_steps(fbm(rng, h, w, 30, 5, 2), 4))
 
 
+def upright(rng, h, w, age, nails=False):
+    """A board standing on end."""
+    return plank(rng, w, h, age, nails=nails).transpose(1, 0, 2)
+
+
+def line_face(rng, h, w):
+    """Five upright boards with the Notch on them: a teal square, one corner cut away, laid over older coats that show
+    where it has chipped. The paint is thin on the grain and gone along the joints."""
+    n = 5
+    col = np.concatenate([upright(rng, h, w * (i + 1) // n - w * i // n, [0.45, 0.7, 0.35, 0.6, 0.5][i], True) for i in range(n)], 1)
+    yy, xx = np.mgrid[0:h, 0:w] / SS
+    pw, ph = w / SS, h / SS
+    half, cut = 0.39 * pw, 0.27 * pw
+    x, y = xx - pw / 2, yy - ph / 2
+
+    def square(dx, dy, size):
+        """How far inside the notched square, in pixels: the top right corner is cut away on the slant."""
+        a, c = x - dx, y - dy
+        return np.minimum(size - np.maximum(np.abs(a), np.abs(c)), (2 * size - cut - (a - c)) / 1.414)
+    rough = (fbm(rng, h, w, 40, 26, 3) - 0.5) * 5
+    wear = fbm(rng, h, w, 9, 6, 4)
+    joint = np.abs((xx / pw * n + 0.5) % 1 - 0.5) * pw / n
+    grain = fbm(rng, h, w, 5, 60, 2)
+    # Chips: worst at the joints, on the raised grain and low down, where it stood on the ground
+    gone = wear + 0.20 * (1 - step(0.3, 2.0, joint)) + 0.28 * (grain - 0.5) + 0.10 * y / ph
+    old, new = square(2.5, 3.0, half * 1.03) + rough, square(0, 0, half) + rough * 0.6
+    ground = mix(mix(BONE, SLATE, 0.7), TEAL, 0.25)
+    col = mix(col, ground * (0.8 + 0.3 * wear[..., None]), step(0, 1.2, old) * (1 - step(0.63, 0.67, gone)) * 0.8)
+    t = 0.5 + (fbm(rng, h, w, 6, 5, 3) - 0.5) * 0.9 + (grain - 0.5) * 0.35
+    paint = mix(mix(TEAL, PEAT, 0.35) * 0.8, mix(TEAL, SLATE, 0.38) * 0.95, soft_steps(t, 6))
+    col = mix(col, paint, step(0, 1.0, new) * (1 - step(0.575, 0.605, gone)) * 0.96)
+    for _ in range(5):  # blows: a pale cut with a dark edge under it
+        at = rng.uniform(0.2, 0.8) * pw, rng.uniform(0.15, 0.8) * ph
+        c = crack(rng, h, w, at, rng.uniform(0.6, 2.4), rng.uniform(8, 20), 0.12)
+        col = mix(col, mix(OAK, SLATE, 0.45), (1 - step(0.2, 0.8, c)) * 0.7)
+        col = mix(col, BLACK, (1 - step(0.2, 0.6, np.abs(c - 1.0))) * 0.4)
+    return mix(col, BLACK, (1 - step(0.0, 9.0, edge_distance(h, w))) * 0.45)
+
+
 def makers():
     """name -> painter(rng, h, w), for every atlas."""
     tones = [0.85, 0.55, 0.30, 0.70, 0.45, 0.95, 0.15, 0.60]
@@ -423,7 +467,9 @@ def makers():
     out |= {f"stave{i}": lambda r, h, w, i=i: plank(r, h, w, [0.25, 0.45, 0.15, 0.6][i], [0.2, 0, 0.5, 0][i], nails=False) for i in range(4)}
     out |= {f"post{i}": lambda r, h, w, i=i: plank(r, h, w, [0.3, 0.5, 0.2][i], nails=False) for i in range(3)}
     out |= {f"flag{i}": lambda r, h, w, i=i: flagstone(r, h, w, [0.75, 0.5, 0.9, 0.6][i], [0, 1, 0, 0][i]) for i in range(4)}
+    out |= {f"upright{i}": lambda r, h, w, i=i: upright(r, h, w, [0.45, 0.65, 0.3][i]) for i in range(3)}
     return out | {
+        "line_face": line_face,
         "rubble": rubble, "slab0": slab, "slab1": lambda r, h, w: slab(r, h, w, 0.86), "slab2": lambda r, h, w: slab(r, h, w, 0.66),
         "stone_side": lambda r, h, w: stone(r, h, w, 0.2, False, 0) * 0.8, "lintel": lintel, "levy_blade": levy_blade, "bone": bone,
         "wrap": leather, "grit": grit, "end0": end_grain, "end1": end_grain, "head": barrel_head,

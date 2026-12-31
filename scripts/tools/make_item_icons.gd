@@ -14,7 +14,7 @@ const FILL := 0.94  # of the picture, by the model's longer side
 const MODELS := {
 	"sword_iron": ["res://assets/meshes/crypt_sword.glb", 0.0, -45.0],
 	"levy_blade": ["res://assets/meshes/prop_levy_blade.glb", 0.0, -45.0],
-	"shield_wooden": ["res://assets/meshes/round_shield.glb", 25.0, 0.0],
+	"shield_wooden": ["res://assets/meshes/line_shield.glb", 25.0, 0.0],
 	"potion_health": ["res://assets/meshes/crypt_bottle.glb", 20.0, -14.0],
 	"gambeson": ["res://assets/meshes/gear_gambeson.glb", -58.0, 0.0],
 	"tunic_wool": ["res://assets/meshes/gear_tunic.glb", -45.0, 0.0],

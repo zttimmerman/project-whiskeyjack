@@ -5,7 +5,7 @@ extends Node
 # approved.
 #   gear_photos.tscn -- <out dir> [stand] [move] [close] [collar] [bare] [held] [cost] [only=<outfit>]
 # <outfit>_<shot>.png, one outfit for each allowed full set of data/gear/pieces.json; play_* is the game's own camera.
-# `held` puts each thing for his hands in its slot, and lays everything he can drop on the floor.
+# `held` puts each thing for his hands in its slot (only=<hands> for one), and lays everything he can drop on the floor.
 # `collar` follows his neck through every clip, from behind and both sides. `cost`, only when asked for, takes no
 # photos: it prints the time to draw him, against the one-mesh hero, and to change his clothes.
 
@@ -132,17 +132,19 @@ func _ready() -> void:
 			for shot: Array in STAND:
 				await _take(outfit, shot)
 	if "held" in sets:
-		await _hold_each()
+		await _hold_each(only)
 	if "cost" in sets:
 		await _cost()
 	get_tree().quit()
 
 
-func _hold_each() -> void:
+func _hold_each(only: String) -> void:
 	_today.visible = false
 	_model.visible = true
 	var inventory: Inventory = _player.inventory
 	for hands: String in HELD:
+		if only and hands != only:
+			continue
 		for slot: String in ["weapon", "off_hand"]:
 			inventory.unequip_item(slot, _player.stats)
 		for id: String in HELD[hands]:

@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T17:36:07+00:00",
+      "timestamp": "2026-12-31T02:43:47+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_barrel_b.yaml",
@@ -53,7 +53,7 @@
         },
         {
           "path": "scripts/scripted_props/atlas.py",
-          "sha256": "776a800607c82eda7f962db60b9e7421bc11e3469205eb88d1a69b9bd439cfff"
+          "sha256": "5e006443c06ec8f8323e3ab87e8d9628c893546b940f2ea6d58c9b2e79a27290"
         },
         {
           "path": "scripts/scripted_props/builder.py",
@@ -166,7 +166,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T17:36:12+00:00",
+      "timestamp": "2026-12-31T02:43:53+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_barrel_b.yaml",
@@ -188,27 +188,27 @@
       "outputs": [
         {
           "path": "assets/manifests/crypt_barrel_b/front.png",
-          "sha256": "b77e3fad3e856e57f7f4933c2fcb1b2b1f258e9f5042ef85b525004b91103fb6"
+          "sha256": "142862a7cdb21ce70b8da89841819e721c027afae9c19eb43cec60e0c3133ef4"
         },
         {
           "path": "assets/manifests/crypt_barrel_b/right.png",
-          "sha256": "8d54dd866e40140f7206259e4bca925ac26c7d8ebba127a6c9b6aedd731b043f"
+          "sha256": "16bd27f8c3a138a3446e341044de7e4dcd34d61daeafcd4ee413a67819982a22"
         },
         {
           "path": "assets/manifests/crypt_barrel_b/back.png",
-          "sha256": "10f10b48a7c8569d680124f557c6f1721899b5ff97ad28bf612fad9059bfc603"
+          "sha256": "aca8e178603ad7b4429f4feaf9527d16d7294546beb9857775195a6bfe51c16d"
         },
         {
           "path": "assets/manifests/crypt_barrel_b/top.png",
-          "sha256": "c3283022b7b75f0ace6c067691bb2df12a8cdaf2c1b949517fe1c3d6c4cc55d2"
+          "sha256": "fb5ef97142e707796a5e6c2fc35f8550ecc4b8f3fc6c807ba610d44f77173d8f"
         },
         {
           "path": "assets/manifests/crypt_barrel_b/clay_front.png",
-          "sha256": "d04434b4b1de669dec0f164a685b2f9d1908eca5174260d9f29c96bfbcea08c7"
+          "sha256": "1bca6111d274dcf9fbf5296e471aa988d1cd2c95bb690f29ff68d59256389a30"
         },
         {
           "path": "assets/manifests/crypt_barrel_b/wireframe_front.png",
-          "sha256": "8944bbce89138780e05c94562367e81f5edc286c759aa8445580cae846075c25"
+          "sha256": "f487210721dd4397263340ce450e50bb5a0f4bcb85ea5d5147898fc05e83d2ef"
         }
       ],
       "tool_versions": {
@@ -301,27 +301,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_barrel_b/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_barrel_b/front.png",
               "coverage": 0.7328
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_barrel_b/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_barrel_b/right.png",
               "coverage": 0.7347
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_barrel_b/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_barrel_b/back.png",
               "coverage": 0.7328
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_barrel_b/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_barrel_b/top.png",
               "coverage": 0.6324
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_barrel_b/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_barrel_b/clay_front.png",
               "coverage": 0.7328
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_barrel_b/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_barrel_b/wireframe_front.png",
               "coverage": 0.2643
             }
           },
@@ -338,5 +338,5 @@
     "sha256": "8c32c1df7800e01088497428b98a73b06f28ad5e1c813c4d5d0b0b544f88d2d2"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T17:36:12+00:00"
+  "updated_at": "2026-12-31T02:43:53+00:00"
 }

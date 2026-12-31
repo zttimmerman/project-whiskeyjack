@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bwm1ug8dkvml6" path="res://scripts/inventory/Item.gd" id="1_item"]
 [ext_resource type="Texture2D" path="res://assets/textures/items/shield_wooden.png" id="2_icon"]
-[ext_resource type="PackedScene" path="res://scenes/props/HeldRoundShield.tscn" id="3_held"]
+[ext_resource type="PackedScene" path="res://scenes/props/HeldLineShield.tscn" id="3_held"]
 
 [resource]
 script = ExtResource("1_item")
 id = "shield_wooden"
-name = "Round Shield"
-description = "Plain oak, hardly marked. Her son left it behind when he went south."
+name = "Line Shield"
+description = "Imperial issue, repainted over and over. Her son left it behind when he went south."
 icon = ExtResource("2_icon")
 type = 1
 slot = "off_hand"
