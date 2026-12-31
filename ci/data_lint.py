@@ -21,6 +21,8 @@ Text limits from docs/world/00-tone.md ("Keep it short"), baselined:
   counted); quest objectives (stage descriptions) 12 words or fewer.
   Existing violations are listed in the baseline instead of rewriting content; new ones fail, and
   a fixed one must be deleted from the baseline.
+Names (always fail; never baselined): every name a player can read is canon in docs/world/canon.json, and
+  the glossary keeps to its cap. ci/lore_names.py has the rules and what they can't judge.
 """
 
 import argparse
@@ -28,6 +30,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+import lore_names
 
 ROOT = Path(__file__).resolve().parent.parent
 DIALOGUES = ROOT / "data" / "dialogues"
@@ -263,6 +267,7 @@ def main():
         flags_set |= set(FLAG_SET.findall(p.read_text()))
     for p in script_files:
         lint_dialogue_script(p, quests, flags_set, errors, limits)
+    errors += lore_names.lint()
     print(f"data_lint: {len(script_files)} .dialogue files, {len(dialogue_files)} JSON dialogues, "
           f"{len(quest_files)} quests")
 
@@ -284,7 +289,7 @@ def main():
         print(f"::error::fixed violation still in {rel(args.baseline)} (delete this line): {v}")
     for v in sorted(set(limits) & baseline):
         print(f"data_lint: known (baselined): {v}")
-    print(f"data_lint: {len(errors)} structure errors, {len(new)} new and {len(fixed)} fixed text-limit violations, "
+    print(f"data_lint: {len(errors)} structure and name errors, {len(new)} new and {len(fixed)} fixed text-limit violations, "
           f"{len(set(limits) & baseline)} baselined")
     return 1 if errors or new or fixed else 0
 
