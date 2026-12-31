@@ -131,9 +131,10 @@ b+=t(50,298,"The giants’ age",16,"start")+t(268,170,"The last age",16,"start")
 b+=f'<rect x="486" y="116" width="48" height="154" fill="{ICE}" opacity=".88"/>'
 for x in (474,510): b+=f'<path d="M{x-14} 116q18 -28 38 0z" fill="#59664f"/><rect x="{x+1}" y="104" width="8" height="12" fill="#211c19"/>'
 b+=man(560,116,"#c9bda4",1.05)+man(592,116,"#c9bda4",1.05)  # husks, up and out of the barrows
-b+='<path d="M498 160V126M522 160V126" stroke="#5b7486" stroke-width="2.4" stroke-dasharray="4 4"/>'
-for y in (188,210,232):
+b+='<path d="M498 146V124M522 146V124" stroke="#5b7486" stroke-width="2.4" stroke-dasharray="4 4"/>'
+for y in (170,192):
     for x in (498,510,522): b+=man(x,y,"#3a332e",.85)
+b+='<path d="M494 232V218l5 -9l5 9v-8l6 -13l6 13v6l5 -10l5 10v16z" fill="#8d7ba6"/>'  # the elves' evening city
 b+='<path d="M496 268V238h28V268z" fill="#3a332e"/>'+man(510,263,LF,1.0)+f'<path d="M480 270H540" stroke="{LF}" stroke-width="3"/>'
 for k,(o,w1) in enumerate([(-12,3.4),(0,3.8),(12,3.4)]):
     b+=f'<path d="M{510+o} 272C{510-o*1.2} 340 {510+o*.9} 400 {510-o*.12} 462S{510+o*.9} 540 {510-o} 590" fill="none" stroke="{RP}" stroke-width="{w1}"/>'
@@ -141,10 +142,10 @@ b+=f'<g transform="rotate(6 540 620)"><path d="M340 588H740L716 606L734 622L712 
 b+=t(540,630,"The world that fell",18,w=700)+'<path d="M790 570V650" stroke="#a98aa5" stroke-width="2.4" marker-end="url(#ar)"/>'+t(806,604,"still falling,",15,"start",c="#c9a5c4")+t(806,624,"through the Drop",15,"start",c="#c9a5c4")
 def lead(y,x1,lines,c="#e9dfcd"):
     return f'<path d="M{x1} {y}H784" stroke="{c}" stroke-width="1.2"/>'+"".join(t(792,y+5+19*i,l,15,"start",c) for i,l in enumerate(lines))
-b+=lead(96,606,["husks: old bones,","nobody inside"])+lead(160,538,["the Palewatch, a shaft.","It stays where it is"],ICE)
-b+=lead(214,538,["the Watch: soldiers","with their souls"])+lead(272,544,["the commander, on the","throne they left behind"],LF)+lead(380,524,["the rope: the fallen","people’s tie to it.","Only this stretches"],RP)
+b+=lead(88,606,["husks: old bones,","nobody inside"])+lead(136,538,["the Palewatch, a shaft.","It stays where it is"],ICE)
+b+=lead(184,538,["the Watch: soldiers","with their souls"])+lead(228,538,["the elves’ evening city"],"#b9a6d6")+lead(272,544,["the commander, on the","throne they left behind"],LF)+lead(380,524,["the rope: the fallen","people’s tie to it.","Only this stretches"],RP)
 b+=t(470,430,"a few things climb",15,"end",c="#c9a5c4")+'<path d="M482 462V402" stroke="#a98aa5" stroke-width="2.4" marker-end="url(#ar)"/>'
-rope=svg(960,700,b,"The Palewatch is a shaft standing beside the Tread and the last age, down to the edge of the gap. Husks rise from the barrows at its top. Deep inside it the Watch stands in ranks, with the commander on the throne at the bottom. From there a thin rope of blood runs down to the world that fell, which is still falling through the Drop.","wide")
+rope=svg(960,700,b,"The Palewatch is a shaft standing beside the Tread and the last age, down to the edge of the gap. Husks rise from the barrows at its top. Inside it the Watch stands in ranks, above the elves’ evening city, with the commander on the throne at the broken edge below. From there a thin rope of blood runs down to the world that fell, which is still falling through the Drop.","wide")
 # the peoples: when each was born, and when each stood highest
 b='<rect width="960" height="430" fill="#211c19"/>'; CX=[150,310,470,630,790]
 for i,n in enumerate(["Primordial ages","The giants’ age","The elder age","The last age","The Tread"]): b+=f'<rect x="{CX[i]}" y="60" width="152" height="330" fill="{STONE[3-min(i,3)] if i<4 else STONE[0]}" opacity=".35"/>'+t(CX[i]+76,44,n,16,w=700 if i==4 else 400)

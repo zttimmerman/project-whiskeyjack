@@ -24,7 +24,7 @@
 		{"name": "Kindle", "status": "canon", "kind": "magic", "source": "06-glossary.md"},
 		{"name": "Stillreach", "status": "retired", "kind": "magic", "also": ["the Still"], "use": "Palewatch (or Necromancy, for the school a player sees)"},
 		{"name": "the Palewatch", "status": "canon", "kind": "magic", "source": "06-glossary.md", "also": ["Palewatch"], "reveal": "act-1", "note": "Was Stillreach. Approved 2026-12-30; the user would still take a better name. It hints that some dead are on watch, so say Necromancy before the twist"},
-		{"name": "the Watch", "status": "proposed", "kind": "power", "source": "08-ages.md", "reveal": "act-1", "note": "The soldiers whose souls the commander kept. An ordinary watch has no capital"},
+		{"name": "the Watch", "status": "canon", "kind": "power", "source": "08-ages.md", "reveal": "act-1", "note": "The soldiers whose souls the commander kept. An ordinary watch has no capital"},
 		{"name": "Ossaren", "status": "canon", "kind": "people", "source": "06-glossary.md", "note": "The elves' name for themselves; humans say elf"},
 		{"name": "Still-pool", "status": "canon", "kind": "magic", "source": "06-glossary.md", "note": "Keeps its name: nothing dead lies still there"},
 		{"name": "the Sleet", "status": "canon", "kind": "magic", "source": "06-glossary.md", "also": ["Sleet"]},
