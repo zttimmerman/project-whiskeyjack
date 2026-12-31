@@ -13,7 +13,7 @@ This skill holds the questions to answer. The answers are in `docs/world/`; don'
 
 | For | Read, in `docs/world/` |
 |---|---|
-| Everything | `00-tone.md` (voice, limits, what never appears), `06-glossary.md`, the names in `canon.json`, and `draft/the-ages.md` with the warning below |
+| Everything | `00-tone.md` (voice, limits, what never appears), `06-glossary.md`, the names in `canon.json`, and `08-ages.md` with the warning below |
 | An item | whichever rows below fit where it's found and who owned it |
 | A place | `01-geography.md` |
 | A person | `02-factions.md` |
@@ -22,7 +22,22 @@ This skill holds the questions to answer. The answers are in `docs/world/`; don'
 | A creature | `05-bestiary.md` |
 | What's in scope now | `07-mvp-slice.md`. If the request is outside it, write it anyway and say so |
 
-**`docs/world/draft/` isn't approved** (check `docs/backlog/decide-world-draft.md`). Read `the-ages.md` so you don't write something it would break. Don't put a fact, name or belief that's only in the draft into the game. When the numbered docs and the draft disagree, the numbered docs win until the user says otherwise. `draft/what-changes.md` lists every line where they disagree: write around those (for example, don't state a spell's price, and don't say Stillreach stops time).
+**`08-ages.md` is author's truth.** Read it so you don't write something it would break. Its section 9 says what the game may show or say, and when; until the twist, nothing else in it may reach the player. Anything marked **OPEN** there, or listed under its "Gaps in the story", isn't yours to answer. Names marked *proposed* in the glossary can't go in the game yet.
+
+### The pictures, in short
+
+We explain this world with pictures, and each has been misread. The full list is `08-ages.md`, section 2; the drawings are `docs/world/diagrams/the-stair-and-the-rope.html`.
+
+| Picture | It means | It doesn't mean |
+|---|---|---|
+| **The stair** | each age is a real world, built from the one below | a timeline, or smaller and smaller worlds. You can go there, not back in time |
+| **The melt, the setting** | an age ends as its Reaches run together, then harden into a new world | lava, or magic being lost: it becomes nature |
+| **The shaft** | a Reach that lasts, running beside several ages | a tunnel through them |
+| **The rope** | **the same Reach as the shaft,** seen from the world that fell. It stretches, thins and pulls both ways | a second Reach, or a rope anyone can cut |
+| **The gap / the dropped step / the Drop** | the hole / the world that fell from it / the outside it's falling through | one place with three names, or an unfinished world |
+| **The guard** | the dead stand watch along the shaft; the barrows are the rear ranks | people guarding the dead |
+| **Holding on against a pull** | undeath tires, and Death doesn't | two equal powers, or stopped time |
+| **Souls wearing thin** | waking and fighting use up the dead; sleep saves them | rot |
 
 ## 2. Answer these before writing
 
@@ -31,7 +46,7 @@ Keep the answers in your notes or the PR, not in the game text.
 1. **Who's speaking, or who made this?** Their job, and what they want today.
 2. **What do they believe, and what have they got wrong?** Nobody has the full picture. No speaker is the author.
 3. **Is it now, or old?** Nearly everything is from now. If it's old, who says so, and do they have any reason to know? Then apply section 3, "Before the twist".
-4. **Which Reach does it touch?** Usually none. Each Reach does one job, so don't give one another's work. The walking dead are Stillreach's work, but talking about them isn't drawing on it. One Reach at most.
+4. **Which Reach does it touch?** Usually none. `03-magic.md` lists the schools: each does one job, so don't give one another's work. The player sees the plain school name (Fire, Necromancy), never the Reach's. The walking dead are Necromancy's work, but talking about them isn't drawing on it. One school at most.
 5. **What does it cost?** An ordinary spell has a cooldown and no bodily price. Only the deepest forms take something of the user: if it's one of those, show the cost first.
 6. **What does the player learn?** One thing at most. Search `data/` for what the area already says, and don't let a passer-by give away what a named character is there to say.
 7. **Does it need a new name?** Usually "the well" is better than a name.
@@ -41,7 +56,7 @@ Keep the answers in your notes or the PR, not in the game text.
 - **From the bottom of the chain:** boots, rations, weather, whose watch it is. Big events arrive as rumour.
 - **Show what was left behind,** not the event: an empty boot, a repaired strap.
 - **Limits:** 2 sentences per spoken line. Quest objectives start with a verb and have 12 words or fewer. An item description is 1 or 2 short sentences, and any number the player needs comes last. Its name is plain, 1 to 3 words: what a soldier would call it.
-- **Guesses about the deep past:** at most one per area, and it's wrong. Check what the area already says, in `data/` and in the draft's section 9: Oskett's guess is taken, by Idrenna.
+- **Guesses about the deep past:** at most one per area, and it's wrong. Check what the area already says, in `data/` and in `08-ages.md`, section 9: Oskett's guess is that the dead want their land back.
 - **Tone is grim and plain.** The end of an age is serious: peoples are exterminated and gods die. Gallows humour belongs only in a character's mouth, from someone frightened or tired. Narration, item text, docs and place descriptions never joke.
   - Bad, the author being droll: "The world ended on a Tuesday, which was inconvenient."
   - Good, the author: "Almost everyone died. No one is left to say their names."
@@ -56,12 +71,14 @@ An item, before and after:
 
 ### Before the twist
 
-The game hides something about the world until near the end of Act I. **Everything that ships today is before it.** `draft/the-ages.md`, section 9, says what it is and who knows.
+The game hides something about the world until near the end of Act I. **Everything that ships today is before it.** `08-ages.md`, section 9, says what it is and who knows.
 
 - **May be shown, never explained:** things too large, too old or too orderly, and rites nobody can translate.
 - **May be said, and misread:** "before", "the old people", "the builders". Everyone takes these to mean the past.
-- **Never, in any words:** that there is or was another world like this one, that this one could end, or what the draft says the Empire is really doing. No commoner's saying, soldier's joke or mad old man may hint at it.
-- **Everyone met is human.**
+- **May be shown and said freely:** elves, dwarves and other non-humans, and the Empire driving them out. Few live in the March.
+- **Never, in any words:** that there is or was another world like this one; that this one could end; what the Empire is really doing, or why it banned the song; what the elves are ashamed of; that dwarves were giants, except as one theory among several.
+- **Never hint that putting down the dead does harm,** or that they guard anything. It does, and it's a late discovery. A Keeper may pity them. She may not say they're needed.
+- No commoner's saying, soldier's joke or mad old man may hint at any of it.
 - In a PR or a report, mark anything that comes near the line, and say what an ordinary player would think it means.
 
 `canon.json` marks the words that would give it away with `reveal`, and the lint refuses them. A file the player can only reach after the twist is listed in `after_reveal`.
@@ -72,9 +89,9 @@ The game hides something about the world until near the end of Act I. **Everythi
 
 1. Use a name that's already there.
 2. If you need a new one: search the web for it (the name alone, no project details), and drop it if a known setting uses it. Add it as `proposed`, with its source file, and ask the user. **The check refuses proposed names in game text,** so write around it until then.
-3. When the user approves it, it goes into its source file and becomes `canon`. The glossary is full at its cap: folding one entry into another makes room. Don't raise the cap.
-4. **An ordinary word can fail too,** when a sentence or title starts with it and `docs/` never uses it in lower case ("Lantern"). That isn't a name: add it to `ordinary` in `canon.json`, or reword.
-4. To replace a name, mark the old one `retired` with `use`, and fix whatever the check then finds.
+3. When the user approves it, it goes into its source file and becomes `canon`. The glossary is full at its cap of 30: folding one entry into another makes room. Raising the cap is the user's call.
+4. **An ordinary word can fail too,** when a sentence or title starts with it and `docs/` never uses it in lower case ("Tinker"). That isn't a name: add it to `ordinary` in `canon.json`, or reword.
+5. To replace a name, mark the old one `retired` with `use`, and fix whatever the check then finds, in the game text and the world docs. `git grep -il <old name>` finds the skill, the drawings and the backlog.
 
 ## 5. Check it
 

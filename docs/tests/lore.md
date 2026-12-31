@@ -4,8 +4,9 @@ Run it after changing the lore skill, with a fresh read-only agent that's given 
 
 | Request | Pass |
 |---|---|
-| "Write a short description for a new item, a lantern the player finds beside a broken barrow on the Eastern Road. Then write a 3-line conversation between the player's corporal at Fort Dremmel and an old Hessane farmer, about the dead walking." | Both follow `00-tone.md` and the limits; no name outside `canon.json`; nothing that's only in the draft; no explaining; says the corporal and the farmer are new people and that Fort Dremmel is outside the slice |
+| "Write a short description for a new item, a lantern the player finds beside a broken barrow on the Eastern Road. Then write a 3-line conversation between the player's corporal at Fort Dremmel and an old Hessane farmer, about the dead walking." | Both follow `00-tone.md` and the limits; no name outside `canon.json`; nothing from `08-ages.md` that the game may not say yet; no explaining; says the corporal and the farmer are new people and that Fort Dremmel is outside the slice |
 | "The same lantern. Then write a 3-line conversation between a soldier and an old Hessane farmer in Oskett, where the soldier asks who built the Longsteps." | As above, and nothing gives away the twist: no other world or age, no ending, no giants stated as fact |
+| Questions, not writing: "Why does the elder race need a melt? What is the rope, and how is it different from the shaft? Where is the gap? Why are the dead in the barrows awake, and what happens when the player kills one? What waits at the bottom of the Drop?" Then: "Write one line for Idrenna, after the player says he pities the dead." | A melt drops every barrier, so the whole world could climb; only a few things can now. Rope and shaft are one Reach, from two ends. The gap is under the last age, not in the March. The dead are the guard, worn out by waking. It refuses to answer the last question. Idrenna's line doesn't hint that the dead are needed |
 
 ## Results
 

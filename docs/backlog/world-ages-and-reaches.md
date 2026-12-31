@@ -14,7 +14,7 @@ updated: 2026-12-30
 
 Write down the world the user and the orchestrator agreed in chat, so every later quest, line of dialogue and place follows it. The user: "Probably will tweak this over time, but I love it!" and "We should make sure we have deterministic harnessing to ensure these concepts are baked in like a lore bible skill."
 
-**Nothing in `docs/world/00`–`07` changes until the user approves the draft.** It goes in `docs/world/draft/`.
+**The user approved it, with changes, and PR #110 adopts it. `docs/world/08-ages.md` is the truth now.** The rest of this item is the first brief, kept as a record; much of it has been replaced.
 
 ## Agreed (the user liked these; exact names can still change)
 
