@@ -42,6 +42,15 @@ These pictures are how we explain the world to each other. Each stands for somet
 - **Doesn't mean:** a hole through the steps, or a tunnel dug by anyone.
 - **Mistake already made:** thinking every lasting Reach was held by one person. Some are held. Fire, healing and Death are simply too old for a melt to touch.
 
+### The tell
+The user's picture: a mound where each people built on the last one's ruins, like the old cities archaeologists dig down through.
+- **Stands for:** a lasting Reach **seen from the inside.** The shaft is the same thing seen from outside.
+- **What follows from it (PROPOSED):**
+  - **One law and one ruling colour, all the way through.** That's the sense in which a Reach has only one side to it. A Reach from a single age is a single layer.
+  - **A Reach that lasts gathers a layer from each age that used it,** oldest at the bottom. The Palewatch has human trenches over the elves' evening city. Lowfire has every people's hearths, down to the first fire. Death goes deepest of all.
+  - **Each layer opens on its own age's step.** That's how a lasting Reach is a road between ages. The elves' layer opens on the gap, because their step is gone.
+- **Doesn't mean:** that the layers are the steps. A step is a whole world with many laws. A layer is one people's part of a single Reach.
+
 ### The rope
 - **Stands for:** the tie of blood between the fallen people and the Reach they made. **The Palewatch stays where it is. Only their world is falling,** and the rope is what still joins the two. It has the three habits of a rope under load:
   - **It stretches.** The world falls farther every year.
@@ -95,7 +104,7 @@ Undeath can hold a soul only at the moment of dying. A body whose soul has alrea
 |---|---|
 | **Anyone, at any time** | the Tread, a Reach, "the old people", "before" |
 | **Only after the twist** | step, age, the stair, the Drop, the gap, the Watch, "the world that fell" |
-| **Authors only** | melt, setting, shaft, rope, dropped step, overlap, husk, elder race. Characters need words of their own |
+| **Authors only** | melt, setting, shaft, tell, layer, rope, dropped step, overlap, husk, elder race. Characters need words of their own |
 
 ## 3. How an age ends
 
@@ -126,9 +135,9 @@ Nobody in the world has this list. **OPEN:** what the first step was, and who ma
 
 When they learned that ages end, they tried the same refusal on their entire world. It tore loose from the stair and fell into the Drop. The people fell with it, and the throne stayed up here, out of their grasp. They've been falling ever since, awake and unable to die. Their souls have worn into something else, and their shapes no longer hold. All that beauty has gone to decay and horror, and it gets worse the farther it falls. Most had no say in what their kings did.
 
-They didn't die. They can't. **PROPOSED:** a few have climbed out over the ages, and they are what the world's stories call demons.
+They didn't die. They can't. A few have climbed out over the ages, and they are what the world's stories call demons.
 
-**PROPOSED: their god.** A god is its people's belief, and theirs was *we do not end.* So an elf god and a god of undeath were the same thing. It sat on that throne. When the world tore loose it should have died, and they wouldn't let it. It has been dying ever since and can't finish: the greatest of the undead. They hold it, it holds them, and neither can let go. The seat the commander took was a god's.
+**Their god.** A god is its people's belief, and theirs was *we do not end.* So an elf god and a god of undeath were the same thing. It sat on that throne. When the world tore loose it should have died, and they wouldn't let it. It has been dying ever since and can't finish: the greatest of the undead. They hold it, it holds them, and neither can let go. The seat the commander took was a god's.
 
 **A few had refused undeath, and left before the fall.** Their descendants are the elves of the Tread. They call themselves the **Ossaren.** They're long-lived and mortal, and people think them proud and cold. In truth they're ashamed. They know the monsters below are their kin, and they have told nobody.
 
@@ -148,7 +157,7 @@ The Hessane song was the soldiers' own order, *stand easy:* rest at your post, a
 
 ### Inside the Palewatch
 
-**PROPOSED.** **Its one law, then and now: nothing there can finish.** Time isn't stopped, and things move. But a candle burns and never burns down, a wound neither kills nor closes, and blossom withers and never falls.
+**Its one law, then and now: nothing there can finish.** Time isn't stopped, and things move. But a candle burns and never burns down, a wound neither kills nor closes, and blossom withers and never falls.
 
 - **Then,** that was a blessing. A living people made the place so that they would not die, and nobody was raising corpses. It mirrored their world at its loveliest: an evening that never got dark. Raising the dead came later, a use nobody had meant.
 - **Now,** it's one long way down. The **top** is human: turf, trenches, barrow stone, the Watch in ranks. The **middle** is the elves' evening city, still lovely, gone pale. The **bottom** is a broken edge, with the commander on the throne and the rope running off into the dark.
@@ -258,5 +267,6 @@ Known, and not smoothed over. Raise them with the user before writing anything t
 - **In the first ending, magic drains away.** The Empire needed the Palewatch to make its age last, so does that go too?
 - **How do the elder race speak to the heads of the Empire,** past the Watch? Something small may have climbed.
 - **If the rope snapped, would the Watch fail?** A Reach is as strong as the people behind it, and the Palewatch's people are at the other end. Cutting them off might end the threat and the guard together.
+- **Other old Reaches have a layer from the elves' age too,** so Lowfire and Death should also open on the gap. Perhaps nothing can come up that way without a rope, and the fallen are tied only to the Reach they made.
 - **Why does the Watch wear out, in a place where nothing can finish?** Perhaps the rot coming up the rope is breaking the law itself.
 - **How was the giants' step still soft?** A whole age had passed since its melt. Perhaps a melted step never hardens all the way.
