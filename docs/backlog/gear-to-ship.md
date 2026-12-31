@@ -36,7 +36,8 @@ Equipping a piece in the inventory shows it on the hero, with the method from `d
 ## Outcome
 
 - Six slots and six pieces are in the game (PR #115). `gear.py check` measures all four full outfits
-- The tunic's stretch in the dodge passes: 1.11 times the artist's, limit 1.15
-- **The gambeson's collar doesn't pass.** Three rounds mended the front only; `gambeson-collar` asks the user what to do. The misses are in `data/gear/pending.json`
-- One hero is still one mesh with one surface; the time to draw him wasn't measured
+- The tunic's stretch in the dodge passes: 1.12 times the artist's, limit 1.15
+- The gambeson's collar is clean, with a slimmer neck inside it (`gambeson-collar`). 12 clipping numbers stay slightly over today's hero, 11 of them the gambeson's, in `data/gear/pending.json`
+- The tunic's sleeve tabs, which swung out as he rolled, are off
+- One hero costs 0.29 ms of render CPU, as the one-mesh hero does; a change of clothes takes 2.2 ms (`gear.py photos cost`)
 - Flaws that show only when he's undressed: `bare-skin-seams`

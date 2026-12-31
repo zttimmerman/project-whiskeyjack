@@ -589,7 +589,7 @@ The hero is one nude body, `hero_body`, and a mesh for each piece he wears (`sou
 3. **Fit it, only if it needs it,** in `gear()` and `seat()` in `scripts/gear/build_gear.py`: to the body and the shared lines (neck, belt line, waistband, knee, elbow), never to another piece. A chest piece gets the neck and belt line from `seat()`: add its part's name there.
 4. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all`. That also rewrites `data/gear/pieces.json`, which the game reads.
 5. **Measure:** `python3 scripts/gear/gear.py check` (about a minute). It tries every full outfit in every clip and compares it with the one-mesh hero the user approved. Each number names the parts and the height on him where it's worst.
-6. **Look:** `python3 scripts/gear/gear.py photos [stand] [close] [move] [bare] [only=<outfit>]`, in `.replay-out/gear/photos/`. Check the collar from behind, the waist, the hems and the knees at full size.
+6. **Look:** `python3 scripts/gear/gear.py photos [stand] [close] [collar] [move] [bare] [only=<outfit>]`, in `.replay-out/gear/photos/`. `collar` follows the neck through every clip; `cost` times him instead. Check the collar from behind, the waist, the hems and the knees at full size.
 7. **Make the item** in `data/items/`: `type = 1`, `slot`, `gear = "<asset id>"`. Then its picture (`make_item_icons.gd`): a skinned piece goes in as it is, arms out, so turn one with sleeves 45 to 58 degrees or it comes out tiny.
 
 **A new slot** is one word in `data/gear/slots.json` (and `needs`, if it can't be worn without another). The inventory, saves, menu and checks read it from there. In the menu it also needs a symbol (`scripts/tools/ui_symbols.py`) and a line in `BODY_PLACES` and `SLOT_KINDS` (`InventoryUI.gd`). The joined shader has room for 8 albedos, body included.
@@ -600,9 +600,10 @@ The hero is one nude body, `hero_body`, and a mesh for each piece he wears (`sou
 
 - **Never drop a face because another garment covers it:** that one can come off. Drop it against the piece itself and a thinned body.
 - **Metal came out nearly white** when a piece's atlas had no head in it: the empty atlas counted as part 0. `paint.bake(first=1)`.
-- **Cloth that stretches at an elbow** may only have lost its hidden, unstretched faces, which moves the 99th percentile. Cut what's always covered, then even out the weights (`even_weights`): the tunic went from 1.22 to 1.11 times the artist's.
+- **Cloth that stretches at an elbow** may only have lost its hidden, unstretched faces, which moves the 99th percentile. Cut what's always covered, then even out the weights (`even_weights`): the tunic went from 1.22 to 1.12 times the artist's.
 - **Trousers over a shin keep the artist's weights.** With the skin's own they turned inside out behind a bent knee.
-- **A standing collar has no room between his full neck and a hood.** Moved off the skin point by point it crumples; moved a side at a time it comes through the hood. The one-mesh hero slims the neck instead (`build.seat_neck`): `gambeson-collar`.
+- **A standing collar has no room between his full neck and a hood.** Moved off the skin point by point it crumples; moved a side at a time it comes through the hood. Leave the collar as the artist made it and slim the neck: the brief hides `neck` and has `shows: [collar_neck]`, a second neck in `hero_body` that shows only then. It fits the Ranger vest and hood; another collar needs its own (`collar_neck()` in `build_gear.py`, a name in `gear_catalog.STAND_INS`).
+- **A strap or tab that stands off the cloth** swings out when a joint turns. Take it off (`drop_tabs`), and check the count: a first cut also took the sleeves' linings, and `inside` rose.
 - **Godot exits 0 after a script error.** `gear.py photos` looks for `SCRIPT ERROR` itself.
 - **Mesh edits in `scripts/gear/` don't touch the villagers;** any edit in `scripts/shared_body/` does.
 
