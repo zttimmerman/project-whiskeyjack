@@ -149,6 +149,9 @@ PARTS = {
     "bare_arms": dict(file="peasant", meshes=["Male_Peasant_Arms"], material="MI_Regular", kind="skin", texture="hands", importance=0.7),
     "peasant_trousers": dict(file="peasant", meshes=["Male_Peasant_Legs"], kind="soft", texture="peasant", main="leather"),
     "peasant_boots": dict(file="peasant", meshes=["Male_Peasant_Feet"], kind="hard", texture="peasant"),
+    # For the hero's gear (scripts/gear/), not a person's brief: his body below the neck, and the loose tunic's belt by itself
+    "bare_body": dict(file="body", meshes=["SuperHero_Male"], kind="skin", texture="head", importance=0.55, gear_only=True),
+    "belt": dict(file="peasant", meshes=["Male_Peasant_Body"], kind="hard", texture="peasant", gear_only=True),
     # The female skeleton's parts
     "f_head": dict(file="f_body", meshes=["Superhero_Female"], kind="skin", texture="f_head", importance=2.2, shape="head_on_neck"),
     "f_hands": dict(file="f_ranger", meshes=["Female_Ranger_Arms"], material="MI_Regular", kind="skin", texture="f_hands", importance=0.9),
@@ -198,6 +201,7 @@ DYES = {
     "peat": (0.19, 0.168, 0.152),
     "oak": (0.31, 0.24, 0.18),
     "linen": (0.40, 0.36, 0.29),  # Old Bone, unwashed
+    "wool": (0.32, 0.285, 0.26),  # undyed, greyer than the linen
     "grey_hair": (0.37, 0.36, 0.34),
     "brown_hair": (0.165, 0.125, 0.10),
     "red_hair": (0.185, 0.118, 0.092),
@@ -205,7 +209,7 @@ DYES = {
 }
 LINEN_UNTIL = 0.7  # the age from which nobody wears it
 DYE_KEYS = ("cloth", "leather", "metal", "short_sleeve", "skirt", "mantle", "cord", "dye")
-FLAGS = ("quilt", "stubble", "stitched", "bib", "loose")
+FLAGS = ("quilt", "stubble", "stitched", "bib", "loose", "strapless")  # strapless: the straps painted on a vest become its cloth
 GROWN = ("hair", "f_hair")  # these also take a `style` and a `way` of making it
 HAIR_STYLES, HAIR_WAYS = ("swept", "pinned", "swept_over", "framed_thick"), ("locks", "broad2")
 PART_KEYS = ("part", "keep", *DYE_KEYS, *FLAGS)
@@ -316,8 +320,8 @@ def worn_together_errors(parts):
     return errors
 
 
-def part_errors(parts, skeleton):
-    """What's wrong with a brief's `parts` for its `skeleton` (a path), in words."""
+def part_errors(parts, skeleton, gear=False):
+    """What's wrong with a brief's `parts` for its `skeleton` (a path), in words. `gear`: it's a piece of the hero's gear."""
     if not (isinstance(parts, list) and parts and all(isinstance(p, dict) for p in parts)):
         return ["'parts' must be a list of {part, keep, ...} mappings"]
     body = body_of(skeleton)
@@ -326,6 +330,8 @@ def part_errors(parts, skeleton):
         name = p.get("part")
         if name not in PARTS:
             errors.append(f"part {name!r} isn't in scripts/shared_body/catalog.py")
+        elif PARTS[name].get("gear_only") and not gear:
+            errors.append(f"part {name!r} is for the hero's gear (scripts/gear/) only")
         elif body and body_fit(name) != body:
             errors.append(f"part {name!r} doesn't fit the {body} skeleton")
         if name in seen:
