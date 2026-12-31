@@ -7,7 +7,7 @@ extends GdUnitTestSuite
 # exactly once (equipping, swapping, re-equipping and unequipping).
 
 const SWORD := "res://data/items/sword_iron.tres"  # weapon, attack +5
-const SHIELD := "res://data/items/shield_wooden.tres"  # armor (chest), defense +4
+const SHIELD := "res://data/items/shield_wooden.tres"  # armor (off hand), defense +4
 const POTION := "res://data/items/potion_health.tres"  # consumable, heal 30
 
 var inventory: Inventory
@@ -76,10 +76,11 @@ func test_equip_replaces_the_item_in_the_slot() -> void:
 	assert_object(inventory.equipment["weapon"]).is_same(axe)
 
 
-func test_armor_goes_to_the_chest_slot() -> void:
+func test_the_shield_goes_to_the_off_hand_slot() -> void:
 	inventory.equip_item(load(SHIELD), stats)
 	assert_int(stats.defense).is_equal(9)
-	assert_object(inventory.equipment["chest"]).is_not_null()
+	assert_object(inventory.equipment["off_hand"]).is_not_null()
+	assert_object(inventory.equipment["chest"]).is_null()
 
 
 func test_unequip_reverses_every_modifier() -> void:

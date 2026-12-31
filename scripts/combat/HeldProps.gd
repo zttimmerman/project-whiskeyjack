@@ -1,5 +1,7 @@
 extends RefCounted
 
+const SOCKET := "Socket_"
+
 
 ## Attaches held props (socket name -> PackedScene) to a character model's skeleton. Each prop goes
 ## on a BoneAttachment3D for the bone its socket maps to in the rig's SocketMap, so bone names live
@@ -18,7 +20,13 @@ static func attach(model_node: Node, socket_map: SocketMap, held_props: Dictiona
 			push_warning("%s: socket '%s' maps to missing bone '%s'" % [owner_name, socket, bone])
 			continue
 		var attachment := BoneAttachment3D.new()
-		attachment.name = "Socket_" + socket
+		attachment.name = SOCKET + socket
 		attachment.bone_name = bone
 		skeleton.add_child(attachment)
 		attachment.add_child((held_props[socket] as PackedScene).instantiate())
+
+
+## Lets go of whatever attach() put on the model
+static func clear(model_node: Node) -> void:
+	for hook in model_node.find_children(SOCKET + "*", "BoneAttachment3D", true, false):
+		hook.free()

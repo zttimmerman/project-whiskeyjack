@@ -71,7 +71,7 @@ func test_keys_in_the_inventory_move_nothing_in_the_game() -> void:
 
 func test_a_dropped_potion_can_be_taken_back() -> void:
 	await _press(KEY_I)
-	await _press(KEY_S)
+	await _press(KEY_W)  # up from the first item to the last: potions come after what's worn
 	await _press(KEY_X)
 	assert_bool(player.inventory.has_item("potion_health")).is_false()
 	await _press(KEY_I)

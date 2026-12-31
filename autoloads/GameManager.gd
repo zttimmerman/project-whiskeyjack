@@ -39,6 +39,8 @@ func trigger_hit_stop(duration: float) -> void:
 	if _hit_stop_active:
 		return
 	_hit_stop_active = true
+	if EventLog.enabled:
+		EventLog.log_event("hit_stop", {"duration_s": duration})
 	Engine.time_scale = 0.0
 	await get_tree().create_timer(duration, true, false, true).timeout
 	Engine.time_scale = 1.0

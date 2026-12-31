@@ -21,6 +21,7 @@ Use the first row that fits. Decided by the user on 2026-12-23, 2026-12-28 and 2
 |---|---|---|
 | Anything repeated, sized to the grid or needed in variants: walls, floors, ceilings, doors, furniture, clutter, racks, simple weapons | **Scripted:** a seeded Blender generator (Scripted assets, below). Free | `docs/trials/scripted-crypt-set.md` |
 | A human: the player, an NPC, a human enemy | **Shared body:** one body and locked skeleton, artist-made outfits and hair, chosen and dyed in the brief (`source: shared_body`). Free | `docs/trials/shared-base-body.md` |
+| Something the hero puts on and takes off | **Gear:** a body region he hides and a piece fitted to shared lines (`source: gear`; Clothes the hero can take off, below). Free | `docs/trials/swappable-gear.md` |
 | A one-off sculpted hero piece: an ornate helmet, a statue, a carved altar, the shape of a garment | **Live first** in the user's open Blender (live-blender skill), if it's open and they've been told; otherwise a script. It ships as a committed script either way. Free | `docs/backlog/spike-helmet-two-ways.md` |
 | Other rigid armour on a human (plain plate, a bracer) | A script-made or sourced piece | the same item |
 | A creature, or anything the rows above can't do | A sourced CC0 mesh first, then **Tripo** (paid, through the tripo skill) | None shipped yet; `gobkit_Boar` is a stand-in |
@@ -230,6 +231,10 @@ Photos can't show movement, camera or feel. Those still need a build to play (th
 | 6. Fill a gap | the UAL2 tier with `Bow_*` clips, another CC0 pack, or Tripo presets (fallback) | outside the repo | a motion with real timing that neither pack has | the bow draw (open) | money or credits: always the user's call |
 | 7. Accept and record | nothing; a `docs/decisions.md` entry | — | not visible at gameplay distance, or not worth the cost | player knee creases (POC) | the user |
 
+**A short reaction over whatever is playing** (a flinch, a recoil) is laid over the pose, not played as a clip: 0.2 s is too short to blend a full-body clip in and out, and it would cut off the swing or the run. `scripts/combat/FlinchPose.gd` is a `SkeletonModifier3D` that adds how far a library clip has moved each upper-body bone from its own first frame; held props follow it. The clip needed 2.2 times its own motion to read at the gameplay camera.
+
+**A colour over a whole character for a moment** (a hit, a status) is each instance's `material_overlay` (`scripts/combat/HitFlash.gd`): it fits every material and changes none. Use one `.gdshader` file for it. A `StandardMaterial3D` made on the spot compiles its shader every time, a 0.1 s freeze, and even a shared shader freezes on its first draw, so `HitFlash.warm_up()` draws it unseen as the level opens. A `--fixed-fps` recording hides such freezes: time them in a normal run.
+
 **Blend times:** each character scene's AnimationPlayer sets `playback_default_blend_time` 0.2 s plus `blend_times` pairs (Godot 4 has no wildcards): dodge 0.18 s, attacks 0.15, stagger 0.15, death 0.18, the archer's attack→idle/run 0.25. Keep the blend into `dodge_roll` under about 0.19 s: a blend still running when the roll's Hips pass a half turn swings them back the short way. Enemy windups play the attack at speed 0 (`scripts/combat/AttackWindup.gd`), never `pause()`, which freezes the crossfade. `tests/unit/test_anim_blends.gd` holds every handover to `motion_handover_snap_mps`; after a clip swap, re-run it and the game-path pass.
 
 Rules:
@@ -270,6 +275,8 @@ These steps are the Tripo route. Scripted and shared-body assets have their own 
 4. Run `--stage concept`, run the printed command through the tripo skill, and show the user the result. Repeat (`--variants`, `--refine`) until they approve one, then record it with `--approve-concept N`. Then `--stage multiview` and `--stage model` the same way: run each printed command through the tripo skill, then re-run the stage.
 5. Run `--stage all` until it exits 0. Read the manifest's `clean.report` and `validate.report`.
 6. Wire the asset in. Characters need a `SocketMap` (`data/rigs/<rig>_sockets.tres`) and a BoneMap in the GLB's import settings; props go into `held_props`.
+
+**If it's an item he can carry,** give it a picture for the inventory: a line in `MODELS` in `scripts/tools/make_item_icons.gd`, run it (a quiet window; 192 x 192), and set `icon` in the item's `.tres`. A long thin model leans 45 degrees to fill the square. Without a model, leave `icon` empty and the menu shows its slot's symbol. A new gear slot needs a symbol in `scripts/tools/ui_symbols.py`.
 
 ### Sourced assets (downloaded CC0 kits)
 
@@ -315,7 +322,7 @@ Built by a committed, seeded Blender generator in `scripts/scripted_props/`. No 
 3. **Look first:** `build.py [ids]` writes to `.replay-out/scripted/`, `check.py --dir .replay-out/scripted` checks it, and `shots.tscn` photographs it in the level lighting (command in `shots.gd`, always through `quiet_godot.sh`; add a new piece to a sheet in `SHEETS` first). Look at every sheet, then at the piece in a room from the gameplay camera. At most three fix rounds.
 4. **Ship:** `pipeline.py <id> --stage all`. The clean stage builds the mesh, validate adds the numeric checks, and the manifest records the hashes of the brief, generator and helper. Changing `atlas.py` or `builder.py` makes every scripted asset stale, so re-run them all.
 5. **Determinism:** `check.py --rebuild` rebuilds every piece and compares it byte for byte. CI has no Blender, so it only runs the checks and the hashes.
-6. **Put it in the game:** a level piece gets a wrapper scene in `scenes/world/crypt/` (a StaticBody3D with the mesh and box or cylinder collision that spans it, like `CryptChest.tscn`), and is placed by the level-building skill. A held prop gets a `Held*.tscn` from `make_held_props.gd`.
+6. **Put it in the game:** a level piece gets a wrapper scene in `scenes/world/crypt/` (a StaticBody3D with the mesh and box or cylinder collision that spans it, like `CryptChest.tscn`), and is placed by the level-building skill. A held prop gets a `Held*.tscn` from `make_held_props.gd`; one the hero can equip, see Things he holds (below).
 
 ### Shared-body characters (`source: shared_body`)
 
@@ -577,15 +584,42 @@ Everyone's hair is the pack's shape in our own paint, with a painted hairline an
 
 #### Clothes the hero can take off
 
-A trial so far (`docs/trials/swappable-gear.md`, `scripts/tools/trials/gear/`); villagers stay one mesh. What it taught:
+The hero is one nude body, `hero_body`, and a mesh for each piece he wears (`source: gear`). `scenes/player/GearModel.gd` joins what's worn into one surface. Villagers stay one mesh. Why it works this way: `docs/trials/swappable-gear.md`.
 
-- **Fit each piece to the body and the shared lines** (neck, belt line, waistband, elbow), never to another piece. Then a new piece doesn't reopen the old ones.
-- **Hide skin by whole regions,** switched off by the piece over them. Split hands from fingers: a glove and the hand under it are the same shape and flicker.
-- **Never drop a face because another garment covers it:** that one can come off. Drop it against the piece itself and a thinned body, with none of that body at the shoulders, hands and feet, where it's wider than the clothes or too thin and punches holes.
-- **Push a collar level, away from the neck's middle.** Along the skin's normals it goes ragged under the jaw.
-- **Join what's worn into one surface** at each change of clothes. Godot charges about 0.25 ms a frame for every skinned surface, so eight pieces cost six times one mesh.
-- **Two pieces that fill the same space** (long cuffs, bracers) are a rule in `pieces.py`, not a fitting job.
-- **Godot exits 0 after a script error.** A photo run has to look for `SCRIPT ERROR` in its output.
+**Adding a piece:**
+
+1. **Get the packs** (next section), and run `python3 scripts/gear/gear.py build` once: checking needs every piece built on this machine.
+2. **Copy the nearest `assets/briefs/gear_*.yaml`.** Set `slot`, the body regions it `hides`, its `parts` and dyes, and the budget from the art bible (the dressed hero). `gear_catalog.REGIONS` lists the regions. Hide a region only if the piece covers all of it.
+3. **Fit it, only if it needs it,** in `gear()` and `seat()` in `scripts/gear/build_gear.py`: to the body and the shared lines (neck, belt line, waistband, knee, elbow), never to another piece. A chest piece gets the neck and belt line from `seat()`: add its part's name there.
+4. **Build:** `python3 scripts/shared_body/record_sources.py <id>`, then `python3 scripts/pipeline.py <id> --stage all`. That also rewrites `data/gear/pieces.json`, which the game reads.
+5. **Measure:** `python3 scripts/gear/gear.py check` (about a minute). It tries every full outfit in every clip and compares it with the one-mesh hero the user approved. Each number names the parts and the height on him where it's worst.
+6. **Look:** `python3 scripts/gear/gear.py photos [stand] [close] [collar] [move] [bare] [held] [only=<outfit>]`, in `.replay-out/gear/photos/`. `collar` follows the neck through every clip; `cost` times him instead. Check the collar from behind, the waist, the hems and the knees at full size.
+7. **Make the item** in `data/items/`: `type = 1`, `slot`, `gear = "<asset id>"`. Then its picture (`make_item_icons.gd`): a skinned piece goes in as it is, arms out, so turn one with sleeves 45 to 58 degrees or it comes out tiny.
+
+**Things he holds** (weapons, shields) aren't joined into him. The item names a scene, `held = <Held*.tscn>`, and `Player.show_gear()` hangs it on the socket its slot has under `sockets` in `data/gear/slots.json`; the bone behind a socket is only in `data/rigs/player_sockets.tres`. To add one:
+
+1. Make the model (Scripted assets, above; worked example `generators/shield.py`) and its entry in `make_held_props.gd`. The offsets are in the bone's own frame, and **the forearm's frame is a quarter turn from the hand's**: print the bone's rest before guessing.
+2. **Anything on the arm: measure the turn about the bone, don't judge it by eye.** Pose every clip, skin his mesh, and count the points inside the shield's volume at each 15 degrees. A round shield of 62 cm clears him in every clip at one turn only, 30 degrees from the back of the arm towards the little finger; straight off the back of the arm it cut into him in both attacks and the run. A long shield would also point sideways whenever the arm bends, which a round one hides. A long blade needs the same count: straight along the thumb the arming sword cut into his jaw as he ran, and 15 degrees towards the back of the hand cleared it. The game's camera, behind him, hides both faults.
+3. The item in `data/items/`, its picture (`make_item_icons.gd`), then `gear.py photos held`: each thing standing, running and attacking, and everything he can drop on the floor.
+
+**A dropped item** shows its own model: `Item.model` if it has one, else what it is held or worn as. It lies on its back if it's less than half as deep as it's tall.
+
+**A new slot** is one word in `data/gear/slots.json` (and `needs`, if it can't be worn without another; and `sockets`, if it's held). The inventory, saves, menu and checks read it from there. In the menu it also needs a symbol (`scripts/tools/ui_symbols.py`) and a line in `BODY_PLACES` and `SLOT_KINDS` (`InventoryUI.gd`). The joined shader has room for 8 albedos, body included.
+
+**Moving an item to another slot, or adding one he always seemed to have, changes old saves.** `SaveManager` puts each saved item where it goes now; a key missing from the saved slots dates the save. Add a case to `tests/unit/test_old_saves.gd` first.
+
+**CI fails** a piece that's stale, over budget or over a limit, an outfit nobody measured, and armour whose item and piece disagree. A miss that's known and reported goes in `data/gear/pending.json` with its number: it may not get worse, and must be dropped once it's fixed. Never put one there to get past the check.
+
+**Traps:**
+
+- **Never drop a face because another garment covers it:** that one can come off. Drop it against the piece itself and a thinned body.
+- **Metal came out nearly white** when a piece's atlas had no head in it: the empty atlas counted as part 0. `paint.bake(first=1)`.
+- **Cloth that stretches at an elbow** may only have lost its hidden, unstretched faces, which moves the 99th percentile. Cut what's always covered, then even out the weights (`even_weights`): the tunic went from 1.22 to 1.12 times the artist's.
+- **Trousers over a shin keep the artist's weights.** With the skin's own they turned inside out behind a bent knee.
+- **A standing collar has no room between his full neck and a hood.** Moved off the skin point by point it crumples; moved a side at a time it comes through the hood. Leave the collar as the artist made it and slim the neck: the brief hides `neck` and has `shows: [collar_neck]`, a second neck in `hero_body` that shows only then. It fits the Ranger vest and hood; another collar needs its own (`collar_neck()` in `build_gear.py`, a name in `gear_catalog.STAND_INS`).
+- **A strap or tab that stands off the cloth** swings out when a joint turns. Take it off (`drop_tabs`), and check the count: a first cut also took the sleeves' linings, and `inside` rose.
+- **Godot exits 0 after a script error.** `gear.py photos` looks for `SCRIPT ERROR` itself.
+- **Mesh edits in `scripts/gear/` don't touch the villagers;** any edit in `scripts/shared_body/` does.
 
 ### Getting the outfit packs
 

@@ -17,6 +17,9 @@ extends Node
 ##   hit             attacker, target, damage, heavy, iframed
 ##   iframe_block    target, attacker        (a hit ignored by i-frames)
 ##   damage_taken    target, attacker, raw, amount, hp, max_hp
+##   hit_stop        duration_s              (a landed hit freezes time)
+##   hit_flash       target
+##   flinch          actor, duration_s       (the player, at most once a second)
 ##   dodge_start     actor, duration_s, invincible
 ##   dodge_end       actor, invincible
 ##   stagger         actor, interrupted_attack

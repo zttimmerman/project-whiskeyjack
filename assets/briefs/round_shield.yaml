@@ -1,0 +1,15 @@
+# Scripted (scripts/scripted_props/, the asset-pipeline skill -> Scripted assets). Budget from docs/art-bible.md, its only source.
+asset_id: round_shield
+type: prop
+source: scripted
+generator: shield
+variant: plain
+seed: 5
+brief: "A round oak shield with an iron rim and boss, strapped to the forearm. The Elder's Shield."
+triangle_budget: 1320
+texture_size: 256
+atlas: clutter
+size_m: [0.645, 0.645, 0.25]
+size_tolerance_m: 0.03
+pivot: base
+palette: [Barrow Oak, Blackened Iron, Saddle Leather, Wet Slate]

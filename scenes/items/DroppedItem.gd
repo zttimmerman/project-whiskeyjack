@@ -3,20 +3,47 @@ extends "res://scenes/items/ItemPickup.gd"
 ## An item the player dropped from his inventory. He takes it back with interact, as any pickup. It blocks nobody (its
 ## layer is one no body collides with), and SaveManager saves every node in GROUP, since it isn't in the scene file.
 
+const GearModel := preload("res://scenes/player/GearModel.gd")
+const NO_MODEL := preload("res://assets/meshes/crypt_case.glb")
 const WorldRay := preload("res://scripts/combat/WorldRay.gd")
 const SCENE := "res://scenes/items/DroppedItem.tscn"
 const GROUP := &"dropped_item"
 const DISTANCE := 0.8  # metres in front of him
 const SPREAD_DEG: Array[float] = [0.0, 40.0, -40.0, 80.0, -80.0, 120.0, -120.0, 180.0]
 const SPACING := 0.35  # between two dropped items
+const TOO_THIN_TO_STAND := 0.5  # a thing this much shallower than it's tall lies on its back
+const LYING_TURN := deg_to_rad(40.0)
+const OFF_THE_FLOOR := 0.005
 const FLOOR_BELOW := 2.0  # the floor is looked for this far under his middle: a step down, never a pit
 
 
 func _ready() -> void:
-	# Items have no model of their own yet, so the kind picks the look
-	$Weapon.visible = item != null and item.type == Item.Type.WEAPON
-	$Bottle.visible = item != null and item.type == Item.Type.CONSUMABLE
-	$Case.visible = not ($Weapon.visible or $Bottle.visible)
+	var look := _look()
+	look.name = "Look"
+	add_child(look)
+	var mesh := look.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var box := (
+		(look.transform.affine_inverse() * global_transform.affine_inverse() * mesh.global_transform) * mesh.get_aabb()
+	)
+	if box.size.z < TOO_THIN_TO_STAND * box.size.y:
+		look.basis = Basis(Vector3.UP, LYING_TURN) * Basis(Vector3.RIGHT, -PI / 2) * look.basis  # on its back
+	box = look.transform * box
+	look.position -= Vector3(box.get_center().x, box.position.y - OFF_THE_FLOOR, box.get_center().z)
+
+
+# The item's own model as it was made, or a small case for one without
+func _look() -> Node3D:
+	if item and item.model:
+		return item.model.instantiate()
+	if item and item.held:
+		var held := item.held.instantiate()
+		(held.get_child(0) as Node3D).transform = Transform3D.IDENTITY  # it's turned for his hand
+		return held
+	if item and item.gear:
+		return (load(GearModel.MESHES % item.gear) as PackedScene).instantiate()
+	var case: Node3D = NO_MODEL.instantiate()
+	case.scale = Vector3.ONE * 0.6
+	return case
 
 
 ## Lays `dropped_item` on the floor in front of `player`, beside what already lies there

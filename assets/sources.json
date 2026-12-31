@@ -114,6 +114,102 @@
     }
   },
   "assets": {
+    "gear_belt": {
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "files": [
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "8f5a6cf6c1cf96e0a0f8e1a861b4245d42b7f88d44e5076da3d48f3fc52f4e76"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Peasant/T_Peasant_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "d3dfb6e4d6ed15182438ebed18cfbeb1c42f018f101632996584b75c9bffa079"
+        }
+      ]
+    },
+    "gear_gambeson": {
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "files": [
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "e1033a212332d84d98c19bc4927c621635478d0aa15d13c79da68d3ba9e0196f"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Ranger/T_Ranger_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "846ef2170b04ee584ad83bb8a1e86dab57a9a43b1193204505912c274d949925"
+        }
+      ]
+    },
+    "gear_greaves": {
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "files": [
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "e1033a212332d84d98c19bc4927c621635478d0aa15d13c79da68d3ba9e0196f"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Ranger/T_Ranger_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "846ef2170b04ee584ad83bb8a1e86dab57a9a43b1193204505912c274d949925"
+        }
+      ]
+    },
+    "gear_low_boots": {
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "files": [
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "8f5a6cf6c1cf96e0a0f8e1a861b4245d42b7f88d44e5076da3d48f3fc52f4e76"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Peasant/T_Peasant_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "d3dfb6e4d6ed15182438ebed18cfbeb1c42f018f101632996584b75c9bffa079"
+        }
+      ]
+    },
+    "gear_trousers": {
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "files": [
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "e1033a212332d84d98c19bc4927c621635478d0aa15d13c79da68d3ba9e0196f"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Ranger/T_Ranger_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "846ef2170b04ee584ad83bb8a1e86dab57a9a43b1193204505912c274d949925"
+        }
+      ]
+    },
+    "gear_tunic": {
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "files": [
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "8f5a6cf6c1cf96e0a0f8e1a861b4245d42b7f88d44e5076da3d48f3fc52f4e76"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Peasant/T_Peasant_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "d3dfb6e4d6ed15182438ebed18cfbeb1c42f018f101632996584b75c9bffa079"
+        }
+      ]
+    },
     "gobkit_Boar": {
       "pack": "gobkit_animal_b",
       "source_url": "https://gobkit.com/freebies/animalB/gobkit-animalB-pack.zip",
@@ -189,6 +285,47 @@
         "tripo_cli_version": "0.5.1",
         "total_credits": 35
       }
+    },
+    "hero_body": {
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "files": [
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+          "pack": "quaternius_base",
+          "sha256": "e7fcea214ecf8855afbf910b50de6f9c7d1decfb71ca28bad8a4481452dafeb4"
+        },
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Base Characters/Textures/T_Eye_Brown.png",
+          "pack": "quaternius_base",
+          "sha256": "d08e3356a83211bc6ca21fe3a8e39f4b5c1a3b8f85457fc2c0fb57be09935025"
+        },
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Base Characters/Textures/T_Hair_1_BaseColor.png",
+          "pack": "quaternius_base",
+          "sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e"
+        },
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Base Characters/Textures/T_Superhero_Male_Dark.png",
+          "pack": "quaternius_base",
+          "sha256": "df680cbc1967a61e85998bfafb8f7bc0a36dd604bb3266486c4b06b1a184bb45"
+        },
+        {
+          "file": ".downloads/ubc/Universal Base Characters[Standard]/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_SimpleParted.gltf",
+          "pack": "quaternius_base",
+          "sha256": "fe0f354d7f95d83d38e15c60794dcc063fa4d60550706f3d7ba51491cdc07c56"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Legacy/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+          "pack": "quaternius_outfits",
+          "sha256": "8f5a6cf6c1cf96e0a0f8e1a861b4245d42b7f88d44e5076da3d48f3fc52f4e76"
+        },
+        {
+          "file": ".downloads/mco/Modular Character Outfits - Fantasy[Standard]/Textures/Base/T_Regular_Male_Dark_BaseColor.png",
+          "pack": "quaternius_outfits",
+          "sha256": "b4dcc0f4139aab548d7c070c4655bd2080ef16caeaaabee6c4aeb693c524e802"
+        }
+      ]
     },
     "kaykit_dungeon_barrel_large": {
       "pack": "kaykit_dungeon_remastered",

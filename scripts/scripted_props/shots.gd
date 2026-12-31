@@ -4,7 +4,7 @@ extends Node
 # at runtime, so a rebuild needs no import before a look. Review tool, not part of the game. It needs pixels, so run it
 # through the quiet wrapper:
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 640x360 res://scripts/scripted_props/shots.tscn -- \
-#       --sheet bay|walls|niches|stone|clutter|hall|leftovers|set [--dir <folder of GLBs>] --out <png>
+#       --sheet bay|shield|walls|niches|stone|clutter|hall|leftovers|set [--dir <folder of GLBs>] --out <png>
 #   ... --time <scene>              median frame time at the player's spawn, looking four ways
 #   ... --room crypt|level1|leftovers --out <png>    a room through the player's own camera, one frame per ROOMS entry
 # --dir defaults to the shipped assets/meshes/; build.py writes to .replay-out/scripted/.
@@ -53,6 +53,12 @@ const SHEETS := {
 			[Vector3(-3.0, 2.0, 4.4), Vector3(-1.0, 1.4, 0)]
 		],
 		["niche a, close", ["crypt_niche_a"], NICHE],
+	],
+	"shield":
+	[
+		["round shield, front", ["round_shield"], [Vector3(0.35, 0.55, 1.15), Vector3(0, 0.31, 0)]],
+		["round shield, side", ["round_shield"], [Vector3(1.15, 0.45, 0.15), Vector3(0, 0.31, 0)]],
+		["round shield, back", ["round_shield"], [Vector3(0.45, 0.6, -1.05), Vector3(0, 0.31, 0)]],
 	],
 	"walls":
 	[

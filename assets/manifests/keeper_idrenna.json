@@ -3,7 +3,7 @@
   "stages": {
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-30T20:13:34+00:00",
+      "timestamp": "2026-12-30T23:55:42+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
@@ -55,7 +55,7 @@
         },
         {
           "path": "scripts/shared_body/catalog.py",
-          "sha256": "ca5276031b4077143839b51849f8795724af70c89e4756273e70cacc1c74d915"
+          "sha256": "8f3a088327945935129e10b749fb80b743adcc3115f33d8d54954f9cb935c388"
         },
         {
           "path": "scripts/shared_body/cloak.py",
@@ -103,7 +103,7 @@
         },
         {
           "path": "scripts/shared_body/paint.py",
-          "sha256": "8aa765dabc3a04ac5b38e4f629fde68d46d61ebfe0bd9b7aeb368ca5181eefec"
+          "sha256": "435cc3324d53a4fee8e16e68e8556590a7531f843297c786f1b9b80a89c6c56f"
         },
         {
           "path": "scripts/shared_body/proportions.py",
@@ -3105,7 +3105,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-30T20:13:41+00:00",
+      "timestamp": "2026-12-30T23:49:21+00:00",
       "inputs": [
         {
           "path": "assets/briefs/keeper_idrenna.yaml",
@@ -3135,27 +3135,27 @@
       "outputs": [
         {
           "path": "assets/manifests/keeper_idrenna/front.png",
-          "sha256": "194cfaffbcbaf6ae8c707dd4a0c37ce223adf9817deb1cd38a212d1ce272e190"
+          "sha256": "335531f35c84a44672c2728c1f5d2579a8ac8de01d2d419feb88fdac10dcb77d"
         },
         {
           "path": "assets/manifests/keeper_idrenna/right.png",
-          "sha256": "c81fb579f0cf1305ec9544b834ddf8224b3935c462f1934226f6818a1deb2d2f"
+          "sha256": "f9591aee0450c02c44b998ebe57e3990bbffae12b920378f39ba465ad23eee32"
         },
         {
           "path": "assets/manifests/keeper_idrenna/back.png",
-          "sha256": "1257411b7e683de9e1d5a3ed3ee6ce585430ceb9205440c7751396ab70fda2e2"
+          "sha256": "df738b52707febcaa0540dc0a5659af662db716cc51a645d715bc39d8f12c626"
         },
         {
           "path": "assets/manifests/keeper_idrenna/top.png",
-          "sha256": "84d4a8a93963c502d76cdca47ae06b10d9cd578e7264d764ca340225008a6472"
+          "sha256": "e63e329a11c39d189459b6480f1932d3fdc752df0676a906b32b2eb0955a9c3c"
         },
         {
           "path": "assets/manifests/keeper_idrenna/clay_front.png",
-          "sha256": "c7999daaed2905dd37c5d29ba8d61f547149ededc1f7786e6a4bbb379ccce273"
+          "sha256": "80e24a046d461fb0fa4ec80da72b0bf9abc427af3b77aaa49813a3dee934f75c"
         },
         {
           "path": "assets/manifests/keeper_idrenna/wireframe_front.png",
-          "sha256": "a54de1b748f0d38356f1920bdcbe7ed773f123b8718818301d53cd4c28f79a3a"
+          "sha256": "9c096012d6829e7e2a57710ea1b1669ee6907f5357c219e34cbf9daf9835f4e3"
         }
       ],
       "tool_versions": {
@@ -3485,27 +3485,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/keeper_idrenna/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/keeper_idrenna/front.png",
               "coverage": 0.203
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/keeper_idrenna/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/keeper_idrenna/right.png",
               "coverage": 0.1686
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/keeper_idrenna/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/keeper_idrenna/back.png",
               "coverage": 0.203
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/keeper_idrenna/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/keeper_idrenna/top.png",
               "coverage": 0.1147
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/keeper_idrenna/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/keeper_idrenna/clay_front.png",
               "coverage": 0.203
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-robe/assets/manifests/keeper_idrenna/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/keeper_idrenna/wireframe_front.png",
               "coverage": 0.1841
             }
           },
@@ -3524,7 +3524,7 @@
     "sha256": "c244e3cc212dbf02310e404df8784709a6b783da245401f4da21fe9326293b42"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-30T20:13:41+00:00",
+  "updated_at": "2026-12-30T23:55:43+00:00",
   "judgments": [
     {
       "kind": "verdict",

@@ -75,4 +75,4 @@ The belt here is the loose tunic's own, split off as a piece. For villagers to w
 
 ## Rerun
 
-`python3 scripts/tools/trials/gear/gear.py build | check | photos | clean` (needs the packs; two builds are byte-identical).
+The trial's scripts became `scripts/gear/` (`gear-to-ship`); the asset-pipeline skill has the steps.

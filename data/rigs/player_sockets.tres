@@ -4,4 +4,4 @@
 
 [resource]
 script = ExtResource("1_socketmap")
-bones = {"hand_l": "LeftHand", "hand_r": "RightHand"}
+bones = {"forearm_l": "LeftLowerArm", "hand_l": "LeftHand", "hand_r": "RightHand"}

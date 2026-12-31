@@ -1,0 +1,5 @@
+{
+	"slots": ["weapon", "helmet", "chest", "legs", "boots", "belt", "off_hand"],
+	"needs": {"belt": "chest"},
+	"sockets": {"weapon": "hand_r", "off_hand": "forearm_l"}
+}

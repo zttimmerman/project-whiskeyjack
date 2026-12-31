@@ -70,9 +70,11 @@ res://
 │   ├── make_texture_overlay.py
 │   ├── scripted_props/      # seeded generators for props and level pieces, their checks, and shots.tscn (photos)
 │   ├── shared_body/         # assembles human characters from CC0 body and outfit parts
+│   ├── gear/                # builds and measures the clothes the hero can take off
 │   ├── tools/               # build_animation_library, bake_navmeshes, import_pack, quiet_godot.sh, playtest-branch.sh, backlog.py
 │   └── review/              # motion_review, replays, level_luminance, player_photos, worn_photos, photo_page.py (the user's photo page)
 ├── data/
+│   ├── gear/                # equipment slots, gear pieces and their known misses
 │   ├── items/               # Item .tres resources
 │   ├── dialogues/           # .dialogue files (Dialogue Manager)
 │   ├── quests/              # JSON quest definitions
@@ -126,7 +128,7 @@ Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blende
 ### Inventory & Equipment (scripts/inventory/)
 - `Item` is a Resource with fields: id, name, description, icon, type (weapon/armor/consumable/key), stats_modifier (Dictionary)
 - `Inventory` manages an Array of Items with a max capacity
-- Equipment slots: weapon, helmet, chest, boots
+- Equipment slots are listed once, in `data/gear/slots.json`. An armour `Item` also has `slot`, and `gear`: the piece the hero shows while it's worn
 - Equipping an item applies its stats_modifier to CharacterStats
 - Item data stored as `.tres` files in res://data/items/ — use Godot's native Resource format, not JSON, so items load directly via `load()` with no custom parser
 
@@ -273,6 +275,8 @@ The `addons/godot_ai` editor plugin (pinned v4.3.0) lets Claude drive a running 
 | `scenes/props/Held*.tscn` | `scripts/tools/make_held_props.gd` |
 | `scenes/world/**/*_navmesh.tres` | `scripts/tools/bake_navmeshes.gd`: rerun it after changing level geometry, and commit the result |
 | `scenes/world/trials/*_brushes.tscn` | `scripts/tools/build_brush_maps.gd`, from `.map` files |
+| `assets/textures/ui/` | `scripts/tools/make_ui_textures.py` |
+| `assets/textures/items/` (item pictures) | `scripts/tools/make_item_icons.gd` |
 | `assets/textures/surfaces/` | `scripts/tools/make_textures.py`, from the `.ptex` graphs and ramps in `assets/textures/src/`, with Material Maker 1.5p1 in the gitignored `.tools/` (Mac only) |
 
 **Always:** the agent works in its own worktree with its own editor, passes its own `session_id` on every call, and never uses `session_activate` or the plugin dock's Configure or Update. A guard denial is a project rule: don't retry it or work around it, and change the guard only with the user's OK.
@@ -289,6 +293,7 @@ The `addons/godot_ai` editor plugin (pinned v4.3.0) lets Claude drive a running 
 |---|---|
 | Props, level pieces, anything repeated or sized to the grid | A committed, seeded Blender script, run headless (`scripts/scripted_props/`) |
 | A one-off sculpted hero piece (ornate helmet, statue, garment shape) | Shaped live in the user's open Blender first (`live-blender` skill), otherwise by script. Either way it ships as a committed script that rebuilds it byte for byte |
+| Clothes the hero can take off | A piece on the shared skeleton, `source: gear` (`scripts/gear/`), fitted to the body and the shared lines, never to another piece |
 | Human characters | One shared body and locked skeleton with artist-made outfits (`scripts/shared_body/`); scripts make only rigid pieces for them, each bound 100% to one bone |
 | Creatures, and what the rows above can't do | A sourced CC0 mesh, then Tripo as the paid fallback (`tripo` skill) |
 
