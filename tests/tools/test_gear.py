@@ -35,6 +35,14 @@ class GearRules(unittest.TestCase):
         self.assertEqual(set(G.REGIONS), G.bare([], PIECES))
         self.assertEqual(set(G.REGIONS) - {"torso", "feet"}, G.bare(["gear_shirt", "gear_shoes"], PIECES))
 
+    def test_a_standing_collar_swaps_his_neck_for_the_slim_one(self):
+        pieces = {**PIECES, "gear_collared": {"slot": "chest", "hides": ["neck", "torso"], "shows": ["collar_neck"]}}
+        self.assertNotIn("collar_neck", G.bare([], pieces))
+        self.assertNotIn("collar_neck", G.bare(["gear_coat"], pieces))
+        shown = G.bare(["gear_collared"], pieces)
+        self.assertIn("collar_neck", shown)
+        self.assertNotIn("neck", shown)
+
     def test_every_allowed_set_is_found_once(self):
         found = G.allowed(PIECES)
         self.assertEqual(len(found), len({frozenset(w) for w in found}))
@@ -60,6 +68,11 @@ class GearBriefs(unittest.TestCase):
         self.assertIn("tail", " ".join(G.brief_errors(self.brief(slot="tail"))))
         self.assertIn("tail", " ".join(G.brief_errors(self.brief(hides=["tail"]))))
         self.assertIn("tail", " ".join(G.brief_errors(self.brief(parts=[{"part": "tail"}]))))
+
+    def test_a_stand_in_needs_the_region_it_stands_in_for_hidden(self):
+        self.assertEqual([], G.brief_errors(self.brief(hides=["neck"], shows=["collar_neck"])))
+        self.assertIn("neck", " ".join(G.brief_errors(self.brief(shows=["collar_neck"]))))
+        self.assertIn("tail", " ".join(G.brief_errors(self.brief(shows=["tail"]))))
 
     def test_the_weapon_slot_isnt_for_clothes(self):
         self.assertIn("weapon", " ".join(G.brief_errors(self.brief(slot="weapon"))))

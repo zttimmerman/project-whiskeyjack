@@ -63,6 +63,15 @@ func test_he_is_one_surface_in_any_clothes_and_inside_his_budget() -> void:
 		assert_float(mesh.surface_get_array_index_len(0) / 3.0).is_between(6000.0, float(TRIANGLES_MOST))
 
 
+# The gambeson's standing collar has no room for his full neck under the hood
+func test_a_slimmer_neck_stands_in_inside_a_standing_collar_only() -> void:
+	assert_array(model.get_shown_regions()).contains(["collar_neck"]).not_contains(["neck"])
+	player.inventory.equip_item(_item("tunic_wool"), player.stats)
+	assert_array(model.get_shown_regions()).contains(["neck"]).not_contains(["collar_neck"])
+	player.inventory.unequip_item("chest", player.stats)
+	assert_array(model.get_shown_regions()).contains(["neck"]).not_contains(["collar_neck"])
+
+
 func test_the_fill_light_reaches_what_he_wears() -> void:
 	assert_int((_drawn(model)[0] as MeshInstance3D).layers).is_equal(3)
 
