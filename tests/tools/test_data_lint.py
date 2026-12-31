@@ -72,7 +72,7 @@ CANON = {
         {"name": "Idrenna", "status": "canon"},
         {"name": "Throne", "status": "canon"},
         {"name": "Elder", "status": "canon", "pending": "retired"},
-        {"name": "Stillreach", "status": "retired", "use": "the Long Wake"},
+        {"name": "Palewatch", "status": "retired", "use": "Stillreach"},
         {"name": "Greywatch", "status": "retired", "use": "Fort Dremmel"},
         {"name": "the Tread", "status": "author"},
         {"name": "the Kept", "status": "proposed"},
@@ -202,14 +202,19 @@ class CanonFile(unittest.TestCase):
         self.assertEqual(lore_names.check_canon(data, glossary=text), [])
 
     def test_retired_name_in_the_world_docs_fails(self):
-        problems = lore_names.check_docs({"a.md": "It lies.\nThe Stillreach raises them."}, lore_names.Canon(CANON))
+        problems = lore_names.check_docs({"a.md": "It lies.\nThe Palewatch raises them."}, lore_names.Canon(CANON))
         self.assertEqual(len(problems), 1)
         self.assertIn("a.md:2", problems[0])
 
     def test_replaced_names_are_refused_in_game_text(self):
         canon = lore_names.Canon(json.loads(lore_names.CANON.read_text()))
-        for text in ("the Stillreach", "ask the Elder", "the Palewatch", "under Palewatch"):
+        for text in ("the Long Wake", "under Long Wake", "ask the Elder", "the Palewatch", "under Palewatch"):
             self.assertIn("retired", lore_names.check_text(text, canon, WORDS)[0], text)
+
+    def test_stillreach_is_the_name_and_stays_out_of_the_game_until_the_twist(self):
+        canon = lore_names.Canon(json.loads(lore_names.CANON.read_text()))
+        self.assertIn("gives away the twist", lore_names.check_text("under Stillreach", canon, WORDS)[0])
+        self.assertEqual(lore_names.check_text("under Stillreach", canon, WORDS | {"under"}, revealed=True), [])
 
     def test_todays_canon_and_data_pass(self):
         self.assertEqual(lore_names.lint(), [])
