@@ -93,13 +93,44 @@ func _press(code: Key) -> void:
 func _click(target: Control) -> void:
 	var at := target.get_global_rect().get_center()
 	for pressed: bool in [true, false]:
-		var event := InputEventMouseButton.new()
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.position = at
-		event.global_position = at
-		event.pressed = pressed
-		get_viewport().push_input(event)
-		await _frames(2)
+		await _button(at, pressed)
+
+
+func _double_click(at: Vector2) -> void:
+	for step: Array in [[true, false], [false, false], [true, true], [false, false]]:
+		await _button(at, step[0], step[1])
+
+
+# `at` in the menu's own coordinates; the window's are larger at 1080p
+func _button(at: Vector2, pressed: bool, double := false, index := MOUSE_BUTTON_LEFT) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = index
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed and index == MOUSE_BUTTON_LEFT else 0
+	event.position = get_viewport().get_final_transform() * at
+	event.global_position = event.position
+	event.pressed = pressed
+	event.double_click = double
+	get_viewport().push_input(event)
+	await _frames(2)
+
+
+# Takes hold at one point and moves to another in steps, as a hand does; let go with _button(to, false)
+func _drag(from: Vector2, to: Vector2) -> void:
+	await _move(from, from, 0)
+	await _button(from, true)
+	for step in 4:
+		await _move(from.lerp(to, step / 4.0), from.lerp(to, (step + 1) / 4.0), MOUSE_BUTTON_MASK_LEFT)
+
+
+func _move(from: Vector2, to: Vector2, held: int) -> void:
+	var event := InputEventMouseMotion.new()
+	var stretch := get_viewport().get_final_transform()
+	event.position = stretch * to
+	event.global_position = event.position
+	event.relative = event.position - stretch * from
+	event.button_mask = held
+	get_viewport().push_input(event)
+	await _frames(2)
 
 
 func _open() -> void:
@@ -128,8 +159,9 @@ func _caption(node: String) -> String:
 
 
 func _point(target: Control) -> void:
-	var event := InputEventMouseMotion.new()
-	event.position = target.get_global_rect().get_center()
-	event.global_position = event.position
-	get_viewport().push_input(event)
-	await _frames(2)
+	var at := _middle(target)
+	await _move(at, at, 0)
+
+
+func _middle(target: Control) -> Vector2:
+	return target.get_global_rect().get_center()

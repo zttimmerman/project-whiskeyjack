@@ -3,12 +3,13 @@ extends Node
 # Review photos of the inventory menu, the HUD and the pause menu in Level 1. Windowed, one launch per window size:
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 1280x720 \
 #       res://scripts/review/inventory_photos.tscn -- --save-slot=photos <out dir> <720|1080>
-# Writes <shot>_<size>.png: hud, start (his real first items), changed (the sword, the shield and
-# other clothes put on in the menu), worn_sword, empty_handed (the sword taken off again), compare (one of 60 against
-# what's worn), slot_chosen (the pack narrowed to weapons), slot_hovered, slot_marked (on the man by key),
-# nothing_fits, long (long names and texts, every slot he may get), many (200 items), empty, dropped (three things on
-# the floor) and pause. The extra items are made here, seeded, not game items. Prints the time to open the menu and the
-# frame time with and without the hero's picture.
+# Writes <shot>_<size>.png: hud, start (his real first items), changed (the sword, the shield and other clothes put on
+# in the menu), worn_sword, empty_handed (the sword taken off again), row_hovered (the mouse on another row), drag_fits,
+# drag_refused and refused (the sword on its way to its slot, held over a wrong one, and let go there), drag_off (the
+# chest piece over the pack), compare (one of 60 against what's worn), slot_chosen (the pack narrowed to weapons),
+# slot_hovered, slot_marked (on the man by key), nothing_fits, long (long names and texts, every slot he may get), many
+# (200 items), empty, dropped (three things on the floor) and pause. The extra items are made here, seeded, not game
+# items. Prints the time to open the menu and the frame time with and without the hero's picture.
 
 const LEVEL := "res://scenes/world/Level1.tscn"
 const SETTLE := 60
@@ -61,6 +62,7 @@ func _ready() -> void:
 	await _shoot("changed", func() -> void: _put_on(["sword_iron", "shield_wooden", "tunic_wool", "low_boots"]))
 	await _shoot("worn_sword", func() -> void: _menu._mark(0))
 	await _shoot("empty_handed", func() -> void: _put_on(["sword_iron"]))
+	await _by_mouse()
 	_fill(60)
 	await _shoot("compare", func() -> void: _menu._mark(2))
 	await _shoot("slot_chosen", func() -> void: _menu._choose_slot("weapon"))
@@ -106,6 +108,57 @@ func _put_on(ids: Array[String]) -> void:
 				_menu._mark(i)
 				_menu._act()
 				break
+
+
+# Real mouse events, so the photos show what the hand would do. The window is parked where no real mouse goes
+func _by_mouse() -> void:
+	get_viewport().gui_disable_input = false
+	await _shoot("row_hovered", func() -> void: _move(_middle(_row_of("gambeson")), 0))
+	var sword := func() -> Vector2: return _middle(_row_of("sword_iron"))
+	var to := func(slot: String) -> Vector2: return _middle(_menu.get_slot_row(slot))
+	await _shoot("drag_fits", func() -> void: _drag(sword.call(), to.call("weapon") + Vector2(-130, 60)))
+	await _shoot("drag_refused", func() -> void: _drag(sword.call(), to.call("helmet")))
+	await _shoot("refused", func() -> void: _drag(sword.call(), to.call("helmet"), true))
+	await _shoot("drag_off", func() -> void: _drag(to.call("chest"), _middle(_menu.get_node("%Scroll"))))
+	_move(Vector2.ZERO, 0)
+	get_viewport().gui_disable_input = true
+
+
+func _middle(control: Control) -> Vector2:
+	return control.get_global_rect().get_center()
+
+
+func _row_of(id: String) -> Button:
+	for i: int in _menu._shown.size():
+		if _menu._shown[i].id == id:
+			return _menu._rows[i]
+	return null
+
+
+func _drag(from: Vector2, to: Vector2, let_go := false) -> void:
+	_move(from, 0)
+	_button(from, true)
+	for step in 5:
+		_move(from.lerp(to, step / 4.0), MOUSE_BUTTON_MASK_LEFT, (to - from) / 4.0)
+	if let_go:
+		_button(to, false)
+
+
+func _button(at: Vector2, pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	event.pressed = pressed
+	event.position = get_viewport().get_final_transform() * at
+	get_viewport().push_input(event)
+
+
+func _move(at: Vector2, held: int, by := Vector2.ZERO) -> void:
+	var event := InputEventMouseMotion.new()
+	event.position = get_viewport().get_final_transform() * at
+	event.relative = by
+	event.button_mask = held
+	get_viewport().push_input(event)
 
 
 func _time_the_hero() -> void:
