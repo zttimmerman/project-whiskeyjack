@@ -671,6 +671,7 @@ func _tick_blow() -> void:
 		if _sfx_swing.stream:
 			_sfx_swing.play()
 	if not _blow.is_active() and _attack_elapsed >= _contact_time - 0.0001:
+		_blow.favoured = get_lock_on_target()
 		_blow.activate()
 
 

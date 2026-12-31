@@ -26,20 +26,26 @@ func _on_hitbox_entered(area: Area3D) -> void:
 	# A hitbox closed this frame (its owner died or was staggered) still overlaps until the frame ends
 	if area is HitboxComponent and not (area as HitboxComponent).is_active():
 		return
-	if area is HitboxComponent and not (area as HitboxComponent).may_strike(get_parent()):
-		return
+	# A blow for one enemy only picks him itself, and calls take_blow()
+	if area is HitboxComponent and not (area as HitboxComponent).one_target:
+		take_blow(area as HitboxComponent)
+
+
+## Whether there's someone here to hurt
+func alive() -> bool:
+	return stats != null and stats.current_hp > 0
+
+
+## Takes a blow from `hitbox`: damage, hit-stop, flash, sparks, sound and a push. I-frames stop it all
+func take_blow(hitbox: HitboxComponent) -> void:
 	if invincible:
-		if EventLog.enabled and area is HitboxComponent:
+		if EventLog.enabled:
 			EventLog.log_event(
-				"iframe_block", {"target": EventLog.label(get_parent()), "attacker": EventLog.label(area.get_parent())}
+				"iframe_block",
+				{"target": EventLog.label(get_parent()), "attacker": EventLog.label(hitbox.get_parent())}
 			)
 		return
-	var hitbox := area as HitboxComponent
-	if not hitbox:
-		return
-	if not stats:
-		return
-	if stats.current_hp <= 0:
+	if not alive():
 		return  # a body lies there for a while; blows on it aren't hits
 
 	var hp_before := stats.current_hp

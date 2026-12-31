@@ -97,7 +97,7 @@ func _ready() -> void:
 		_attach_held_props(model_node)
 	stats.died.connect(_on_stats_died)
 	# Connect enemy's own hurtbox to trigger stagger state (HurtboxComponent handles HP)
-	$HurtboxComponent.area_entered.connect(_on_hurtbox_hit)
+	$HurtboxComponent.hurt.connect(_on_hurtbox_hit.unbind(1))  # a blow that lands, not one that only touches
 
 
 func _physics_process(delta: float) -> void:
