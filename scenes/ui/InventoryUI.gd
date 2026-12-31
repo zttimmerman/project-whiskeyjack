@@ -585,6 +585,8 @@ func _add_change(stat_name: String, now: int, then: int) -> void:
 
 
 func _note_for(item: Item, action: Actions.Kind, replaces: Item) -> String:
+	if action == Actions.Kind.UNEQUIP and item.type == Item.Type.WEAPON:
+		return "You can't attack unarmed."
 	if replaces and _changes.get_child_count() == 0:
 		return "No better and no worse."
 	if action == Actions.Kind.NONE:
