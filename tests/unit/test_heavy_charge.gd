@@ -3,6 +3,7 @@ extends "res://tests/doubles/hit_case.gd"
 # The heavy charges (design bible §3; user, 2026-12-31): a tap is a quick heavy that leaves a fresh levy standing, held
 # it draws up to a full blow. A hit or a dodge ends a charge; once he lets go, nothing stops the blow.
 
+const BaseEnemy := preload("res://scenes/enemies/BaseEnemy.gd")
 const FULL_FRAMES := 60  # 1 s from the press
 const LEVY_BLADE := "levy_blade"
 const WAYS_TO_STRIKE := [LEVY_BLADE, ""]  # a blade, his fists
@@ -223,18 +224,63 @@ func test_light_blows_do_more_in_the_same_time() -> void:
 		await _until_free()
 
 
-# An overhead blow comes down on one enemy, the nearest; a light one sweeps through both. With the iron sword one full
-# charge killed two levies at once, and nothing else was worth doing (scripts/review/fight_sim.gd)
+# Strikes, and says who was hurt
+func _struck_by(action: String) -> Array:
+	_landed.clear()
+	await _press(action)
+	await _until_free()
+	await _frames(20)
+	return _landed.map(func(blow: Dictionary) -> Node: return blow["who"])
+
+
+# An overhead blow comes down on one enemy; a light one sweeps through both. With the iron sword one full charge killed
+# two levies at once, and nothing else was worth doing (scripts/review/fight_sim.gd)
 func test_a_heavy_lands_on_the_nearest_enemy_only() -> void:
 	_arm(LEVY_BLADE)
 	var far := _levy(_player.position + Vector3(0.45, 0, -1.25))
 	var near := _levy(_player.position + Vector3(-0.35, 0, -1.0))
 	await _frames(3)
-	for action: String in ["attack_light", "attack_heavy"]:
-		_landed.clear()
-		await _press(action)
-		await _until_free()
-		var struck: Array = _landed.map(func(blow: Dictionary) -> Node: return blow["who"])
-		assert_bool(struck.has(near)).override_failure_message(action).is_true()
-		assert_bool(struck.has(far)).override_failure_message(action).is_equal(action == "attack_light")
-		await _frames(20)
+	assert_array(await _struck_by("attack_light")).contains_exactly_in_any_order([near, far])
+	for levy: CharacterBody3D in [near, far]:
+		levy._change_state(BaseEnemy.State.IDLE)
+	assert_array(await _struck_by("attack_heavy")).contains_exactly([near])
+	assert_int(near.state).is_equal(BaseEnemy.State.STAGGER)
+	assert_int(far.state).override_failure_message("the levy he missed staggers").is_equal(BaseEnemy.State.IDLE)
+
+
+func test_a_heavy_lands_on_the_enemy_he_is_locked_on_to() -> void:
+	_arm(LEVY_BLADE)
+	var far := _levy(_player.position + Vector3(0, 0, -1.7))
+	var near := _levy(_player.position + Vector3(-0.5, 0, -1.05))
+	_player._lock_on_target = far
+	await _frames(30)
+	assert_array(await _struck_by("attack_light")).contains_exactly_in_any_order([near, far])
+	_player.position = Vector3(0, BODY_Y, 0)  # he stepped in with the light blow
+	assert_array(await _struck_by("attack_heavy")).contains_exactly([far])
+	var blade: Vector3 = _player.hitbox.global_position
+	assert_float(blade.distance_to(near.global_position)).is_less(blade.distance_to(far.global_position))
+
+
+# Locked on to someone the blade can't touch, he hits the one it does
+func test_a_locked_enemy_out_of_reach_doesnt_waste_a_heavy() -> void:
+	_arm(LEVY_BLADE)
+	var away := _levy(_player.position + Vector3(0, 0, -4.0))
+	var near := _levy(_player.position + Vector3(0.2, 0, -1.0))
+	_player._lock_on_target = away
+	await _frames(30)
+	assert_array(await _struck_by("attack_heavy")).contains_exactly([near])
+
+
+# Something small stands closer to the blade than the levy does, but the blade passes over it
+func test_a_nearer_enemy_the_blade_misses_doesnt_stop_a_heavy() -> void:
+	_arm(LEVY_BLADE)
+	var levy := _levy(_player.position + Vector3(0.55, 0, -1.1))
+	var small := _levy(_player.position + Vector3(-0.45, 0, -0.95))
+	var low := SphereShape3D.new()
+	low.radius = 0.2
+	(small.get_node("HurtboxComponent/CollisionShape3D") as CollisionShape3D).shape = low
+	await _frames(3)
+	assert_array(await _struck_by("attack_light")).contains_exactly([levy])
+	var blade: Vector3 = _player.hitbox.global_position
+	assert_float(blade.distance_to(small.global_position)).is_less(blade.distance_to(levy.global_position))
+	assert_array(await _struck_by("attack_heavy")).contains_exactly([levy])
