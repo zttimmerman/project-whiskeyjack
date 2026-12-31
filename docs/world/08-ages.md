@@ -20,6 +20,8 @@ The world has ended several times, and each time almost everyone died. Ordinary 
 
 ## 2. How to picture it
 
+Each picture stands for something real, and most have been misread before.
+
 ### The stair
 - **Stands for:** the ages, in the order they were made. Each step is a whole world.
 - **Every age adds weight.** A melt takes the life and magic out of the old step, but leaves its ground. The melted Reaches become new ground on top. The stair has a hole in it now, and can't bear another.
@@ -139,7 +141,7 @@ Nobody in the world has this list.
 
 When they learned that ages end, they tried the same refusal on their entire world: they held it against the pull. It tore loose from the stair, and tore their Reach in two. They've been falling ever since, awake and unable to die. Their souls have worn into something else, and all that beauty has gone to decay and horror. Most had no say in what their kings did. A few have climbed out over the ages, and they are what the world's stories call demons.
 
-**Their god.** A god is its people's belief, and theirs was *we do not end.* So an elf god and a god of undeath were the same thing. It sat on that throne, and fell with them. It should have died, and they wouldn't let it. It has been dying ever since and can't finish. They hold it, it holds them, and neither can let go.
+**Their god.** A god is its people's belief, and theirs was *we do not end.* So an elf god and a god of undeath were the same thing. It sat on that throne. It fell with them, and the seat stayed up here. It should have died, and they wouldn't let it. It has been dying ever since and can't finish. They hold it, it holds them, and neither can let go.
 
 **A few had refused undeath, and left before the fall.** Their descendants are the elves of the Tread. They call themselves the **Ossaren.** When the last age ended the dwarves let them into the Understair, a debt neither people talks about. They're long-lived and mortal, and people think them proud and cold. In truth they're ashamed: they know the monsters below are their kin, and have told nobody.
 
@@ -204,7 +206,7 @@ So a man of the Watch who is cut down can't die and can't stand. He lies where h
 ## 6. The dead, and who rules them
 
 - **Undeath is one power: refusing to let a soul go.** It has to catch the soul at the moment of dying. After that it can only get the body up.
-- **It loses to Death,** in the lore and in play. Death's magic puts the raised down for good, and so, out in the world, do fire and a lit ward-stone. For one of the Watch, that means his soul goes at last.
+- **It loses to Death,** in the lore and in play. Death's magic puts the raised down for good, and so, out in the world, do fire and a lit ward-stone. For one of the Watch, only Death's magic lets his soul go. A blade or a fire leaves him lying there, awake (**PROPOSED**).
 - **Two thrones.** "The Throne", with a capital, is the Empire's government. The seat in Stillreach is "the commander's throne", and nobody in Act I mentions it.
 - **The way up** is the threads, then the hanging pieces, then the human layer. Whoever holds the throne decides what may pass, either way. The Watch is there to stop anyone reaching it.
 - **Nobody ever commands the commander's soldiers:** not the hero, not the Empire, not whoever takes the throne next. A necromancer, the hero included, can raise husks for a short time.
@@ -286,5 +288,7 @@ Raise these with the user before writing anything that depends on one.
 - **In the fourth ending, can the Watch rest?** Nothing finishes in Stillreach. Rest may have to mean Death, for them and for the commander.
 - **If the threads snap, does Stillreach weaken?** A Reach is as strong as the people behind it, and most of its people are at the other end.
 - **Those who build upward climb the Longsteps,** where `01-geography.md` says no people go. And if they want new ages, the Empire is their worst enemy, not a friend to use.
+- **How does anything from the Drop reach the Tread's sky,** for them to collect? It's drawn falling past, outside the stair.
+- **Is the hero past Touch by the twist?** It puts him on an old step near the end of Act I. Kindle works there either way, because Fire runs through.
 - **How much do dwarves know?** They sheltered elves from the end of an age, yet don't know that ages end.
 - **How do the elder race speak to the heads of the Empire,** past the Watch? Something small may have climbed.
