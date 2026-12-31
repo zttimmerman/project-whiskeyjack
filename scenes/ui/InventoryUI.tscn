@@ -24,16 +24,17 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = -10.0
-theme_override_constants/separation = 10
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+theme_override_constants/separation = 8
 
 [node name="Pack" type="PanelContainer" parent="Halves"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"MenuPanel"
 
 [node name="VBox" type="VBoxContainer" parent="Halves/Pack"]
 layout_mode = 2
@@ -41,25 +42,34 @@ theme_override_constants/separation = 8
 
 [node name="Header" type="HBoxContainer" parent="Halves/Pack/VBox"]
 layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="Halves/Pack/VBox/Header"]
+[node name="PackKey" type="Label" parent="Halves/Pack/VBox/Header"]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"KeyCap"
+text = "A"
+
+[node name="PackTitle" type="Label" parent="Halves/Pack/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"Heading"
 text = "Pack"
+
+[node name="Filters" type="HBoxContainer" parent="Halves/Pack/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 1
 
 [node name="Count" type="Label" parent="Halves/Pack/VBox/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Hint"
 
-[node name="Filters" type="HBoxContainer" parent="Halves/Pack/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 1
-
-[node name="Body" type="BoxContainer" parent="Halves/Pack/VBox"]
-unique_name_in_owner = true
+[node name="Body" type="HBoxContainer" parent="Halves/Pack/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 10
@@ -67,15 +77,38 @@ theme_override_constants/separation = 10
 [node name="Carried" type="PanelContainer" parent="Halves/Pack/VBox/Body"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 theme_type_variation = &"Well"
 
-[node name="Scroll" type="ScrollContainer" parent="Halves/Pack/VBox/Body/Carried"]
+[node name="VBox" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Carried"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Showing" type="HBoxContainer" parent="Halves/Pack/VBox/Body/Carried/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
+visible = false
+
+[node name="ShowingText" type="Label" parent="Halves/Pack/VBox/Body/Carried/VBox/Showing"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Section"
+
+[node name="ShowAll" type="Button" parent="Halves/Pack/VBox/Body/Carried/VBox/Showing"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_keybutton")
+action = &"camera_left"
+not_on = &"ui_left"
+caption = "Show all"
+
+[node name="Scroll" type="ScrollContainer" parent="Halves/Pack/VBox/Body/Carried/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Rows" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Carried/Scroll"]
+[node name="Rows" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Carried/VBox/Scroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -84,84 +117,105 @@ theme_override_constants/separation = 1
 [node name="Card" type="PanelContainer" parent="Halves/Pack/VBox/Body"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"Well"
+custom_minimum_size = Vector2(296, 0)
+theme_type_variation = &"Plate"
 
 [node name="VBox" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Card"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 8
 
-[node name="CardParts" type="BoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox"]
+[node name="Head" type="HBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Frame" type="PanelContainer" parent="Halves/Pack/VBox/Body/Card/VBox/Head"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"Inset"
+
+[node name="ItemPicture" type="TextureRect" parent="Halves/Pack/VBox/Body/Card/VBox/Head/Frame"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 14
+custom_minimum_size = Vector2(68, 80)
+mouse_filter = 2
+texture_filter = 4
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Marked" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts"]
+[node name="Names" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox/Head"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_vertical = 4
 theme_override_constants/separation = -2
 
-[node name="ItemName" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/Marked"]
+[node name="ItemName" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/Head/Names"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"Heading"
-theme_override_constants/line_spacing = -6
+theme_type_variation = &"PlateTitle"
 autowrap_mode = 3
 
-[node name="ItemKind" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/Marked"]
+[node name="ItemKind" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/Head/Names"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Hint"
 
-[node name="Description" type="RichTextLabel" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/Marked"]
+[node name="ChangesBox" type="PanelContainer" parent="Halves/Pack/VBox/Body/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Inset"
+
+[node name="Changes" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox/ChangesBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = -4
+
+[node name="Description" type="RichTextLabel" parent="Halves/Pack/VBox/Body/Card/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"SmallText"
-theme_override_font_sizes/normal_font_size = 18
 
-[node name="WornCard" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts"]
+[node name="Worn" type="HBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.8
-theme_override_constants/separation = -2
+theme_override_constants/separation = 10
 
-[node name="WornTitle" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/WornCard"]
+[node name="WornPicture" type="TextureRect" parent="Halves/Pack/VBox/Body/Card/VBox/Worn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(44, 44)
+size_flags_vertical = 4
+mouse_filter = 2
+texture_filter = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WornNames" type="VBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox/Worn"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = -4
+
+[node name="WornTitle" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/Worn/WornNames"]
 layout_mode = 2
 theme_type_variation = &"Hint"
 text = "Worn now"
 
-[node name="WornName" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/WornCard"]
+[node name="WornName" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox/Worn/WornNames"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"Fact"
-autowrap_mode = 3
-
-[node name="WornText" type="RichTextLabel" parent="Halves/Pack/VBox/Body/Card/VBox/CardParts/WornCard"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_type_variation = &"SmallText"
-theme_override_font_sizes/normal_font_size = 18
-
-[node name="Changes" type="HFlowContainer" parent="Halves/Pack/VBox/Body/Card/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/h_separation = 18
-theme_override_constants/v_separation = 0
+theme_type_variation = &"SmallFact"
+text_overrun_behavior = 3
 
 [node name="Note" type="Label" parent="Halves/Pack/VBox/Body/Card/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Hint"
-text_overrun_behavior = 3
+autowrap_mode = 3
 
 [node name="Buttons" type="HBoxContainer" parent="Halves/Pack/VBox/Body/Card/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="MainAction" type="Button" parent="Halves/Pack/VBox/Body/Card/VBox/Buttons"]
 unique_name_in_owner = true
@@ -178,7 +232,7 @@ caption = "Drop"
 
 [node name="Footer" type="HBoxContainer" parent="Halves/Pack/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="UpKey" type="Label" parent="Halves/Pack/VBox/Footer"]
 unique_name_in_owner = true
@@ -194,45 +248,74 @@ size_flags_vertical = 4
 theme_type_variation = &"KeyCap"
 text = "S"
 
-[node name="ChooseHint" type="Label" parent="Halves/Pack/VBox/Footer"]
+[node name="MoveHint" type="Label" parent="Halves/Pack/VBox/Footer"]
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"Hint"
-text = "Choose"
+text = "Move"
 
-[node name="RightKey" type="Label" parent="Halves/Pack/VBox/Footer"]
+[node name="Gap" type="Control" parent="Halves/Pack/VBox/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(14, 0)
+mouse_filter = 2
+
+[node name="PageUpKey" type="Label" parent="Halves/Pack/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyCap"
+text = "R"
+
+[node name="PageDownKey" type="Label" parent="Halves/Pack/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyCap"
+text = "V"
+
+[node name="PageHint" type="Label" parent="Halves/Pack/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Hint"
+
+[node name="Man" type="PanelContainer" parent="Halves"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(396, 0)
+theme_type_variation = &"MenuPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Halves/Man"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Halves/Man/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ManKey" type="Label" parent="Halves/Man/VBox/Header"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"KeyCap"
 text = "D"
 
-[node name="RightHint" type="Label" parent="Halves/Pack/VBox/Footer"]
-layout_mode = 2
-theme_type_variation = &"Hint"
-text = "What he wears"
-
-[node name="Man" type="PanelContainer" parent="Halves"]
+[node name="ManTitle" type="Label" parent="Halves/Man/VBox/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="VBox" type="VBoxContainer" parent="Halves/Man"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Header" type="HBoxContainer" parent="Halves/Man/VBox"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Halves/Man/VBox/Header"]
-layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"Heading"
 text = "Equipped"
 
 [node name="Level" type="Label" parent="Halves/Man/VBox/Header"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"Hint"
+
+[node name="CloseAction" type="Button" parent="Halves/Man/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_keybutton")
+action = &"open_inventory"
+caption = "Close"
 
 [node name="Figure" type="HBoxContainer" parent="Halves/Man/VBox"]
 layout_mode = 2
@@ -242,7 +325,7 @@ theme_override_constants/separation = 4
 [node name="SlotsLeft" type="VBoxContainer" parent="Halves/Man/VBox/Figure"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Hero" type="TextureRect" parent="Halves/Man/VBox/Figure"]
@@ -257,41 +340,30 @@ script = ExtResource("3_hero")
 [node name="SlotsRight" type="VBoxContainer" parent="Halves/Man/VBox/Figure"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 alignment = 1
+
+[node name="SlotLine" type="HBoxContainer" parent="Halves/Man/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+theme_override_constants/separation = 10
+
+[node name="SlotName" type="Label" parent="Halves/Man/VBox/SlotLine"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Hint"
+
+[node name="SlotItem" type="Label" parent="Halves/Man/VBox/SlotLine"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"SmallFact"
+autowrap_mode = 3
 
 [node name="Stats" type="HBoxContainer" parent="Halves/Man/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-
-[node name="Footer" type="HBoxContainer" parent="Halves/Man/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="ManHint" type="HBoxContainer" parent="Halves/Man/VBox/Footer"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Key" type="Label" parent="Halves/Man/VBox/Footer/ManHint"]
-layout_mode = 2
-size_flags_vertical = 4
-theme_type_variation = &"KeyCap"
-text = "F"
-
-[node name="Text" type="Label" parent="Halves/Man/VBox/Footer/ManHint"]
-layout_mode = 2
-theme_type_variation = &"Hint"
-text = "Show what fits here"
-
-[node name="Space" type="Control" parent="Halves/Man/VBox/Footer"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-
-[node name="CloseAction" type="Button" parent="Halves/Man/VBox/Footer"]
-unique_name_in_owner = true
-layout_mode = 2
-script = ExtResource("2_keybutton")
-action = &"open_inventory"
-caption = "Close"
+theme_override_constants/separation = 24

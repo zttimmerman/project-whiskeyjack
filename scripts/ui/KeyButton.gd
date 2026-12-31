@@ -5,6 +5,8 @@ extends Button
 const KeyNames := preload("res://scripts/ui/KeyNames.gd")
 
 @export var action: StringName = &""
+## See KeyNames.for_action
+@export var not_on: StringName = &""
 @export var caption: String = "":
 	set(value):
 		caption = value
@@ -33,10 +35,15 @@ func _ready() -> void:
 	_refresh()
 
 
+## Reads the key again, in case it was rebound
+func refresh_key() -> void:
+	_refresh()
+
+
 func _refresh() -> void:
 	if not is_node_ready():
 		return
-	_key.text = KeyNames.for_action(action)
+	_key.text = KeyNames.for_action(action, not_on)
 	_key.visible = not _key.text.is_empty()
 	_caption.text = caption
 	_fit()

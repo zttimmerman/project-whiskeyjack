@@ -27,6 +27,9 @@ static func for_slot(slot: String, inventory: Inventory) -> Array[Item]:
 ## The slot an item would go in, or "". Asked of an Inventory by equipping it on an empty one, so the rule stays there
 static func slot_for(item: Item) -> String:
 	var trial := Inventory.new()
+	# gear-to-ship gives Inventory this question itself: a belt can't be equipped on an empty one. Then only this stays
+	if trial.has_method(&"slot_for"):
+		return trial.call(&"slot_for", item)
 	trial.equip_item(item, CharacterStats.new())
 	for slot: String in trial.equipment:
 		if trial.equipment[slot] == item:
@@ -34,19 +37,15 @@ static func slot_for(item: Item) -> String:
 	return ""
 
 
-## What wearing it instead would change, the kind's own number first: [3, -1] for +3 attack and -1 defence. Empty for
-## what's worn already, or can't be
-static func compare(item: Item, inventory: Inventory) -> Array[int]:
-	var changes: Array[int] = []
+## What wearing it instead would add to its kind's own number, a weapon's attack or armour's defence. 0 for what's worn
+## already, or can't be
+static func compare(item: Item, inventory: Inventory) -> int:
 	var slot := slot_for(item)
 	var worn: Item = inventory.equipment.get(slot)
 	if slot.is_empty() or worn == item:
-		return changes
-	for stat: String in WORTH[item.type]:
-		var change := _number(item, stat) - (_number(worn, stat) if worn else 0)
-		if change != 0:
-			changes.append(change)
-	return changes
+		return 0
+	var stat: String = WORTH[item.type][0]
+	return _number(item, stat) - (_number(worn, stat) if worn else 0)
 
 
 static func _number(item: Item, stat: String) -> int:

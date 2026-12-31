@@ -12,7 +12,7 @@ const ROWS_IN_VIEW := 15  # at least, without scrolling; the rough layout had 13
 
 
 # Every item in turn, by real key presses along the shortest way: a filter, then pages and steps, from either end
-func test_any_item_is_found_within_a_few_presses(count: int, _parameters := [[60], [200]]) -> void:
+func test_any_item_is_found_within_a_few_presses(count: int, test_parameters := [[60], [200]]) -> void:
 	Engine.physics_ticks_per_second = 1200  # thousands of presses, and the menu counts frames
 	_fill(count)
 	var most := 0
@@ -115,6 +115,8 @@ func test_a_slot_nothing_fits_says_so() -> void:
 	await _open()
 	await _click(ui.get_slot_row("boots"))
 	assert_object(ui.get_current_item()).is_null()
+	assert_str(_text("%ItemName")).is_equal("Boots")
+	assert_bool((ui.get_node("%MainAction") as Control).is_visible_in_tree()).is_false()
 	await _press(KEY_F)
 	await _press(KEY_X)
 	assert_array(inventory.items).contains_exactly([sword])

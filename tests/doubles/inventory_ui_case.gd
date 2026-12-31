@@ -9,6 +9,8 @@ const GUARD_FRAMES := 24  # longer than the menu ignores a press after its mark 
 const WINDOW := Vector2i(1152, 648)
 const HERO_HEIGHT := 450.0  # of the picture, as in the rough layout the user chose
 const LATER_SLOTS: Array[String] = ["legs", "belt", "gloves", "cloak", "necklace", "ring", "off_hand"]
+const NAME_LIMIT := 30  # characters of an item's name and description: what the plate holds with everything else on it
+const TEXT_LIMIT := 120
 const LONG_NAME := "Tarnished Greatsword of the Fourth Barrow Watch"
 const LONG_TEXT := (
 	"A blade made for a taller man, kept oiled by nine keepers and left to rust by the tenth. The grip has been "

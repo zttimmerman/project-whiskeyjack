@@ -181,8 +181,10 @@ func test_a_full_inventory_with_long_text_fits() -> void:
 		inventory.equipment[slot] = null
 	var i := 0
 	while not inventory.is_full():
-		var gear := _item("gear%d" % i, LONG_NAME, Item.Type.WEAPON, {"attack": 5, "defense": 1, "max_hp": 10})
-		gear.description = LONG_TEXT
+		var gear := _item(
+			"gear%d" % i, LONG_NAME.left(NAME_LIMIT), Item.Type.WEAPON, {"attack": 5, "defense": 1, "max_hp": 10}
+		)
+		gear.description = LONG_TEXT.left(TEXT_LIMIT)
 		inventory.add_item(gear)
 		i += 1
 	for slot: String in inventory.equipment:
@@ -211,3 +213,10 @@ func test_a_full_inventory_with_long_text_fits() -> void:
 				var where := "%s leaves its half: %s" % [part.name, part.get_global_rect()]
 				assert_bool(ok).override_failure_message(where).is_true()
 	assert_float((ui.get_node("%Hero") as Control).size.y).is_greater_equal(HERO_HEIGHT)
+
+
+func test_the_games_items_keep_to_what_the_plate_holds() -> void:
+	for file in DirAccess.get_files_at("res://data/items"):
+		var item := load("res://data/items/" + file) as Item
+		assert_int(item.name.length()).override_failure_message(file).is_less_equal(NAME_LIMIT)
+		assert_int(item.description.length()).override_failure_message(file).is_less_equal(TEXT_LIMIT)

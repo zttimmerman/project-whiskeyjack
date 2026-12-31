@@ -60,12 +60,13 @@ func test_items_as_good_as_each_other_go_by_name() -> void:
 
 
 func test_a_row_compares_with_what_is_worn() -> void:
-	assert_array(PackList.compare(axe, inventory)).contains_exactly([3, -1])
-	assert_array(PackList.compare(club, inventory)).contains_exactly([-3])
-	assert_array(PackList.compare(mail, inventory)).contains_exactly([4])
+	# By its kind's own number only: a row has no room to say which number is which
+	assert_int(PackList.compare(axe, inventory)).is_equal(3)
+	assert_int(PackList.compare(club, inventory)).is_equal(-3)
+	assert_int(PackList.compare(mail, inventory)).is_equal(4)
 	# Nothing to compare: worn already, or not something he wears
-	assert_array(PackList.compare(sword, inventory)).is_empty()
-	assert_array(PackList.compare(potion, inventory)).is_empty()
+	assert_int(PackList.compare(sword, inventory)).is_equal(0)
+	assert_int(PackList.compare(potion, inventory)).is_equal(0)
 
 
 func test_looking_changes_nothing() -> void:

@@ -1,14 +1,19 @@
 extends Control
 
-## The inventory in two halves: the pack (one list, narrowed by kind or by slot, and the marked item's card beside what
-## it would replace) and the man (his slots around him, his stats). Looking and acting are separate: only a named key
-## or its button equips, uses or drops the marked item. Choosing a slot narrows the list to what fits it.
+## The inventory in two halves: the pack (one list, narrowed by kind or by slot, and a plate about the marked thing) and
+## the man (his slots round him as pictures, one line naming a slot's item, his stats). Looking and acting are separate:
+## only a named key or its button equips, uses or drops the marked item. Choosing a slot narrows the list to what fits
+## it, and the line above the list says so.
+## The slots are whatever Inventory.equipment holds. A new one needs a symbol (scripts/tools/ui_symbols.py) and, to
+## stand where it belongs, a line in BODY_PLACES and SLOT_KINDS.
+## An item's name keeps to 30 characters and its description to 120, so the plate holds the fullest one.
 ## Keys are polled, as in DialogueUI: replays and automated playtests reach only Input polling.
 
 const PackList := preload("res://scripts/inventory/PackList.gd")
 const Actions := preload("res://scripts/inventory/InventoryActions.gd")
 const DroppedItem := preload("res://scenes/items/DroppedItem.gd")
 const KeyNames := preload("res://scripts/ui/KeyNames.gd")
+const ItemPictures := preload("res://scripts/ui/ItemPictures.gd")
 const UiTheme := preload("res://scripts/ui/UiTheme.gd")
 
 const KINDS := {
@@ -34,23 +39,37 @@ const FILTERS := {
 	Item.Type.CONSUMABLE: "Supplies",
 	Item.Type.KEY: "Keys",
 }
-## Which side of him a slot stands on, and how high: [left column?, order from the head down]. Others fill up below
+## Which side of him a slot stands on, and how high: [left column?, order from the head down]. Others fill up below, on
+## the side with fewer
 const BODY_PLACES := {
 	"helmet": [true, 0],
 	"chest": [true, 1],
 	"gloves": [true, 2],
-	"weapon": [true, 3],
-	"legs": [true, 4],
-	"cloak": [false, 0],
-	"off_hand": [false, 1],
-	"belt": [false, 2],
-	"boots": [false, 4],
+	"legs": [true, 3],
+	"boots": [true, 4],
+	"necklace": [false, 0],
+	"cloak": [false, 1],
+	"weapon": [false, 2],
+	"off_hand": [false, 3],
+	"belt": [false, 4],
 }
-const SLOT_SIZE := {true: Vector2(148, 48), false: Vector2(112, 48)}  # by layout: card beneath, card beside
-
-## Rough: which of the two layouts the user is choosing between. true: the card lies beneath the list and the halves
-## are equal. false: the card stands beside a full-height list, and the man gets the narrower half
-@export var card_beneath := true
+## What the list shows once a slot is chosen; other slots go by their name
+const SLOT_KINDS := {
+	"weapon": "weapons",
+	"helmet": "helmets",
+	"chest": "chest armour",
+	"legs": "leg armour",
+	"boots": "boots",
+	"belt": "belts",
+	"cloak": "cloaks",
+	"necklace": "necklaces",
+	"off_hand": "off-hand gear",
+}
+## Rows a page key moves: under half of what's in view, so the eye keeps its place, and with 7 no row is more than 3
+## steps from where a page lands
+const PAGE := 7
+const SLOT_SIZE := 60.0
+const EMPTY_SLOT_ALPHA := 0.32  # of the symbol in it
 
 var _player: Node = null
 var _inventory: Inventory = null
@@ -66,40 +85,49 @@ var _filter: int = PackList.ALL
 var _slot_filter := ""  # a slot's name while the list shows what fits it; it overrides _filter
 var _on_man := false  # the marked thing is a slot on the right, not an item on the left
 var _slot := ""
-var _new_items := {}  # picked up since the menu last closed
+var _pointed_slot := ""  # under the mouse
+var _new_items := {}  # picked up since the menu last closed; not saved, so a loaded game starts with none
 
-@onready var _pack: PanelContainer = %Pack
-@onready var _man: PanelContainer = %Man
+@onready var _pack_key: Label = %PackKey
+@onready var _pack_title: Label = %PackTitle
+@onready var _man_key: Label = %ManKey
+@onready var _man_title: Label = %ManTitle
 @onready var _count: Label = %Count
 @onready var _filter_row: HBoxContainer = %Filters
-@onready var _body: BoxContainer = %Body
+@onready var _showing: Control = %Showing
+@onready var _showing_text: Label = %ShowingText
+@onready var _show_all: Button = %ShowAll
 @onready var _scroll: ScrollContainer = %Scroll
 @onready var _list: VBoxContainer = %Rows
 @onready var _card: PanelContainer = %Card
-@onready var _card_parts: BoxContainer = %CardParts
+@onready var _picture: TextureRect = %ItemPicture
 @onready var _name: Label = %ItemName
 @onready var _kind: Label = %ItemKind
+@onready var _changes_box: Control = %ChangesBox
+@onready var _changes: VBoxContainer = %Changes
 @onready var _description: RichTextLabel = %Description
-@onready var _changes: HFlowContainer = %Changes
-@onready var _worn: Control = %WornCard
+@onready var _worn: Control = %Worn
+@onready var _worn_picture: TextureRect = %WornPicture
 @onready var _worn_name: Label = %WornName
-@onready var _worn_text: RichTextLabel = %WornText
 @onready var _note: Label = %Note
 @onready var _main_action: Button = %MainAction
 @onready var _drop_action: Button = %DropAction
 @onready var _slots_left: VBoxContainer = %SlotsLeft
 @onready var _slots_right: VBoxContainer = %SlotsRight
+@onready var _slot_name: Label = %SlotName
+@onready var _slot_item: Label = %SlotItem
 @onready var _stat_row: HBoxContainer = %Stats
 @onready var _hero: TextureRect = %Hero
-@onready var _man_hint: Control = %ManHint
 
 
 func _ready() -> void:
 	theme = UiTheme.current()
 	visible = false
-	_main_action.pressed.connect(_act)
+	_main_action.pressed.connect(_do_main_action)
 	_drop_action.pressed.connect(_drop)
 	(%CloseAction as Button).pressed.connect(_close)
+	_show_all.pressed.connect(_set_filter.bind(PackList.ALL))
+	(%PageHint as Label).text = "Skip %d" % PAGE
 	# Wait one frame so Player has finished _ready() and populated starting items
 	await get_tree().process_frame
 	_connect_player()
@@ -128,7 +156,22 @@ func get_rows() -> Array[Button]:
 	return _rows
 
 
-## A slot's row, or null for a slot the inventory doesn't have
+## The marked item's row, or null
+func get_marked_row() -> Button:
+	return _rows[_current] if get_current_item() else null
+
+
+## The slot he's on, or "" while he's in the pack
+func get_marked_slot() -> String:
+	return _slot if _on_man else ""
+
+
+## Whether an item was picked up since the menu was last closed
+func is_new(item: Item) -> bool:
+	return _new_items.has(item)
+
+
+## A slot's square, or null for a slot the inventory doesn't have
 func get_slot_row(slot: String) -> Button:
 	return _slot_rows.get(slot)
 
@@ -141,8 +184,8 @@ func get_row_tag(item: Item) -> String:
 ## The lines saying what the marked item's action would change
 func get_changes() -> Array[String]:
 	var lines: Array[String] = []
-	for line: Label in _changes.get_children():
-		lines.append(line.text)
+	for line in _changes.get_children():
+		lines.append("%s %s" % [(line.get_child(0) as Label).text, (line.get_child(1) as Label).text])
 	return lines
 
 
@@ -167,14 +210,28 @@ func _open() -> void:
 	_slot_filter = ""
 	_on_man = false
 	_current = 0
-	_apply_layout()
-	for hint: Array in [[%UpKey, "move_forward"], [%DownKey, "move_backward"]]:
-		hint[0].text = KeyNames.for_action(hint[1])
+	_pointed_slot = ""
+	_read_keys()
 	_refresh()
 	# After a frame, since the picture takes the size its column was laid out at
 	await get_tree().process_frame
 	if visible:
 		_hero.call("show_model", _player)
+
+
+# On each opening, in case they were rebound
+func _read_keys() -> void:
+	for hint: Array in [
+		[%UpKey, "move_forward"],
+		[%DownKey, "move_backward"],
+		[%PageUpKey, "list_page_up"],
+		[%PageDownKey, "list_page_down"],
+		[_pack_key, "move_left"],
+		[_man_key, "move_right"],
+	]:
+		hint[0].text = KeyNames.for_action(hint[1])
+	for button: Button in [_main_action, _drop_action, _show_all, %CloseAction]:
+		button.call("refresh_key")
 
 
 func _close() -> void:
@@ -196,10 +253,7 @@ func _physics_process(_delta: float) -> void:
 	if not visible:
 		return
 	if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("ui_accept"):
-		if _on_man:
-			_choose_slot(_slot)
-		else:
-			_act()
+		_do_main_action()
 	elif Input.is_action_just_pressed("drop_item") and not _on_man:
 		_drop()
 	elif Input.is_action_just_pressed("move_left") or Input.is_action_just_pressed("ui_left"):
@@ -210,7 +264,22 @@ func _physics_process(_delta: float) -> void:
 		_step_filter(-1)
 	elif Input.is_action_just_pressed("camera_right"):
 		_step_filter(1)
+	elif Input.is_action_just_pressed("list_page_up"):
+		_page(-1)
+	elif Input.is_action_just_pressed("list_page_down"):
+		_page(1)
 	_poll_steps()
+
+
+# A page key stops at the end of the list, and from there goes round
+func _page(way: int) -> void:
+	if _on_man or _shown.is_empty():
+		return
+	var last := _shown.size() - 1
+	if _current == (last if way > 0 else 0):
+		_mark(0 if way > 0 else last)
+	else:
+		_mark(_current + way * PAGE)
 
 
 # A press moves the mark one row and wraps round; a held key goes on moving it, and stops at the ends
@@ -236,14 +305,6 @@ func _poll_steps() -> void:
 
 
 # ── Halves, filters and slots ─────────────────────────────────────────────────
-
-
-func _apply_layout() -> void:
-	_body.vertical = card_beneath
-	_card_parts.vertical = not card_beneath
-	_pack.size_flags_stretch_ratio = 1.0 if card_beneath else 1.4
-	_card.custom_minimum_size = Vector2(0, 196) if card_beneath else Vector2(248, 0)
-	_card.size_flags_vertical = Control.SIZE_SHRINK_END if card_beneath else Control.SIZE_FILL
 
 
 # From the pack to the man's near column, on to his far one, and back
@@ -276,6 +337,12 @@ func _mark_slot(slot: String) -> void:
 	_mark(_current)
 
 
+# A slot's name shows while the mouse is over it; only a click chooses it
+func _point_at_slot(slot: String) -> void:
+	_pointed_slot = slot
+	_show_slot_line()
+
+
 ## Narrows the list to what fits `slot`, and goes there
 func _choose_slot(slot: String) -> void:
 	_slot_filter = slot
@@ -300,6 +367,13 @@ func _set_filter(kind: int) -> void:
 
 
 # ── Acting ────────────────────────────────────────────────────────────────────
+
+
+func _do_main_action() -> void:
+	if _on_man:
+		_choose_slot(_slot)
+	else:
+		_act()
 
 
 func _act() -> void:
@@ -359,7 +433,9 @@ func _refresh_list(keep: Item) -> void:
 		if not _slot_filter.is_empty():
 			nothing = "You carry nothing that fits here."
 		_list.add_child(_label(nothing, &"Hint"))
-	_count.text = "%d of %d carried" % [_inventory.items.size(), _inventory.capacity]
+	_showing.visible = not _slot_filter.is_empty()
+	_showing_text.text = "Showing: %s" % SLOT_KINDS.get(_slot_filter, _slot_filter.capitalize().to_lower())
+	_count.text = "%d of %d" % [_inventory.items.size(), _inventory.capacity]
 	_build_filters()
 	var index := _shown.find(keep) if keep else 0
 	_mark(index if index >= 0 else _current)
@@ -367,29 +443,17 @@ func _refresh_list(keep: Item) -> void:
 
 func _build_filters() -> void:
 	_clear(_filter_row)
-	_filter_row.add_child(_label("Q", &"KeyCap"))
+	_filter_row.add_child(_label(KeyNames.for_action("camera_left", &"ui_left"), &"KeyCap"))
 	for kind: int in FILTERS:
-		_filter_row.add_child(_chip(FILTERS[kind], _slot_filter.is_empty() and kind == _filter, _set_filter.bind(kind)))
-	if not _slot_filter.is_empty():
-		_filter_row.add_child(_chip("Fits: " + _slot_filter.capitalize(), true, _choose_slot.bind(_slot_filter)))
-	_filter_row.add_child(_label("E", &"KeyCap"))
+		var chip := Button.new()
+		chip.text = FILTERS[kind]
+		chip.focus_mode = Control.FOCUS_NONE
+		chip.theme_type_variation = &"ChipCurrent" if _slot_filter.is_empty() and kind == _filter else &"Chip"
+		chip.pressed.connect(_set_filter.bind(kind))
+		_filter_row.add_child(chip)
+	_filter_row.add_child(_label(KeyNames.for_action("camera_right", &"ui_right"), &"KeyCap"))
 	for part: Control in _filter_row.get_children():
 		part.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-
-
-func _chip(text: String, marked: bool, chosen: Callable) -> Button:
-	var chip := Button.new()
-	chip.focus_mode = Control.FOCUS_NONE
-	chip.theme_type_variation = &"RowCurrent" if marked else &"Row"
-	chip.pressed.connect(chosen)
-	var label := _label(text, &"FactCurrent" if marked else &"Hint")
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override(&"font_size", 18)
-	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	chip.add_child(label)
-	chip.custom_minimum_size = label.get_combined_minimum_size() + Vector2(8, 6)
-	return chip
 
 
 func _add_item_row(item: Item) -> void:
@@ -405,10 +469,12 @@ func _add_item_row(item: Item) -> void:
 	dot.custom_minimum_size.x = 12
 	parts.add_child(dot)
 	parts.add_child(_name_label(item.name))
-	for change in PackList.compare(item, _inventory):
+	if _tag_for(item):
+		parts.add_child(_label(_tag_for(item), &"Hint"))
+	var change := PackList.compare(item, _inventory)
+	if change != 0:
 		var text := "+%d" % change if change > 0 else "−%d" % -change
 		parts.add_child(_label(text, &"Better" if change > 0 else &"Worse"))
-	parts.add_child(_label(_tag_for(item), &"Hint"))
 	_list.add_child(row)
 	_rows.append(row)
 
@@ -446,54 +512,81 @@ func _scroll_to_current() -> void:
 
 
 func _show_detail() -> void:
-	var item := get_current_item()
-	_card.visible = item != null
-	_man_hint.visible = _on_man
+	_pack_key.visible = _on_man
+	_man_key.visible = not _on_man
+	_pack_title.theme_type_variation = &"HeadingQuiet" if _on_man else &"Heading"
+	_man_title.theme_type_variation = &"Heading" if _on_man else &"HeadingQuiet"
 	_clear(_changes)
-	for slot: String in _slot_rows:
-		_set_marked(_slot_rows[slot], _on_man and slot == _slot)
-	if item == null:
-		return
+	var item := get_current_item()
+	# With nothing to tell, the plate goes but keeps its place, so the list doesn't jump
+	_card.modulate.a = 0.0 if item == null and not _on_man and _slot_filter.is_empty() else 1.0
+	_note.text = ""
+	if _on_man:
+		_show_slot(_slot)
+	elif item:
+		_show_item(item)
+	else:
+		_show_slot(_slot_filter)
+		_main_action.visible = false
+	_changes_box.visible = _changes.get_child_count() > 0
+	_note.visible = not _note.text.is_empty()
+	_mark_slots("" if _on_man else _slot_in_question())
+	_show_slot_line()
+
+
+func _show_item(item: Item) -> void:
 	var after := Actions.preview(item, _inventory, _stats)
 	var action := Actions.main_action(item, _inventory, _stats)
 	var replaces: Item = after.replaces
+	_picture.texture = ItemPictures.of_item(item)
+	_picture.modulate.a = 1.0
 	_name.text = item.name
-	_kind.text = KINDS[item.type][1]
+	_kind.text = KINDS[item.type][1] + (", equipped" if action == Actions.Kind.UNEQUIP else "")
 	_description.text = item.description
-	_add_health_change(after.stats)
+	if after.stats.max_hp != _stats.max_hp:
+		_add_change("Max health", _stats.max_hp, after.stats.max_hp)
+	else:
+		_add_change("Health", _stats.current_hp, after.stats.current_hp)
 	for stat: StringName in STATS:
 		_add_change(STATS[stat], _stats.get(stat), after.stats.get(stat))
 	_worn.visible = replaces != null
 	if replaces:
 		_worn_name.text = replaces.name
-		_worn_text.text = replaces.description
-	_note.text = _note_for(item, action, null)
-	_note.visible = not _note.text.is_empty()
+		_worn_picture.texture = ItemPictures.of_item(replaces)
+	_note.text = _note_for(item, action, replaces)
 	_main_action.visible = action != Actions.Kind.NONE
 	_main_action.set("caption", ACTION_NAMES[action])
 	_drop_action.visible = Actions.can_drop(item)
-	for button: Control in [_main_action, _drop_action]:
-		button.modulate.a = 0.45 if _on_man else 1.0
-	if not _on_man and _slot_rows.has(after.slot):
-		_set_marked(_slot_rows[after.slot], true)
 
 
-func _add_health_change(after: CharacterStats) -> void:
-	if after.max_hp == _stats.max_hp:
-		_add_change("Health", _stats.current_hp, after.current_hp)
-		return
-	var text := "Health %d/%d → %d/%d" % [_stats.current_hp, _stats.max_hp, after.current_hp, after.max_hp]
-	_changes.add_child(_label(text, &"Better" if after.max_hp > _stats.max_hp else &"Worse"))
+# The plate about a slot: what's worn there
+func _show_slot(slot: String) -> void:
+	var worn: Item = _inventory.equipment.get(slot)
+	_picture.texture = ItemPictures.of_item(worn) if worn else ItemPictures.of_slot(slot)
+	_picture.modulate.a = 1.0 if worn else EMPTY_SLOT_ALPHA
+	_name.text = worn.name if worn else slot.capitalize()
+	_kind.text = "%s slot" % slot.capitalize()
+	_description.text = worn.description if worn else "Nothing worn."
+	_worn.visible = false
+	_main_action.visible = true
+	_main_action.set("caption", "Show what fits")
+	_drop_action.visible = false
 
 
 func _add_change(stat_name: String, now: int, then: int) -> void:
-	if now != then:
-		_changes.add_child(_label("%s %d → %d" % [stat_name, now, then], &"Better" if then > now else &"Worse"))
+	if now == then:
+		return
+	var line := HBoxContainer.new()
+	var title := _label(stat_name, &"Hint")
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(title)
+	line.add_child(_label("%d → %d" % [now, then], &"BetterBig" if then > now else &"WorseBig"))
+	_changes.add_child(line)
 
 
 func _note_for(item: Item, action: Actions.Kind, replaces: Item) -> String:
-	if replaces:
-		return "Replaces %s" % replaces.name
+	if replaces and _changes.get_child_count() == 0:
+		return "No better and no worse."
 	if action == Actions.Kind.NONE:
 		if item.type == Item.Type.CONSUMABLE:
 			return "You're at full health." if item.stats_modifier.has("heal") else "It would do nothing now."
@@ -509,35 +602,61 @@ func _build_slots() -> void:
 	_clear(_slots_right)
 	_slot_rows.clear()
 	var slots: Array = _inventory.equipment.keys()
-	slots.sort_custom(func(a: String, b: String) -> bool: return _place(a)[1] < _place(b)[1])
+	slots.sort_custom(func(a: String, b: String) -> bool: return _height_of(a) < _height_of(b))
 	for slot: String in slots:
-		var worn: Item = _inventory.equipment[slot]
-		var row := _slot_cell(slot, worn)
-		(_slots_left if _place(slot)[0] else _slots_right).add_child(row)
-		_slot_rows[slot] = row
+		var fewer_left := _slots_left.get_child_count() <= _slots_right.get_child_count()
+		var on_left: bool = BODY_PLACES[slot][0] if BODY_PLACES.has(slot) else fewer_left
+		var cell := _slot_cell(slot)
+		(_slots_left if on_left else _slots_right).add_child(cell)
+		_slot_rows[slot] = cell
 
 
-func _place(slot: String) -> Array:
-	return BODY_PLACES.get(slot, [false, 9])
+func _height_of(slot: String) -> int:
+	return BODY_PLACES[slot][1] if BODY_PLACES.has(slot) else BODY_PLACES.size()
 
 
-func _slot_cell(slot: String, worn: Item) -> Button:
-	var cell := _row()
-	cell.custom_minimum_size = SLOT_SIZE[card_beneath]
+func _slot_cell(slot: String) -> Button:
+	var worn: Item = _inventory.equipment[slot]
+	var cell := Button.new()
+	cell.focus_mode = Control.FOCUS_NONE
+	cell.custom_minimum_size = Vector2.ONE * SLOT_SIZE
 	cell.set_meta(&"slot", slot)
 	cell.pressed.connect(_choose_slot.bind(slot))
-	var parts := VBoxContainer.new()
-	parts.add_theme_constant_override("separation", -6)
-	parts.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var slot_name := _label(slot.capitalize(), &"Hint")
-	slot_name.add_theme_font_size_override(&"font_size", 15)
-	parts.add_child(slot_name)
-	var worn_name := _name_label(worn.name if worn else "–")
-	worn_name.add_theme_font_size_override(&"font_size", 18)
-	parts.add_child(worn_name)
-	cell.get_child(0).add_child(parts)
+	cell.mouse_entered.connect(_point_at_slot.bind(slot))
+	cell.mouse_exited.connect(_point_at_slot.bind(""))
+	var picture := TextureRect.new()
+	picture.texture = ItemPictures.of_item(worn) if worn else ItemPictures.of_slot(slot)
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.modulate.a = 1.0 if worn else EMPTY_SLOT_ALPHA
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
+	cell.add_child(picture)
 	return cell
+
+
+# The slot he's on, else the one the marked item goes in, else the one the pack is narrowed to
+func _slot_in_question() -> String:
+	if _on_man:
+		return _slot
+	var item := get_current_item()
+	return PackList.slot_for(item) if item else _slot_filter
+
+
+# `target` is where the marked item goes
+func _mark_slots(target: String) -> void:
+	for slot: String in _slot_rows:
+		var style := &"SlotTarget" if slot == target else &"SlotCell"
+		(_slot_rows[slot] as Button).theme_type_variation = &"SlotCurrent" if _on_man and slot == _slot else style
+
+
+# The one place a slot's item is named: the slot pointed at, else the one he's on, else the marked item's
+func _show_slot_line() -> void:
+	var slot := _pointed_slot if _pointed_slot else _slot_in_question()
+	var worn: Item = _inventory.equipment.get(slot)
+	_slot_name.text = slot.capitalize()
+	_slot_item.text = "" if slot.is_empty() else (worn.name if worn else "Nothing worn")
 
 
 func _build_stats() -> void:
@@ -550,7 +669,6 @@ func _build_stats() -> void:
 	]:
 		var pair := HBoxContainer.new()
 		pair.add_theme_constant_override("separation", 6)
-		pair.size_flags_horizontal = Control.SIZE_EXPAND
 		pair.add_child(_label(stat[0], &"Hint"))
 		pair.add_child(_label(stat[1], &"Fact"))
 		_stat_row.add_child(pair)
@@ -564,7 +682,7 @@ func _row() -> Button:
 	var row := Button.new()
 	row.theme_type_variation = &"Row"
 	row.focus_mode = Control.FOCUS_NONE  # the menu marks the current row itself
-	row.custom_minimum_size.y = 29
+	row.custom_minimum_size.y = 28
 	var parts := HBoxContainer.new()
 	parts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parts.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -575,8 +693,7 @@ func _row() -> Button:
 
 
 func _set_marked(row: Button, marked: bool) -> void:
-	var plain := &"SlotCell" if row.has_meta(&"slot") else &"Row"
-	row.theme_type_variation = &"RowCurrent" if marked else plain
+	row.theme_type_variation = &"RowCurrent" if marked else &"Row"
 	for part: Label in row.find_children("*", "Label", true, false):
 		if part.has_meta(&"name"):
 			part.theme_type_variation = &"FactCurrent" if marked else &"Fact"

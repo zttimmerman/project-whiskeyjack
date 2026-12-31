@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/textures/ui/panel_iron.png" id="1_panel"]
 [ext_resource type="FontFile" path="res://assets/fonts/alegreya/Alegreya.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/panel_leather.png" id="3_leather"]
 
 [sub_resource type="FontVariation" id="font_text"]
 base_font = ExtResource("2_font")
@@ -172,6 +173,105 @@ border_width_bottom = 2
 border_color = Color(0.451, 0.4196, 0.4, 0.55)
 anti_aliasing = false
 
+[sub_resource type="StyleBoxTexture" id="menu_panel"]
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+texture = ExtResource("1_panel")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="plate"]
+content_margin_left = 24.0
+content_margin_top = 22.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+texture = ExtResource("3_leather")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxFlat" id="inset"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05, 0.03, 0.02, 0.55)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="chip"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 0)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="chip_hover"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 2.0
+bg_color = Color(0.549, 0.349, 0.2, 0.2)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="chip_current"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 2.0
+bg_color = Color(0.549, 0.349, 0.2, 0.45)
+border_width_bottom = 3
+border_color = Color(0.6118, 0.4784, 0.1804, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="slot_current"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.549, 0.349, 0.2, 0.45)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6118, 0.4784, 0.1804, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="slot_target"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.05, 0.045, 0.04, 0.45)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6118, 0.4784, 0.1804, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="slot_hover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.549, 0.349, 0.2, 0.25)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.451, 0.4196, 0.4, 1)
+anti_aliasing = false
+
 [resource]
 default_font = SubResource("font_text")
 default_font_size = 23
@@ -268,7 +368,7 @@ Well/base_type = &"PanelContainer"
 Well/styles/panel = SubResource("well")
 SmallText/base_type = &"RichTextLabel"
 SmallText/colors/default_color = Color(0.8, 0.7059, 0.5176, 1)
-SmallText/font_sizes/normal_font_size = 20
+SmallText/font_sizes/normal_font_size = 18
 SmallText/fonts/normal_font = SubResource("font_text")
 VScrollBar/styles/scroll = SubResource("bar")
 VScrollBar/styles/grabber = SubResource("bar_grip")
@@ -278,7 +378,68 @@ Button/styles/focus = SubResource("option_current")
 Button/colors/font_focus_color = Color(1, 0.8, 0.502, 1)
 SlotCell/base_type = &"Button"
 SlotCell/styles/normal = SubResource("slot_cell")
-SlotCell/styles/hover = SubResource("row_hover")
-SlotCell/styles/pressed = SubResource("row_hover")
-SlotCell/styles/hover_pressed = SubResource("row_hover")
+SlotCell/styles/hover = SubResource("slot_hover")
+SlotCell/styles/pressed = SubResource("slot_hover")
+SlotCell/styles/hover_pressed = SubResource("slot_hover")
 SlotCell/styles/disabled = SubResource("slot_cell")
+MenuPanel/base_type = &"PanelContainer"
+MenuPanel/styles/panel = SubResource("menu_panel")
+Plate/base_type = &"PanelContainer"
+Plate/styles/panel = SubResource("plate")
+Inset/base_type = &"PanelContainer"
+Inset/styles/panel = SubResource("inset")
+HeadingQuiet/base_type = &"Label"
+HeadingQuiet/colors/font_color = Color(0.6588, 0.5961, 0.4784, 1)
+HeadingQuiet/font_sizes/font_size = 26
+HeadingQuiet/fonts/font = SubResource("font_strong")
+BetterBig/base_type = &"Label"
+BetterBig/colors/font_color = Color(0.64, 0.76, 0.42, 1)
+BetterBig/font_sizes/font_size = 26
+BetterBig/fonts/font = SubResource("font_strong")
+WorseBig/base_type = &"Label"
+WorseBig/colors/font_color = Color(0.95, 0.47, 0.35, 1)
+WorseBig/font_sizes/font_size = 26
+WorseBig/fonts/font = SubResource("font_strong")
+Chip/base_type = &"Button"
+Chip/styles/normal = SubResource("chip")
+Chip/styles/hover = SubResource("chip_hover")
+Chip/styles/pressed = SubResource("chip_hover")
+Chip/styles/hover_pressed = SubResource("chip_hover")
+Chip/styles/disabled = SubResource("chip")
+Chip/font_sizes/font_size = 18
+Chip/colors/font_color = Color(0.8, 0.7059, 0.5176, 1)
+Chip/colors/font_hover_color = Color(0.8, 0.7059, 0.5176, 1)
+Chip/colors/font_pressed_color = Color(0.8, 0.7059, 0.5176, 1)
+Chip/colors/font_hover_pressed_color = Color(0.8, 0.7059, 0.5176, 1)
+ChipCurrent/base_type = &"Button"
+ChipCurrent/styles/normal = SubResource("chip_current")
+ChipCurrent/styles/hover = SubResource("chip_current")
+ChipCurrent/styles/pressed = SubResource("chip_current")
+ChipCurrent/styles/hover_pressed = SubResource("chip_current")
+ChipCurrent/styles/disabled = SubResource("chip_current")
+ChipCurrent/font_sizes/font_size = 18
+ChipCurrent/colors/font_color = Color(1, 0.8, 0.502, 1)
+ChipCurrent/colors/font_hover_color = Color(1, 0.8, 0.502, 1)
+ChipCurrent/colors/font_pressed_color = Color(1, 0.8, 0.502, 1)
+ChipCurrent/colors/font_hover_pressed_color = Color(1, 0.8, 0.502, 1)
+SlotCurrent/base_type = &"Button"
+SlotCurrent/styles/normal = SubResource("slot_current")
+SlotCurrent/styles/hover = SubResource("slot_current")
+SlotCurrent/styles/pressed = SubResource("slot_current")
+SlotCurrent/styles/hover_pressed = SubResource("slot_current")
+SlotCurrent/styles/disabled = SubResource("slot_current")
+SlotTarget/base_type = &"Button"
+SlotTarget/styles/normal = SubResource("slot_target")
+SlotTarget/styles/hover = SubResource("slot_hover")
+SlotTarget/styles/pressed = SubResource("slot_hover")
+SlotTarget/styles/hover_pressed = SubResource("slot_hover")
+SlotTarget/styles/disabled = SubResource("slot_target")
+SmallFact/base_type = &"Label"
+SmallFact/colors/font_color = Color(0.8, 0.7059, 0.5176, 1)
+SmallFact/constants/line_spacing = -3
+SmallFact/font_sizes/font_size = 19
+PlateTitle/base_type = &"Label"
+PlateTitle/colors/font_color = Color(1, 0.8, 0.502, 1)
+PlateTitle/constants/line_spacing = -6
+PlateTitle/font_sizes/font_size = 25
+PlateTitle/fonts/font = SubResource("font_strong")
