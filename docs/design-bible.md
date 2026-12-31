@@ -62,16 +62,22 @@ The third-person camera behind the player is the lens for everything else. Most 
 - **Attacks commit (settled):**
   - Movement is locked for the swing, with a short forward lunge (0.3–0.5 m) toward a locked target.
   - A dodge can cancel an attack only after its active frames.
-  - **A hit interrupts a light attack** while its blow hasn't landed: until it hits someone, or its clip's contact mark passes. **A heavy goes through** from 0.15 s after the press, when its clip has blended in and he's seen to be swinging. At most once a second, with the flinch; a dodge is never cancelled, and always open out of it (user, 2026-12-30).
-  - **Current:** met. The swing is the attack clip (light 0.43–0.5 s, heavy 1.07 s); the lunge is 0.4 m, over by the time the blow lands, only with a lock (`test_attack_commitment.gd`, `test_attack_interrupt.gd`, `test_blade_contact.gd`). A fight with two levies: `tests/scenarios/two_levies.json`.
-- **Fists (user, 2026-12-30):** with an empty weapon slot he jabs, crosses, and throws a hook as his heavy. They reach 1.0 m to a blade's 1.1 m and use 40% of his attack: 4, 6 and 8 at level 1, so even the hook does less than any blade's light swing. **Current:** met (`test_fists.gd`).
-- **Hitboxes sync to the animation:** a swing's hitbox opens within ±2 physics frames of the clip's contact frame (`atk_hitbox_sync`). **Current:** met for blades (`test_atk_hitbox_sync_blade`) and fists (`test_atk_hitbox_sync_fists`). From the press, a blade's light blow lands after 0.18 s, its heavy after 0.51 s.
+  - **A hit interrupts a light attack** while its blow hasn't landed: until it hits someone, or its clip's contact mark passes. At most once a second, with the flinch; a dodge is never cancelled, and always open out of it (user, 2026-12-30). A heavy is cut only while it charges, by every hit; **once he lets go, nothing stops it** (user, 2026-12-31).
+  - **Current:** met. The swing is the attack clip (light 0.43–0.5 s, a tapped heavy 1.2 s); the lunge is 0.4 m, over by the time the blow lands, only with a lock (`test_attack_commitment.gd`, `test_attack_interrupt.gd`, `test_blade_contact.gd`, `test_heavy_charge.gd`). A fight with two levies: `tests/scenarios/two_levies.json`.
+- **Fists (user, 2026-12-30):** with an empty weapon slot he jabs, crosses, and throws a hook as his heavy. They reach 1.0 m to a blade's 1.1 m and use 40% of his attack: 4, 6 and 8 at level 1, so even a tapped hook does less than any blade's light swing. The hook charges like a blade's heavy, to 14. **Current:** met (`test_fists.gd`).
+- **Hitboxes sync to the animation:** a swing's hitbox opens within ±2 physics frames of the clip's contact frame (`atk_hitbox_sync`). **Current:** met for blades (`test_atk_hitbox_sync_blade`) and fists (`test_atk_hitbox_sync_fists`). From the press, a blade's light blow lands after 0.18 s, its tapped heavy after 0.52 s; a full charge lands 0.12 s after he lets go.
 - **The light combo reads as three distinct hits:**
   - `Sword_Regular_A`, `B` and `C`, one per hit;
   - roughly 0.35–0.45 s per hit;
   - a 0.6 s window to chain.
   - **Current:** met. The next blow may start 0.28 s after the last was pressed, 0.34 s when it hit (hit-stop).
-- **The heavy attack has a visible windup** of 0.5–0.7 s before contact, and always staggers. **Current:** met, 0.51 s.
+- **The heavy attack charges (user, 2026-12-31):** hold to draw the blade overhead, let go to strike.
+  - **One button, as in Skyrim:** a click is a light blow, which begins on the press. A button still down after 0.15 s turns that wind-up into the charge. K is the heavy's own key, tapped or held. Right click is kept for the off hand.
+  - **Damage:** 1.75 times his attack let go at once, 3 times when full, 1 s after the press. A tap never kills a fresh enemy of his level; a full charge may.
+  - **It lands on the nearest enemy only.** Light blows sweep through everyone in reach. Otherwise one charge with the Iron Sword killed two levies at once.
+  - **It stays readable:** 0.5–0.7 s of windup even when tapped, one glint at his hand when it's full, no bar. It always staggers.
+  - **Heavies alone are never the best way to win.** `scripts/review/fight_sim.gd` plays seeded fights against two levies: opening with a charge and going on with lights wins fastest with either blade.
+  - **Current:** met (`test_heavy_charge.gd`, `test_hold_to_charge.gd`, `tests/scenarios/heavy_charge.json`).
 
 **Feedback on every hit:**
 - **Keep:** hit-stop (60 ms light, 120 ms heavy), the particle burst and the impact SFX.
