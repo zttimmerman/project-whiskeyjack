@@ -28,3 +28,7 @@ The light combo reads as three hits and the heavy is telegraphed (§3, proposed 
 ## Serves
 
 §3 light combo and heavy attack.
+
+## Outcome
+
+Three clips for the light combo (`attack_cut_1` to `_3`) and one for the heavy (`attack_cleave`, 1.07 s, was 2.0). The third blow and the heavy are both C's second swing, at different speeds, because its first can't be blended out of. The motion review ran; the judge didn't.
