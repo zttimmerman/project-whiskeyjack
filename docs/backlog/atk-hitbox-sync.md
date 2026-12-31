@@ -1,7 +1,7 @@
 ---
 id: atk-hitbox-sync
 title: "Open the player's hitbox on the clip's contact frame and check it"
-status: in-review
+status: done
 kind: feature
 targets: [atk_hitbox_sync]
 after: [player-attack-contact-frames]

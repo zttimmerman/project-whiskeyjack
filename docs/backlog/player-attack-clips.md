@@ -1,7 +1,7 @@
 ---
 id: player-attack-clips
 title: "Light combo as three distinct hits; a visible heavy windup"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: []
