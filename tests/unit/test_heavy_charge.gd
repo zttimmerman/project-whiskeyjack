@@ -221,3 +221,20 @@ func test_light_blows_do_more_in_the_same_time() -> void:
 		var took := (Engine.get_physics_frames() - from) / HZ + 0.12
 		assert_float(_player.hitbox.damage / took).is_less(0.9 * lights / seconds)
 		await _until_free()
+
+
+# An overhead blow comes down on one enemy, the nearest; a light one sweeps through both. With the iron sword one full
+# charge killed two levies at once, and nothing else was worth doing (scripts/review/fight_sim.gd)
+func test_a_heavy_lands_on_the_nearest_enemy_only() -> void:
+	_arm(LEVY_BLADE)
+	var far := _levy(_player.position + Vector3(0.45, 0, -1.25))
+	var near := _levy(_player.position + Vector3(-0.35, 0, -1.0))
+	await _frames(3)
+	for action: String in ["attack_light", "attack_heavy"]:
+		_landed.clear()
+		await _press(action)
+		await _until_free()
+		var struck: Array = _landed.map(func(blow: Dictionary) -> Node: return blow["who"])
+		assert_bool(struck.has(near)).override_failure_message(action).is_true()
+		assert_bool(struck.has(far)).override_failure_message(action).is_equal(action == "attack_light")
+		await _frames(20)
