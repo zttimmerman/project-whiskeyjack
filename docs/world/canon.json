@@ -1,6 +1,6 @@
 {
 	"about": "The only list of the world's names and their status. ci/lore_names.py explains the fields and checks them.",
-	"ordinary": ["HP", "XP", "LV"],
+	"ordinary": ["HP", "XP", "LV", "laced", "lantern", "studded"],
 	"after_reveal": [],
 	"names": [
 		{"name": "Tethrane", "status": "canon", "kind": "people", "source": "06-glossary.md"},
