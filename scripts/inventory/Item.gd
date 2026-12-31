@@ -13,6 +13,10 @@ enum Type { WEAPON, ARMOR, CONSUMABLE, KEY }
 @export var slot: String = ""
 ## The piece the hero shows while it's worn, one of data/gear/pieces.json's (scenes/player/GearModel.gd)
 @export var gear: String = ""
+## What he holds while it's in the weapon or off-hand slot: a scene from scripts/tools/make_held_props.gd
+@export var held: PackedScene
+## How it looks lying in the world, when it's neither worn nor held (scenes/items/DroppedItem.gd)
+@export var model: PackedScene
 
 
 # Returns true if the item was consumed (only for CONSUMABLE type).
