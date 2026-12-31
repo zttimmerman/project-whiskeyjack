@@ -1,27 +1,21 @@
 ---
 id: decide-heavy-attack
 title: "Is the blade's heavy attack right?"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: []
 phase: gameplay-2
 branch: null
 pr: null
-updated: 2026-12-30
+updated: 2026-12-31
 ---
-## Question
+## Goal
 
-After playing it (PR #124):
+Whether the heavy's look and strength are right, once the user had played it (PR #124).
 
-1. **Its look:** the heavy is the third light blow's motion, slower and with a longer wind-up. Is that enough, or should we look for another CC0 clip?
-2. **Its strength:** a hit can't cut it after 0.15 s, and on paper it also does more damage a second than the light combo (about 32 against 26). Does heavy-only play win too easily?
+## Outcome
 
-## Options
+Answered 2026-12-31. Its strength: "It's like one hit kill"; make it a charge-up attack. Its look: "a new animation yes". Both are `heavy-charge`.
 
-1. Keep it; or search the CC0 packs for an overhead blow
-2. Leave it; or lengthen its recovery, so a missed heavy is punished; or lower its damage
-
-## Recommendation
-
-Search for an overhead blow, since the two moves should read apart. If heavies win too easily, lengthen the recovery rather than cut the damage: commitment is what a heavy should cost.
+The same playtest: the blade now meets what it hits, and combat is "overall much better"; the dark red flash works; fists feel and look good but sound wrong (`hit-sounds`); double-click and the Line Shield work. The user hadn't noticed an interrupt, and asked why a hit didn't stop a heavy: that's by design, and `heavy-charge` makes it easier to see.

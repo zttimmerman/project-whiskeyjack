@@ -1,14 +1,14 @@
 ---
 id: hit-particles-look
-title: "Hit particles: their colour, and the freeze on the first one"
-status: proposed
+title: "Blood and bone on a hit, and no freeze on the first one"
+status: ready
 kind: fix
 targets: []
 after: [hit-feedback]
 phase: gameplay-2
 branch: null
 pr: null
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 ## Goal
 
@@ -18,7 +18,7 @@ The particle burst on a hit helps the hit read. Found in `hit-feedback`; both fa
 
 - The burst is flat grey squares: `HurtboxComponent` gives it a warm yellow, but the quads have no material that uses it
 - The first burst after a start freezes the game for about 0.11 s on the development Mac, while its shader compiles (later ones: 5 ms). Draw one unseen as the level opens, as `HitFlash.warm_up()` does
-- Whether flesh and bone should burst differently (blood, bone chips)
+- **Blood from the living, the hero included; bone chips and dust from the dead.** The user, 2026-12-31: "blood splatter, for both the PC and others that get hit". Short and dark, in the art bible's colours; no pools or stains yet
 
 ## Acceptance
 
