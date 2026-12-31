@@ -21,7 +21,7 @@ Stressed syllables are in CAPS. Check here before adding any name, and never bor
 17. **Reach** (REECH): a place a people makes by doing one thing for centuries, and the magic drawn from it; "to reach" is to use one.
 18. **Lowfire** (LOH-fire): the Reach of banked heat; the **Fire** school.
 19. **Kindle**: the player's first magic, a Fire ability on a cooldown.
-20. **the Palewatch** (PAIL-watch): the Reach of refused death, which raises the dead; the **Necromancy** school.
+20. **the Long Wake**: the Reach of refused death, which raises the dead; the **Necromancy** school.
 21. **Still-pool**: a ground patch where fallen levies rise again.
 22. **the Sleet**: the Reach of cold, used by mages and Charter lamps; the **Frost** school.
 23. **Understair** (UN-der-stair): the Reach of the Longsteps' stone; the **Earth** school.
