@@ -1,13 +1,13 @@
 ---
 id: line-shield
 title: "The son's shield looks like the Line's, and the player is told he has it"
-status: in-progress
+status: in-review
 kind: asset
 targets: []
 after: [held-weapon-follows-slot, decide-elders-shield-look]
 phase: gameplay-2
 branch: asset/line-shield
-pr: null
+pr: 121
 updated: 2026-12-30
 ---
 ## Goal
