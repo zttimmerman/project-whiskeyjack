@@ -231,6 +231,10 @@ Photos can't show movement, camera or feel. Those still need a build to play (th
 | 6. Fill a gap | the UAL2 tier with `Bow_*` clips, another CC0 pack, or Tripo presets (fallback) | outside the repo | a motion with real timing that neither pack has | the bow draw (open) | money or credits: always the user's call |
 | 7. Accept and record | nothing; a `docs/decisions.md` entry | — | not visible at gameplay distance, or not worth the cost | player knee creases (POC) | the user |
 
+**A short reaction over whatever is playing** (a flinch, a recoil) is laid over the pose, not played as a clip: 0.2 s is too short to blend a full-body clip in and out, and it would cut off the swing or the run. `scripts/combat/FlinchPose.gd` is a `SkeletonModifier3D` that adds how far a library clip has moved each upper-body bone from its own first frame; held props follow it. The clip needed 2.2 times its own motion to read at the gameplay camera.
+
+**A colour over a whole character for a moment** (a hit, a status) is each instance's `material_overlay` (`scripts/combat/HitFlash.gd`): it fits every material and changes none. Use one `.gdshader` file for it. A `StandardMaterial3D` made on the spot compiles its shader every time, a 0.1 s freeze, and even a shared shader freezes on its first draw, so `HitFlash.warm_up()` draws it unseen as the level opens. A `--fixed-fps` recording hides such freezes: time them in a normal run.
+
 **Blend times:** each character scene's AnimationPlayer sets `playback_default_blend_time` 0.2 s plus `blend_times` pairs (Godot 4 has no wildcards): dodge 0.18 s, attacks 0.15, stagger 0.15, death 0.18, the archer's attack→idle/run 0.25. Keep the blend into `dodge_roll` under about 0.19 s: a blend still running when the roll's Hips pass a half turn swings them back the short way. Enemy windups play the attack at speed 0 (`scripts/combat/AttackWindup.gd`), never `pause()`, which freezes the crossfade. `tests/unit/test_anim_blends.gd` holds every handover to `motion_handover_snap_mps`; after a clip swap, re-run it and the game-path pass.
 
 Rules:

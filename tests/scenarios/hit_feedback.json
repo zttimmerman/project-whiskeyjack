@@ -1,0 +1,29 @@
+{
+  "name": "hit_feedback",
+  "description": "Feedback on every hit (design bible §3): from the spawn, lock on to the Corridor A levy and let it come. Its first swing lands, he rolls through the second on i-frames, and answers with a three-hit combo. No other scenario has a blow meet his i-frames.",
+  "scene": "res://scenes/world/Level1.tscn",
+  "seed": 1,
+  "player": {"position": [0, 1, 0], "yaw_deg": -90, "pitch": -0.2},
+  "duration_frames": 540,
+  "steps": [
+    {"frame": 0, "action": "move_forward", "pressed": true},
+    {"frame": 5, "action": "lock_on", "pressed": true},
+    {"frame": 6, "action": "lock_on", "pressed": false},
+    {"frame": 20, "action": "move_forward", "pressed": false},
+    {"frame": 291, "action": "move_right", "pressed": true},
+    {"frame": 292, "action": "dodge", "pressed": true},
+    {"frame": 293, "action": "dodge", "pressed": false},
+    {"frame": 300, "action": "move_right", "pressed": false},
+    {"frame": 345, "action": "attack_light", "pressed": true},
+    {"frame": 346, "action": "attack_light", "pressed": false},
+    {"frame": 373, "action": "attack_light", "pressed": true},
+    {"frame": 374, "action": "attack_light", "pressed": false},
+    {"frame": 401, "action": "attack_light", "pressed": true},
+    {"frame": 402, "action": "attack_light", "pressed": false}
+  ],
+  "checks": [
+    {"id": "dodged_hit_effects", "target": [0, 0], "baseline": 0},
+    {"id": "landed_hits_unshown", "target": [0, 0], "baseline": 0},
+    {"id": "cam_player_in_frame", "target": [1.0, null], "baseline": 1.0, "tolerance": 0.05}
+  ]
+}

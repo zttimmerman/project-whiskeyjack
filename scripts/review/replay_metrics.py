@@ -361,6 +361,32 @@ def _dialogue_counts(check, events):
                       "quests": len(of(events, "quest", kind="started"))}, "detail": {"texts": lines}}
 
 
+def _dodged_hit_effects(check, events):
+    """What a blow met by i-frames still set off (§3: nothing): hit-stop, flash, flinch or damage, on its frame."""
+    blocks = of(events, "iframe_block")
+    if not blocks:
+        return {"value": None, "detail": {"note": "no blow met any i-frames"}}
+    found = []
+    for b in blocks:
+        same = [e for e in events if e["frame"] == b["frame"]]
+        mine = [e for e in same if e.get("target", e.get("actor")) == b["target"]
+                and e["event"] in ("hit_flash", "flinch", "damage_taken")]
+        # Time stops for everyone, so a hit-stop is this blow's only when nothing else landed on the frame
+        if not of(same, "damage_taken"):
+            mine += of(same, "hit_stop")
+        found += mine
+    return {"value": len(found), "detail": {"dodged": len(blocks), "effects": found[:10]}}
+
+
+def _landed_hits_unshown(check, events):
+    """Landed blows that didn't flash whoever took them (§3: feedback on every hit)."""
+    hits = [e for e in of(events, "damage_taken") if e.get("attacker") != "scripted"]
+    if not hits:
+        return {"value": None, "detail": {"note": "no blow landed"}}
+    unshown = [e for e in hits if not of(events, "hit_flash", frame=e["frame"], target=e["target"])]
+    return {"value": len(unshown), "detail": {"landed": len(hits), "unshown": [e["frame"] for e in unshown][:10]}}
+
+
 def _frame_stamps(check, events):
     """Probe events (tests/replay/probe/frame_probe.gd) whose stamp isn't their tick minus one."""
     probes = of(events, "probe")
@@ -396,6 +422,9 @@ METRICS = {
     "reach_distance_m": _reach_distance,
     # Not a §9 target ID: a conversation ran once, to its end (tests/scenarios/talk_to_idrenna.json)
     "dialogue_counts": _dialogue_counts,
+    # Not §9 target IDs: §3's feedback on every hit, and on no dodged one (tests/scenarios/hit_feedback.json)
+    "dodged_hit_effects": _dodged_hit_effects,
+    "landed_hits_unshown": _landed_hits_unshown,
     # Not a design target: the harness's own frame stamps (tests/scenarios/replay_frame_stamps.json)
     "replay_frame_stamps": _frame_stamps,
 }

@@ -1,6 +1,13 @@
 class_name HurtboxComponent
 extends Area3D
 
+## A blow landed and took `amount` HP; not sent for one met by i-frames
+signal hurt(hitbox: HitboxComponent, amount: int)
+
+const HitFlash := preload("res://scripts/combat/HitFlash.gd")
+const HIT_STOP_LIGHT := 0.06
+const HIT_STOP_HEAVY := 0.12
+
 # Owner node must have a CharacterStats node or property accessible
 @export var stats: CharacterStats
 
@@ -30,6 +37,8 @@ func _on_hitbox_entered(area: Area3D) -> void:
 		return
 	if not stats:
 		return
+	if stats.current_hp <= 0:
+		return  # a body lies there for a while; blows on it aren't hits
 
 	var hp_before := stats.current_hp
 	stats.take_damage(hitbox.damage)
@@ -45,6 +54,8 @@ func _on_hitbox_entered(area: Area3D) -> void:
 				"max_hp": stats.max_hp
 			}
 		)
+	GameManager.trigger_hit_stop(HIT_STOP_HEAVY if hitbox.is_heavy else HIT_STOP_LIGHT)
+	HitFlash.flash(get_parent())
 	_spawn_hit_particles()
 	AudioManager.play_sfx_at(impact_sfx, global_position)
 
@@ -56,6 +67,7 @@ func _on_hitbox_entered(area: Area3D) -> void:
 		if push_dir.length_squared() > 0.001:
 			push_dir = push_dir.normalized()
 		body.velocity += push_dir * hitbox.knockback_force
+	hurt.emit(hitbox, hp_before - stats.current_hp)
 
 
 func _spawn_hit_particles() -> void:

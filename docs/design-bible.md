@@ -76,7 +76,8 @@ The third-person camera behind the player is the lens for everything else. Most 
   - a **hit flash** on the target, 0.08–0.12 s;
   - a **health bar** on the locked or recently damaged enemy;
   - a **player flinch** when hit, 0.2 s, at most one per second, so you can't be stun-locked.
-- **Hit-stop and hit effects never fire on a dodged (i-framed) hit.** **Current:** they do.
+  - **Current:** met (`test_hit_feedback.gd`, `test_enemy_health_bars.gd`). The flash lasts 0.1 s on the clock, through the hit-stop. The bar stays 4 s after a hit. The flinch holds his feet, and keeps an attack pressed in it until it ends; a swing or a roll under way goes on, and he can always dodge.
+- **Hit-stop and hit effects never fire on a dodged (i-framed) hit.** **Current:** met (`dodged_hit_effects` in the `hit_feedback` replay). Nor on a corpse, and an arrow he rolls through flies on.
 
 **Enemy tells and fairness (pillar 1):**
 - **Melee tell:** at least 0.5 s of readable windup before an attack becomes active (`enemy_melee_telegraph`). The pose must be visible from the gameplay camera. **Current:** 0.6 s (`Sword_Attack` with a short hold on the raised blade).
