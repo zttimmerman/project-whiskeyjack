@@ -164,6 +164,13 @@ func test_what_he_hits_for_is_what_the_menu_says() -> void:
 	assert_int(player.inventory.attack_with(player.stats)).is_equal(10)
 
 
+# The jab-to-roll handover is measured from the first moment he can roll
+func test_he_cant_roll_before_the_handover_is_measured() -> void:
+	var measured: Dictionary = preload("res://scripts/review/game_path.gd").NO_ROLL_BEFORE
+	await _press("attack_light")
+	assert_float(player._attack_timer).is_greater_equal(measured["attack_jab"] - 2.0 / HZ)
+
+
 func test_a_fist_makes_no_sword_sound() -> void:
 	await _press("attack_light")
 	assert_bool(player._sfx_swing.playing).is_false()

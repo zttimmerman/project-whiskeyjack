@@ -59,7 +59,7 @@ static func drop(item: Item, inventory: Inventory, stats: CharacterStats) -> boo
 
 
 ## What the main action would lead to, with nothing changed: {"stats": CharacterStats after it, "slot": the slot it
-## fills or empties, or "", "replaces": the Item it would push out, or null}
+## fills or empties, or "", "replaces": the Item it would push out, or null, "attack": what he'd hit for}
 static func preview(item: Item, inventory: Inventory, stats: CharacterStats) -> Dictionary:
 	var stats_after: CharacterStats = stats.duplicate()  # a copy has no listeners
 	var after: Inventory = inventory.duplicate()
@@ -71,7 +71,7 @@ static func preview(item: Item, inventory: Inventory, stats: CharacterStats) -> 
 	if slot.is_empty():
 		slot = slot_of(item, after)
 		replaces = inventory.equipment.get(slot)
-	return {"stats": stats_after, "slot": slot, "replaces": replaces}
+	return {"stats": stats_after, "slot": slot, "replaces": replaces, "attack": after.attack_with(stats_after)}
 
 
 static func _numbers(stats: CharacterStats) -> Array:

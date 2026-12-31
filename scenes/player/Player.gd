@@ -8,10 +8,12 @@ const WorldRay := preload("res://scripts/combat/WorldRay.gd")
 const InteractFinder := preload("res://scripts/interaction/InteractFinder.gd")
 const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 const FlinchPose := preload("res://scripts/combat/FlinchPose.gd")
-## A hit holds his feet and his next attack this long, at most this often, so he can't be stun-locked (§3). A swing or
-## a roll under way goes on, and he can always dodge
+## A hit holds his feet and his next attack this long, at most this often, so he can't be stun-locked (§3). It cuts a
+## light attack short while its blow hasn't landed; a roll goes on, and he can always dodge
 const FLINCH_TIME := 0.2
 const FLINCH_INTERVAL := 1.0
+## A heavy goes through a hit from here on: its clip has blended in (blend_times, 0.15 s), so he's seen to be swinging
+const HEAVY_COMMIT_TIME := 0.15
 const SIGHT_HEIGHT := 0.8  # lock-on sight runs between both bodies at this height, as EventLog.line_of_sight
 const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull mask (value 2 = layer 2)
 
@@ -39,6 +41,8 @@ const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull m
 @export var combo_window: float = 0.6  # seconds before light combo resets
 @export var attack_active_time: float = 0.2  # light hitbox active duration (seconds)
 @export var heavy_active_time: float = 0.35  # heavy hitbox active duration (seconds)
+@export var fist_active_time: float = 0.17  # how long a punch's hitbox is open, from its clip's contact mark
+@export var fist_reach: float = 0.8  # a punch's hitbox goes no further out than this: the hook lunges past a blade
 ## Forward lunge toward a locked target on each swing, spread over its active frames (§3: 0.3-0.5 m)
 @export var attack_lunge_distance: float = 0.4
 
@@ -46,6 +50,7 @@ const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull m
 @onready var camera_rig: Node3D = $CameraRig
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var hitbox: HitboxComponent = $HitboxComponent
+@onready var fist_hitbox: HitboxComponent = $FistHitbox
 @onready var _sfx_swing: AudioStreamPlayer3D = $SFXSwing
 @onready var _sfx_footstep: AudioStreamPlayer3D = $SFXFootstep
 # The model may have no clips yet (animation comes from the shared library)
@@ -79,7 +84,11 @@ var _cam_pitch: float = -0.2
 
 var _combo_index: int = 0
 var _combo_timer: float = 0.0
-var _attack_timer: float = 0.0
+var _attack_timer: float = 0.0  # until this attack's hitbox closes; until then no other attack or dodge starts
+var _attack_elapsed: float = 0.0
+var _contact_time: float = 0.0  # the attack clip's contact mark, seconds after the press
+var _blow_landed: bool = false
+var _fist_socket: String = ""  # the hand a punch comes from, while its hitbox waits to open or is open
 # The swing (its attack clip) locks movement; a lunge toward a locked target runs over its active frames
 var _swing_timer: float = 0.0
 var _lunge_timer: float = 0.0
@@ -99,8 +108,9 @@ func _ready() -> void:
 	camera_rig.update_view(0.0, _cam_yaw, _cam_pitch, null)
 	if stats:
 		stats.died.connect(die)
-	if is_instance_valid(hitbox):
-		hitbox.hit.connect(_on_hitbox_hit)
+	for blow: HitboxComponent in [hitbox, fist_hitbox]:
+		if is_instance_valid(blow):
+			blow.hit.connect(_on_hitbox_hit.bind(blow))
 	if is_instance_valid(hurtbox):
 		hurtbox.hurt.connect(_on_hurt)
 	HitFlash.warm_up(self)
@@ -322,19 +332,20 @@ func _can_act() -> bool:
 
 
 func _can_attack() -> bool:
-	return _is_armed() and _can_act() and _attack_timer <= 0.0
+	return _can_act() and _attack_timer <= 0.0
 
 
 func _try_attack(attack: StringName) -> void:
 	if not _can_attack():
 		return
-	if attack == &"attack_heavy":
+	if not _is_armed():
+		_punch(attack == &"attack_heavy")
+	elif attack == &"attack_heavy":
 		_attack_heavy()
 	else:
 		_attack_light()
 
 
-# An empty hand has nothing to swing
 func _is_armed() -> bool:
 	return inventory == null or inventory.equipment["weapon"] != null
 
@@ -528,8 +539,9 @@ func _toggle_inventory() -> void:
 # ── Combat ────────────────────────────────────────────────────────────────────
 
 
-func _on_hitbox_hit(_target: Node, _damage: int) -> void:
-	if hitbox.is_heavy:
+func _on_hitbox_hit(_target: Node, _damage: int, blow: HitboxComponent) -> void:
+	_blow_landed = true
+	if blow.is_heavy:
 		camera_shake(0.05, 0.3)
 
 
@@ -538,11 +550,30 @@ func _on_hurt(_hitbox: HitboxComponent, _amount: int) -> void:
 		return
 	_flinch_timer = FLINCH_TIME
 	_flinch_wait = FLINCH_INTERVAL
+	if _swing_timer > 0.0 and _can_be_cut():
+		_cut_attack()
 	if _flinch_pose:
 		_flinch_pose.progress = 0.0
 		_flinch_pose.active = true
 	if EventLog.enabled:
 		EventLog.log_event("flinch", {"actor": EventLog.label(self), "duration_s": FLINCH_TIME})
+
+
+# A light attack until its blow lands or its contact mark has passed; a heavy only until it's committed
+func _can_be_cut() -> bool:
+	var is_heavy := fist_hitbox.is_heavy if _fist_socket else hitbox.is_heavy
+	return not _blow_landed and _attack_elapsed < (HEAVY_COMMIT_TIME if is_heavy else _contact_time) - 0.0001
+
+
+func _cut_attack() -> void:
+	_swing_timer = 0.0
+	_lunge_timer = 0.0
+	_combo_index = 0
+	_combo_timer = 0.0
+	_close_hitboxes()
+	_playing_oneshot = false  # back to standing, at the default blend
+	if EventLog.enabled:
+		EventLog.log_event("attack_cut", {"actor": EventLog.label(self)})
 
 
 func is_flinching() -> bool:
@@ -575,16 +606,30 @@ func camera_shake(intensity: float, duration: float) -> void:
 
 
 func _tick_attack(delta: float) -> void:
+	_attack_elapsed += delta
 	if _attack_timer > 0.0:
 		_attack_timer -= delta
 		if _attack_timer <= 0.0:
-			if is_instance_valid(hitbox):
-				hitbox.deactivate()
+			_close_hitboxes()
+		elif _fist_socket:
+			var fist := to_local(_socket_position(_fist_socket))
+			fist.z = maxf(fist.z, -fist_reach)
+			fist_hitbox.position = fist
+			if not fist_hitbox.is_active() and _attack_elapsed >= _contact_time - 0.0001:
+				fist_hitbox.activate()
 
 	if _combo_timer > 0.0:
 		_combo_timer -= delta
 		if _combo_timer <= 0.0:
 			_combo_index = 0
+
+
+func _close_hitboxes() -> void:
+	_attack_timer = 0.0
+	_fist_socket = ""
+	for blow: HitboxComponent in [hitbox, fist_hitbox]:
+		if is_instance_valid(blow) and blow.is_active():
+			blow.deactivate()
 
 
 func _attack_light() -> void:
@@ -633,10 +678,57 @@ func _attack_heavy() -> void:
 	_start_swing(heavy_active_time)
 
 
+# Fists: jab, then cross, which does half again as much; or a hook that does twice as much, still less than any blade's
+# light swing. The blow is on the fist, from the clip's contact mark on. There's no CC0 sound for the throw yet
+func _punch(heavy: bool) -> void:
+	var base := inventory.attack_with(stats) if stats else 3
+	var is_cross := not heavy and _combo_index % 2 == 1
+	fist_hitbox.damage = base * 2 if heavy else (base + base / 2 if is_cross else base)
+	fist_hitbox.knockback_force = 5.0 if heavy else 2.0
+	fist_hitbox.is_heavy = heavy
+	_fist_socket = "hand_r" if heavy or is_cross else "hand_l"
+	if EventLog.enabled:
+		EventLog.log_event(
+			"attack_started",
+			{
+				"actor": EventLog.label(self),
+				"kind": "heavy" if heavy else "light",
+				"combo_index": 0 if heavy else int(is_cross),
+				"damage": fist_hitbox.damage,
+				"unarmed": true
+			}
+		)
+	var clip := "attack_hook" if heavy else ("attack_cross" if is_cross else "attack_jab")
+	_play_anim(clip, true)
+	_attack_timer = _contact_of(clip) + fist_active_time
+	_start_swing(_attack_timer)
+	_combo_timer = 0.0 if heavy else combo_window
+	_combo_index = 0 if heavy or is_cross else 1
+
+
+# When a clip's blow lands, or 0 for one that isn't marked
+func _contact_of(clip_name: String) -> float:
+	if not _anim_player or not _anim_player.has_animation(clip_name):
+		return 0.0
+	var clip := _anim_player.get_animation(clip_name)
+	return clip.get_marker_time("contact") if clip.has_marker("contact") else 0.0
+
+
+func _socket_position(socket: String) -> Vector3:
+	var skeleton := _flinch_pose.get_parent() as Skeleton3D if _flinch_pose else null
+	var bone := skeleton.find_bone(socket_map.get_bone(socket)) if skeleton and socket_map else -1
+	if bone == -1:
+		return hitbox.global_position
+	return skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin
+
+
 # Attacks commit (§3, §11 decision 3): input moves him nowhere until the attack clip ends, and with a
 # lock he lunges attack_lunge_distance toward the target over the active frames. Call after the clip plays.
 func _start_swing(active_time: float) -> void:
 	_swing_timer = active_time
+	_attack_elapsed = 0.0
+	_blow_landed = false
+	_contact_time = _contact_of(_anim_player.current_animation) if _anim_player else 0.0
 	if _anim_player and _anim_player.is_playing() and _anim_player.current_animation.begins_with("attack"):
 		_swing_timer = maxf(
 			_anim_player.current_animation_length / maxf(_anim_player.get_playing_speed(), 0.01), active_time

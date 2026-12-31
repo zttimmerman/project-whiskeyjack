@@ -12,6 +12,8 @@ const RULES := "res://data/gear/slots.json"
 const STARTING_CLOTHES: Array[String] = ["gambeson", "trousers", "greaves", "belt"]
 ## The blade in his hand at the start. It was part of his model once, so it adds nothing to his own attack
 const STARTING_WEAPON := "levy_blade"
+## What's left of his attack with nothing in his weapon slot. A share, so his own attack and every save stay as they are
+const UNARMED_SHARE := 0.4
 
 static var _rules := {}
 
@@ -92,6 +94,11 @@ func get_held() -> Dictionary:
 		if item and item.held:
 			held[sockets[slot]] = item.held
 	return held
+
+
+## What his light attack hits for: his whole attack with a weapon, UNARMED_SHARE of it with his fists
+func attack_with(stats: CharacterStats) -> int:
+	return stats.attack if equipment["weapon"] else roundi(stats.attack * UNARMED_SHARE)
 
 
 ## Puts the blade he starts with in his pack and in his hand. `counted` as in dress(): a hand that's taken keeps what it

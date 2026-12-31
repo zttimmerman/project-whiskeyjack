@@ -73,6 +73,38 @@ const HANDOVERS := [
 	["attack_light", "idle_guard"],
 	["attack_heavy", "idle_guard"],
 	["dodge_roll", "idle_guard"],
+	["idle", "attack_jab"],
+	["run", "attack_jab"],
+	["idle_guard", "attack_jab"],
+	["dodge_roll", "attack_jab"],
+	["attack_jab", "idle"],
+	["attack_jab", "run"],
+	["attack_jab", "idle_guard"],
+	["attack_jab", "dodge_roll"],
+	["attack_jab", "death"],
+	["idle", "attack_cross"],
+	["run", "attack_cross"],
+	["idle_guard", "attack_cross"],
+	["dodge_roll", "attack_cross"],
+	["attack_cross", "idle"],
+	["attack_cross", "run"],
+	["attack_cross", "idle_guard"],
+	["attack_cross", "dodge_roll"],
+	["attack_cross", "death"],
+	["idle", "attack_hook"],
+	["run", "attack_hook"],
+	["idle_guard", "attack_hook"],
+	["dodge_roll", "attack_hook"],
+	["attack_hook", "idle"],
+	["attack_hook", "run"],
+	["attack_hook", "idle_guard"],
+	["attack_hook", "dodge_roll"],
+	["attack_hook", "death"],
+	["attack_jab", "attack_cross"],
+	["attack_cross", "attack_jab"],
+	["attack_jab", "attack_hook"],
+	["attack_cross", "attack_hook"],
+	["attack_hook", "attack_jab"],
 ]
 # One-shot handovers the game makes before the clip ends (measured at LOOP_PHASES, not at the finish)
 const CUTS := [
@@ -87,8 +119,32 @@ const CUTS := [
 	["attack_heavy", "attack_light"],
 	["attack_light", "death"],
 	["attack_heavy", "death"],
+	["attack_jab", "dodge_roll"],
+	["attack_jab", "death"],
+	["attack_cross", "dodge_roll"],
+	["attack_cross", "death"],
+	["attack_hook", "dodge_roll"],
+	["attack_hook", "death"],
+	["attack_jab", "attack_cross"],
+	["attack_cross", "attack_jab"],
+	["attack_jab", "attack_hook"],
+	["attack_cross", "attack_hook"],
+	["attack_hook", "attack_jab"],
+	["attack_light", "idle"],
+	["attack_light", "idle_guard"],
+	["attack_jab", "idle"],
+	["attack_jab", "idle_guard"],
+	["attack_cross", "idle"],
+	["attack_cross", "idle_guard"],
+	["attack_hook", "idle"],
+	["attack_hook", "idle_guard"],
+	["attack_heavy", "idle"],
+	["attack_heavy", "idle_guard"],
 ]
 const LOOP_PHASES := [0.25, 0.5, 0.75, 1.0]
+# Seconds into a clip before which the game refuses the roll out of it (test_fists.gd holds the player to it). Measured
+# from there on: with the arm still flying out, the fist's own speed would count as a snap
+const NO_ROLL_BEFORE := {"attack_jab": 0.34}
 const AFTER_BLEND_FRAMES := 3
 const SETTLE_FRAMES := 3
 const SKIP_SETTINGS := ["libraries", "root_node", "script"]
@@ -188,7 +244,9 @@ static func measure_pair(
 		own[limb] = maxf(steady[from].get(limb, 0.0), steady[to].get(limb, 0.0))
 	var phased := lib.get_animation(from).loop_mode != Animation.LOOP_NONE or [from, to] in CUTS
 	var worst := {}
-	for phase in LOOP_PHASES if phased else [-1.0]:
+	var earliest: float = NO_ROLL_BEFORE.get(from, 0.0) / lib.get_animation(from).length if to == "dodge_roll" else 0.0
+	for at: float in LOOP_PHASES if phased else [-1.0]:
+		var phase := maxf(at, earliest) if phased else at
 		var r := _handover(holder, model, lib, from, to, phase, settings, fps, own, windup, lm)
 		if worst.is_empty() or r["snap_excess_mps"] > worst["snap_excess_mps"]:
 			worst = r
