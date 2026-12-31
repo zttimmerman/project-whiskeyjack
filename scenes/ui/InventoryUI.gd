@@ -7,6 +7,9 @@ extends Control
 ## The slots are whatever Inventory.equipment holds. A new one needs a symbol (scripts/tools/ui_symbols.py) and, to
 ## stand where it belongs, a line in BODY_PLACES and SLOT_KINDS.
 ## An item's name keeps to 30 characters and its description to 120, so the plate holds the fullest one.
+## By mouse: a click looks, a double-click does the item's main action or empties a slot, and dragging puts on and takes
+## off (InventoryDrag.gd). Nothing is dropped into the world by dragging: the two halves fill the screen, so the only
+## place outside them is a rim of a few pixels, where it would happen by accident.
 ## Keys are polled, as in DialogueUI: replays and automated playtests reach only Input polling.
 
 const PackList := preload("res://scripts/inventory/PackList.gd")
@@ -70,6 +73,8 @@ const SLOT_KINDS := {
 const PAGE := 7
 const SLOT_SIZE := 60.0
 const EMPTY_SLOT_ALPHA := 0.32  # of the symbol in it
+const UNFIT_ALPHA := 0.35  # of a slot the dragged item doesn't go in
+const SLOT_REACH := 5.0  # pixels round a slot where a drop still counts: under half the gap between two
 
 var _player: Node = null
 var _inventory: Inventory = null
@@ -86,8 +91,12 @@ var _slot_filter := ""  # a slot's name while the list shows what fits it; it ov
 var _on_man := false  # the marked thing is a slot on the right, not an item on the left
 var _slot := ""
 var _pointed_slot := ""  # under the mouse
+var _before_slot_click := []  # what the pack showed, for a second click that means the slot and not the pack
 var _new_items := {}  # picked up since the menu last closed; not saved, so a loaded game starts with none
 
+@onready var _pack: Control = %Pack
+@onready var _carried: Control = %Carried
+@onready var _drag: Control = %Drag
 @onready var _pack_key: Label = %PackKey
 @onready var _pack_title: Label = %PackTitle
 @onready var _man_key: Label = %ManKey
@@ -128,6 +137,10 @@ func _ready() -> void:
 	(%CloseAction as Button).pressed.connect(_close)
 	_show_all.pressed.connect(_set_filter.bind(PackList.ALL))
 	(%PageHint as Label).text = "Skip %d" % PAGE
+	_drag.set("judge", _judge_drop)
+	_drag.connect(&"began", _on_drag_began)
+	_drag.connect(&"dropped", _on_dropped)
+	_drag.connect(&"ended", _on_drag_ended)
 	# Wait one frame so Player has finished _ready() and populated starting items
 	await get_tree().process_frame
 	_connect_player()
@@ -151,7 +164,12 @@ func get_current_item() -> Item:
 	return _shown[_current] if _current >= 0 and _current < _shown.size() else null
 
 
-## The item rows, top to bottom
+## The items listed, top to bottom
+func get_shown() -> Array[Item]:
+	return _shown
+
+
+## Their rows
 func get_rows() -> Array[Button]:
 	return _rows
 
@@ -235,6 +253,7 @@ func _read_keys() -> void:
 
 
 func _close() -> void:
+	_drag.call("reset")
 	visible = false
 	_new_items.clear()
 	_hero.call("clear")
@@ -244,13 +263,16 @@ func _close() -> void:
 
 # Closing keys come as events (PROCESS_MODE_ALWAYS, so they arrive while paused)
 func _input(event: InputEvent) -> void:
-	if visible and (event.is_action_pressed("open_inventory") or event.is_action_pressed("pause")):
+	if visible and event.is_action_pressed("pause") and get_viewport().gui_is_dragging():
+		_drag.call("reset")
+		get_viewport().set_input_as_handled()
+	elif visible and (event.is_action_pressed("open_inventory") or event.is_action_pressed("pause")):
 		_close()
 		get_viewport().set_input_as_handled()
 
 
 func _physics_process(_delta: float) -> void:
-	if not visible:
+	if not visible or get_viewport().gui_is_dragging():
 		return
 	if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("ui_accept"):
 		_do_main_action()
@@ -404,6 +426,104 @@ func _is_guarded() -> bool:
 	return Engine.get_physics_frames() - _moved_itself_frame < GUARD_FRAMES
 
 
+# ── By mouse ──────────────────────────────────────────────────────────────────
+
+
+static func _is_double_click(event: InputEvent) -> bool:
+	var click := event as InputEventMouseButton
+	return click != null and click.button_index == MOUSE_BUTTON_LEFT and click.pressed and click.double_click
+
+
+# The first click marked it already
+func _on_row_input(event: InputEvent, item: Item) -> void:
+	if _is_double_click(event) and get_current_item() == item and not _on_man:
+		_act()
+
+
+func _on_slot_clicked(slot: String) -> void:
+	_before_slot_click = [_filter, _slot_filter, _on_man, _slot, get_current_item()]
+	_choose_slot(slot)
+
+
+# The first click narrowed the pack to this slot, which a second one didn't mean: the pack goes back as it was
+func _on_slot_input(event: InputEvent, slot: String) -> void:
+	var worn: Item = _inventory.equipment[slot]
+	if not _is_double_click(event) or worn == null or _before_slot_click.is_empty():
+		return
+	_filter = _before_slot_click[0]
+	_slot_filter = _before_slot_click[1]
+	_on_man = _before_slot_click[2]
+	_slot = _before_slot_click[3]
+	_refresh_list(_before_slot_click[4])
+	_before_slot_click = []
+	_take_off(worn)
+
+
+func _take_off(worn: Item) -> void:
+	if Actions.act(worn, _inventory, _stats):
+		_refresh()
+		_hero.call("show_model", _player)
+
+
+# Whether letting go of `item` at `at` does something, and if not, why, unless he only put it back: [bool, String]
+func _judge_drop(item: Item, from_slot: String, at: Vector2) -> Array:
+	var slot := _slot_at(at)
+	if not from_slot.is_empty():
+		var elsewhere := not slot.is_empty() and slot != from_slot
+		return [_pack.get_global_rect().has_point(at), _goes_in(from_slot) if elsewhere else ""]
+	if slot.is_empty() and not _hero.get_global_rect().has_point(at):
+		return [false, ""]
+	var fits := _inventory.slot_for(item)
+	var action := Actions.main_action(item, _inventory, _stats)
+	if fits.is_empty():
+		var usable := action == Actions.Kind.USE
+		return [false, "You can't wear this." + (" Double-click to use it." if usable else "")]
+	if not slot.is_empty() and slot != fits:
+		return [false, _goes_in(fits)]
+	if action == Actions.Kind.UNEQUIP:
+		return [false, "You're wearing it already."]
+	return [action == Actions.Kind.EQUIP, "" if action == Actions.Kind.EQUIP else _note_for(item, action, null)]
+
+
+func _goes_in(slot: String) -> String:
+	return "This goes in the %s slot." % slot.capitalize().to_lower()
+
+
+func _slot_at(at: Vector2) -> String:
+	for slot: String in _slot_rows:
+		if (_slot_rows[slot] as Button).get_global_rect().grow(SLOT_REACH).has_point(at):
+			return slot
+	return ""
+
+
+func _on_drag_began(item: Item, from_slot: String) -> void:
+	if from_slot.is_empty():
+		_on_man = false
+		_mark(_shown.find(item), false)
+	else:
+		_carried.theme_type_variation = &"WellLit"
+	var can_wear := from_slot.is_empty() and Actions.main_action(item, _inventory, _stats) == Actions.Kind.EQUIP
+	for slot: String in _slot_rows:
+		var fits := can_wear and slot == _inventory.slot_for(item)
+		var cell: Button = _slot_rows[slot]
+		cell.theme_type_variation = &"SlotCurrent" if fits else &"SlotCell"
+		cell.modulate.a = 1.0 if fits else UNFIT_ALPHA
+
+
+func _on_drag_ended() -> void:
+	_carried.theme_type_variation = &"Well"
+	for slot: String in _slot_rows:
+		(_slot_rows[slot] as Button).modulate.a = 1.0
+	_mark_slots("" if _on_man else _slot_in_question())
+
+
+func _on_dropped(item: Item, from_slot: String) -> void:
+	if not from_slot.is_empty():
+		_take_off(item)
+	elif Actions.act(item, _inventory, _stats):
+		_after_action(item)
+
+
 # ── The list ──────────────────────────────────────────────────────────────────
 
 
@@ -443,7 +563,7 @@ func _refresh_list(keep: Item) -> void:
 
 func _build_filters() -> void:
 	_clear(_filter_row)
-	_filter_row.add_child(_label(KeyNames.for_action("camera_left", &"ui_left"), &"KeyCap"))
+	_filter_row.add_child(_filter_cap("camera_left", &"ui_left", -1))
 	for kind: int in FILTERS:
 		var chip := Button.new()
 		chip.text = FILTERS[kind]
@@ -451,9 +571,18 @@ func _build_filters() -> void:
 		chip.theme_type_variation = &"ChipCurrent" if _slot_filter.is_empty() and kind == _filter else &"Chip"
 		chip.pressed.connect(_set_filter.bind(kind))
 		_filter_row.add_child(chip)
-	_filter_row.add_child(_label(KeyNames.for_action("camera_right", &"ui_right"), &"KeyCap"))
+	_filter_row.add_child(_filter_cap("camera_right", &"ui_right", 1))
 	for part: Control in _filter_row.get_children():
 		part.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+
+func _filter_cap(action: StringName, not_on: StringName, step: int) -> Button:
+	var cap := Button.new()
+	cap.text = KeyNames.for_action(action, not_on)
+	cap.focus_mode = Control.FOCUS_NONE
+	cap.theme_type_variation = &"KeyCapButton"
+	cap.pressed.connect(_step_filter.bind(step))
+	return cap
 
 
 func _add_item_row(item: Item) -> void:
@@ -462,8 +591,10 @@ func _add_item_row(item: Item) -> void:
 	row.pressed.connect(
 		func() -> void:
 			_on_man = false
-			_mark(index)
+			_mark(index, false)
 	)
+	row.gui_input.connect(_on_row_input.bind(item))
+	_drag.call("make_draggable", row, item, "")
 	var parts := row.get_child(0)
 	var dot := _label("•" if _new_items.has(item) else "", &"Better")
 	dot.custom_minimum_size.x = 12
@@ -489,12 +620,14 @@ func _tag_for(item: Item) -> String:
 	return "  ".join(parts)
 
 
-func _mark(index: int) -> void:
+# With the mouse the list stays where it is: a second click on a row half out of view must find it again
+func _mark(index: int, scroll := true) -> void:
 	_current = clampi(index, 0, _shown.size() - 1) if not _shown.is_empty() else -1
 	for i in _rows.size():
 		_set_marked(_rows[i], i == _current and not _on_man)
 	_show_detail()
-	_scroll_to_current()
+	if scroll:
+		_scroll_to_current()
 
 
 # After the layout: a row has no place before it
@@ -625,7 +758,10 @@ func _slot_cell(slot: String) -> Button:
 	cell.focus_mode = Control.FOCUS_NONE
 	cell.custom_minimum_size = Vector2.ONE * SLOT_SIZE
 	cell.set_meta(&"slot", slot)
-	cell.pressed.connect(_choose_slot.bind(slot))
+	cell.pressed.connect(_on_slot_clicked.bind(slot))
+	cell.gui_input.connect(_on_slot_input.bind(slot))
+	if worn:
+		_drag.call("make_draggable", cell, worn, slot)
 	cell.mouse_entered.connect(_point_at_slot.bind(slot))
 	cell.mouse_exited.connect(_point_at_slot.bind(""))
 	var picture := TextureRect.new()

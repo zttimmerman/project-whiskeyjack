@@ -29,3 +29,10 @@ The user, 2026-12-30, after playing `inventory-at-scale`: "we should make invent
 ## Serves
 
 `inventory-at-scale`, loot and traders.
+
+## Outcome
+
+- Everything in the scope works, tested by real mouse events in both window sizes. What the keys do is unchanged, except that they wait while something is dragged, and Escape then lets go instead of closing
+- **Dropping into the world by dragging is left out.** The two halves fill the screen, so all that's outside them is a rim of 6 pixels, where it would only happen by accident. X and the Drop button stay
+- **The hints don't switch with the device.** The keys on the buttons are clickable anyway, and one line at the foot of the pack says what the mouse can do
+- An item that isn't worn is refused with the reason, also over the hero: a potion is drunk by a double-click, not by dragging it onto him

@@ -82,7 +82,7 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.549, 0.349, 0.2, 0.16)
+bg_color = Color(0.549, 0.349, 0.2, 0.24)
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="row_current"]
@@ -266,6 +266,27 @@ border_width_bottom = 2
 border_color = Color(0.2902, 0.1647, 0.06275, 1)
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="well_lit"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.549, 0.349, 0.2, 0.16)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7804, 0.1216, 0.07843, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="key_hover"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 2.0
+bg_color = Color(0.549, 0.349, 0.2, 1)
+anti_aliasing = false
+
 [resource]
 default_font = SubResource("font_text")
 default_font_size = 23
@@ -437,3 +458,17 @@ PlateTitle/colors/font_color = Color(0.2902, 0.1647, 0.06275, 1)
 PlateTitle/constants/line_spacing = -6
 PlateTitle/font_sizes/font_size = 25
 PlateTitle/fonts/font = SubResource("font_strong")
+WellLit/base_type = &"PanelContainer"
+WellLit/styles/panel = SubResource("well_lit")
+KeyCapButton/base_type = &"Button"
+KeyCapButton/font_sizes/font_size = 18
+KeyCapButton/fonts/font = SubResource("font_strong")
+KeyCapButton/colors/font_color = Color(0.8, 0.7059, 0.5176, 1)
+KeyCapButton/colors/font_hover_color = Color(0.8, 0.7059, 0.5176, 1)
+KeyCapButton/colors/font_pressed_color = Color(0.8, 0.7059, 0.5176, 1)
+KeyCapButton/colors/font_hover_pressed_color = Color(0.8, 0.7059, 0.5176, 1)
+KeyCapButton/styles/normal = SubResource("key")
+KeyCapButton/styles/hover = SubResource("key_hover")
+KeyCapButton/styles/pressed = SubResource("key_hover")
+KeyCapButton/styles/hover_pressed = SubResource("key_hover")
+KeyCapButton/styles/disabled = SubResource("key")

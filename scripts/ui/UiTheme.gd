@@ -8,7 +8,8 @@ extends RefCounted
 ## For full-screen menus: MenuPanel (the outer panel with narrower margins), HeadingQuiet (the title of the part he
 ## isn't in), Chip and ChipCurrent (one of a row of filters), Plate (raised leather, for what tells about the marked
 ## thing), and on it PlateTitle, Inset (a dark field), BetterBig and WorseBig, SmallFact; SlotCell, SlotCurrent and
-## SlotTarget (a square gear slot: plain, the one he's on, the one the marked item goes in).
+## SlotTarget (a square gear slot: plain, the one he's on, the one the marked item goes in); WellLit (a well something
+## dragged may go in), KeyCapButton (a key cap to click).
 ## In play, iron only: EnemyHealth (the thin bar over an enemy).
 ##
 ## How a menu works, after DialogueUI and InventoryUI: it marks the current row itself (FOCUS_NONE, or Enter acts
