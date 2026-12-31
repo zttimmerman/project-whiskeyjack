@@ -5,4 +5,4 @@
 [node name="HeldArmingSword" type="Node3D" unique_id=177619]
 
 [node name="Prop" type="Node3D" parent="." unique_id=1991025507 instance=ExtResource("1_ho5pd")]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.105, 0.08, 0.02)
+transform = Transform3D(-4.222196e-08, 0.9659258, 0.25881904, -1, -4.371139e-08, 0, 1.131334e-08, -0.25881904, 0.9659258, -0.1014, 0.08, 0.0472)
