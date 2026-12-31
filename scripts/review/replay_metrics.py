@@ -159,8 +159,11 @@ def _ranged_telegraph(check, events):
 def _hitbox_sync(check, events):
     contact_frames = check.get("contact_frames") or {}
     swings = []
-    for start in of(events, "attack_started", actor=PLAYER):
-        opens = [e for e in of(events, "hitbox_open", actor=PLAYER) if e["frame"] >= start["frame"]]
+    starts = of(events, "attack_started", actor=PLAYER)
+    for i, start in enumerate(starts):
+        # Up to the next swing: one that a hit cut never opens
+        until = starts[i + 1]["frame"] if i + 1 < len(starts) else float("inf")
+        opens = [e for e in of(events, "hitbox_open", actor=PLAYER) if start["frame"] <= e["frame"] < until]
         if not opens:
             continue
         swing = {"kind": start.get("kind"), "press": start["frame"], "open": opens[0]["frame"]}
@@ -180,6 +183,11 @@ def _hitbox_sync(check, events):
     return {"value": max(s["open"] - s["press"] for s in swings), "measurable": False,
             "detail": {"measured_against": "press", "swings": len(swings),
                        "note": "no contact frames marked; value is hitbox open minus press, in frames"}}
+
+
+def _attacks_cut(check, events):
+    thrown = of(events, "attack_started", actor=PLAYER)
+    return {"value": len(of(events, "attack_cut", actor=PLAYER)), "detail": {"thrown": len(thrown)}}
 
 
 def _hp_cost(check, events):
@@ -425,6 +433,8 @@ METRICS = {
     # Not §9 target IDs: §3's feedback on every hit, and on no dodged one (tests/scenarios/hit_feedback.json)
     "dodged_hit_effects": _dodged_hit_effects,
     "landed_hits_unshown": _landed_hits_unshown,
+    # Not a §9 target ID: §3's rule that a hit cuts a light attack on its way (tests/scenarios/two_levies.json)
+    "attacks_cut": _attacks_cut,
     # Not a design target: the harness's own frame stamps (tests/scenarios/replay_frame_stamps.json)
     "replay_frame_stamps": _frame_stamps,
 }

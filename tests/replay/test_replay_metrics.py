@@ -81,6 +81,24 @@ class FixtureLevy1v1(unittest.TestCase):
         self.assertIsNone(r["value"])
 
 
+class PlayerAttacksCut(unittest.TestCase):
+    """A hit cuts a swing before its hitbox opens, and the next one lands on its mark."""
+    EVENTS = [ev(10, "attack_started", actor="Player", kind="light", contact_frame=21),
+              ev(15, "attack_cut", actor="Player"),
+              ev(60, "attack_started", actor="Player", kind="light", contact_frame=71),
+              ev(72, "hitbox_open", actor="Player", heavy=False, damage=8)]
+
+    def test_atk_hitbox_sync_skips_a_cut_swing(self):
+        r = rm.compute({"id": "atk_hitbox_sync"}, self.EVENTS)
+        self.assertEqual(r["value"], 1)
+        self.assertEqual(r["detail"]["swings"], 1)
+
+    def test_attacks_cut_counts_them(self):
+        r = rm.compute({"id": "attacks_cut"}, self.EVENTS)
+        self.assertEqual(r["value"], 1)
+        self.assertEqual(r["detail"]["thrown"], 2)
+
+
 def cam(frame, in_view=True, visible=1.0, inside=False, wall=0.1, target=None, t_in_view=True, t_visible=1.0,
         distance=5.0, occlusion=0.0):
     """A camera sample, as scripts/review/camera_probe.gd logs it; target=None is unlocked."""

@@ -30,7 +30,7 @@
   "checks": [
     {"id": "ttk_player_frontfile", "enemy": "EnemyCorridorA", "target": [3, 4], "baseline": 4},
     {"id": "enemy_melee_telegraph", "target": [0.5, null], "baseline": 0.6},
-    {"id": "atk_hitbox_sync", "target": [-2, 2], "baseline": 0},
+    {"id": "atk_hitbox_sync", "target": [-2, 2], "baseline": 1},
     {"id": "cam_player_in_frame", "target": [1.0, null], "baseline": 1.0, "tolerance": 0.05},
     {"id": "cam_wall_fill", "target": [null, 0.6], "baseline": 0.25, "tolerance": 0.05},
     {"id": "cam_melee_occlusion", "target": [null, 0.25], "baseline": 0.0688, "tolerance": 0.05},

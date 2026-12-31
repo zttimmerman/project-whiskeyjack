@@ -1,0 +1,43 @@
+{
+  "name": "two_levies",
+  "description": "A normal fight with the blade against Level 1's two central-room levies (design bible §3: a hit interrupts a light attack before it lands). He throws his first blow as a levy's is coming in and is cut, then waits for openings and kills both. The inputs were recorded from a bot. It fails if light attacks can no longer be cut, or if being cut once loses the fight.",
+  "scene": "res://scenes/world/Level1.tscn",
+  "seed": 1,
+  "player": {"position": [13, 1, 0], "yaw_deg": -90, "pitch": -0.2},
+  "remove": ["EnemyCorridorA", "ArcherCentral", "ArcherCorridorB", "EnemyExit1", "EnemyExit2"],
+  "duration_frames": 400,
+  "steps": [
+    {"frame": 1, "action": "move_forward", "pressed": true},
+    {"frame": 1, "action": "lock_on", "pressed": true},
+    {"frame": 2, "action": "lock_on", "pressed": false},
+    {"frame": 38, "action": "move_forward", "pressed": false},
+    {"frame": 69, "action": "attack_light", "pressed": true},
+    {"frame": 70, "action": "attack_light", "pressed": false},
+    {"frame": 96, "action": "attack_light", "pressed": true},
+    {"frame": 97, "action": "attack_light", "pressed": false},
+    {"frame": 117, "action": "attack_light", "pressed": true},
+    {"frame": 118, "action": "attack_light", "pressed": false},
+    {"frame": 138, "action": "attack_light", "pressed": true},
+    {"frame": 139, "action": "attack_light", "pressed": false},
+    {"frame": 158, "action": "attack_light", "pressed": true},
+    {"frame": 159, "action": "attack_light", "pressed": false},
+    {"frame": 170, "action": "move_forward", "pressed": true},
+    {"frame": 260, "action": "attack_light", "pressed": true},
+    {"frame": 261, "action": "attack_light", "pressed": false},
+    {"frame": 263, "action": "move_forward", "pressed": false},
+    {"frame": 281, "action": "attack_light", "pressed": true},
+    {"frame": 282, "action": "attack_light", "pressed": false},
+    {"frame": 302, "action": "attack_light", "pressed": true},
+    {"frame": 303, "action": "attack_light", "pressed": false},
+    {"frame": 322, "action": "attack_light", "pressed": true},
+    {"frame": 323, "action": "attack_light", "pressed": false}
+  ],
+  "checks": [
+    {"id": "attacks_cut", "target": [1, 1], "baseline": 1},
+    {"id": "atk_hitbox_sync", "target": [-2, 2], "baseline": 1},
+    {"id": "ttk_player_frontfile", "enemy": "EnemyCentral1", "target": [3, 4], "baseline": 4},
+    {"id": "ttk_player_frontfile", "enemy": "EnemyCentral2", "target": [3, 4], "baseline": 4},
+    {"id": "enc_first_fight_hp_cost", "target": [null, 0.2], "baseline": 0.09},
+    {"id": "landed_hits_unshown", "target": [0, 0], "baseline": 0}
+  ]
+}
