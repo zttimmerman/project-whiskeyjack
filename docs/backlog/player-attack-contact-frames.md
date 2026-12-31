@@ -1,7 +1,7 @@
 ---
 id: player-attack-contact-frames
 title: "Measure the player's attack contact frames at the blade's furthest reach"
-status: in-review
+status: done
 kind: feature
 targets: [atk_hitbox_sync]
 after: []

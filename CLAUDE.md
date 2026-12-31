@@ -160,7 +160,7 @@ Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blende
 - Three buses created at startup, **Music**, **SFX** and **UI**, all routed to Master
 - `play_music(stream)` (looping OGG on Music, started in each world scene's `_ready()`), `stop_music()`, `play_ui(stream)` (one-shot on UI), `play_sfx_at(stream, world_position)` (a temporary, self-freeing `AudioStreamPlayer3D` on SFX)
 - Audio files are `.ogg` in `assets/audio/`, assigned through `.tscn` ext_resources
-- Footsteps are timer-based in Player (0.4 s, on the floor, lateral speed > 0.5); the sword swing fires at `hitbox.activate()` in `_attack_light()` and `_attack_heavy()`
+- Footsteps are timer-based in Player (0.4 s, on the floor, lateral speed > 0.5); the sword swing starts 0.2 s before its clip's `contact` mark, where the hitbox opens (`_tick_blow()`)
 
 ---
 
@@ -319,7 +319,7 @@ The `addons/godot_ai` editor plugin (pinned v4.3.0) lets Claude drive a running 
 - **No armatures, painted weights or keyframes by hand or through an MCP.** The only exceptions are deterministic steps or committed scripts: rigid rebinding, skirt reweighting, scripted keyframe clips, and weight transfer onto clothing shells. When each applies is in the asset-pipeline skill → Rigging rules.
 - **Human-shaped characters use a humanoid skeleton that maps onto `SkeletonProfileHumanoid`.** If a model has none, stop and ask the user how it should be rigged. Creatures keep their own rig, with a limb map (asset-pipeline skill).
 - **Never write bone names in scripts, scenes or call sites:** they live in the rig's `SocketMap` (`data/rigs/<rig>_sockets.tres`), and props attach through `held_props`.
-- **Clip names the game code plays:** player `idle`, `idle_guard`, `run`, `dodge_roll`, `attack_light`, `attack_heavy`, `death`; enemies `idle`, `run`, `attack`, `stagger`, `death`.
+- **Clip names the game code plays:** player `idle`, `idle_guard`, `run`, `dodge_roll`, `attack_cut_1` to `_3`, `attack_cleave` (the heavy), `attack_jab`, `attack_cross`, `attack_hook`, `death`; enemies `idle`, `run`, `attack`, `stagger`, `death`.
 
 ### Blender → Godot Integration Gotchas
 

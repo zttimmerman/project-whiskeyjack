@@ -1,7 +1,7 @@
 ---
 id: the-long-wake
 title: "Rename the Reach to the Long Wake, and write in the user's answers on the climax and endings"
-status: in-review
+status: done
 kind: docs
 targets: []
 after: [world-ages-and-reaches]
@@ -28,3 +28,7 @@ The user renamed the Palewatch and answered the open world questions on 2026-12-
 ## Serves
 
 `docs/world/08-ages.md`, and every quest and line written from it.
+
+## Outcome
+
+PR #123. The rename, the user's answers, the reworded endings and a drawing of the climax; the open ideas are in `decide-world-names`.
