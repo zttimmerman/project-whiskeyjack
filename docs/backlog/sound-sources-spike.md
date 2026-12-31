@@ -1,13 +1,13 @@
 ---
 id: sound-sources-spike
 title: "Where the game gets its sounds: free libraries, or generated"
-status: in-progress
+status: in-review
 kind: spike
 targets: []
 after: []
 phase: gameplay-2
 branch: docs/sound-sources
-pr: null
+pr: 129
 updated: 2026-12-31
 ---
 ## Goal
