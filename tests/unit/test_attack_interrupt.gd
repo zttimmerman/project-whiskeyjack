@@ -40,7 +40,9 @@ func test_a_light_attack_that_landed_goes_on() -> void:
 	_levy(_player.position + Vector3(0, 0, -1.1))
 	await _frames(3)
 	await _press("attack_light")
-	await _frames(2)
+	for _i in 30:  # until its contact mark
+		if _landed.is_empty():
+			await _frames(1)
 	assert_int(_landed.size()).is_equal(1)
 	await _strike(_player.position)
 	assert_int(_landed.size()).is_equal(2)
