@@ -1,14 +1,14 @@
 ---
 id: player-attack-clips
 title: "Light combo as three distinct hits; a visible heavy windup"
-status: proposed
+status: in-progress
 kind: feature
 targets: []
 after: []
 phase: gameplay-2
-branch: null
+branch: feature/blade-contact
 pr: null
-updated: 2026-10-08
+updated: 2026-12-30
 ---
 ## Goal
 

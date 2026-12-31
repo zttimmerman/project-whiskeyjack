@@ -1,14 +1,14 @@
 ---
 id: atk-hitbox-sync
 title: "Open the player's hitbox on the clip's contact frame and check it"
-status: ready
+status: in-progress
 kind: feature
 targets: [atk_hitbox_sync]
 after: [player-attack-contact-frames]
 phase: gameplay-2
-branch: null
+branch: feature/blade-contact
 pr: null
-updated: 2026-10-02
+updated: 2026-12-30
 ---
 ## Goal
 

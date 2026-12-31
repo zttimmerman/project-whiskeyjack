@@ -49,7 +49,7 @@ const FINGERS := ["Thumb", "Index", "Middle", "Ring", "Little"]
 # code name -> [pack, clip, options]. Options: loop (bool), speed (playback multiplier baked in),
 # trim ([start, end] seconds of the source), in_place (bool: hold Hips/Root horizontal position at
 # the first frame, so a clip with travel baked in (Death01 falls backward) plays on the spot),
-# then (a clip of the same pack to play on into, from its first frame; not with trim),
+# then (a clip of the same pack to play on into, from its first frame; a trim counts on into it),
 # fingers (bool: keep the finger rotations, for characters with finger bones),
 # posture (a name from POSTURES: a body carried differently from the pack's, the same on every frame).
 const LIBRARIES := {
@@ -61,8 +61,21 @@ const LIBRARIES := {
 		"run": ["UAL1", "Jog_Fwd_Loop", {"loop": true, "speed": 0.82, "fingers": true}],
 		# roll core fitted into the 0.5 s dodge
 		"dodge_roll": ["UAL1", "Roll", {"trim": [0.12, 1.02], "speed": 1.8, "fingers": true}],
+		# The pack's whole swings. Nothing plays them: his body and clothes are built and measured in them (the briefs)
 		"attack_light": ["UAL2", "Sword_Regular_A", {"fingers": true}],
 		"attack_heavy": ["UAL2", "Sword_Regular_C", {"fingers": true}],
+		# What he plays, cut from those: the light combo's three blows, each landing under 0.2 s after the press, and the
+		# heavy. C holds two swings: the first is the third light blow, the second, with its long wind-up, is the heavy
+		"attack_cut_1":
+		[
+			"UAL2",
+			"Sword_Regular_A",
+			{"trim": [2.0 / 30.0, 15.0 / 30.0], "then": "Sword_Regular_A_Rec", "fingers": true}
+		],
+		"attack_cut_2": ["UAL2", "Sword_Regular_B", {"trim": [2.0 / 30.0, 15.0 / 30.0], "fingers": true}],
+		"attack_cut_3": ["UAL2", "Sword_Regular_C", {"trim": [15.0 / 30.0, 30.0 / 30.0], "fingers": true}],
+		"attack_cleave":
+		["UAL2", "Sword_Regular_C", {"trim": [9.0 / 30.0, 33.0 / 30.0], "speed": 0.75, "fingers": true}],
 		# With nothing in his hand. Trimmed so a blow lands 0.17 s after the press, and to end back in his guard
 		"attack_jab": ["UAL1", "Punch_Jab", {"trim": [0.0, 0.8], "fingers": true}],
 		"attack_cross": ["UAL1", "Punch_Cross", {"trim": [0.07, 0.8], "fingers": true}],
@@ -158,9 +171,13 @@ const POSTURES := {
 # markers (shifted by its trim, scaled by its speed). "tell" is the anticipation pose an enemy holds
 # through its windup (BaseEnemy), "contact" the strike or the release. Measured on the Barrow-levy
 # from RightHand speed: the wind-back ends where the hand starts to accelerate, contact is the peak.
+# The hero's blades are measured at the tip instead: contact is its furthest reach within 0.35 m of his centre line.
+# A list holds one mark per swing in the clip; a trimmed clip gets the first that's left in it.
 # A clip swap re-measures them here; the windup lengths are gameplay constants and don't move with it.
 const MARKERS := {
-	"Sword_Regular_A": {"tell": 0.17, "contact": 0.25},  # the player's light attack (for atk_hitbox_sync)
+	"Sword_Regular_A": {"tell": 0.17, "contact": 0.25},
+	"Sword_Regular_B": {"contact": 0.25},
+	"Sword_Regular_C": {"contact": [0.2, 0.683]},
 	# The hero's punches: the arm is all but straight. The hook's fist covers 1 m in 0.03 s, so its mark is just after
 	"Punch_Jab": {"contact": 0.17},
 	"Punch_Cross": {"contact": 0.23},
@@ -320,9 +337,11 @@ func _clip(pack: String, clip: String, opts: Dictionary) -> Animation:
 			_fail("build_animation_library: %s, posture %s: %s" % [clip, opts["posture"], error])
 	var marks: Dictionary = MARKERS.get(clip, {})
 	for mark: String in marks:
-		var at: float = (float(marks[mark]) - t0) / speed
-		if at >= 0.0 and at <= out.length:
-			out.add_marker(mark, at)
+		for source_s: float in marks[mark] if marks[mark] is Array else [marks[mark]]:
+			var at := (source_s - t0) / speed
+			if at >= 0.0 and at <= out.length:
+				out.add_marker(mark, at)
+				break
 	var file := "res://data/animations/clips/%s.res" % key
 	var err := ResourceSaver.save(out, file)
 	print("CLIP ", file, " length %.2f s, %d tracks, err %d" % [out.length, out.get_track_count(), err])
