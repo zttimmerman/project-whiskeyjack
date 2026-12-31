@@ -2,7 +2,7 @@
 id: gear-second-light-blow
 title: "Measure the hero's clothes in his second light blow"
 status: proposed
-kind: tooling
+kind: chore
 targets: []
 after: []
 phase: gameplay-2
