@@ -178,7 +178,7 @@ func test_flash_lasts_a_tenth_of_a_second() -> void:
 
 
 func test_a_landed_hit_stops_time_and_shows() -> void:
-	var before := _effects()
+	var effects_before := _effects()
 	var hp: int = _player.stats.current_hp
 	await _strike(_player.position)
 	assert_int(_player.stats.current_hp).is_less(hp)
@@ -187,7 +187,7 @@ func test_a_landed_hit_stops_time_and_shows() -> void:
 
 
 func test_a_dodged_hit_does_nothing() -> void:
-	var before := _effects()
+	var effects_before := _effects()
 	var hp: int = _player.stats.current_hp
 	await _press_dodge()
 	var landed: Array[Node] = []
@@ -222,7 +222,7 @@ func test_a_blow_on_a_corpse_does_nothing() -> void:
 	var levy := _levy(Vector3(5, BODY_Y, 0))
 	levy.die()
 	levy.stats.current_hp = 0
-	var before := _effects()
+	var effects_before := _effects()
 	await _strike(levy.position, ENEMY_HURT_LAYER)
 	assert_bool(_flashing(levy)).is_false()
 	assert_float(Engine.time_scale).is_equal(1.0)
