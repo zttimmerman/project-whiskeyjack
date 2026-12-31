@@ -3,8 +3,10 @@ extends Node
 # Photos of the hero's gear (scripts/gear/gear.py photos runs it), in the crypt room under its own lights and the
 # player's fill light: the game's own player, changing clothes between photos. `today` is the one-mesh hero the user
 # approved.
-#   gear_photos.tscn -- <out dir> [stand] [move] [close] [bare] [only=<outfit>]
+#   gear_photos.tscn -- <out dir> [stand] [move] [close] [collar] [bare] [cost] [only=<outfit>]
 # <outfit>_<shot>.png, one outfit for each allowed full set of data/gear/pieces.json; play_* is the game's own camera.
+# `collar` follows his neck through every clip, from behind and both sides. `cost`, only when asked for, takes no
+# photos: it prints the time to draw him, against the one-mesh hero, and to change his clothes.
 
 const HeldProps := preload("res://scripts/combat/HeldProps.gd")
 const ROOM := "res://scenes/world/crypt/CryptRoom.tscn"
@@ -44,6 +46,11 @@ const MOVES := [
 	["dodge_roll", 0.3],
 	["dodge_roll", 0.5]
 ]
+const PLAYED := ["idle", "idle_guard", "run", "dodge_roll", "attack_light", "attack_heavy", "death"]
+const COLLAR_TIMES := 4  # spread over each clip
+const COLLAR_VIEWS := [["back", PI], ["side", PI / 2], ["far_side", -PI / 2], ["over_shoulder", PI - 0.8]]
+const NECK_AT := Vector3(0, 1.5, 0)  # in the rest pose
+const CROWD := 24  # one hero costs too little to measure
 const MOVE_VIEWS := [["front", 0.5], ["back", PI - 0.5], ["side", PI / 2]]
 const BARE := {
 	"bare_chest": ["gear_trousers", "gear_low_boots"],
@@ -71,7 +78,7 @@ func _ready() -> void:
 			only = word.trim_prefix("only=")
 			sets.erase(word)
 	if sets.is_empty():
-		sets = PackedStringArray(["stand", "move", "close", "bare"])
+		sets = PackedStringArray(["stand", "move", "close", "collar", "bare"])
 	_find_outfits()
 	var room := (load(ROOM) as PackedScene).instantiate()
 	add_child(room)
@@ -97,6 +104,8 @@ func _ready() -> void:
 		if "close" in sets:
 			for shot: Array in CLOSE:
 				await _take(outfit, shot)
+		if "collar" in sets:
+			await _collar(outfit)
 		if "move" in sets:
 			for i in MOVES.size():
 				for view: Array in MOVE_VIEWS:
@@ -108,7 +117,100 @@ func _ready() -> void:
 			_dress(outfit)
 			for shot: Array in STAND:
 				await _take(outfit, shot)
+	if "cost" in sets:
+		await _cost()
 	get_tree().quit()
+
+
+func _collar(outfit: String) -> void:
+	for clip in CLIPS.get_animation_list():
+		if clip not in PLAYED:
+			continue
+		for i in COLLAR_TIMES:
+			var seconds := CLIPS.get_animation(clip).length * (i + 0.5) / COLLAR_TIMES
+			for view: Array in COLLAR_VIEWS:
+				await _place(view[1], clip, seconds)
+				var neck := _neck()
+				_camera.look_at_from_position(neck + Vector3(0, 0.2, 1.0), neck, Vector3.UP)
+				await _save("%s_collar_%s_%d_%s" % [outfit, clip, i, view[0]], _camera, 0.75)
+			await _play("%s_collar" % outfit, clip, seconds)
+
+
+# Where the bone nearest his neck is now; bone names stay in the SocketMap
+func _neck() -> Vector3:
+	var skeleton := _model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var nearest := 0
+	for bone in skeleton.get_bone_count():
+		var away := skeleton.get_bone_global_rest(bone).origin.distance_to(NECK_AT)
+		if away < skeleton.get_bone_global_rest(nearest).origin.distance_to(NECK_AT):
+			nearest = bone
+	return skeleton.global_transform * skeleton.get_bone_global_pose(nearest).origin
+
+
+func _cost() -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = 0
+	await _place(-PI, "run", 0.2)
+	(_player.get_node("CameraRig/Camera3D") as Camera3D).current = true
+	var dressed: String = _outfits.keys()[1]
+	for turn in 3:
+		for way: String in ["nobody", "today", dressed]:
+			_today.visible = false
+			_model.visible = false
+			var crowd := _make_crowd(way)
+			await _measure("COST %d x %s, round %d" % [crowd.size(), way, turn])
+			for copy in crowd:
+				copy.free()
+	var changes := _outfits.values().slice(1)
+	var spent: Array[float] = []
+	for i in 200:
+		var worn: Array[String] = []
+		worn.assign(changes[i % changes.size()])
+		var from := Time.get_ticks_usec()
+		_model.wear(worn)
+		spent.append((Time.get_ticks_usec() - from) / 1000.0)
+		await get_tree().process_frame
+	print("SWAP first %.2f ms" % spent[0])
+	spent.sort()
+	print("SWAP median %.2f ms, worst %.2f ms of %d" % [spent[100], spent[199], spent.size()])
+
+
+func _make_crowd(outfit: String) -> Array[Node]:
+	if outfit != "nobody":
+		_dress(outfit)
+	var from := _today if outfit == "today" else _model
+	var crowd: Array[Node] = []
+	for i in 0 if outfit == "nobody" else CROWD:
+		var copy := from.duplicate(0) as Node3D
+		for node in copy.find_children("*", "Skeleton3D", true, false):  # as HeroView does
+			node.owner = copy
+			node.unique_name_in_owner = true
+		_player.get_parent().add_child(copy)
+		copy.visible = true
+		copy.global_position = Vector3(-2.5 + (i % 6), 0.05, -0.5 - 1.1 * floori(i / 6.0))
+		var animator: AnimationPlayer = copy.get_node("AnimationPlayer")
+		animator.play(&"run")
+		animator.seek(0.07 * i, true)
+		crowd.append(copy)
+	_today.visible = false
+	_model.visible = false
+	return crowd
+
+
+func _measure(label: String) -> void:
+	var viewport := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(viewport, true)
+	var frame: Array[float] = []
+	var cpu: Array[float] = []
+	for f in 500:
+		var from := Time.get_ticks_usec()
+		await RenderingServer.frame_post_draw
+		if f >= 150:
+			frame.append((Time.get_ticks_usec() - from) / 1000.0)
+			cpu.append(RenderingServer.viewport_get_measured_render_time_cpu(viewport))
+	frame.sort()
+	cpu.sort()
+	print("%s: frame %.2f ms, render CPU %.3f ms" % [label, frame[175], cpu[175]])
 
 
 # One piece for every slot that has any, in each combination
