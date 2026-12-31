@@ -1,13 +1,13 @@
 ---
 id: stillreach-again
 title: "Rename the Long Wake back to Stillreach"
-status: in-progress
+status: in-review
 kind: docs
 targets: []
 after: [the-long-wake]
 phase: C
 branch: docs/stillreach-again
-pr: null
+pr: 126
 updated: 2026-12-31
 ---
 ## Goal
