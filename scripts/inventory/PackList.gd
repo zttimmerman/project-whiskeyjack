@@ -24,17 +24,9 @@ static func for_slot(slot: String, inventory: Inventory) -> Array[Item]:
 	return _sorted(inventory, func(item: Item) -> bool: return slot_for(item) == slot)
 
 
-## The slot an item would go in, or "". Asked of an Inventory by equipping it on an empty one, so the rule stays there
+## The slot an item would go in, or "". The rule is Inventory's; this asks it without one at hand
 static func slot_for(item: Item) -> String:
-	var trial := Inventory.new()
-	# gear-to-ship gives Inventory this question itself: a belt can't be equipped on an empty one. Then only this stays
-	if trial.has_method(&"slot_for"):
-		return trial.call(&"slot_for", item)
-	trial.equip_item(item, CharacterStats.new())
-	for slot: String in trial.equipment:
-		if trial.equipment[slot] == item:
-			return slot
-	return ""
+	return Inventory.new().slot_for(item)
 
 
 ## What wearing it instead would add to its kind's own number, a weapon's attack or armour's defence. 0 for what's worn

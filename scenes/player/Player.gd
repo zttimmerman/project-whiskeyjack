@@ -98,6 +98,15 @@ func _ready() -> void:
 		_anim_player.animation_finished.connect(_on_animation_finished)
 		_play_anim("idle")
 	_populate_starting_items()
+	if inventory:
+		inventory.equipment_changed.connect(func(_slot: String, _item: Item) -> void: show_gear())
+	show_gear()
+
+
+## Puts what his slots hold on his model. A loaded save fills them without a signal
+func show_gear() -> void:
+	if inventory and $PlayerModel.has_method("wear"):
+		$PlayerModel.wear(inventory.get_gear())
 
 
 func _populate_starting_items() -> void:
@@ -109,6 +118,9 @@ func _populate_starting_items() -> void:
 		inventory.add_item(sword)
 	if potion:
 		inventory.add_item(potion)
+	inventory.dress(stats)
+	for spare: String in ["tunic_wool", "low_boots"]:
+		inventory.add_item(load("res://data/items/%s.tres" % spare))
 
 
 func _input(event: InputEvent) -> void:

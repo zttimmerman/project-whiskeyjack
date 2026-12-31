@@ -14,6 +14,12 @@ const FILL := 0.94  # of the picture, by the model's longer side
 const MODELS := {
 	"sword_iron": ["res://assets/meshes/crypt_sword.glb", 0.0, -45.0],
 	"potion_health": ["res://assets/meshes/crypt_bottle.glb", 20.0, -14.0],
+	"gambeson": ["res://assets/meshes/gear_gambeson.glb", -58.0, 0.0],
+	"tunic_wool": ["res://assets/meshes/gear_tunic.glb", -45.0, 0.0],
+	"trousers": ["res://assets/meshes/gear_trousers.glb", -20.0, 0.0],
+	"greaves": ["res://assets/meshes/gear_greaves.glb", -35.0, 0.0],
+	"low_boots": ["res://assets/meshes/gear_low_boots.glb", -35.0, 0.0],
+	"belt": ["res://assets/meshes/gear_belt.glb", -20.0, 0.0],
 }
 
 var _view: SubViewport

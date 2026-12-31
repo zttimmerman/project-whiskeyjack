@@ -1,0 +1,29 @@
+# The body the hero wears his gear on (scripts/gear/, the asset-pipeline skill -> Clothes the hero can take off).
+# Budget from docs/art-bible.md, its only source.
+asset_id: hero_body
+type: character
+source: gear
+slot: body
+hides: []
+brief: |
+  The player under his clothes: line_soldier's own head, hair and hands on one nude figure in shorts, cut into regions
+  that a piece of gear switches off.
+triangle_budget: 8300
+outfit_triangle_budget: 20000
+# line_soldier's face
+face: {age: 0.08}
+texture_size: 1024
+skeleton: assets/shared_body/male_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/player_library.tres
+animations: [idle, idle_guard, run, dodge_roll, attack_light, attack_heavy, death]
+palette: [Garrison Teal, Saddle Leather]
+# Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
+parts:
+  - {part: head, keep: 0.85, stubble: true}
+  - {part: bare_body, keep: 0.35}
+  - {part: bare_arms, keep: 0.6}
+  - {part: hair_parted, keep: 0.8, dye: dark_hair}
+  - {part: brows, keep: 0.3, dye: dark_hair}
+  - {part: eyes, keep: 0.5}

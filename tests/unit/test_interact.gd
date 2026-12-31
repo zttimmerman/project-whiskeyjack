@@ -192,6 +192,8 @@ func test_the_prompt_names_the_key_and_the_person() -> void:
 	add_child(auto_free(npc))
 	var prompt := _prompt()
 	await _frames(3)
+	await get_tree().process_frame  # it looks on a drawn frame, and three physics frames can fall in one
+	await get_tree().process_frame
 	assert_bool(prompt.visible).is_true()
 	assert_str((prompt.get_node("%Key") as Label).text).is_equal("F")
 	assert_str((prompt.get_node("%Action") as Label).text).is_equal("Talk to Idrenna")

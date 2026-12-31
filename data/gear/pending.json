@@ -1,0 +1,47 @@
+{
+	"why": "Percent of him, all small (docs/backlog/gambeson-collar.md). The gambeson's collar is clean in photos of every clip. What's left: a look into the hood's open top, under a skirt and into the low boots, the skirt over the belt as he dies, the trousers over the greaves standing still, and the vest at the hood's edge and the belt as he rolls. The tunic's one is 0.025 over, since its sleeve tabs came off.",
+	"outfits": {
+		"gambeson+trousers+greaves+belt": {
+			"attack_light": {
+				"inside": 0.981
+			},
+			"death": {
+				"cloth": 2.079
+			},
+			"dodge_roll": {
+				"cloth": 2.628
+			},
+			"idle": {
+				"cloth": 0.844
+			},
+			"run": {
+				"inside": 0.873
+			}
+		},
+		"gambeson+trousers+low_boots+belt": {
+			"attack_heavy": {
+				"inside": 2.569
+			},
+			"attack_light": {
+				"inside": 1.082
+			},
+			"death": {
+				"cloth": 2.188
+			},
+			"idle": {
+				"inside": 0.641
+			},
+			"idle_guard": {
+				"inside": 0.821
+			},
+			"run": {
+				"inside": 0.955
+			}
+		},
+		"tunic+trousers+low_boots+belt": {
+			"run": {
+				"inside": 0.757
+			}
+		}
+	}
+}

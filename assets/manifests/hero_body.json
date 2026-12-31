@@ -1,0 +1,885 @@
+{
+  "asset_id": "hero_body",
+  "stages": {
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-31T00:49:13+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/hero_body.yaml",
+          "sha256": "ff9a73cfe1518cc0bc1e8474baf540d78c4fe1acbacb790c28b9d35ba5aa2f0a"
+        },
+        {
+          "path": "assets/briefs/hero_body.yaml",
+          "sha256": "ff9a73cfe1518cc0bc1e8474baf540d78c4fe1acbacb790c28b9d35ba5aa2f0a"
+        },
+        {
+          "path": "assets/shared_body/male_skeleton.glb",
+          "sha256": "abd5b0907b7b44d5bd3aee5e377c411113b102791080bd424d722ef7e3c0f46a"
+        },
+        {
+          "path": "scripts/shared_body/aging.py",
+          "sha256": "b3fede06ab0137b6ed6f67cb4d1ef7f8309e7b8d2d810fc15591991b9135cba8"
+        },
+        {
+          "path": "scripts/shared_body/apron.py",
+          "sha256": "6b358fb5313e0408843f47b7f9cdae179445b7e43656dd4f5ba06e619191f714"
+        },
+        {
+          "path": "scripts/shared_body/bakekit.py",
+          "sha256": "1ef6c504b504d6179d1afcc3629e26ec2456ddf88b845c706e75656276260fcc"
+        },
+        {
+          "path": "scripts/shared_body/belt_goods.py",
+          "sha256": "0622ad2f58de8846175efae7b4d2a67cb96bc70730a571e5c0fc58f672edd834"
+        },
+        {
+          "path": "scripts/shared_body/build.py",
+          "sha256": "7e77bc174e341cfe436e4fb22c5d5d33ce45c3097a1ecb3af63f915f9af5687d"
+        },
+        {
+          "path": "scripts/shared_body/catalog.py",
+          "sha256": "8f3a088327945935129e10b749fb80b743adcc3115f33d8d54954f9cb935c388"
+        },
+        {
+          "path": "scripts/shared_body/cloak.py",
+          "sha256": "f92551373817a710ffc5dfef8f081d2d57fbb4612480f1a81b42708bf5e04921"
+        },
+        {
+          "path": "scripts/shared_body/cloth.py",
+          "sha256": "f4ca12cd51eb315cff848f4c1f535917cec30e92313daa30ef09c034fddfb645"
+        },
+        {
+          "path": "scripts/shared_body/clothes.py",
+          "sha256": "0ae6902f06c300e4ca3c1d39f74f3ea1211e619eda15d415d403de12ea22fd68"
+        },
+        {
+          "path": "scripts/shared_body/faces.py",
+          "sha256": "c6422c41fb292889d2e11c47fab3449ea0165577acca0c561b1d705e9b5f4386"
+        },
+        {
+          "path": "scripts/shared_body/hair.py",
+          "sha256": "8d01ff61eafd1263748d10a918596f253f2c7ec24c4c80b2c202e613668b7a41"
+        },
+        {
+          "path": "scripts/shared_body/heads.py",
+          "sha256": "2bb699b05b57380d38e3c7c44c03cb472cda4015a056b71d473629ea080c1cb8"
+        },
+        {
+          "path": "scripts/shared_body/lock_skeleton.py",
+          "sha256": "beaf216d85693e7135b9e2a76b8a03551e46abff230495424b41192d773cfe25"
+        },
+        {
+          "path": "scripts/shared_body/make_heads.py",
+          "sha256": "64e168f5c151671d2da0d7722bbcd2ed75b9c665c733d5323e5f769bef5fa0ef"
+        },
+        {
+          "path": "scripts/shared_body/measure.py",
+          "sha256": "694adaa43055c3bffb9153bd4012cca5fccc33de449b8f83e05304b242bf6808"
+        },
+        {
+          "path": "scripts/shared_body/meshkit.py",
+          "sha256": "100dd6c8bdeda0450b35d9a189a9d24a16557944284ce354cc352487f5ae73ec"
+        },
+        {
+          "path": "scripts/shared_body/own_hair.py",
+          "sha256": "aaae8180deda4a45862aab803fd8733eebf93094bf1e8d5e05542719246abc82"
+        },
+        {
+          "path": "scripts/shared_body/paint.py",
+          "sha256": "435cc3324d53a4fee8e16e68e8556590a7531f843297c786f1b9b80a89c6c56f"
+        },
+        {
+          "path": "scripts/shared_body/proportions.py",
+          "sha256": "264a5ade51ef2eebe8b489f3b5803f86b9f71af9924d1a48b2f54e0b6256e38e"
+        },
+        {
+          "path": "scripts/shared_body/record_sources.py",
+          "sha256": "59f2dcfb3fb2869ecc35970513a605ca3fd0e085dc3d6bd1146720bec2952933"
+        },
+        {
+          "path": "scripts/shared_body/robe.py",
+          "sha256": "3b035c9b1c22638c644040a7e9479d38190c1de2131894cdb1f2b04f0e6a5808"
+        },
+        {
+          "path": "scripts/shared_body/seed_import.py",
+          "sha256": "b4de4c0d0534a8782a739276f58f23a51afdd2a25a269f56dbd3116d51583850"
+        },
+        {
+          "path": "scripts/shared_body/skin.py",
+          "sha256": "b0a641b4e52a1498a8548bd5bb9542a487d3a442a7ab4e68026e712558837e77"
+        },
+        {
+          "path": "scripts/shared_body/wool_sleeves.py",
+          "sha256": "2647b320ef18d249d511c5e6c75e9e3bcadbf377fafa71238dfffd978b37c89f"
+        },
+        {
+          "path": "scripts/shared_body/dump_poses.gd",
+          "sha256": "d3819add4792f581171729c219eb7b6d1039ce8fc8660f4dcff2a734e95c6a3d"
+        },
+        {
+          "path": "assets/shared_body/heads.npz",
+          "sha256": "ae0915595da85fa869dd96213dc79aa41fbf41a15d543fdb69838d58b2e9119d"
+        },
+        {
+          "path": "scripts/gear/build_gear.py",
+          "sha256": "cb75c9c510ade0edacd257be36b89284d344e6dc920e4159a1f4887dff65fc7e"
+        },
+        {
+          "path": "scripts/gear/gear_catalog.py",
+          "sha256": "05d4f0c7c0d070ec37fb3ac45ccac26373239a73fd722eea9dc52fec76efee2e"
+        },
+        {
+          "path": "data/animations/player_library.tres",
+          "sha256": "d986855f2191e751c52b458fcaabfe0cb7b84be813ca879edf41df29787d9c8a"
+        },
+        {
+          "path": "data/rigs/quaternius_bone_map.tres",
+          "sha256": "47d0d279dba979a071db79c253b063cd9020f7f82af17fa95eb2d92d9ecce14b"
+        },
+        {
+          "path": "data/animations/clips/Sword_Regular_C_fingers.res",
+          "sha256": "0105273ba78ecf63ee7d421e094756cb3b9c018c89dd16bb907bd4a41d04b324"
+        },
+        {
+          "path": "data/animations/clips/Sword_Regular_A_fingers.res",
+          "sha256": "c1c80030e62f187d3cafb813a17c0b7da3a8519d46f457c0738afc23d2057b62"
+        },
+        {
+          "path": "data/animations/clips/Death01_inplace_fingers.res",
+          "sha256": "c412ae4d870e9e3393a1effbcf0a6cc82c2934066801b01e2d05db4ef746f454"
+        },
+        {
+          "path": "data/animations/clips/Roll_x1.80_0.12-1.02_fingers.res",
+          "sha256": "f6c8fadea6837b08612d38125b4d1c9ff1473e406267aaaa99348eae1184ff0f"
+        },
+        {
+          "path": "data/animations/clips/Idle_Loop_loop_fingers.res",
+          "sha256": "71c114d0f07b8ea3b90bf4db3f0dd98a316c82013e3e76d7c32df78bace25614"
+        },
+        {
+          "path": "data/animations/clips/Sword_Idle_loop_fingers.res",
+          "sha256": "3d9ac3164b15379efbf17ad9661f2a23888c43aa4719790c9b49d0482518ce76"
+        },
+        {
+          "path": "data/animations/clips/Jog_Fwd_Loop_x0.82_loop_fingers.res",
+          "sha256": "a2dfd518cf4562007139725b991a36a640b706f1a987565a4db84e140d4a9674"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/hero_body.glb",
+          "sha256": "41b19fe2fb6a428eed49e5002b13215503e206865c742d592443d10720f2ab84"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/hero_body.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "hero_body",
+        "slot": "body",
+        "hides": [],
+        "parts": [
+          {
+            "part": "head",
+            "keep": 0.85,
+            "stubble": true
+          },
+          {
+            "part": "bare_body",
+            "keep": 0.35
+          },
+          {
+            "part": "bare_arms",
+            "keep": 0.6
+          },
+          {
+            "part": "hair_parted",
+            "keep": 0.8,
+            "dye": "dark_hair"
+          },
+          {
+            "part": "brows",
+            "keep": 0.3,
+            "dye": "dark_hair"
+          },
+          {
+            "part": "eyes",
+            "keep": 0.5
+          }
+        ],
+        "skeleton": "assets/shared_body/male_skeleton.glb",
+        "bone_map": "data/rigs/quaternius_bone_map.tres",
+        "texture_size": 1024,
+        "triangle_budget": 8300,
+        "face": {
+          "age": 0.08
+        }
+      },
+      "report": {
+        "errors": [],
+        "warnings": [],
+        "texels_per_m": {
+          "head": 1257,
+          "bare_body": 407,
+          "bare_arms": 518,
+          "hair_parted": 887,
+          "eyes": 1257
+        },
+        "regions": {
+          "head": 2386,
+          "hair": 1007,
+          "neck": 274,
+          "throat": 106,
+          "torso": 561,
+          "upper_arms": 344,
+          "forearms": 1126,
+          "hands": 252,
+          "fingers": 860,
+          "legs": 439,
+          "feet": 618,
+          "collar_neck": 274
+        },
+        "triangle_count": 8247,
+        "textures": [
+          {
+            "name": "albedo",
+            "size_after": [
+              1024,
+              1024
+            ]
+          }
+        ],
+        "joint_gaps": {
+          "body": {
+            "max_joint_gap_cm": 3.409,
+            "bone": "thumb_02_r",
+            "refit": true
+          },
+          "ranger": {
+            "max_joint_gap_cm": 0.0,
+            "bone": "ring_04_leaf_r",
+            "refit": false
+          },
+          "peasant": {
+            "max_joint_gap_cm": 0.0,
+            "bone": "ring_04_leaf_r",
+            "refit": false
+          },
+          "hair_parted": {
+            "max_joint_gap_cm": 0.0,
+            "bone": "ring_04_leaf_r",
+            "refit": false
+          }
+        },
+        "status": "pass"
+      }
+    },
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-30T23:41:11+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: gear)",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-30T23:41:11+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: gear)",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-30T23:41:11+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: gear)",
+      "actual_cost_credits": 0
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-31T00:33:54+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/hero_body.yaml",
+          "sha256": "ff9a73cfe1518cc0bc1e8474baf540d78c4fe1acbacb790c28b9d35ba5aa2f0a"
+        },
+        {
+          "path": "assets/meshes/hero_body.glb",
+          "sha256": "41b19fe2fb6a428eed49e5002b13215503e206865c742d592443d10720f2ab84"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        },
+        {
+          "path": "data/rigs/player_sockets.tres",
+          "sha256": "3742443fb65a33287c720419a9aefb70e0a95dd2c7e85d19388089074ec6bd3a"
+        },
+        {
+          "path": "data/rigs/quaternius_bone_map.tres",
+          "sha256": "47d0d279dba979a071db79c253b063cd9020f7f82af17fa95eb2d92d9ecce14b"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/hero_body/front.png",
+          "sha256": "b7e046cb0bb2dd05b45c928c1af8f2313216e103648db3bdc72be20f104586bc"
+        },
+        {
+          "path": "assets/manifests/hero_body/right.png",
+          "sha256": "2253111a2fbb2e1821a478840c712562f51c246edac738fa3596faa757e063f3"
+        },
+        {
+          "path": "assets/manifests/hero_body/back.png",
+          "sha256": "102671c79b97d6ba206996fe9d5f1de00b50761cfec66169d8c7fba0b44902df"
+        },
+        {
+          "path": "assets/manifests/hero_body/top.png",
+          "sha256": "d697ac6e17942e491f411ff9d7aa3ddac16157b8f23d5b8b65fbe777e04f0e71"
+        },
+        {
+          "path": "assets/manifests/hero_body/clay_front.png",
+          "sha256": "1644e5b5e0b40dbcb1e4c595be2357e9797b592f20eb6ced42d38b06b5288372"
+        },
+        {
+          "path": "assets/manifests/hero_body/wireframe_front.png",
+          "sha256": "4a0cf20e4948cee1c584bcff8459c78babf8162c3b6475f69b862ffeba13a863"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "hero_body",
+        "type": "character",
+        "face_limit": null,
+        "triangle_budget": 8300,
+        "texture_size": 1024,
+        "target_size_m": null,
+        "pivot": null,
+        "palette": [
+          "Garrison Teal",
+          "Saddle Leather"
+        ],
+        "socket_map": "data/rigs/player_sockets.tres",
+        "bone_map": "data/rigs/quaternius_bone_map.tres",
+        "animations": [
+          "idle",
+          "idle_guard",
+          "run",
+          "dodge_roll",
+          "attack_light",
+          "attack_heavy",
+          "death"
+        ],
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": [
+          {
+            "part": "head",
+            "keep": 0.85,
+            "stubble": true
+          },
+          {
+            "part": "bare_body",
+            "keep": 0.35
+          },
+          {
+            "part": "bare_arms",
+            "keep": 0.6
+          },
+          {
+            "part": "hair_parted",
+            "keep": 0.8,
+            "dye": "dark_hair"
+          },
+          {
+            "part": "brows",
+            "keep": 0.3,
+            "dye": "dark_hair"
+          },
+          {
+            "part": "eyes",
+            "keep": 0.5
+          }
+        ],
+        "parts_transfer": null,
+        "source": "gear",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 8247
+      },
+      "report": {
+        "animations": {
+          "expected": [
+            "idle",
+            "idle_guard",
+            "run",
+            "dodge_roll",
+            "attack_light",
+            "attack_heavy",
+            "death"
+          ],
+          "missing": [
+            "idle",
+            "idle_guard",
+            "run",
+            "dodge_roll",
+            "attack_light",
+            "attack_heavy",
+            "death"
+          ],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_feet",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_fingers",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_forearms",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_hair",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_hands",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_head",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_legs",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_neck",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_throat",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_torso",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "region_upper_arms",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          },
+          {
+            "albedo_texture": [
+              1024,
+              1024
+            ],
+            "extra_maps": [],
+            "mesh": "stand_in_collar_neck",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "bone_count": 65,
+          "bones": [
+            "root",
+            "pelvis",
+            "spine_01",
+            "spine_02",
+            "spine_03",
+            "neck_01",
+            "Head",
+            "clavicle_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "index_01_l",
+            "index_02_l",
+            "index_03_l",
+            "index_04_leaf_l",
+            "middle_01_l",
+            "middle_02_l",
+            "middle_03_l",
+            "middle_04_leaf_l",
+            "pinky_01_l",
+            "pinky_02_l",
+            "pinky_03_l",
+            "pinky_04_leaf_l",
+            "ring_01_l",
+            "ring_02_l",
+            "ring_03_l",
+            "ring_04_leaf_l",
+            "thumb_01_l",
+            "thumb_02_l",
+            "thumb_03_l",
+            "thumb_04_leaf_l",
+            "clavicle_r",
+            "upperarm_r",
+            "lowerarm_r",
+            "hand_r",
+            "index_01_r",
+            "index_02_r",
+            "index_03_r",
+            "index_04_leaf_r",
+            "middle_01_r",
+            "middle_02_r",
+            "middle_03_r",
+            "middle_04_leaf_r",
+            "pinky_01_r",
+            "pinky_02_r",
+            "pinky_03_r",
+            "pinky_04_leaf_r",
+            "ring_01_r",
+            "ring_02_r",
+            "ring_03_r",
+            "ring_04_leaf_r",
+            "thumb_01_r",
+            "thumb_02_r",
+            "thumb_03_r",
+            "thumb_04_leaf_r",
+            "thigh_l",
+            "calf_l",
+            "foot_l",
+            "ball_l",
+            "ball_leaf_l",
+            "thigh_r",
+            "calf_r",
+            "foot_r",
+            "ball_r",
+            "ball_leaf_r"
+          ],
+          "exact_profile_name_matches": [
+            "Head"
+          ],
+          "humanoid_mappable": true,
+          "mapping_method": "name heuristic; confirm in the editor's BoneMap before retargeting",
+          "missing_required": [],
+          "profile": "SkeletonProfileHumanoid (56 bones, 17 required)",
+          "proposed_bone_map": {
+            "Head": "Head",
+            "Hips": "pelvis",
+            "LeftFoot": "foot_l",
+            "LeftHand": "hand_l",
+            "LeftLowerArm": "lowerarm_l",
+            "LeftLowerLeg": "calf_l",
+            "LeftShoulder": "clavicle_l",
+            "LeftUpperArm": "upperarm_l",
+            "LeftUpperLeg": "thigh_l",
+            "Neck": "neck_01",
+            "RightFoot": "foot_r",
+            "RightHand": "hand_r",
+            "RightLowerArm": "lowerarm_r",
+            "RightLowerLeg": "calf_r",
+            "RightShoulder": "clavicle_r",
+            "RightUpperArm": "upperarm_r",
+            "RightUpperLeg": "thigh_r",
+            "Spine": "spine_01"
+          },
+          "skeleton": true,
+          "skeleton_path": "Armature/Skeleton3D",
+          "sockets": {
+            "hand_l": {
+              "bone": "LeftHand",
+              "found": true,
+              "skeleton_bone": "hand_l"
+            },
+            "hand_r": {
+              "bone": "RightHand",
+              "found": true,
+              "skeleton_bone": "hand_r"
+            }
+          },
+          "unmapped_bones": [
+            "root",
+            "spine_02",
+            "spine_03",
+            "index_01_l",
+            "index_02_l",
+            "index_03_l",
+            "index_04_leaf_l",
+            "middle_01_l",
+            "middle_02_l",
+            "middle_03_l",
+            "middle_04_leaf_l",
+            "pinky_01_l",
+            "pinky_02_l",
+            "pinky_03_l",
+            "pinky_04_leaf_l",
+            "ring_01_l",
+            "ring_02_l",
+            "ring_03_l",
+            "ring_04_leaf_l",
+            "thumb_01_l",
+            "thumb_02_l",
+            "thumb_03_l",
+            "thumb_04_leaf_l",
+            "index_01_r",
+            "index_02_r",
+            "index_03_r",
+            "index_04_leaf_r",
+            "middle_01_r",
+            "middle_02_r",
+            "middle_03_r",
+            "middle_04_leaf_r",
+            "pinky_01_r",
+            "pinky_02_r",
+            "pinky_03_r",
+            "pinky_04_leaf_r",
+            "ring_01_r",
+            "ring_02_r",
+            "ring_03_r",
+            "ring_04_leaf_r",
+            "thumb_01_r",
+            "thumb_02_r",
+            "thumb_03_r",
+            "thumb_04_leaf_r",
+            "ball_l",
+            "ball_leaf_l",
+            "ball_r",
+            "ball_leaf_r"
+          ]
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 1024,
+          "sizes": [
+            [
+              1024,
+              1024
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 8247.0,
+          "budget": 8300,
+          "count": 8247
+        },
+        "vertex_metrics": {
+          "gpu_count": 5333,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [
+          "bones 'spine_01' and 'spine_02' both look like Spine",
+          "bones 'spine_01' and 'spine_03' both look like Spine",
+          "animations missing (they'll come from the shared library): [\"idle\", \"idle_guard\", \"run\", \"dodge_roll\", \"attack_light\", \"attack_heavy\", \"death\"]"
+        ],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/hero_body/front.png",
+              "coverage": 0.1423
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/hero_body/right.png",
+              "coverage": 0.0805
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/hero_body/back.png",
+              "coverage": 0.1423
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/hero_body/top.png",
+              "coverage": 0.0627
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/hero_body/clay_front.png",
+              "coverage": 0.1423
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/hero_body/wireframe_front.png",
+              "coverage": 0.11
+            }
+          },
+          "errors": [],
+          "triangles": 8247,
+          "pieces_welded": 36
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/hero_body.yaml",
+    "sha256": "ff9a73cfe1518cc0bc1e8474baf540d78c4fe1acbacb790c28b9d35ba5aa2f0a"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-31T00:49:14+00:00"
+}

@@ -3,11 +3,11 @@ extends Node
 # Review photos of the inventory menu, the HUD and the pause menu in Level 1. Windowed, one launch per window size:
 #   scripts/tools/quiet_godot.sh <godot> --path . --resolution 1280x720 \
 #       res://scripts/review/inventory_photos.tscn -- --save-slot=photos <out dir> <720|1080>
-# Writes <shot>_<size>.png: hud, start (his real first items), compare (one of 60 against what's worn), slot_chosen
-# (the pack narrowed to weapons), slot_hovered, slot_marked (on the man by key), nothing_fits, long (long names and
-# texts, every slot he may get), many (200 items), empty, dropped (three things on the floor) and pause. The extra
-# items are made here, seeded, not game items. Prints the time to open the menu and the frame time with and without
-# the hero's picture.
+# Writes <shot>_<size>.png: hud, start (his real first items), changed (other clothes put on in the menu), compare (one
+# of 60 against what's worn), slot_chosen (the pack narrowed to weapons), slot_hovered, slot_marked (on the man by key),
+# nothing_fits, long (long names and texts, every slot he may get), many (200 items), empty, dropped (three things on
+# the floor) and pause. The extra items are made here, seeded, not game items. Prints the time to open the menu and the
+# frame time with and without the hero's picture.
 
 const LEVEL := "res://scenes/world/Level1.tscn"
 const SETTLE := 60
@@ -56,9 +56,7 @@ func _ready() -> void:
 		await get_tree().physics_frame
 	await _save("hud")
 	await _shoot("start", func() -> void: _menu._mark(0))
-	for slot: String in ["legs", "belt"]:  # decide-gear-slots
-		if not _inventory.equipment.has(slot):
-			_inventory.equipment[slot] = null
+	await _shoot("changed", func() -> void: _put_on(["tunic_wool", "low_boots"]))
 	_fill(60)
 	await _shoot("compare", func() -> void: _menu._mark(2))
 	await _shoot("slot_chosen", func() -> void: _menu._choose_slot("weapon"))
@@ -96,6 +94,16 @@ func _shoot(shot: String, look: Callable) -> void:
 	await get_tree().process_frame
 
 
+# Equips them the way the player does, so the picture of him has to follow
+func _put_on(ids: Array[String]) -> void:
+	for id in ids:
+		for i: int in _menu._shown.size():
+			if _menu._shown[i].id == id:
+				_menu._mark(i)
+				_menu._act()
+				break
+
+
 func _time_the_hero() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	for with_hero: bool in [true, false, true, false]:
@@ -109,7 +117,7 @@ func _time_the_hero() -> void:
 		print("FRAME hero=%s %.3f ms" % [with_hero, (Time.get_ticks_usec() - from) / 200000.0])
 
 
-# Adds made-up items until he carries `count`, a few of them new, and dresses him in two
+# Adds made-up items until he carries `count`, a few of them new, and gives him the sword
 func _fill(count: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
@@ -134,7 +142,6 @@ func _fill(count: int) -> void:
 		for item: Item in _inventory.items.slice(20, 26):
 			_menu._new_items[item] = true
 		_inventory.equip_item(_inventory.items[0], _stats)
-		_inventory.equip_item(_of_type(Item.Type.ARMOR)[3], _stats)
 
 
 func _add(item_name: String, type: Item.Type, modifier: Dictionary, text: String = WORN_TEXT) -> void:

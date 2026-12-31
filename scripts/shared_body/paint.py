@@ -13,6 +13,9 @@ import skin as skins
 
 SLEEVE_HEM = 0.40  # metres from the middle: the short quilted sleeve ends here
 SKIRT_TOP = 1.035  # the vest's leather flaps start below this height
+ELBOW = (0.50, 0.55)  # metres from the middle: the shade under a sleeve's end fades out between these
+SHORTS_TOP = 1.03  # his shorts end here, under a trousers' waistband
+MANTLE = (1.375, 0.28)  # the painted mantle's edge: its height in the middle, and how it rises to the sides
 LEATHER_RED = {"peasant": 1.3}  # red over green that counts as leather; the peasant cloth's shaded seams reach 1.2
 LASHES = np.array([0.17, 0.115, 0.095])
 MUD = np.array([0.16, 0.135, 0.11])
@@ -48,11 +51,12 @@ def quilt_coordinates(o):
     layer.data.foreach_set("vector", values.ravel())
 
 
-def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=False, build=0):
+def bake(parts, recipe, texture_path, size, face=None, body="female", shifted=False, build=0, first=0):
     """The painted atlas, `size` px square, as sRGB floats. `face` is the brief's, for the skin;
-    `shifted` says the parts carry how far the face and `build` moved them."""
+    `shifted` says the parts carry how far the face and `build` moved them. The empty atlas counts as part 0, whose median
+    tone it pulls to black: harmless for a head, but an atlas of clothes alone needs `first` = 1 or its metal comes out white."""
     baker = bk.Baker(parts, None, size)
-    ids = {o.name: i for i, o in enumerate(parts)}
+    ids = {o.name: i for i, o in enumerate(parts, first)}
 
     def color(tree, name):
         if "made" in catalog.PARTS[name]:  # painted from its own coordinates
@@ -175,6 +179,10 @@ def eyes(px, color):
 def skin(name, spec, px, noise, where, face, body, hair, hooded, openness):
     """Their own skin: tone, age, scar, stubble, and the hair's colour on the scalp under it (`hair`, a dye or None)."""
     px = (px * 0.62 + luma(px)[:, None] * 0.38) * np.array([0.84, 0.84, 0.87])
+    if name == "bare_body":
+        px = low_shorts(px, where)
+    elif name == "bare_arms":
+        px = plain_elbow(px, where)
     if "skin" in face:
         px = px * np.array(catalog.SKINS[face["skin"]])
     on_reference = faces.to_reference(where, body)
@@ -203,12 +211,33 @@ def skin(name, spec, px, noise, where, face, body, hair, hooded, openness):
     return px
 
 
+def plain_elbow(px, where):
+    """The pack paints a red shade on the bare arm where a sleeve ends. Without a sleeve it's a scar, so it takes the forearm's tone."""
+    x = np.abs(where[:, 0])
+    forearm = np.median(px[(x > ELBOW[1]) & (x < ELBOW[1] + 0.1)], axis=0)
+    share = (1 - smooth(x, *ELBOW))[:, None]
+    return px * (1 - share) + forearm * share
+
+
+def low_shorts(px, where):
+    """His painted shorts end under any trousers' waistband: above it, their grey becomes the skin's own median tone."""
+    grey = (px.max(axis=1) - px.min(axis=1) < 0.05) & (where[:, 2] < 1.2) & (where[:, 2] > 0.7)
+    skin_tone = np.median(px[~grey & (where[:, 2] > 1.1)], axis=0)
+    px = px.copy()
+    px[grey & (where[:, 2] > SHORTS_TOP)] = skin_tone
+    return px
+
+
 def garment(spec, px, where, quilt, name):
     r, g, b = px.T
     cloth = (g > r * 1.12) & (g > b * 1.05)
     leather = (r > g * LEATHER_RED.get(catalog.PARTS[name]["texture"], 1.12)) & ~cloth
     metal = ~cloth & ~leather
     out = px.copy()
+    if spec.get("strapless"):
+        straps = ~cloth & (where[:, 2] < MANTLE[0] + MANTLE[1] * np.abs(where[:, 0]))
+        px[straps] = np.median(px[cloth], axis=0) * (luma(px[straps]) / max(np.median(luma(px[straps])), 0.01))[:, None] ** 0.3
+        cloth, leather, metal = cloth | straps, leather & ~straps, metal & ~straps
     quilted = cloth & bool(spec.get("quilt"))
     for area, region in (("cloth", cloth), ("leather", leather), ("metal", metal)):
         dye = next((spec[k] for k in catalog.dye_order(name, area) if k in spec), None)
@@ -226,7 +255,7 @@ def garment(spec, px, where, quilt, name):
         quilted = quilted | flaps
     out = out * np.where(quilted, stitching(quilt), 1)[:, None]
     if "mantle" in spec:  # a short leather mantle over the shoulders, painted, so it moves with the vest
-        edge = 1.375 + 0.28 * x
+        edge = MANTLE[0] + MANTLE[1] * x
         over = z > edge
         out[over] = tint(px[over], spec["mantle"], 0.6)
         shadow = (~over) * (1 - smooth(edge - z, 0, 0.03))

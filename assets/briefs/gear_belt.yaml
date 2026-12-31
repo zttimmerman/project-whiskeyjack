@@ -1,0 +1,20 @@
+# A piece of the hero's gear (scripts/gear/, the asset-pipeline skill -> Clothes the hero can take off).
+# Budget from docs/art-bible.md, its only source.
+asset_id: gear_belt
+type: character
+source: gear
+slot: belt
+hides: []
+brief: |
+  A broad leather belt with a diamond buckle, worn over a chest piece.
+triangle_budget: 700
+texture_size: 256
+skeleton: assets/shared_body/male_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/player_library.tres
+animations: [idle, idle_guard, run, dodge_roll, attack_light, attack_heavy, death]
+palette: [Saddle Leather, Blackened Iron]
+# Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
+parts:
+  - {part: belt, keep: 0.5, cloth: leather, leather: leather, metal: iron}

@@ -1,13 +1,13 @@
 ---
 id: gear-pictures
 title: "Pictures of the clothes in the inventory"
-status: proposed
+status: in-review
 kind: asset
 targets: []
 after: [inventory-at-scale, gear-to-ship]
 phase: gameplay-2
-branch: null
-pr: null
+branch: feature/gear-to-ship
+pr: 115
 updated: 2026-12-30
 ---
 ## Goal
@@ -26,3 +26,7 @@ The clothes `gear-to-ship` adds have models but no `Item.icon`, so the inventory
 ## Serves
 
 `inventory-at-scale`, `gear-to-ship`
+
+## Outcome
+
+Done with `gear-to-ship` (PR #115): all six pieces have pictures. The Elder's Shield has no model yet, so it keeps the chest symbol.

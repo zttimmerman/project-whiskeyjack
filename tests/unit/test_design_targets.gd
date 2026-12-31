@@ -151,4 +151,5 @@ func _equipped_player_stats() -> CharacterStats:
 	var weapon: Item = load(STARTING_WEAPON)
 	inventory.add_item(weapon)
 	inventory.equip_item(weapon, stats)
+	inventory.dress(stats)
 	return stats

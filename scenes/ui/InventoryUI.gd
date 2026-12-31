@@ -590,6 +590,8 @@ func _note_for(item: Item, action: Actions.Kind, replaces: Item) -> String:
 	if action == Actions.Kind.NONE:
 		if item.type == Item.Type.CONSUMABLE:
 			return "You're at full health." if item.stats_modifier.has("heal") else "It would do nothing now."
+		if not _inventory.slot_needed_first(item).is_empty():
+			return "Needs something on your %s first." % _inventory.slot_needed_first(item)
 		return "You can't use or drop this."
 	return ""
 

@@ -1,0 +1,22 @@
+# A piece of the hero's gear (scripts/gear/, the asset-pipeline skill -> Clothes the hero can take off).
+# Budget from docs/art-bible.md, its only source.
+asset_id: gear_tunic
+type: character
+source: gear
+slot: chest
+hides: [torso, upper_arms]
+brief: |
+  A loose, undyed wool tunic, laced down the front and trimmed with leather, with leather cuffs to the elbow. His
+  forearms are bare.
+triangle_budget: 4300
+texture_size: 1024
+skeleton: assets/shared_body/male_skeleton.glb
+bone_map: data/rigs/quaternius_bone_map.tres
+socket_map: data/rigs/player_sockets.tres
+library: data/animations/player_library.tres
+animations: [idle, idle_guard, run, dodge_roll, attack_light, attack_heavy, death]
+palette: [Old Bone, Saddle Leather]
+# Part names, dyes and flags: scripts/shared_body/catalog.py. `keep` is what a part may lose first when over budget.
+parts:
+  - {part: peasant_tunic, cloth: wool, leather: leather, metal: wool}
+  - {part: peasant_cuffs, keep: 0.7, cloth: leather, leather: leather}

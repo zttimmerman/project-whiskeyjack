@@ -8,7 +8,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx_swing.ogg" id="6_swing"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx_footstep.ogg" id="7_step"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx_impact.ogg" id="8_impact"]
-[ext_resource type="PackedScene" path="res://assets/meshes/line_soldier.glb" id="9_model"]
+[ext_resource type="PackedScene" path="res://assets/meshes/hero_body.glb" id="9_model"]
+[ext_resource type="Script" path="res://scenes/player/GearModel.gd" id="34_gear"]
 
 [ext_resource type="AnimationLibrary" path="res://data/animations/player_library.tres" id="30_anims"]
 [ext_resource type="Resource" path="res://data/rigs/player_sockets.tres" id="32_sockets"]
@@ -23,7 +24,7 @@ script = ExtResource("3_stats")
 max_hp = 100
 current_hp = 100
 attack = 10
-defense = 5
+defense = 1
 speed = 5.0
 level = 1
 experience = 0
@@ -52,6 +53,7 @@ shape = SubResource("CapsuleShape3D_gfjak")
 
 [node name="PlayerModel" parent="." instance=ExtResource("9_model")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.9, 0)
+script = ExtResource("34_gear")
 
 [node name="CameraRig" parent="." unique_id=1699920677 instance=ExtResource("33_camrig")]
 

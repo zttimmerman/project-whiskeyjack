@@ -26,6 +26,9 @@ the mesh from its generator, variant and seed (scripts/scripted_props/), and val
 Shared-body characters (brief `source: shared_body`) skip them as well: the clean stage assembles the brief's `parts`
 from CC0 packs onto the shared skeleton (scripts/shared_body/), and validate adds the stretch limit and staleness check.
 
+The hero's gear (brief `source: gear`: his body and each piece he can put on) skips them too: the clean stage builds the one
+piece (scripts/gear/) and rewrites data/gear/pieces.json. Then `scripts/gear/gear.py check` measures the outfits.
+
 This script never runs a paid Tripo command. When a stage's output is missing, it prints the
 exact `tripo` command (only if the brief's `tripo_reason` says why the free routes
 don't fit); the agent runs that command through the tripo skill
@@ -61,6 +64,8 @@ TRIPO_OUT = ROOT / ".tripo-out"
 ART_BIBLE = ROOT / "docs" / "art-bible.md"
 SCRIPTED = ROOT / "scripts" / "scripted_props"
 SHARED_BODY = ROOT / "scripts" / "shared_body"
+sys.path.insert(0, str(ROOT / "scripts" / "gear"))
+import gear_catalog  # noqa: E402  (the hero's gear: slots, rules and limits)
 sys.path.insert(0, str(SHARED_BODY))
 import cast  # noqa: E402  (tells shared-body people apart)
 import catalog as shared_body_catalog  # noqa: E402  (the parts and dyes a shared-body brief may name)
@@ -320,6 +325,57 @@ def shared_body_brief_errors(b):
     return errors
 
 
+def is_gear(brief):
+    """The hero's body, or a piece of gear he can put on (scripts/gear/)."""
+    return brief.get("source") == "gear"
+
+
+def gear_briefs():
+    ids = [p.stem for p in sorted(BRIEFS.glob("*.yaml")) if p.stem.startswith("gear_") or p.stem == gear_catalog.BODY]
+    return [load_brief(i) for i in ids]
+
+
+def gear_scripts():
+    return shared_body_scripts() + [ROOT / "scripts" / "gear" / n for n in ("build_gear.py", "gear_catalog.py")]
+
+
+def gear_inputs(brief):
+    """What a piece is built from, committed files only. A piece is fitted to the body, so the body's brief too."""
+    return [brief["_path"], BRIEFS / f"{gear_catalog.BODY}.yaml", ROOT / brief["skeleton"], *gear_scripts()]
+
+
+def gear_errors(brief, manifest):
+    """Why a piece of gear may not ship by itself: never built, stale, or its provenance."""
+    built, glb = manifest["stages"].get("clean", {}), MESHES / f"{brief['asset_id']}.glb"
+    if not built or not glb.exists():
+        return [f"{brief['asset_id']}: no mesh yet; run --stage all"]
+    now_at = {rel(p): sha256(p) for p in {*gear_inputs(brief), glb}}
+    was = {r["path"]: r["sha256"] for r in built.get("inputs", []) + built.get("outputs", [])}
+    stale = sorted(p for p, h in now_at.items() if was.get(p) != h)
+    return ([f"stale: {', '.join(stale)} changed since it was built; run --stage all"] if stale else []) + shared_body_source_errors(
+        brief, check_files=False)
+
+
+def gear_list_errors():
+    """data/gear/pieces.json is the briefs' slots and hidden regions, for the game."""
+    same = gear_catalog.load_pieces() == gear_catalog.pieces_from(gear_briefs())
+    return [] if same else ["data/gear/pieces.json doesn't match the gear briefs; run scripts/pipeline.py <piece> --stage clean --force"]
+
+
+def gear_outfit_errors():
+    """The outfits, together: measured on the committed meshes, and inside the art bible's limits."""
+    if not gear_catalog.OUTFITS.exists():
+        return ["no assets/manifests/gear_outfits.json; run python3 scripts/gear/gear.py check"]
+    report, pieces = json.loads(gear_catalog.OUTFITS.read_text()), gear_catalog.load_pieces()
+    meshes = [MESHES / f"{n}.glb" for n in (gear_catalog.BODY, *pieces)]
+    stale = [rel(p) for p in meshes if report["measured"].get(rel(p)) != sha256(p)]
+    if stale:
+        return [f"{', '.join(stale)} changed since the outfits were measured; run python3 scripts/gear/gear.py check"]
+    body = load_brief(gear_catalog.BODY)
+    return gear_catalog.outfit_errors(report, pieces, outfit_stretch_limit(), body["outfit_triangle_budget"],
+                                      gear_catalog.load_pending())
+
+
 def shared_body_scripts():
     """Every script, and the shapes of the heads they read."""
     return sorted(SHARED_BODY.glob("*.py")) + sorted(SHARED_BODY.glob("*.gd")) + [ROOT / "assets" / "shared_body" / "heads.npz"]
@@ -518,12 +574,13 @@ def load_brief(asset_id):
     sourced = is_sourced(b)
     scripted = is_scripted(b)
     shared = is_shared_body(b)
-    if "source" in b and b["source"] not in ("download", "scripted", "shared_body"):
-        errors.append(f"'source' must be download, scripted or shared_body (or absent for generated assets); got {b['source']!r}")
+    gear = is_gear(b)
+    if "source" in b and b["source"] not in ("download", "scripted", "shared_body", "gear"):
+        errors.append(f"'source' must be download, scripted, shared_body or gear (or absent for generated assets); got {b['source']!r}")
     need("asset_id", lambda v: v == asset_id, f"'{asset_id}' (the file name)")
     need("type", lambda v: v in ("character", "prop"), "character or prop")
     need("brief", lambda v: isinstance(v, str) and v.strip(), "non-empty text")
-    if not (scripted or shared):
+    if not (scripted or shared or gear):
         need("prompt", lambda v: isinstance(v, str) and v.strip(), "non-empty text")
     need("triangle_budget", is_pos_int, "a positive integer (from docs/art-bible.md)")
     need("texture_size", lambda v: is_pos_int(v) and v & (v - 1) == 0, "a power of two")
@@ -533,6 +590,8 @@ def load_brief(asset_id):
     elif shared:
         errors.extend(shared_body_brief_errors(b))
         need("target_size_m", is_pos_num, "a positive number")
+    elif gear:
+        errors.extend(gear_catalog.brief_errors(b))
     elif sourced:
         # Downloaded kit pieces (the asset-pipeline skill -> Sourced assets): no Tripo fields; provenance
         # instead. The licence itself is checked against assets/sources.json by source_errors().
@@ -581,7 +640,7 @@ def load_brief(asset_id):
             errors.append(f"'{flag}' must be true or false")
         if b.get(flag) and b.get("type") != "character":
             errors.append(f"'{flag}' applies to characters only")
-    if not shared:
+    if not (shared or gear):
         errors.extend(parts_errors(b))
     errors.extend(shading_errors(b))
     for opt in ("animations", "exclude_objects", "texture_overlays"):
@@ -766,11 +825,11 @@ def sources_manifest_errors(sources=None, briefs=None):
     briefs = briefs if briefs is not None else [load_brief(p.stem) for p in sorted(BRIEFS.glob("*.yaml"))]
     errs = []
     for b in briefs:
-        errs += (shared_body_source_errors if is_shared_body(b) else source_errors)(b, sources, check_files=False)
+        errs += (shared_body_source_errors if is_shared_body(b) or is_gear(b) else source_errors)(b, sources, check_files=False)
     for b in briefs:
         if is_sourced(b) and b.get("atlas") and not (ROOT / b["atlas"]).exists():
             errs.append(f"{b['asset_id']}: shared atlas {b['atlas']} isn't committed (the clean stage builds it)")
-    sourced_ids = {b["asset_id"] for b in briefs if is_sourced(b) or is_shared_body(b)}
+    sourced_ids = {b["asset_id"] for b in briefs if is_sourced(b) or is_shared_body(b) or is_gear(b)}
     errs += [f"{aid}: assets/sources.json entry has no sourced brief" for aid in sorted(set(sources["assets"]) - sourced_ids)]
     for name, pack in sources["packs"].items():
         if pack.get("license") not in ALLOWED_LICENSES:
@@ -945,7 +1004,7 @@ def model_on_disk(brief):
 
 def stage_concept(brief, m, args):
     """Stops the pipeline until the user approves a concept: iteration belongs at the image stage."""
-    if is_sourced(brief) or is_scripted(brief) or is_shared_body(brief):
+    if is_sourced(brief) or is_scripted(brief) or is_shared_body(brief) or is_gear(brief):
         return stage_not_needed(brief, m, args, "concept")
     aid = brief["asset_id"]
     attempts = tripo_attempts(aid, "concept", IMAGE_PATTERNS)
@@ -1023,7 +1082,7 @@ def current_sheet(brief, m):
 
 def stage_not_needed(brief, m, args, stage):
     """Sourced and scripted assets skip the generation stages: nothing is generated, so there's nothing to spend on."""
-    msg = ("not needed: the clean stage builds it (source: %s)" % brief["source"] if is_scripted(brief) or is_shared_body(brief) else
+    msg = ("not needed: the clean stage builds it (source: %s)" % brief["source"] if is_scripted(brief) or is_shared_body(brief) or is_gear(brief) else
            "not needed: sourced asset (source: download); no concept, colour correction uses the palette")
     if m["stages"].get(stage, {}).get("message") != msg:
         print(f"{stage}: {msg}")
@@ -1035,7 +1094,7 @@ def stage_not_needed(brief, m, args, stage):
 
 
 def stage_multiview(brief, m, args):
-    if is_sourced(brief) or is_scripted(brief) or is_shared_body(brief):
+    if is_sourced(brief) or is_scripted(brief) or is_shared_body(brief) or is_gear(brief):
         return stage_not_needed(brief, m, args, "multiview")
     aid = brief["asset_id"]
     approved, why = approved_concept(brief, m)
@@ -1114,7 +1173,7 @@ def stage_model_sourced(brief, m, args):
 
 
 def stage_model(brief, m, args):
-    if is_scripted(brief) or is_shared_body(brief):
+    if is_scripted(brief) or is_shared_body(brief) or is_gear(brief):
         return stage_not_needed(brief, m, args, "model")
     if is_sourced(brief):
         return stage_model_sourced(brief, m, args)
@@ -1199,7 +1258,7 @@ def current_rig(brief, model):
 
 
 def needs_rig(brief):
-    return brief["type"] == "character" and not (brief.get("source_glb") or is_sourced(brief) or is_shared_body(brief))
+    return brief["type"] == "character" and not (brief.get("source_glb") or is_sourced(brief) or is_shared_body(brief) or is_gear(brief))
 
 
 def clean_input(brief):
@@ -1214,7 +1273,7 @@ def clean_input(brief):
 def stage_rig(brief, m, args):
     aid = brief["asset_id"]
     if not needs_rig(brief):
-        print(f"rig: not needed ({'existing source_glb' if brief.get('source_glb') else 'sourced asset' if is_sourced(brief) else 'built on the shared skeleton' if is_shared_body(brief) else 'props have no skeleton'})")
+        print(f"rig: not needed ({'existing source_glb' if brief.get('source_glb') else 'sourced asset' if is_sourced(brief) else 'built on the shared skeleton' if is_shared_body(brief) or is_gear(brief) else 'props have no skeleton'})")
         return EXIT_OK
     model, _ = resolve_model(brief)
     if model is None:
@@ -1372,16 +1431,10 @@ def stage_build_shared_body(brief, m, args):
     params = {k: brief[k] for k in ("asset_id", "parts", "skeleton", "bone_map", "texture_size", "triangle_budget")}
     params.update({k: brief[k] for k in ("face", "build", "grounded", "painted_hair") if k in brief})
     params["shown_at_scale"] = round(cast.scale(brief), 4)  # read by people_photos.gd
-    dump = [GODOT, "--headless", "--path", ROOT, "-s", SHARED_BODY / "dump_poses.gd", "--",
-            f"res://{brief['skeleton']}", f"res://{brief['library']}", poses]
-    print("clean: " + " ".join(str(c) for c in dump))
     if not args.dry_run:
         wd.mkdir(parents=True, exist_ok=True)
         params_path.write_text(json.dumps(params, indent=2))
-        poses.unlink(missing_ok=True)
-        proc = godot_timeout.run(dump, "clean (poses)", "GODOT_TIMEOUT_RUN", 600, capture_output=True, text=True)
-        if not poses.exists():
-            raise PipelineError("dump_poses.gd wrote no poses:\n" + proc.stdout[-1500:] + proc.stderr[-1500:])
+        dump_poses(brief, poses)
     report = run_tool([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", SHARED_BODY / "build.py", "--",
                        "--params", params_path, "--poses", poses, "--output", out, "--report", report_path],
                       report_path, args.dry_run, "clean")
@@ -1398,11 +1451,61 @@ def stage_build_shared_body(brief, m, args):
     return EXIT_OK if passed else EXIT_CHECK_FAILED
 
 
+def dump_poses(brief, poses):
+    """What the brief's clips do to every joint, for Blender."""
+    cmd = [GODOT, "--headless", "--path", ROOT, "-s", SHARED_BODY / "dump_poses.gd", "--",
+           f"res://{brief['skeleton']}", f"res://{brief['library']}", poses]
+    print("clean: " + " ".join(str(c) for c in cmd))
+    poses.parent.mkdir(parents=True, exist_ok=True)
+    poses.unlink(missing_ok=True)
+    proc = godot_timeout.run(cmd, "clean (poses)", "GODOT_TIMEOUT_RUN", 600, capture_output=True, text=True)
+    if not poses.exists():
+        raise PipelineError("dump_poses.gd wrote no poses:\n" + proc.stdout[-1500:] + proc.stderr[-1500:])
+
+
+def stage_build_gear(brief, m, args):
+    """The clean stage of the hero's body or one piece of his gear. The outfits are measured by scripts/gear/gear.py check."""
+    aid = brief["asset_id"]
+    out, wd = MESHES / f"{aid}.glb", work_dir(aid)
+    library = ROOT / brief["library"]
+    clips = [ROOT / p for p in re.findall(r'path="res://(data/animations/clips/[^"]+)"', library.read_text())]
+    inputs = gear_inputs(brief) + [library, ROOT / brief["bone_map"]] + clips
+    if not args.dry_run:
+        gear_catalog.PIECES.write_text(json.dumps(gear_catalog.pieces_from(gear_briefs()), indent="\t") + "\n")
+    if not args.force and up_to_date(m["stages"].get("clean"), inputs, [out]) and (wd / "parts.blend").exists():
+        print("clean: up to date")
+        return EXIT_OK
+    errs = shared_body_source_errors(brief)
+    if errs:
+        print("clean: FAIL: " + "; ".join(errs))
+        return EXIT_CHECK_FAILED
+    params = {k: brief[k] for k in ("asset_id", "slot", "hides", "parts", "skeleton", "bone_map", "texture_size", "triangle_budget")}
+    params["face"] = load_brief(gear_catalog.BODY)["face"]
+    if not args.dry_run:
+        wd.mkdir(parents=True, exist_ok=True)
+        (wd / "clean-params.json").write_text(json.dumps(params, indent=2))
+        dump_poses(brief, wd / "poses.json")
+    report = run_tool([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", ROOT / "scripts" / "gear" / "build_gear.py", "--",
+                       "--params", wd / "clean-params.json", "--poses", wd / "poses.json", "--output", out, "--report", wd / "clean-report.json"],
+                      wd / "clean-report.json", args.dry_run, "clean")
+    if report is None:
+        return EXIT_OK
+    passed = report["status"] == "pass"
+    msg = "; ".join(report["errors"]) or f"built {rel(out)}"
+    print(f"clean: {'PASS' if passed else 'FAIL'}: {msg}")
+    if passed:
+        seed_import.seed(out, brief["bone_map"])
+    record(m, "clean", "ok" if passed else "failed", inputs, [out] if out.exists() else [], msg, params=params, report=report)
+    return EXIT_OK if passed else EXIT_CHECK_FAILED
+
+
 def stage_clean(brief, m, args):
     if is_scripted(brief):
         return stage_build_scripted(brief, m, args)
     if is_shared_body(brief):
         return stage_build_shared_body(brief, m, args)
+    if is_gear(brief):
+        return stage_build_gear(brief, m, args)
     dry_run, force = args.dry_run, args.force
     aid = brief["asset_id"]
     model = clean_input(brief)
@@ -1496,7 +1599,8 @@ def stage_validate(brief, m, args):
     report["views"] = views
     # Sourced assets: provenance and licence are part of validity (CC0 only; a missing entry fails too)
     src_errs = (scripted_errors(brief, m) if is_scripted(brief) else
-                shared_body_errors(brief, m) if is_shared_body(brief) else source_errors(brief))
+                shared_body_errors(brief, m) if is_shared_body(brief) else
+                gear_errors(brief, m) if is_gear(brief) else source_errors(brief))
     if src_errs:
         report["errors"] = report.get("errors", []) + src_errs
         report["status"] = "fail"
@@ -1547,7 +1651,7 @@ JUDGE_AFTER = {("concept", EXIT_AWAITING_APPROVAL): "concept", ("multiview", EXI
 
 def judge_hint(brief, stage, code, args):
     judge_stage = JUDGE_AFTER.get((stage, code))
-    if is_scripted(brief):  # no concept to judge against: the photo sheet is looked at instead (scripted_props/shots.gd)
+    if is_scripted(brief) or is_gear(brief):  # no concept to judge against: photos are looked at instead (scripted_props/shots.gd, gear.py photos)
         return
     shipped_base = brief.get("source_glb") or is_sourced(brief) or is_shared_body(brief)  # nothing generated to judge before the mesh
     if judge_stage and not args.dry_run and not (judge_stage in ("multiview", "model") and shipped_base and (is_shared_body(brief) or model_on_disk(brief))):
