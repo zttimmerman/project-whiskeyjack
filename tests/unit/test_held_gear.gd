@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 
 # What the hero holds is what his weapon and off-hand slots say (Item.held, data/gear/slots.json), in the game and in
-# the menu's picture. He starts with the blade he always held, and an empty hand can't attack.
+# the menu's picture. He starts with the blade he always held. Empty-handed he punches (test_fists.gd).
 
 const PLAYER := "res://scenes/player/Player.tscn"
 const HeroView := preload("res://scenes/ui/HeroView.gd")
@@ -23,8 +23,6 @@ func before_test() -> void:
 
 
 func after_test() -> void:
-	for action: String in ["attack_light", "attack_heavy"]:
-		Input.action_release(action)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
@@ -102,26 +100,6 @@ func test_the_menus_picture_holds_the_same() -> void:
 			player.inventory.unequip_item("weapon", player.stats)
 		view.show_model(player)
 		assert_dict(_held(view)).override_failure_message(id).is_equal(_held(model))
-
-
-func test_an_empty_hand_cant_attack() -> void:
-	for action: String in ["attack_light", "attack_heavy"]:
-		player.inventory.unequip_item("weapon", player.stats)
-		await _press(action)
-		assert_float(player.get("_swing_timer")).override_failure_message(action).is_equal(0.0)
-		player.inventory.equip_item(_item("levy_blade"), player.stats)
-		await _press(action)
-		assert_float(player.get("_swing_timer")).override_failure_message(action).is_greater(0.0)
-		player.set("_swing_timer", 0.0)
-		player.set("_attack_timer", 0.0)
-
-
-func _press(action: String) -> void:
-	Input.action_press(action)
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	Input.action_release(action)
-	await get_tree().physics_frame
 
 
 # Every weapon and everything for the off hand names a model to hold

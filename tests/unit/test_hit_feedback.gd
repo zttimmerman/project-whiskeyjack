@@ -1,104 +1,11 @@
-extends GdUnitTestSuite
+extends "res://tests/doubles/hit_case.gd"
 
 # Feedback on every hit (design bible §3): a flash of 0.08-0.12 s on whoever is hit and nobody else, a player flinch of
-# 0.2 s at most once a second that never cancels a dodge, and nothing at all for a hit dodged through i-frames.
+# 0.2 s at most once a second that cuts a light attack short but never a dodge, and nothing at all for a hit dodged
+# through i-frames.
 # The real player and levies on flat ground, hit by real hitboxes.
 
-const PLAYER := "res://scenes/player/Player.tscn"
-const LEVY := "res://scenes/enemies/BaseEnemy.tscn"
-const BODY_Y := 0.9
-const HZ := 60.0
-const PLAYER_HURT_LAYER := 1
-const ENEMY_HURT_LAYER := 4
-
-var _player: CharacterBody3D
-var _landed: Array[Dictionary] = []  # per landed blow, as it lands: who, whether time stopped, who flashes
-var _world: Node3D  # the running scene, which particles and sounds are added to
-
-
-func before_test() -> void:
-	_world = Node3D.new()
-	get_tree().root.add_child(_world)
-	get_tree().current_scene = _world
-	var ground := StaticBody3D.new()
-	var shape := CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = Vector3(80, 1, 80)
-	shape.shape = box
-	ground.add_child(shape)
-	ground.position.y = -0.5
-	add_child(auto_free(ground))
-	_player = (load(PLAYER) as PackedScene).instantiate()
-	_player.stats = _player.stats.duplicate()
-	_player.inventory = Inventory.new()
-	_player.get_node("HurtboxComponent").stats = _player.stats
-	_player.position = Vector3(0, BODY_Y, 0)
-	add_child(auto_free(_player))
-	_player.apply_view_state({"facing": 0.0, "camera_yaw": 0.0, "camera_pitch": -0.2})
-	_watch(_player)
-	await _frames(3)
-
-
-# Looks at the instant of the blow: a slow machine's next frame can come after the hit-stop
-func _watch(who: Node) -> void:
-	who.get_node("HurtboxComponent").hurt.connect(
-		func(_hitbox: HitboxComponent, _amount: int) -> void:
-			var flashing := get_children().filter(func(node: Node) -> bool: return _flashing(node))
-			_landed.append({"who": who, "stopped": Engine.time_scale == 0.0, "flashing": flashing})
-	)
-
-
-func after_test() -> void:
-	for action: String in ["move_forward", "attack_light", "dodge"]:
-		Input.action_release(action)
-	# A hit-stop still running would freeze the next test's first frames
-	await get_tree().create_timer(0.2, true, false, true).timeout
-	_landed.clear()
-	get_tree().current_scene = null
-	_world.free()
-
-
-func _frames(count: int) -> void:
-	for _i in count:
-		await get_tree().physics_frame
-
-
-func _levy(at: Vector3) -> CharacterBody3D:
-	var levy: CharacterBody3D = auto_free((load(LEVY) as PackedScene).instantiate())
-	levy.position = at
-	add_child(levy)
-	levy.set_physics_process(false)
-	_watch(levy)
-	return levy
-
-
-# One blow on whoever stands at `at`: a hitbox opened there and closed two physics frames later
-func _strike(at: Vector3, layer: int = PLAYER_HURT_LAYER, heavy: bool = false, damage: int = 5) -> HitboxComponent:
-	var hitbox := HitboxComponent.new()
-	var shape := CollisionShape3D.new()
-	var sphere := SphereShape3D.new()
-	sphere.radius = 0.3
-	shape.shape = sphere
-	hitbox.add_child(shape)
-	hitbox.collision_layer = 16 if layer == PLAYER_HURT_LAYER else 8
-	hitbox.collision_mask = layer
-	hitbox.damage = damage
-	hitbox.is_heavy = heavy
-	hitbox.knockback_force = 0.0
-	hitbox.position = at
-	add_child(auto_free(hitbox))
-	hitbox.activate()
-	await _frames(3)
-	hitbox.deactivate()
-	return hitbox
-
-
-func _flashing(who: Node) -> bool:
-	return who.find_children("*", "MeshInstance3D", true, false).any(
-		func(mesh: MeshInstance3D) -> bool:
-			var layer := mesh.material_overlay as ShaderMaterial
-			return layer != null and layer.get_shader_parameter(&"strength") > 0.0
-	)
+const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 
 
 # What a landed hit leaves in the world: its particles and its sound
@@ -107,13 +14,6 @@ func _effects() -> int:
 		func(p: AudioStreamPlayer3D) -> bool: return p.stream == _player.get_node("HurtboxComponent").impact_sfx
 	)
 	return sounds.size() + get_tree().root.find_children("*", "CPUParticles3D", true, false).size()
-
-
-func _press_dodge() -> void:
-	Input.action_press("dodge")
-	await _frames(2)
-	Input.action_release("dodge")
-	assert_bool(_player._is_dodging).override_failure_message("the dodge didn't start").is_true()
 
 
 func test_flash_is_on_the_one_who_is_hit() -> void:
@@ -133,12 +33,6 @@ func test_flash_covers_what_the_hero_wears() -> void:
 	await _strike(_player.position)
 	assert_int(layers.size()).is_equal(1)
 	assert_float(layers[0].get_shader_parameter(&"strength")).is_greater(0.0)
-
-
-func _equip(id: String) -> void:
-	var item := load("res://data/items/%s.tres" % id) as Item
-	_player.inventory.add_item(item)
-	_player.inventory.equip_item(item, _player.stats)
 
 
 # What he holds is made anew whenever his slots change
@@ -342,16 +236,15 @@ func test_an_attack_pressed_in_a_flinch_comes_as_it_ends() -> void:
 	assert_bool(_player.hitbox.is_active()).override_failure_message("the press was lost").is_true()
 
 
-# The flinch lays over the clip that plays: a swing goes on, and his head and chest jolt
+# The flinch lays over the clip that plays: a committed heavy goes on, and his head and chest jolt
 func test_flinch_moves_the_body_and_leaves_the_clip_alone() -> void:
 	var skeleton := _player.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var chest := skeleton.find_bone("UpperChest")
-	Input.action_press("attack_light")
-	await _frames(2)
-	Input.action_release("attack_light")
+	await _press("attack_heavy")
+	await _frames(COMMIT_FRAMES)
 	await _strike(_player.position)
 	assert_bool(_player.is_flinching()).is_true()
-	assert_str(_player._anim_player.current_animation).is_equal("attack_light")
+	assert_str(_player._anim_player.current_animation).is_equal("attack_heavy")
 	var most := 0.0
 	var drawn: Array[Quaternion] = [skeleton.get_bone_pose_rotation(chest)]
 	skeleton.skeleton_updated.connect(func() -> void: drawn[0] = skeleton.get_bone_pose_rotation(chest))
@@ -360,6 +253,25 @@ func test_flinch_moves_the_body_and_leaves_the_clip_alone() -> void:
 		# Between frames the skeleton holds the clip's own pose again
 		most = maxf(most, rad_to_deg(drawn[0].angle_to(skeleton.get_bone_pose_rotation(chest))))
 	assert_float(most).override_failure_message("his chest moved %.1f degrees" % most).is_greater(4.0)
+
+
+# The enemies' pale flash made a ghost of him: his is a dark warm red, thinner, so his clothes and face show through
+func test_the_heros_flash_is_red_and_weaker() -> void:
+	var levy := _levy(Vector3(5, BODY_Y, 0))
+	var seen: Array[ShaderMaterial] = []
+	for who: Node in [_player, levy]:
+		var mesh := who.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		who.get_node("HurtboxComponent").hurt.connect(
+			func(_hitbox: HitboxComponent, _amount: int) -> void: seen.append(mesh.material_overlay)
+		)
+	await _strike(_player.position)
+	await _strike(levy.position, ENEMY_HURT_LAYER)
+	assert_int(seen.size()).is_equal(2)
+	var his: Color = seen[0].get_shader_parameter(&"color")
+	var theirs: Color = seen[1].get_shader_parameter(&"color")
+	assert_float(his.r).is_greater(2.0 * maxf(his.g, his.b))
+	assert_float(his.get_luminance()).is_less(0.5 * theirs.get_luminance())
+	assert_float(HitFlash.HERO_STRENGTH).is_less(HitFlash.STRENGTH)
 
 
 func test_a_killing_blow_is_no_flinch() -> void:
