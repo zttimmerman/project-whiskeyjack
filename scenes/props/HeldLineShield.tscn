@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/meshes/line_shield.glb" id="1_sm2fs"]
+
+[node name="HeldLineShield" type="Node3D" unique_id=177619]
+
+[node name="Prop" type="Node3D" parent="." unique_id=1991025507 instance=ExtResource("1_sm2fs")]
+transform = Transform3D(0.866025, 0, -0.5, 0, -1, 0, -0.5, 0, -0.866025, -0.004, 0.43, -0.0069)

@@ -1,0 +1,348 @@
+{
+  "asset_id": "line_shield",
+  "stages": {
+    "concept": {
+      "status": "ok",
+      "timestamp": "2026-12-31T02:40:28+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: scripted)",
+      "actual_cost_credits": 0
+    },
+    "multiview": {
+      "status": "ok",
+      "timestamp": "2026-12-31T02:40:28+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: scripted)",
+      "actual_cost_credits": 0
+    },
+    "model": {
+      "status": "ok",
+      "timestamp": "2026-12-31T02:40:28+00:00",
+      "inputs": [],
+      "outputs": [],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "not needed: the clean stage builds it (source: scripted)",
+      "actual_cost_credits": 0
+    },
+    "clean": {
+      "status": "ok",
+      "timestamp": "2026-12-31T02:43:27+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/line_shield.yaml",
+          "sha256": "a7589ddaadbbf9bed4d53bf1c05e13ee9ab4c761d665b69235c0fe0a3106f22d"
+        },
+        {
+          "path": "scripts/scripted_props/atlas.py",
+          "sha256": "5e006443c06ec8f8323e3ab87e8d9628c893546b940f2ea6d58c9b2e79a27290"
+        },
+        {
+          "path": "scripts/scripted_props/builder.py",
+          "sha256": "1b4b5da89bd6d0bd9ab3fe1faca808e3937617255735c082165c7496df917757"
+        },
+        {
+          "path": "scripts/scripted_props/build.py",
+          "sha256": "cac32fc069d2b782bbc782ed870e92a1aa8273d5593d049bd34244424f326c94"
+        },
+        {
+          "path": "scripts/blender_cleanup.py",
+          "sha256": "f65428190ef7958ab0142b740e69ccbb406ba85c4766e83399c95a1db9c2a7f1"
+        },
+        {
+          "path": "scripts/scripted_props/generators/line_shield.py",
+          "sha256": "97594d765e2fb14c81b721f41dd7dbf1d912591796460efe2225ac6d87f36802"
+        },
+        {
+          "path": "scripts/scripted_props/generators/shield.py",
+          "sha256": "dc4492465eb351573a0d3478a84ecc5a2a83f540967839dccac7afd38df09fbd"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/meshes/line_shield.glb",
+          "sha256": "1735c83338d4dfff319cbf4c7098bc58cfe322e3d4a1fc0890c3b76d84a1a055"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "built assets/meshes/line_shield.glb",
+      "actual_cost_credits": 0,
+      "params": {
+        "generator": "line_shield",
+        "variant": "worn",
+        "seed": 5,
+        "atlas": "arms"
+      },
+      "report": {
+        "status": "pass",
+        "triangle_count": 936,
+        "checks": [
+          {
+            "check": "triangles",
+            "ok": true,
+            "detail": "936 of 1320"
+          },
+          {
+            "check": "size",
+            "ok": true,
+            "detail": "0.423 x 0.623 x 0.170 m"
+          },
+          {
+            "check": "pivot",
+            "ok": true,
+            "detail": "y 0.0000 to 0.623, centre x -0.000 z 0.000"
+          },
+          {
+            "check": "holes",
+            "ok": true,
+            "detail": "0 open edges, 0 non-manifold"
+          },
+          {
+            "check": "loose",
+            "ok": true,
+            "detail": "0 unused vertices"
+          },
+          {
+            "check": "degenerate",
+            "ok": true,
+            "detail": "0 zero-area triangles"
+          },
+          {
+            "check": "winding",
+            "ok": true,
+            "detail": "0 of 22 parts inside out, 0 edges between faces that face opposite ways"
+          },
+          {
+            "check": "floating_parts",
+            "ok": true,
+            "detail": "22 parts, 0 not attached []"
+          },
+          {
+            "check": "uv_regions",
+            "ok": true,
+            "detail": "0 triangles outside or across atlas regions"
+          },
+          {
+            "check": "uv_area",
+            "ok": true,
+            "detail": "0.00% of the surface has collapsed UVs"
+          },
+          {
+            "check": "texel_density",
+            "ok": true,
+            "detail": "median 356 px/m, 5-95% 66 to 509"
+          },
+          {
+            "check": "texture",
+            "ok": true,
+            "detail": "[(256, 256)]"
+          },
+          {
+            "check": "albedo_only",
+            "ok": true,
+            "detail": "1 material, extra maps []"
+          }
+        ]
+      }
+    },
+    "validate": {
+      "status": "ok",
+      "timestamp": "2026-12-31T02:43:34+00:00",
+      "inputs": [
+        {
+          "path": "assets/briefs/line_shield.yaml",
+          "sha256": "a7589ddaadbbf9bed4d53bf1c05e13ee9ab4c761d665b69235c0fe0a3106f22d"
+        },
+        {
+          "path": "assets/meshes/line_shield.glb",
+          "sha256": "1735c83338d4dfff319cbf4c7098bc58cfe322e3d4a1fc0890c3b76d84a1a055"
+        },
+        {
+          "path": "scripts/godot_validate.gd",
+          "sha256": "7990d0b422dad7def4ba5cbef89d9632cd29cc3edddc28143757e982988985c9"
+        },
+        {
+          "path": "scripts/blender_views.py",
+          "sha256": "9ca1b243e3bb4d5ab1247b718cd1a0e1648e89e2683dacf2a71d3eede55a6388"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/manifests/line_shield/front.png",
+          "sha256": "9052832598d08d1baac06768128114e77167f1da7e5b32d4e234184c825ad05e"
+        },
+        {
+          "path": "assets/manifests/line_shield/right.png",
+          "sha256": "9d31bddd757f3f3a55fa7aee45f764d798d9da2d3f2142f00848a1eb0f196674"
+        },
+        {
+          "path": "assets/manifests/line_shield/back.png",
+          "sha256": "d2c3dc9ece6fe854e1f5930c0ab694b846526691ac42ac1a86a4b8a13c7aae2c"
+        },
+        {
+          "path": "assets/manifests/line_shield/top.png",
+          "sha256": "6b55c60cdd36aa9ef59685c46810115fc5ff8b5ac8cda98248b41db1e78d7a49"
+        },
+        {
+          "path": "assets/manifests/line_shield/clay_front.png",
+          "sha256": "830a5dad303bcb2138e27b881afc0e37d0dbe593efe9f1c509c7f1bff2c44d99"
+        },
+        {
+          "path": "assets/manifests/line_shield/wireframe_front.png",
+          "sha256": "91795eceac97b3c589920c3335c03fc6cfc07d8dd2157cbfa68b717edc2e1df3"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.14.7",
+        "blender": "Blender 5.0.1",
+        "godot": "4.7.2.stable.official.ed1daf0bf",
+        "tripo": "0.5.1"
+      },
+      "message": "all checks passed",
+      "actual_cost_credits": 0,
+      "params": {
+        "asset_id": "line_shield",
+        "type": "prop",
+        "face_limit": null,
+        "triangle_budget": 1320,
+        "texture_size": 256,
+        "target_size_m": null,
+        "pivot": "base",
+        "palette": [
+          "Garrison Teal",
+          "Barrow Oak",
+          "Blackened Iron",
+          "Saddle Leather",
+          "Wet Slate"
+        ],
+        "socket_map": null,
+        "bone_map": null,
+        "animations": null,
+        "exclude_objects": null,
+        "tip_end": null,
+        "rigid_parts": null,
+        "skirt_reweight": null,
+        "smooth_shading": null,
+        "parts": null,
+        "parts_transfer": null,
+        "source": "scripted",
+        "source_scale": null,
+        "orientation": "principal_axis",
+        "blender_triangle_count": 936
+      },
+      "report": {
+        "animations": {
+          "expected": [],
+          "missing": [],
+          "present": []
+        },
+        "errors": [],
+        "godot_version": "4.7.2-stable (official)",
+        "import_method": "GLTFDocument (runtime); editor import settings such as a BoneMap don't apply",
+        "materials": [
+          {
+            "albedo_texture": [
+              256,
+              256
+            ],
+            "extra_maps": [],
+            "mesh": "line_shield",
+            "metallic": 0.0,
+            "metallic_specular": 0.0,
+            "roughness": 1.0,
+            "specular_mode": "schlick_ggx",
+            "surface": 0,
+            "transparency": "disabled",
+            "unshaded": false
+          }
+        ],
+        "rig": {
+          "skeleton": false
+        },
+        "status": "pass",
+        "textures": {
+          "count": 1,
+          "max_allowed": 256,
+          "sizes": [
+            [
+              256,
+              256
+            ]
+          ]
+        },
+        "triangles": {
+          "blender_count": 936.0,
+          "budget": 1320,
+          "count": 936
+        },
+        "vertex_metrics": {
+          "gpu_count": 1346,
+          "note": "metrics only; the budget is in triangles"
+        },
+        "warnings": [],
+        "views": {
+          "status": "ok",
+          "views": {
+            "front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/line_shield/front.png",
+              "coverage": 0.5496
+            },
+            "right": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/line_shield/right.png",
+              "coverage": 0.0898
+            },
+            "back": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/line_shield/back.png",
+              "coverage": 0.5495
+            },
+            "top": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/line_shield/top.png",
+              "coverage": 0.0865
+            },
+            "clay_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/line_shield/clay_front.png",
+              "coverage": 0.5496
+            },
+            "wireframe_front": {
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/line_shield/wireframe_front.png",
+              "coverage": 0.1409
+            }
+          },
+          "errors": [],
+          "triangles": 936,
+          "pieces_welded": 22
+        },
+        "gross_flags": []
+      }
+    }
+  },
+  "brief": {
+    "path": "assets/briefs/line_shield.yaml",
+    "sha256": "a7589ddaadbbf9bed4d53bf1c05e13ee9ab4c761d665b69235c0fe0a3106f22d"
+  },
+  "total_cost_credits": 0,
+  "updated_at": "2026-12-31T02:52:22+00:00"
+}

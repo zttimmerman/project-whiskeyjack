@@ -1,7 +1,7 @@
 ---
 id: held-weapon-follows-slot
 title: "What he holds and wears is what the slots say"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [spike-swappable-gear]

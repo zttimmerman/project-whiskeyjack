@@ -45,6 +45,16 @@ const PROPS := {
 		# The shield's middle (RADIUS up it, generators/shield.py) 13 cm down the forearm, its back ARM off it
 		"offset": Vector3(-0.0589, 0.44, -0.034),
 	},
+	"res://scenes/props/HeldLineShield.tscn":
+	{
+		"glb": "res://assets/meshes/line_shield.glb",
+		# As the round one, turned 60 degrees to the little finger: its corners need that much to clear his legs and head,
+		# and it shows the paint to the camera behind him
+		"basis": [Vector3(0.866025, 0, -0.5), Vector3(0, -1, 0), Vector3(-0.5, 0, -0.866025)],
+		# Its middle (HALF_HIGH up it, generators/line_shield.py) 13 cm down the forearm, its boards ARM off it (CENTRE
+		# in front of the model's origin)
+		"offset": Vector3(-0.004, 0.43, -0.0069),
+	},
 }
 
 const Checks := preload("res://scripts/tools/generator_checks.gd")

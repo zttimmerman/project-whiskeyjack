@@ -19,7 +19,7 @@ Level 1 contains no other enemy types: all 7 enemies are the skeleton model.
 2. `defeat_monsters`: "Put down the dead on the road." All 7 levies; advanced by `Level1.gd`.
 3. `return_to_keeper`: "Report to Keeper Idrenna in Oskett." Talking to her completes the quest (a mutation in her dialogue).
 
-**Reward:** the Round Shield (`shield_wooden`) and 50 XP. It was her son's own; he took the Line's pay, was issued a Line shield, and went south with the Draw. The exit door opens only once the quest is complete.
+**Reward:** the Line Shield (`shield_wooden`) and 50 XP. It was her son's, imperial issue; he took the Line's pay, and left it behind when he went south with the Draw. The exit door opens only once the quest is complete.
 
 **Dialogue:** implemented in `data/dialogues/village_elder.dialogue` (Dialogue Manager), one conversation that branches on the quest's state and on whether she was turned down (`idrenna_turned_down`). Idrenna greets a posted soldier, not a traveler.
 

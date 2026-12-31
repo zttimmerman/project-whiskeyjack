@@ -5,7 +5,7 @@ source: scripted
 generator: shield
 variant: plain
 seed: 5
-brief: "A round oak shield with an iron rim and boss, strapped to the forearm. The Elder's Shield."
+brief: "A round oak shield with an iron rim and boss, strapped to the forearm. A spare: nobody carries it yet."
 triangle_budget: 1320
 texture_size: 256
 atlas: clutter

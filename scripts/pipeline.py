@@ -251,7 +251,7 @@ def scripted_brief_errors(b):
         "generator": (lambda v: v in generators, f"one of {generators}"),
         "variant": (lambda v: isinstance(v, str), "a variant name the generator knows"),
         "seed": (lambda v: isinstance(v, int) and not isinstance(v, bool), "an integer"),
-        "atlas": (lambda v: v in ("stone", "clutter", "wares"), "stone, clutter or wares (scripts/scripted_props/atlas.py)"),
+        "atlas": (lambda v: v in ("stone", "clutter", "wares", "arms"), "stone, clutter, wares or arms (scripts/scripted_props/atlas.py)"),
         "size_m": (lambda v: isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) for x in v),
                    "three numbers: width, height and depth in Godot's axes"),
         "size_tolerance_m": (lambda v: isinstance(v, float) and v > 0, "a positive number"),

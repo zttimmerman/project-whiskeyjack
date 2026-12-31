@@ -45,7 +45,7 @@
     },
     "clean": {
       "status": "ok",
-      "timestamp": "2026-12-29T17:36:31+00:00",
+      "timestamp": "2026-12-31T02:44:24+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_brazier_b.yaml",
@@ -53,7 +53,7 @@
         },
         {
           "path": "scripts/scripted_props/atlas.py",
-          "sha256": "776a800607c82eda7f962db60b9e7421bc11e3469205eb88d1a69b9bd439cfff"
+          "sha256": "5e006443c06ec8f8323e3ab87e8d9628c893546b940f2ea6d58c9b2e79a27290"
         },
         {
           "path": "scripts/scripted_props/builder.py",
@@ -166,7 +166,7 @@
     },
     "validate": {
       "status": "ok",
-      "timestamp": "2026-12-29T17:36:36+00:00",
+      "timestamp": "2026-12-31T02:44:30+00:00",
       "inputs": [
         {
           "path": "assets/briefs/crypt_brazier_b.yaml",
@@ -188,27 +188,27 @@
       "outputs": [
         {
           "path": "assets/manifests/crypt_brazier_b/front.png",
-          "sha256": "6e354be3caba217c2b4fa330b51c4c807e6c90004c2746111a8c7abcf0e42979"
+          "sha256": "ae1e23e6031f08d298f1168dcbf6adefa35d64d6d3d9e9b30ea6067184df30b9"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/right.png",
-          "sha256": "299d6655da4f8ce7d307df65e2d25ea4796034e5aa1870f70fa04d89a9227ceb"
+          "sha256": "8c1e63d9735873b39d3d49c03e094a7b0c855d857e04939cb13fe07f247cfcc0"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/back.png",
-          "sha256": "a5ebcaea008e2be96f60e5a34903eb6abf0bc7c70c7017055975a6f76fd4ab35"
+          "sha256": "29ecade12d31bf2792f84df09c8bf9423f461b1852c0808346ec02c302ab3324"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/top.png",
-          "sha256": "5bda295c6677f8935922e953bdd833001ed9169180acea91492de0d4ea908ce7"
+          "sha256": "3d32b2a89b5dc98ab5cf566e1606d0a0d3e0ed7aa955bea0942d41a7ef4bde4c"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/clay_front.png",
-          "sha256": "5378ee93daa1b4f122c1b34b112d9aafbc2dea28c0636eeb3fa7e3dc947fcde6"
+          "sha256": "765e0c246c12dedca76939350b8016b7b3918357c69ea082667207ac57f43e72"
         },
         {
           "path": "assets/manifests/crypt_brazier_b/wireframe_front.png",
-          "sha256": "d92b1e8657143806310418e8f6a713091e23de90bcf1a80afb036ed3ff5f2a53"
+          "sha256": "585a2abc23bdcd3f21d281a4708c4332e0bd1b017a50122bbcc926ffb26622df"
         }
       ],
       "tool_versions": {
@@ -300,27 +300,27 @@
           "status": "ok",
           "views": {
             "front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_brazier_b/front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_brazier_b/front.png",
               "coverage": 0.2807
             },
             "right": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_brazier_b/right.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_brazier_b/right.png",
               "coverage": 0.2604
             },
             "back": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_brazier_b/back.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_brazier_b/back.png",
               "coverage": 0.2807
             },
             "top": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_brazier_b/top.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_brazier_b/top.png",
               "coverage": 0.572
             },
             "clay_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_brazier_b/clay_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_brazier_b/clay_front.png",
               "coverage": 0.2807
             },
             "wireframe_front": {
-              "path": "/Users/zach/Documents/repos/project-whiskeyjack-props/assets/manifests/crypt_brazier_b/wireframe_front.png",
+              "path": "/Users/zach/Documents/repos/project-whiskeyjack-gear/assets/manifests/crypt_brazier_b/wireframe_front.png",
               "coverage": 0.1416
             }
           },
@@ -337,5 +337,5 @@
     "sha256": "4c446a2cbc844052ff2dcfbde0863c94f99c4fe942c381c0f73536309ada1619"
   },
   "total_cost_credits": 0,
-  "updated_at": "2026-12-29T17:36:36+00:00"
+  "updated_at": "2026-12-31T02:44:30+00:00"
 }

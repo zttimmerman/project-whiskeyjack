@@ -21,6 +21,8 @@ updated: 2026-12-30
 - A cue that reads from across a room: the scripted bottle (level1-leftover-props) is dark and small from about 15 m, on a crate of the same tone
 - Whether a full inventory says so is a design question for the user. Since `talk-and-dialogue` it shows no prompt then
 
+- `HUD.show_notice(text)` exists since `line-shield` (the quest reward uses it): the pickup only has to call it
+
 ## Acceptance
 
 - Taking the side room's potion shows its name and plays a sound
