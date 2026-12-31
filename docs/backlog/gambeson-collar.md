@@ -1,7 +1,7 @@
 ---
 id: gambeson-collar
 title: "The gambeson's collar pokes out under the hood"
-status: in-review
+status: done
 kind: asset
 targets: []
 after: []

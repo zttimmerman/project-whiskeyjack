@@ -1,7 +1,7 @@
 ---
 id: world-ages-and-reaches
 title: "Draft the deeper world: ages, Reaches, the Kept and gods, with a lore skill and checks"
-status: in-review
+status: done
 kind: docs
 targets: []
 after: []
@@ -74,3 +74,7 @@ Write down the world the user and the orchestrator agreed in chat, so every late
 ## Serves
 
 `docs/world/`, every quest and dialogue, `barrow-levy-rework`.
+
+## Outcome
+
+PR #110. `docs/world/08-ages.md`, `canon.json`, the drawings and the `lore` skill. What's still open is in `decide-world-names`.

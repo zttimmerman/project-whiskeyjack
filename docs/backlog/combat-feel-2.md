@@ -1,7 +1,7 @@
 ---
 id: combat-feel-2
 title: "A dark-red flash on the hero, hits that cut a light attack short, and fists"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [hit-feedback, held-weapon-follows-slot]
@@ -31,3 +31,7 @@ What the user asked for after playing `hit-feedback`: a hero who doesn't look li
 ## Serves
 
 §3 feedback on every hit, and attacks that commit.
+
+## Outcome
+
+PR #122. The hero's flash is a thin dark red, and the enemies' is softer. A hit cuts a light attack until its blow lands; a heavy goes through from 0.15 s. With an empty hand he jabs, crosses and hooks at 40% of his attack, his hitbox on the fist. Left over: a blade's light attack still opens on the press, so it's rarely cut (`atk-hitbox-sync`), and a thrown punch has no sound.
