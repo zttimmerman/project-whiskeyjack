@@ -1,13 +1,13 @@
 ---
 id: gear-to-ship
 title: "Put the swappable gear in the game"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: [decide-gear-slots, inventory-menu]
 phase: C
 branch: feature/gear-to-ship
-pr: null
+pr: 115
 updated: 2026-12-30
 ---
 ## Goal
@@ -32,3 +32,11 @@ Equipping a piece in the inventory shows it on the hero, with the method from `d
 ## Serves
 
 `inventory-menu`, `helmets-to-ship`, `player-gambeson-skirt`, loot and traders.
+
+## Outcome
+
+- Six slots and six pieces are in the game (PR #115). `gear.py check` measures all four full outfits
+- The tunic's stretch in the dodge passes: 1.11 times the artist's, limit 1.15
+- **The gambeson's collar doesn't pass.** Three rounds mended the front only; `gambeson-collar` asks the user what to do. The misses are in `data/gear/pending.json`
+- One hero is still one mesh with one surface; the time to draw him wasn't measured
+- Flaws that show only when he's undressed: `bare-skin-seams`
