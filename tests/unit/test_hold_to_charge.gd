@@ -65,8 +65,8 @@ func test_the_button_held_charges_a_heavy() -> void:
 		var clip := "attack_cleave" if armed else "attack_hook"
 		if not armed:
 			_player.inventory.unequip_item("weapon", _player.stats)
-		for before in 3 if armed else 2:
-			for _i in before:
+		for lights_first in 3 if armed else 2:
+			for _i in lights_first:
 				await _press("attack_light")
 				while _player._attack_timer > 0.0:
 					await _frames(1)
