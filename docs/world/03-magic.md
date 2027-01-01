@@ -40,7 +40,7 @@ A blade edge glowing Torch Amber, trailing slow sparks upward through grey rain.
 
 ## Necromancy: Stillreach *(enemy and environment)*
 
-The Reach of refused death. It lies close under the terraces and leaks into the graves, where it gets the bones up. The fire on the Hessane ward-stones kept them down. Now the stones are cold, and barrows are breached. Their souls went long ago, and nobody is inside.
+The Reach of refused death. It lies close under the terraces, and the Hessane rites kept it quiet. With the rites gone and barrows breached, it leaks into the graves and gets the bones up. Their souls went long ago, and nobody is inside.
 **Still-pools:** pale ground patches around breached barrows, where nothing dead lies still. A levy killed inside one re-forms after a delay unless it's Kindled or warded. The Choir-warden can skip the delay.
 
 A patch of ground where cut reeds stand upright, and birds that fell there are on their feet. The mud is bleached Old Bone, with loose bones arranged in rank order. Nothing inside it casts a shadow.
