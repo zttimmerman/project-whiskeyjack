@@ -1,13 +1,13 @@
 ---
 id: hit-stop-after-a-long-frame
 title: "A long frame at the blow eats the hit-stop"
-status: proposed
+status: done
 kind: fix
 targets: []
 after: [flaky-pre-push-watch]
 phase: gameplay-2
-branch: null
-pr: null
+branch: fix/hit-stop-long-frame
+pr: 141
 updated: 2026-12-31
 ---
 ## Goal
@@ -26,3 +26,10 @@ The same bug the hit flash had. `GameManager.trigger_hit_stop()` starts a timer 
 ## Serves
 
 Design bible §3: hit-stop, 60 ms light and 120 ms heavy
+
+## Outcome
+
+- The frame before the blow and the blow's own now count as one 60th of a second each at most, whatever they took (`GameManager._hold`). A count of frames, as in `HitFlash.gd`, would have shortened the stop on a screen faster than 60 Hz
+- On screen after a frame of 110 ms: a heavy at least 100 ms (it was 0 to 37), a light at least 34 (it was 0). At a steady 60 frames nothing changes: 4 frames for a light, 8 for a heavy, and no replay moved
+- A long frame can still cost a hit one frame, about 17 ms, because the next one is rushed to catch up
+- At a steady 30 frames a second a stop is one frame longer than it was: 69 ms for a light, which was 30 to 34
