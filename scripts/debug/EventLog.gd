@@ -21,7 +21,7 @@ extends Node
 ##   hitbox_close    actor                    starts on the next physics step)
 ##   hit             attacker, target, damage, heavy, iframed
 ##   iframe_block    target, attacker        (a hit ignored by i-frames)
-##   damage_taken    target, attacker, raw, amount, hp, max_hp
+##   damage_taken    target, attacker, raw, amount, hp, max_hp, stopped   (the share a guard stopped, 0 to 1)
 ##   hit_stop        duration_s              (a landed hit freezes time)
 ##   hit_flash       target
 ##   flinch          actor, duration_s       (the player, at most once a second)

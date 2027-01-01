@@ -38,6 +38,7 @@ func _lower() -> void:
 func _cost_from(degrees: float, heavy: bool = false) -> int:
 	_player.stats.current_hp = _player.stats.max_hp
 	var ahead: Vector3 = -_player.global_basis.z
+	await _frames(10)  # the last blow's hit-stop and push are over
 	await _strike(_player.position + ahead.rotated(Vector3.UP, deg_to_rad(degrees)) * 0.6, 1, heavy, RAW)
 	return _player.stats.max_hp - _player.stats.current_hp
 
@@ -70,7 +71,8 @@ func test_only_what_comes_from_in_front_is_blocked() -> void:
 	for degrees: float in [-50.0, 0.0, 50.0]:
 		assert_int(await _cost_from(degrees)).override_failure_message(str(degrees)).is_equal(_expected(0.8))
 	for degrees: float in [-70.0, 70.0, 120.0, 180.0]:
-		assert_int(await _cost_from(degrees)).override_failure_message(str(degrees)).is_equal(_expected(0.0))
+		var cost := await _cost_from(degrees)
+		assert_int(cost).override_failure_message("%s: %d" % [degrees, cost]).is_equal(_expected(0.0))
 
 
 func test_only_a_shield_stops_arrows() -> void:
@@ -225,8 +227,29 @@ func test_the_shield_faces_the_enemy_while_he_blocks() -> void:
 		await _frames(10)
 		var face := prop.global_basis.z.normalized()
 		assert_float(face.dot(-_player.global_basis.z)).override_failure_message("%s %s" % [action, face]).is_greater(
-			0.8
+			0.9
 		)
 		await _lower()
 		Input.action_release("move_forward")
 		Input.action_release("move_backward")
+
+
+# Standing or walking, back or on: his hips turn with the clip, his guard doesn't. Nor does the push of a blow make him
+# take a step
+func test_his_guard_points_the_same_way_whatever_his_legs_do() -> void:
+	var chest := BoneAttachment3D.new()
+	chest.bone_name = "UpperChest"
+	_player.find_children("*", "Skeleton3D", true, false)[0].add_child(chest)
+	_take_up("levy_blade")
+	await _raise()
+	await _frames(20)
+	var still := chest.global_basis.z
+	_player.velocity = Vector3(0, 0, 3)
+	await _frames(2)
+	assert_str(_player._anim_player.current_animation).is_equal("idle_guard")
+	for action: String in ["move_forward", "move_backward"]:
+		Input.action_press(action)
+		await _frames(40)
+		var turned := rad_to_deg(still.angle_to(chest.global_basis.z))
+		assert_float(turned).override_failure_message("%s: %.0f degrees" % [action, turned]).is_less(8.0)
+		Input.action_release(action)

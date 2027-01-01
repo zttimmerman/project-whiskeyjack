@@ -14,3 +14,4 @@ type = 1
 slot = "off_hand"
 stats_modifier = {"defense": 4}
 held = ExtResource("3_held")
+block = 0.8

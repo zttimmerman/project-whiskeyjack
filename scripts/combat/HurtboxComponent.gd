@@ -3,6 +3,8 @@ extends Area3D
 
 ## A blow landed and took `amount` HP; not sent for one met by i-frames
 signal hurt(hitbox: HitboxComponent, amount: int)
+## A guard stopped some of a blow, which still took `amount` HP. Sent instead of hurt
+signal blocked(hitbox: HitboxComponent, amount: int)
 
 const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 const HIT_STOP_LIGHT := 0.06
@@ -13,6 +15,8 @@ const HIT_STOP_HEAVY := 0.12
 
 # Invincibility frames — set true during dodge roll, etc.
 var invincible: bool = false
+# Whose guard may stop a blow (scripts/combat/Guard.gd); null for whoever has none
+var guard: Node = null
 
 # Assign an .ogg/.wav stream in the editor once assets/audio/sfx_impact.ogg exists.
 @export var impact_sfx: AudioStream = null
@@ -49,7 +53,8 @@ func take_blow(hitbox: HitboxComponent) -> void:
 		return  # a body lies there for a while; blows on it aren't hits
 
 	var hp_before := stats.current_hp
-	stats.take_damage(hitbox.damage)
+	var stopped: float = guard.stops(hitbox) if guard else 0.0
+	stats.take_damage(roundi(hitbox.damage * (1.0 - stopped)))
 	if EventLog.enabled:
 		EventLog.log_event(
 			"damage_taken",
@@ -59,12 +64,14 @@ func take_blow(hitbox: HitboxComponent) -> void:
 				"raw": hitbox.damage,
 				"amount": hp_before - stats.current_hp,
 				"hp": stats.current_hp,
-				"max_hp": stats.max_hp
+				"max_hp": stats.max_hp,
+				"stopped": stopped
 			}
 		)
 	GameManager.trigger_hit_stop(HIT_STOP_HEAVY if hitbox.is_heavy else HIT_STOP_LIGHT)
-	HitFlash.flash(get_parent())
-	_spawn_hit_particles()
+	if stopped == 0.0:
+		HitFlash.flash(get_parent())
+	_spawn_hit_particles(hitbox if stopped else null)
 	AudioManager.play_sfx_at(impact_sfx, global_position)
 
 	# Push the parent CharacterBody3D away from the hitbox source
@@ -74,18 +81,19 @@ func take_blow(hitbox: HitboxComponent) -> void:
 		push_dir.y = 0.0
 		if push_dir.length_squared() > 0.001:
 			push_dir = push_dir.normalized()
-		body.velocity += push_dir * hitbox.knockback_force
-	hurt.emit(hitbox, hp_before - stats.current_hp)
+		body.velocity += push_dir * hitbox.knockback_force * (1.0 - stopped)
+	(hurt if stopped == 0.0 else blocked).emit(hitbox, hp_before - stats.current_hp)
 
 
-func _spawn_hit_particles() -> void:
+# A few where the guard is, when it stopped the blow
+func _spawn_hit_particles(stopped: HitboxComponent = null) -> void:
 	var scene_root := get_tree().current_scene
 	if not scene_root:
 		return
 	var p := CPUParticles3D.new()
 	p.one_shot = true
 	p.explosiveness = 0.95
-	p.amount = 16
+	p.amount = 5 if stopped else 16
 	p.lifetime = 0.55
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 	p.emission_sphere_radius = 0.2
@@ -102,6 +110,6 @@ func _spawn_hit_particles() -> void:
 	quad.size = Vector2(0.25, 0.25)
 	p.mesh = quad
 	scene_root.add_child(p)
-	p.global_position = global_position
+	p.global_position = global_position.lerp(stopped.global_position, 0.7) if stopped else global_position
 	p.emitting = true
 	p.finished.connect(p.queue_free)

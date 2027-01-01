@@ -14,6 +14,8 @@ const STARTING_CLOTHES: Array[String] = ["gambeson", "trousers", "greaves", "bel
 const STARTING_WEAPON := "levy_blade"
 ## What's left of his attack with nothing in his weapon slot. A share, so his own attack and every save stay as they are
 const UNARMED_SHARE := 0.4
+## The share of a blow his bare arms stop
+const UNARMED_BLOCK := 0.25
 
 static var _rules := {}
 
@@ -99,6 +101,22 @@ func get_held() -> Dictionary:
 ## What his light attack hits for: his whole attack with a weapon, UNARMED_SHARE of it with his fists
 func attack_with(stats: CharacterStats) -> int:
 	return stats.attack if equipment["weapon"] else roundi(stats.attack * UNARMED_SHARE)
+
+
+## Whether the off hand's button blocks: with a shield there, or nothing. Anything else will have its own use
+func off_hand_blocks() -> bool:
+	return equipment["off_hand"] == null or has_shield()
+
+
+func has_shield() -> bool:
+	return equipment["off_hand"] != null and equipment["off_hand"].block > 0.0
+
+
+## The share of a blow he stops: with his shield, else his weapon, else his arms
+func block_share() -> float:
+	if has_shield():
+		return equipment["off_hand"].block
+	return equipment["weapon"].block if equipment["weapon"] else UNARMED_BLOCK
 
 
 ## Puts the blade he starts with in his pack and in his hand. `counted` as in dress(): a hand that's taken keeps what it

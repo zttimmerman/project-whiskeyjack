@@ -9,6 +9,7 @@ const InteractFinder := preload("res://scripts/interaction/InteractFinder.gd")
 const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 const FlinchPose := preload("res://scripts/combat/FlinchPose.gd")
 const ChargeGlint := preload("res://scripts/combat/ChargeGlint.gd")
+const Guard := preload("res://scripts/combat/Guard.gd")
 ## A hit holds his feet and his next attack this long, at most this often, so he can't be stun-locked (§3). It cuts a
 ## light attack short while its blow hasn't landed; a roll goes on, and he can always dodge
 const FLINCH_TIME := 0.2
@@ -82,6 +83,7 @@ var _recovery_timer: float = 0.0
 
 ## Shines once when a charge is full
 var charge_glint: ChargeGlint = null
+var guard: Guard = null
 
 var _flinch_timer: float = 0.0
 var _flinch_wait: float = 0.0  # until a hit may make him flinch again
@@ -141,6 +143,10 @@ func _ready() -> void:
 	HitFlash.warm_up(self)
 	charge_glint = ChargeGlint.new()
 	add_child(charge_glint)
+	guard = Guard.new()
+	add_child(guard)
+	guard.setup($PlayerModel, _anim_player)
+	hurtbox.guard = guard
 	for skeleton in $PlayerModel.find_children("*", "Skeleton3D", true, false):
 		_flinch_pose = FlinchPose.new()
 		skeleton.add_child(_flinch_pose)
@@ -227,6 +233,7 @@ func _physics_process(delta: float) -> void:
 	_validate_lock_on()
 	_apply_gravity(delta)
 	_tick_flinch(delta)
+	_tick_guard(delta)
 
 	if _is_dodging:
 		_tick_dodge(delta)
@@ -255,8 +262,9 @@ func _physics_process(delta: float) -> void:
 func _move(delta: float) -> void:
 	var move_dir := _input_direction()
 	if move_dir:
-		velocity.x = move_dir.x * move_speed
-		velocity.z = move_dir.z * move_speed
+		var pace := Guard.WALK_SPEED if guard.is_up() else move_speed
+		velocity.x = move_dir.x * pace
+		velocity.z = move_dir.z * pace
 	else:
 		_slow_to_a_stop(delta)
 	_turn(delta)
@@ -278,7 +286,9 @@ func _input_direction() -> Vector3:
 # To his target, or without one to where the move keys point
 func _turn(delta: float) -> void:
 	var move_dir := _input_direction()
-	if move_dir and not _lock_on_target:
+	if guard.is_up() and not _lock_on_target:
+		rotation.y = lerp_angle(rotation.y, _cam_yaw, 12.0 * delta)
+	elif move_dir and not _lock_on_target:
 		rotation.y = lerp_angle(rotation.y, atan2(-move_dir.x, -move_dir.z), 10.0 * delta)
 	_face_lock_on_target(delta)
 
@@ -358,7 +368,7 @@ func _can_act() -> bool:
 
 
 func _can_attack() -> bool:
-	return _can_act() and _attack_timer <= 0.0
+	return _can_act() and _attack_timer <= 0.0 and not guard.is_up()
 
 
 func _try_attack(attack: StringName) -> void:
@@ -630,6 +640,16 @@ func _end_flinch() -> void:
 	_waiting_attack = &""
 	if _flinch_pose:
 		_flinch_pose.active = false
+
+
+# He blocks as soon as what he's doing lets him: a swing finishes first, and a charge is let go of
+func _tick_guard(delta: float) -> void:
+	var wanted := guard.wanted(inventory)
+	if wanted and _charging:
+		_cut_attack()
+	elif wanted:
+		_held_action = &""  # or the light blow would turn into a charge
+	guard.tick(delta, wanted and _can_act() and _swing_timer <= 0.0)
 
 
 func camera_shake(intensity: float, duration: float) -> void:
@@ -926,7 +946,14 @@ func _update_locomotion_anim() -> void:
 	if _playing_oneshot or not _anim_player:
 		return
 	var lateral := Vector2(velocity.x, velocity.z).length()
-	if lateral > 0.5:
+	if guard.is_up():
+		lateral = lateral if _input_direction() else 0.0  # the push of a blow isn't a step
+	if guard.is_up() and lateral > 0.5:
+		var backwards := velocity.dot(global_basis.z) > 0.1
+		if _anim_player.current_animation != "walk" or (_anim_player.get_playing_speed() < 0.0) != backwards:
+			_play_anim("walk")
+			_set_clip_speed(-1.0 if backwards else 1.0)
+	elif lateral > 0.5:
 		if _anim_player.current_animation != "run":
 			_play_anim("run")
 	else:
@@ -937,7 +964,7 @@ func _update_locomotion_anim() -> void:
 
 # Upright at rest; a guard while he's locked on, when the library has one
 func _standing_clip() -> String:
-	return "idle_guard" if _lock_on_target and _anim_player.has_animation("idle_guard") else "idle"
+	return "idle_guard" if (_lock_on_target or guard.is_up()) and _anim_player.has_animation("idle_guard") else "idle"
 
 
 # ── Death ─────────────────────────────────────────────────────────────────────
@@ -951,6 +978,7 @@ func die() -> void:
 	emit_signal("died")
 	_interact_target = null
 	_end_flinch()
+	guard.tick(1.0, false)
 	_close_hitboxes()
 	set_physics_process(false)
 	set_process_input(false)
