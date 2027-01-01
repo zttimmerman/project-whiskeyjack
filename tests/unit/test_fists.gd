@@ -108,10 +108,12 @@ func test_the_blow_is_where_his_fist_is() -> void:
 	for blow: String in BLOWS:
 		await _blow(BLOWS[blow][0])
 		await _until_open()
-		await _frames(2)  # the drawn arm is up to a frame behind the clip's time
+		# The blow is put where his fist was last drawn, so look before the physics frame that puts it there. After it
+		# the arm may have been drawn again, a hand's breadth on
 		var bone := skeleton.find_bone(BLOWS[blow][2])
-		var hand := skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin
-		var off := hand.distance_to(fist.global_position)
+		var hand := player.to_local(skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin)
+		await _frames(1)
+		var off := hand.distance_to(fist.position)
 		assert_float(off).override_failure_message("%s: %.2f m off his hand" % [blow, off]).is_less(0.2)
 		(
 			assert_float(_reach(fist))

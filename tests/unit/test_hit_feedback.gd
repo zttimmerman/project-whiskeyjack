@@ -79,25 +79,21 @@ func test_every_flash_uses_the_one_shader_drawn_at_load() -> void:
 	assert_array(shaders).is_equal([at_load.shader])
 
 
-# On the clock, not game time, which the hit-stop freezes
+# Counted in drawn frames, 60 a second here (tests/run.sh): game time stands still in the hit-stop. Long frames are
+# tests/test_flash_after_a_hitch.gd's
 func test_flash_lasts_a_tenth_of_a_second() -> void:
 	for heavy: bool in [false, true]:
 		var levy := _levy(Vector3(5, BODY_Y, 0))
-		await _frames(5)  # past the long frame that loaded it
 		_strike(levy.position, ENEMY_HURT_LAYER, heavy, 1)
 		for _i in 60:
 			if _flashing(levy):
 				break
 			await get_tree().process_frame
-		var start := Time.get_ticks_usec()
-		var longest := 1.0 / HZ
-		var last := start
-		while _flashing(levy):
+		var drawn := 0
+		while _flashing(levy) and drawn < 60:
 			await get_tree().process_frame
-			longest = maxf(longest, (Time.get_ticks_usec() - last) / 1e6)
-			last = Time.get_ticks_usec()
-		# A frame either side
-		assert_float((last - start) / 1e6).is_between(0.08 - longest, 0.12 + longest)
+			drawn += 1
+		assert_int(drawn).is_equal(6)
 		await _frames(10)
 		levy.queue_free()
 		await _frames(2)
