@@ -148,6 +148,45 @@
         "file": ".downloads/oga_game_over_2/Game_Over_Theme_II.zip",
         "sha256": "51fcb088d326a48355d76df35d93a3871680cb68687849e435fb908923ea3eee"
       }
+    },
+    "freesound_420670": {
+      "title": "Strong Melee Swing",
+      "homepage": "https://freesound.org/people/SypherZent/sounds/420670/",
+      "source_url": "https://freesound.org/people/SypherZent/sounds/420670/",
+      "author": "SypherZent",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/freesound_420670/420670__sypherzent__strong-melee-swing.wav",
+        "sha256": "f9efab39abb18585becd80ac37be7c41d4a6f7021073ce9d55c4d0ee4461194e"
+      },
+      "note": "One file, not a pack. Freesound's download needs a login"
+    },
+    "freesound_504615": {
+      "title": "Slicing through flesh",
+      "homepage": "https://freesound.org/people/NeoSpica/sounds/504615/",
+      "source_url": "https://freesound.org/people/NeoSpica/sounds/504615/",
+      "author": "NeoSpica",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/freesound_504615/504615__neospica__slicing-through-flesh.mp3",
+        "sha256": "226cdcd59791dc45bef235d4e2ff964934136a3914e47e9ccb8f58303daa6ae3"
+      },
+      "note": "One file, not a pack. Freesound's download needs a login"
+    },
+    "freesound_411122": {
+      "title": "Sword hits the body",
+      "homepage": "https://freesound.org/people/vdovitsky/sounds/411122/",
+      "source_url": "https://freesound.org/people/vdovitsky/sounds/411122/",
+      "author": "vdovitsky",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/freesound_411122/411122__vdovitsky__sword-hits-the-body.wav",
+        "sha256": "61d257e635a762089dfeb4d6f715db068f10d3efcad4baf760c0567aab7e1ee2"
+      },
+      "note": "One file, not a pack. Freesound's download needs a login"
     }
   },
   "sets": {
@@ -155,7 +194,8 @@
       [{"pack": "oga_swishes", "file": "swishes/swish-9.wav"}],
       [{"pack": "oga_swishes", "file": "swishes/swish-8.wav"}],
       [{"pack": "oga_swishes", "file": "swishes/swish-6.wav"}],
-      [{"pack": "oga_swishes", "file": "swishes/swish-4.wav"}]
+      [{"pack": "oga_swishes", "file": "swishes/swish-4.wav"}],
+      [{"pack": "freesound_420670"}]
     ]},
     "blade_swing": {"kind": "swing", "pitch": 1.05, "peak_at": 0.06, "takes": [
       [{"pack": "oga_rpg_sounds", "file": "RPG Sound Pack/battle/swing.wav"}],
@@ -185,10 +225,10 @@
       [{"pack": "oga_bone_breaks", "file": "Deep Break 3.wav", "strike": true}, {"pack": "kenney_rpg_audio", "file": "OGG/chop.ogg", "strike": true, "gain": -5}]
     ]},
     "blade_flesh": {"kind": "impact", "pitch": 1.05, "fade": 0.1, "seconds": 0.5, "takes": [
-      [{"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat02.flac", "strike": true}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat03.mp3.flac", "strike": true, "gain": -4, "at": 0.02}],
-      [{"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat01.flac", "strike": true}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat07.mp3.flac", "strike": true, "gain": -5, "at": 0.02}],
-      [{"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat02.flac", "strike": true}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat04.mp3.flac", "strike": true, "gain": -3, "at": 0.02}],
-      [{"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat01.flac", "strike": true}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat06.mp3.flac", "strike": true, "gain": -7, "at": 0.02}]
+      [{"pack": "freesound_411122", "strike": true, "from": 0.235}, {"pack": "freesound_504615", "strike": true, "lowpass": 2500, "gain": -3}, {"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat02.flac", "strike": true, "gain": -5}],
+      [{"pack": "freesound_411122", "strike": true, "from": 0.33}, {"pack": "freesound_504615", "strike": true, "lowpass": 2000}, {"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat01.flac", "strike": true, "gain": -2}],
+      [{"pack": "freesound_411122", "strike": true, "gain": -3, "from": 0.235}, {"pack": "freesound_504615", "strike": true, "lowpass": 3000, "gain": -8}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat03.mp3.flac", "strike": true, "gain": -1}],
+      [{"pack": "freesound_411122", "strike": true, "gain": -3, "to": 0.22}, {"pack": "freesound_504615", "strike": true, "lowpass": 2500, "from": 0.17}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat07.mp3.flac", "strike": true, "gain": -5, "at": 0.02}]
     ]},
     "bone_collapse": {"kind": "impact", "pitch": 1.05, "fade": 0.1, "takes": [
       [{"pack": "oga_bone_breaks", "file": "Deep Break 8.wav", "strike": true}, {"pack": "oga_bone_breaks", "file": "Deep Break 1.wav", "strike": true, "at": 0.2, "gain": -3}, {"pack": "oga_bone_breaks", "file": "Deep Break 9.wav", "strike": true, "at": 0.48, "gain": -5}, {"pack": "oga_bone_breaks", "file": "Deep Break 10.wav", "strike": true, "at": 0.8, "gain": -9}],
