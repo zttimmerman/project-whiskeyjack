@@ -1,0 +1,229 @@
+{
+  "packs": {
+    "oga_hits_punches": {
+      "title": "37 hits/punches",
+      "homepage": "https://opengameart.org/content/37-hitspunches",
+      "source_url": "https://opengameart.org/sites/default/files/independent_nu_ljudbank-hits_and_punches.7z",
+      "author": "Independent.nu",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_hits_punches/independent_nu_ljudbank-hits_and_punches.7z",
+        "sha256": "641c65d2e1a00002171c23e2c6fa14e925ae4c12db09d3f79d130a4538916032"
+      },
+      "note": "Uploaded by qubodup, not by its author; the page shows no proof of the author's own licence"
+    },
+    "oga_wet_impacts": {
+      "title": "8 wet squish, slurp impacts",
+      "homepage": "https://opengameart.org/content/8-wet-squish-slurp-impacts",
+      "source_url": "https://opengameart.org/sites/default/files/independent_nu_ljudbank-wet_squish_slurp_impacts.7z",
+      "author": "Independent.nu",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_wet_impacts/independent_nu_ljudbank-wet_squish_slurp_impacts.7z",
+        "sha256": "81fba6009d1b3e48c258b122eef735ed27e86a2dcace9b6a2c93d05b80c83515"
+      },
+      "note": "Uploaded by qubodup, not by its author; the page shows no proof of the author's own licence"
+    },
+    "oga_swishes": {
+      "title": "Swishes Sound Pack",
+      "homepage": "https://opengameart.org/content/swishes-sound-pack",
+      "source_url": "https://opengameart.org/sites/default/files/swishes.zip",
+      "author": "artisticdude",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_swishes/swishes.zip",
+        "sha256": "7980215241b739a787dcf26f660ce510bb237900968789395a86911619795693"
+      }
+    },
+    "oga_battle_sounds": {
+      "title": "Battle Sound Effects",
+      "homepage": "https://opengameart.org/content/battle-sound-effects",
+      "source_url": "https://opengameart.org/sites/default/files/battle_sound_effects_0.zip",
+      "author": "artisticdude",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_battle_sounds/battle_sound_effects_0.zip",
+        "sha256": "44e3d26b2378d2eb3a4f28b4c5cbc71908ad13c7389038348dbe9b8cde4f4c05"
+      },
+      "note": "Offered under CC-BY, CC-BY-SA, GPL and CC0; taken as CC0"
+    },
+    "oga_rpg_sounds": {
+      "title": "RPG Sound Pack",
+      "homepage": "https://opengameart.org/content/rpg-sound-pack",
+      "source_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+      "author": "artisticdude",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_rpg_sounds/rpg_sound_pack.zip",
+        "sha256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421"
+      }
+    },
+    "oga_male_grunts": {
+      "title": "Male Grunt/Yelling sounds",
+      "homepage": "https://opengameart.org/content/male-gruntyelling-sounds",
+      "source_url": "https://opengameart.org/sites/default/files/yelling%20sounds.zip",
+      "author": "HaelDB",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_male_grunts/yelling_sounds.zip",
+        "sha256": "e9100a4e3b9dcd146993089970dc6097dcf9935fa4683b196040012bad65d67a"
+      },
+      "note": "Offered under OGA-BY 3.0 and CC0; taken as CC0. The hero is the man whose files start with 3"
+    },
+    "oga_bone_breaks": {
+      "title": "Deep Bone Crack/Break SFX",
+      "homepage": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+      "source_url": "https://opengameart.org/sites/default/files/deep_breaks.zip",
+      "author": "Zane Little Music",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_bone_breaks/deep_breaks.zip",
+        "sha256": "e32167af3ad9d27c284e91b4cecd4d5e112539dac7584c8e814696d84a6882ca"
+      }
+    },
+    "oga_impact": {
+      "title": "Impact",
+      "homepage": "https://opengameart.org/content/impact",
+      "source_url": "https://opengameart.org/sites/default/files/qubodupImpact.7z",
+      "author": "qubodup (Iwan Gabovitch)",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_impact/qubodupImpact.7z",
+        "sha256": "98d72b55d6f78a32072439ed4d052fc43fdd80b8b409d18a9bb3150fc2ccd97b"
+      }
+    },
+    "kenney_rpg_audio": {
+      "title": "50 RPG sound effects",
+      "homepage": "https://opengameart.org/content/50-rpg-sound-effects",
+      "source_url": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/kenney_rpg_audio/RPGsounds_Kenney.zip",
+        "sha256": "3ae398ad63e293f9c450bda22d5d81c3af69c74df66fc1400f33c012c0bbc231"
+      }
+    },
+    "oga_fantozzi_steps": {
+      "title": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+      "homepage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "source_url": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "author": "Fantozzi",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_fantozzi_steps/Fantozzi-footsteps.7z",
+        "sha256": "415d360e0911c1c1c5355ee94023b772e6f4044f59b9b580610e7dbffd1840fd"
+      },
+      "note": "Cut and uploaded by qubodup from Fantozzi's own CC0 pack on Freesound (freesound.org/people/Fantozzi/packs/10338)"
+    },
+    "oga_dungeon_ambience": {
+      "title": "Loopable Dungeon Ambience",
+      "homepage": "https://opengameart.org/content/loopable-dungeon-ambience",
+      "source_url": "https://opengameart.org/sites/default/files/dungeon_ambient_1.ogg",
+      "author": "JaggedStone",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_dungeon_ambience/dungeon_ambient_1.ogg",
+        "sha256": "df491823e4877371c34dbda4e9321cd83a4a14fa7573cee0ebca1ae423b70e6e"
+      }
+    },
+    "oga_game_over_2": {
+      "title": "Game Over Theme II",
+      "homepage": "https://opengameart.org/content/game-over-theme-ii",
+      "source_url": "https://opengameart.org/sites/default/files/Game%20Over%20Theme%20II.zip",
+      "author": "Cleyton Kauffman",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/oga_game_over_2/Game_Over_Theme_II.zip",
+        "sha256": "51fcb088d326a48355d76df35d93a3871680cb68687849e435fb908923ea3eee"
+      }
+    }
+  },
+  "sets": {
+    "fist_swing": {"kind": "swing", "pitch": 1.06, "peak_at": 0.06, "takes": [
+      [{"pack": "oga_swishes", "file": "swishes/swish-9.wav"}],
+      [{"pack": "oga_swishes", "file": "swishes/swish-8.wav"}],
+      [{"pack": "oga_swishes", "file": "swishes/swish-6.wav"}],
+      [{"pack": "oga_swishes", "file": "swishes/swish-4.wav"}]
+    ]},
+    "blade_swing": {"kind": "swing", "pitch": 1.05, "peak_at": 0.06, "takes": [
+      [{"pack": "oga_rpg_sounds", "file": "RPG Sound Pack/battle/swing.wav"}],
+      [{"pack": "oga_rpg_sounds", "file": "RPG Sound Pack/battle/swing2.wav"}],
+      [{"pack": "oga_rpg_sounds", "file": "RPG Sound Pack/battle/swing3.wav"}],
+      [{"pack": "oga_battle_sounds", "file": "battle_sound_effects/swish_3.wav"}]
+    ]},
+    "fist_flesh": {"kind": "impact", "pitch": 1.06, "fade": 0.12, "seconds": 0.34, "takes": [
+      [{"pack": "oga_hits_punches", "file": "hits/hit02.mp3.flac", "strike": true}],
+      [{"pack": "oga_hits_punches", "file": "hits/hit07.mp3.flac", "strike": true}],
+      [{"pack": "oga_hits_punches", "file": "hits/hit26.mp3.flac", "strike": true}],
+      [{"pack": "oga_hits_punches", "file": "hits/hit28.mp3.flac", "strike": true}],
+      [{"pack": "oga_hits_punches", "file": "hits/hit29.mp3.flac", "strike": true}]
+    ]},
+    "fist_bone": {"kind": "impact", "pitch": 1.06, "fade": 0.12, "seconds": 0.4, "takes": [
+      [{"pack": "oga_hits_punches", "file": "hits/hit02.mp3.flac", "strike": true}, {"pack": "oga_bone_breaks", "file": "Deep Break 1.wav", "strike": true, "gain": -6, "at": 0.01}],
+      [{"pack": "oga_hits_punches", "file": "hits/hit07.mp3.flac", "strike": true}, {"pack": "oga_bone_breaks", "file": "Deep Break 10.wav", "strike": true, "gain": -6, "at": 0.01}],
+      [{"pack": "oga_hits_punches", "file": "hits/hit26.mp3.flac", "strike": true}, {"pack": "oga_bone_breaks", "file": "Deep Break 6.wav", "strike": true, "gain": -6, "at": 0.01}],
+      [{"pack": "oga_hits_punches", "file": "hits/hit28.mp3.flac", "strike": true}, {"pack": "oga_bone_breaks", "file": "Deep Break 9.wav", "strike": true, "gain": -6, "at": 0.01}],
+      [{"pack": "oga_hits_punches", "file": "hits/hit29.mp3.flac", "strike": true}, {"pack": "oga_bone_breaks", "file": "Deep Break 3.wav", "strike": true, "gain": -6, "at": 0.01}]
+    ]},
+    "blade_bone": {"kind": "impact", "pitch": 1.05, "fade": 0.1, "takes": [
+      [{"pack": "oga_bone_breaks", "file": "Deep Break 2.wav", "strike": true}, {"pack": "kenney_rpg_audio", "file": "OGG/chop.ogg", "strike": true, "gain": -5}],
+      [{"pack": "oga_bone_breaks", "file": "Deep Break 5.wav", "strike": true}, {"pack": "kenney_rpg_audio", "file": "OGG/chop.ogg", "strike": true, "gain": -5}],
+      [{"pack": "oga_bone_breaks", "file": "Deep Break 7.wav", "strike": true}, {"pack": "kenney_rpg_audio", "file": "OGG/chop.ogg", "strike": true, "gain": -5}],
+      [{"pack": "oga_bone_breaks", "file": "Deep Break 8.wav", "strike": true}, {"pack": "kenney_rpg_audio", "file": "OGG/chop.ogg", "strike": true, "gain": -5}],
+      [{"pack": "oga_bone_breaks", "file": "Deep Break 3.wav", "strike": true}, {"pack": "kenney_rpg_audio", "file": "OGG/chop.ogg", "strike": true, "gain": -5}]
+    ]},
+    "blade_flesh": {"kind": "impact", "pitch": 1.05, "fade": 0.1, "seconds": 0.5, "takes": [
+      [{"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat02.flac", "strike": true}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat03.mp3.flac", "strike": true, "gain": -4, "at": 0.02}],
+      [{"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat01.flac", "strike": true}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat07.mp3.flac", "strike": true, "gain": -5, "at": 0.02}],
+      [{"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat02.flac", "strike": true}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat04.mp3.flac", "strike": true, "gain": -3, "at": 0.02}],
+      [{"pack": "oga_impact", "file": "qubodupImpact/qubodupImpactMeat01.flac", "strike": true}, {"pack": "oga_wet_impacts", "file": "impsplat/impactsplat06.mp3.flac", "strike": true, "gain": -7, "at": 0.02}]
+    ]},
+    "bone_collapse": {"kind": "impact", "pitch": 1.05, "fade": 0.1, "takes": [
+      [{"pack": "oga_bone_breaks", "file": "Deep Break 8.wav", "strike": true}, {"pack": "oga_bone_breaks", "file": "Deep Break 1.wav", "strike": true, "at": 0.2, "gain": -3}, {"pack": "oga_bone_breaks", "file": "Deep Break 9.wav", "strike": true, "at": 0.48, "gain": -5}, {"pack": "oga_bone_breaks", "file": "Deep Break 10.wav", "strike": true, "at": 0.8, "gain": -9}],
+      [{"pack": "oga_bone_breaks", "file": "Deep Break 3.wav", "strike": true}, {"pack": "oga_bone_breaks", "file": "Deep Break 10.wav", "strike": true, "at": 0.2, "gain": -3}, {"pack": "oga_bone_breaks", "file": "Deep Break 2.wav", "strike": true, "at": 0.48, "gain": -5}, {"pack": "oga_bone_breaks", "file": "Deep Break 9.wav", "strike": true, "at": 0.8, "gain": -9}],
+      [{"pack": "oga_bone_breaks", "file": "Deep Break 7.wav", "strike": true}, {"pack": "oga_bone_breaks", "file": "Deep Break 6.wav", "strike": true, "at": 0.2, "gain": -3}, {"pack": "oga_bone_breaks", "file": "Deep Break 5.wav", "strike": true, "at": 0.48, "gain": -5}, {"pack": "oga_bone_breaks", "file": "Deep Break 1.wav", "strike": true, "at": 0.8, "gain": -9}]
+    ]},
+    "hero_effort": {"kind": "voice", "pitch": 1.04, "takes": [
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3grunt1.wav"}],
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3grunt2.wav"}],
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3grunt3.wav"}],
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3grunt4.wav"}],
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3grunt5.wav"}]
+    ]},
+    "hero_hurt": {"kind": "voice", "pitch": 1.04, "takes": [
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3yell4.wav"}],
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3yell3.wav"}],
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3yell8.wav"}]
+    ]},
+    "hero_death": {"kind": "voice", "pitch": 1.03, "takes": [
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3yell1.wav"}],
+      [{"pack": "oga_male_grunts", "file": "yelling sounds/3yell16.wav"}]
+    ]},
+    "step_stone": {"kind": "step", "pitch": 1.06, "takes": [
+      [{"pack": "oga_fantozzi_steps", "file": "Fantozzi-footsteps/flac/Fantozzi-StoneL1.flac"}],
+      [{"pack": "oga_fantozzi_steps", "file": "Fantozzi-footsteps/flac/Fantozzi-StoneR1.flac"}],
+      [{"pack": "oga_fantozzi_steps", "file": "Fantozzi-footsteps/flac/Fantozzi-StoneL2.flac"}],
+      [{"pack": "oga_fantozzi_steps", "file": "Fantozzi-footsteps/flac/Fantozzi-StoneR2.flac"}],
+      [{"pack": "oga_fantozzi_steps", "file": "Fantozzi-footsteps/flac/Fantozzi-StoneL3.flac"}],
+      [{"pack": "oga_fantozzi_steps", "file": "Fantozzi-footsteps/flac/Fantozzi-StoneR3.flac"}]
+    ]},
+    "death_sting": {"kind": "sting", "single": true, "stereo": true, "seconds": 3.2, "fade": 0.9, "takes": [
+      [{"pack": "oga_game_over_2", "file": "Game Over Theme II/Game Over II ~ v3.wav"}]
+    ]},
+    "crypt_ambience": {"kind": "ambience", "single": true, "stereo": true, "quality": 3, "takes": [
+      [{"pack": "oga_dungeon_ambience", "whole": true}]
+    ]}
+  }
+}
