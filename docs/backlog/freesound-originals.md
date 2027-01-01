@@ -1,13 +1,13 @@
 ---
 id: freesound-originals
 title: "Use the Freesound originals the user downloaded: a blade on flesh, and a fist's swing"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: [hit-sounds, audio-provenance]
 phase: gameplay-2
 branch: feature/freesound-originals
-pr: null
+pr: 135
 updated: 2026-12-31
 ---
 ## Goal
