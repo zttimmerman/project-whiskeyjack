@@ -83,12 +83,13 @@ The third-person camera behind the player is the lens for everything else. Most 
   - **From in front only,** 120° in all, and from 0.1 s after the press.
   - **What it costs:** he walks at 1.2 m/s and can't strike. A heavy blow goes through whole and breaks his guard until he lets go of the button; no enemy has one yet. There's no stamina bar.
   - **It waits for a swing and ends a charge.** A dodge leaves it. Without a lock he faces where the camera looks, so he can back away behind it.
-  - **A blocked hit reads apart from a clean one:** a small jolt and a few sparks at his guard, no red, no flinch and no cry. `HurtboxComponent.blocked` reports it, and its sound goes there (silent until one is picked).
+  - **A blocked hit reads apart from a clean one:** a small jolt, and sparks or splinters at his guard, no red, no flinch and no cry. `HurtboxComponent.blocked` reports it, and its sound goes there (silent until one is picked).
   - **Blocking alone is never the best way to win, and it should be worth doing.** The first is met; the second isn't shown yet. Against two levies (`fight_sim.gd`, 36 fights, his first blade), dodging alone takes 4.0 s and no damage, blocking alone 3.6 s and 8 HP, and both together 3.7 s and 2 HP. With no defence at all he takes 3.3 s and 9 HP, so blocking alone saves 1 HP (2 with a shield), and bare arms lose 5 by it: two levies die before he blocks more than one blow in two fights. Holding the guard and never striking wins nothing, and costs 88 HP in 20 s, or 53 with a shield.
   - **Current:** met (`test_blocking.gd`, `tests/scenarios/block.json`), but for its worth in a fight.
 
 **Feedback on every hit:**
 - **Keep:** hit-stop (60 ms light, 120 ms heavy), the particle burst and the impact SFX.
+- **What flies off a blow (user, 2026-12-31; `HitBurst.gd`):** dark drops of blood from the living, the hero included; bone chips and a puff of dust from the dead, never blood. They leave him where he was struck, away from the striker, and are gone in half a second: no fountain, pools or stains. A heavy throws 1.8 times as many as a light, a fist half. A block throws what stopped it, a few sparks off a blade or splinters off a shield, and bare arms nothing. A dodged blow throws nothing (`test_hit_burst.gd`).
 - **Add:**
   - a **hit flash** on the target, 0.08–0.12 s: pale on enemies, a thin dark red on the hero, whose clothes and face stay readable;
   - a **health bar** on the locked or recently damaged enemy;

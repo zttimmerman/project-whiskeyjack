@@ -1,12 +1,12 @@
 ---
 id: hit-particles-look
 title: "Blood and bone on a hit, and no freeze on the first one"
-status: ready
+status: in-progress
 kind: fix
 targets: []
 after: [hit-feedback]
 phase: gameplay-2
-branch: null
+branch: feature/blood-and-bone
 pr: null
 updated: 2026-12-31
 ---
@@ -28,3 +28,9 @@ The particle burst on a hit helps the hit read. Found in `hit-feedback`; both fa
 ## Serves
 
 Design bible §3, feedback on every hit.
+
+## Outcome
+
+- Blood, bone chips and dust, sparks, or splinters, by who was struck and what stopped the blow (`scripts/combat/HitBurst.gd`). Dark drops and small low-poly pieces, lit by the room; only sparks light themselves
+- The longest frame around each first hit is 16 ms with no shader cached, in torchlight and out of it. The freeze had been up to 225 ms
+- The direction is away from the striker, not along the swing: a hitbox doesn't know which way its blade is moving
