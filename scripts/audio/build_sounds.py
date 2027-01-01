@@ -11,7 +11,8 @@ again from `source_url`; a changed archive is refused). It writes:
 --check builds into a temporary folder and compares hashes.
 
 A take is a list of layers, mixed: {pack, file} and, if wanted, from and to (seconds into the file), gain (dB against
-the other layers), at (seconds), and "strike": true, which drops what comes before the blow itself, such as a whoosh.
+the other layers), at (seconds), and "strike": true, which drops what comes before the blow itself, such as a whoosh, and "lowpass" (Hz), which
+takes out what rings above it.
 A set may also have peak_at (its loudest moment falls that many seconds in), fade (seconds), single (one plain file, no
 set) and stereo.
 """
@@ -84,9 +85,28 @@ def measure(x):
     return max(float(v) for v in re.findall(r" M:\s*(-?[\d.]+)", log)), float(re.findall(r"Peak:\s*(-?[\d.]+)", log)[-1])
 
 
+def lowpass(x, hz):
+    """Nothing lost below `hz`, falling to nothing half as high again."""
+    f = np.fft.rfftfreq(len(x), 1 / RATE)
+    keep = np.cos(np.clip((f - hz) / (hz * 0.5), 0, 1) * np.pi / 2) ** 2
+    return np.fft.irfft(np.fft.rfft(x, axis=0) * keep[:, None], len(x), axis=0)
+
+
+def peak_at(x, seconds):
+    """Moves the loudest moment to `seconds` in, with silence before it or a cut."""
+    shift = int(seconds * RATE) - int(levels(x).argmax()) * STEP
+    if shift >= 0:
+        return np.concatenate([np.zeros((shift, x.shape[1])), x])
+    x = x[-shift:].copy()
+    x[:88] *= np.linspace(0, 1, 88)[:, None]  # 2 ms, against a click
+    return x
+
+
 def layer(spec, packs, channels):
     x = decode(original(spec["pack"], packs[spec["pack"]], spec.get("file")), channels)
     x = x[int(spec.get("from", 0) * RATE): int(spec["to"] * RATE) if "to" in spec else None]
+    if "lowpass" in spec:
+        x = lowpass(x, spec["lowpass"])
     if not spec.get("whole"):
         loud = np.where(levels(x) > (STRIKE if spec.get("strike") else -40))[0]
         end = np.where(levels(x) > -45)[0][-1]
@@ -108,8 +128,7 @@ def take(layers, recipe, packs):
         n = min(int(recipe.get("fade", 0.03) * RATE), len(x))
         x[-n:] *= np.linspace(1, 0, n)[:, None]
     if "peak_at" in recipe:
-        shift = int(recipe["peak_at"] * RATE) - int(levels(x).argmax()) * STEP
-        x = np.concatenate([np.zeros((shift, channels)), x]) if shift >= 0 else x[-shift:]
+        x = peak_at(x, recipe["peak_at"])
     loudness, peak = measure(x)
     target = check_sounds.KINDS[recipe["kind"]]["loudness"]
     return x * 10 ** (min(target - loudness, PEAK - peak) / 20)

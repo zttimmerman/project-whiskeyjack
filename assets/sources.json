@@ -260,6 +260,45 @@
         "sha256": "81fba6009d1b3e48c258b122eef735ed27e86a2dcace9b6a2c93d05b80c83515"
       },
       "note": "Uploaded by qubodup, not by its author; the page shows no proof of the author's own licence"
+    },
+    "freesound_411122": {
+      "title": "Sword hits the body",
+      "homepage": "https://freesound.org/people/vdovitsky/sounds/411122/",
+      "source_url": "https://freesound.org/people/vdovitsky/sounds/411122/",
+      "author": "vdovitsky",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/freesound_411122/411122__vdovitsky__sword-hits-the-body.wav",
+        "sha256": "61d257e635a762089dfeb4d6f715db068f10d3efcad4baf760c0567aab7e1ee2"
+      },
+      "note": "One file, not a pack. Freesound's download needs a login"
+    },
+    "freesound_420670": {
+      "title": "Strong Melee Swing",
+      "homepage": "https://freesound.org/people/SypherZent/sounds/420670/",
+      "source_url": "https://freesound.org/people/SypherZent/sounds/420670/",
+      "author": "SypherZent",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/freesound_420670/420670__sypherzent__strong-melee-swing.wav",
+        "sha256": "f9efab39abb18585becd80ac37be7c41d4a6f7021073ce9d55c4d0ee4461194e"
+      },
+      "note": "One file, not a pack. Freesound's download needs a login"
+    },
+    "freesound_504615": {
+      "title": "Slicing through flesh",
+      "homepage": "https://freesound.org/people/NeoSpica/sounds/504615/",
+      "source_url": "https://freesound.org/people/NeoSpica/sounds/504615/",
+      "author": "NeoSpica",
+      "license": "CC0-1.0",
+      "read": "2026-12-31",
+      "archive": {
+        "file": ".downloads/freesound_504615/504615__neospica__slicing-through-flesh.mp3",
+        "sha256": "226cdcd59791dc45bef235d4e2ff964934136a3914e47e9ccb8f58303daa6ae3"
+      },
+      "note": "One file, not a pack. Freesound's download needs a login"
     }
   },
   "assets": {
@@ -828,69 +867,77 @@
       "kind": "impact",
       "from": [
         {
+          "pack": "freesound_411122"
+        },
+        {
+          "pack": "freesound_504615"
+        },
+        {
           "pack": "oga_impact",
           "file": "qubodupImpact/qubodupImpactMeat02.flac"
+        }
+      ],
+      "sha256": "0530f7dc9a1e0ecd122d9bf206a7023af64c717e7968084adeecb6e522191abf",
+      "loudness": -20.6,
+      "peak": -1.1,
+      "seconds": 0.46
+    },
+    "blade_flesh_2.ogg": {
+      "kind": "impact",
+      "from": [
+        {
+          "pack": "freesound_411122"
+        },
+        {
+          "pack": "freesound_504615"
+        },
+        {
+          "pack": "oga_impact",
+          "file": "qubodupImpact/qubodupImpactMeat01.flac"
+        }
+      ],
+      "sha256": "66244aa6bc4c17309736fdad3e13bb4b45b0355dff7ba735bb128229b6e505cb",
+      "loudness": -19.2,
+      "peak": -2.9,
+      "seconds": 0.48
+    },
+    "blade_flesh_3.ogg": {
+      "kind": "impact",
+      "from": [
+        {
+          "pack": "freesound_411122"
+        },
+        {
+          "pack": "freesound_504615"
         },
         {
           "pack": "oga_wet_impacts",
           "file": "impsplat/impactsplat03.mp3.flac"
         }
       ],
-      "sha256": "ef1a436db0ebfd7dc3a74a2689f4a2a2d7ab1c7f6c4332d8c5a4c9ecafb0637a",
+      "sha256": "f2ca1758ab9d3a46d7cadca6abdb78aa790b202dda3d81cc5d384adee58011d0",
       "loudness": -19.1,
-      "peak": -1.8,
-      "seconds": 0.5
-    },
-    "blade_flesh_2.ogg": {
-      "kind": "impact",
-      "from": [
-        {
-          "pack": "oga_impact",
-          "file": "qubodupImpact/qubodupImpactMeat01.flac"
-        },
-        {
-          "pack": "oga_wet_impacts",
-          "file": "impsplat/impactsplat07.mp3.flac"
-        }
-      ],
-      "sha256": "9ff54c864b6a7abb98943ccf0d57500ad9eb1e9f293b83da84d9b49767d9ab12",
-      "loudness": -20.0,
-      "peak": -1.7,
-      "seconds": 0.46
-    },
-    "blade_flesh_3.ogg": {
-      "kind": "impact",
-      "from": [
-        {
-          "pack": "oga_impact",
-          "file": "qubodupImpact/qubodupImpactMeat02.flac"
-        },
-        {
-          "pack": "oga_wet_impacts",
-          "file": "impsplat/impactsplat04.mp3.flac"
-        }
-      ],
-      "sha256": "d1e7df1b4594382f499da5af78638b33a7f384fe88c2f94c719b675991ce7c66",
-      "loudness": -19.1,
-      "peak": -2.4,
+      "peak": -1.5,
       "seconds": 0.5
     },
     "blade_flesh_4.ogg": {
       "kind": "impact",
       "from": [
         {
-          "pack": "oga_impact",
-          "file": "qubodupImpact/qubodupImpactMeat01.flac"
+          "pack": "freesound_411122"
+        },
+        {
+          "pack": "freesound_504615"
         },
         {
           "pack": "oga_wet_impacts",
-          "file": "impsplat/impactsplat06.mp3.flac"
+          "file": "impsplat/impactsplat07.mp3.flac"
         }
       ],
-      "sha256": "9207d7bb3a3954ba4399eabfd6145972422d34e9f54dfa23f54d9a600e0021c2",
-      "loudness": -20.7,
-      "peak": -1.7,
-      "seconds": 0.5
+      "sha256": "220fee10751c5cb837ab27de41cea936a6a4b20c0c22448e1d510f6d17db35b6",
+      "loudness": -19.1,
+      "peak": -2.5,
+      "seconds": 0.43
     },
     "blade_swing_1.ogg": {
       "kind": "swing",
@@ -1245,6 +1292,18 @@
       "loudness": -24.0,
       "peak": -4.4,
       "seconds": 0.15
+    },
+    "fist_swing_5.ogg": {
+      "kind": "swing",
+      "from": [
+        {
+          "pack": "freesound_420670"
+        }
+      ],
+      "sha256": "7d5d2b7f891631974959ac3027b56cad8cf60406a84bd5ea04ad9071080480f1",
+      "loudness": -24.0,
+      "peak": -8.4,
+      "seconds": 0.26
     },
     "hero_death_1.ogg": {
       "kind": "voice",
