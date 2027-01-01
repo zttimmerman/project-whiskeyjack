@@ -1,13 +1,13 @@
 ---
 id: hit-stop-after-a-long-frame
 title: "A long frame at the blow eats the hit-stop"
-status: in-progress
+status: in-review
 kind: fix
 targets: []
 after: [flaky-pre-push-watch]
 phase: gameplay-2
 branch: fix/hit-stop-long-frame
-pr: null
+pr: 141
 updated: 2026-12-31
 ---
 ## Goal
