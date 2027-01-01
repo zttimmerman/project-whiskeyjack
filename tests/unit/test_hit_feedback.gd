@@ -189,7 +189,8 @@ func test_player_flinches_at_most_once_a_second() -> void:
 			_strike(_player.position, PLAYER_HURT_LAYER, false, 1)
 			next_blow += 0.3
 		await _frames(1)
-		game_time += Engine.time_scale / HZ
+		# His own steps: Engine.time_scale is already 0 after the step a blow lands in, which would go uncounted
+		game_time += _player.get_physics_process_delta_time()
 		if _player.is_flinching() and not was:
 			flinches += 1
 			starts.append(game_time)
