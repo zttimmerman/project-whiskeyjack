@@ -78,6 +78,14 @@ The third-person camera behind the player is the lens for everything else. Most 
   - **It stays readable:** 0.5–0.7 s of windup even when tapped, one glint at his hand when it's full, no bar. It always staggers.
   - **Heavies alone are never the best way to win.** `scripts/review/fight_sim.gd` plays seeded fights against two levies: light blows alone win fastest (3.9 s with the starting blade, 3.1 s with the Iron Sword; full charges alone 7.3 and 3.6 s).
   - **Current:** met (`test_heavy_charge.gd`, `test_hold_to_charge.gd`, `tests/scenarios/heavy_charge.json`).
+- **Blocking (user, 2026-12-31: as in Skyrim):** hold right click, the off hand's button. What's in that hand decides what it does: a shield there, or nothing, blocks. A second weapon or a spell will answer it its own way.
+  - **It stops a share of each blow,** before armour: a shield 80%, a blade 50%, bare arms 25% (`Item.block`). Only a shield stops arrows.
+  - **From in front only,** 120° in all, and from 0.1 s after the press.
+  - **What it costs:** he walks at 1.2 m/s and can't strike. A heavy blow goes through whole and breaks his guard until he lets go of the button; no enemy has one yet. There's no stamina bar.
+  - **It waits for a swing and ends a charge.** A dodge leaves it. Without a lock he faces where the camera looks, so he can back away behind it.
+  - **A blocked hit reads apart from a clean one:** a small jolt and a few sparks at his guard, no red, no flinch and no cry. `HurtboxComponent.blocked` reports it, and its sound goes there (silent until one is picked).
+  - **Blocking alone is never the best way to win, and it should be worth doing.** The first is met; the second isn't shown yet. Against two levies (`fight_sim.gd`, 36 fights, his first blade), dodging alone takes 4.0 s and no damage, blocking alone 3.6 s and 8 HP, and both together 3.7 s and 2 HP. With no defence at all he takes 3.3 s and 9 HP, so blocking alone saves 1 HP (2 with a shield), and bare arms lose 5 by it: two levies die before he blocks more than one blow in two fights. Holding the guard and never striking wins nothing, and costs 88 HP in 20 s, or 53 with a shield.
+  - **Current:** met (`test_blocking.gd`, `tests/scenarios/block.json`), but for its worth in a fight.
 
 **Feedback on every hit:**
 - **Keep:** hit-stop (60 ms light, 120 ms heavy), the particle burst and the impact SFX.

@@ -21,9 +21,9 @@ func _tolerance(key: String) -> float:
 	return 0.0
 
 
-# p90 foot slide of the scene's `run` clip at the scene's own gameplay speed, on a fresh copy of its
+# p90 foot slide of the scene's `run` clip, or another, at the scene's own gameplay speed, on a fresh copy of its
 # model at the origin (facing +Z, as in the motion review), in body heights per second
-func _run_slide(scene_path: String, model_node: String, speed: float) -> float:
+func _run_slide(scene_path: String, model_node: String, speed: float, clip_name: String = "run") -> float:
 	var scene: Node = auto_free((load(scene_path) as PackedScene).instantiate())
 	var model_path: String = scene.get_node(model_node).scene_file_path
 	var lib: AnimationLibrary = (
@@ -36,8 +36,8 @@ func _run_slide(scene_path: String, model_node: String, speed: float) -> float:
 	ap.root_node = NodePath("..")
 	ap.add_animation_library("", lib)
 	var sk: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]
-	var clip := lib.get_animation("run")
-	ap.play("run")
+	var clip := lib.get_animation(clip_name)
+	ap.play(clip_name)
 	var t := []
 	var samples := []
 	for f in int(ceil(clip.length * FPS)) + 1:
@@ -58,6 +58,13 @@ func _stats_speed(scene_path: String) -> float:
 func test_player_run_foot_slide() -> void:
 	var player: Node = auto_free((load("res://scenes/player/Player.tscn") as PackedScene).instantiate())
 	var slide := _run_slide("res://scenes/player/Player.tscn", "PlayerModel", player.get("move_speed"))
+	assert_float(slide).is_less_equal(_tolerance("motion_foot_slide_bhps"))
+
+
+# While he blocks
+func test_player_walk_foot_slide() -> void:
+	var guard: GDScript = load("res://scripts/combat/Guard.gd")
+	var slide := _run_slide("res://scenes/player/Player.tscn", "PlayerModel", guard.WALK_SPEED, "walk")
 	assert_float(slide).is_less_equal(_tolerance("motion_foot_slide_bhps"))
 
 

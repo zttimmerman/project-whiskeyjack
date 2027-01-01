@@ -16,6 +16,7 @@ const FADE_FROM := 0.5  # the share of the flinch after which it lets go
 
 ## 0 to 1 through the flinch
 var progress: float = 0.0
+var strength: float = STRENGTH
 
 
 func _init() -> void:
@@ -26,7 +27,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var skeleton := get_skeleton()
 	if skeleton == null:
 		return
-	var weight := STRENGTH * (1.0 - smoothstep(FADE_FROM, 1.0, progress))
+	var weight := strength * (1.0 - smoothstep(FADE_FROM, 1.0, progress))
 	for bone_name in BONES:
 		var bone := skeleton.find_bone(bone_name)
 		var track := CLIP.find_track(NodePath("%GeneralSkeleton:" + bone_name), Animation.TYPE_ROTATION_3D)

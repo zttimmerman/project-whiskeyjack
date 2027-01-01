@@ -197,6 +197,10 @@ Photos can't show movement, camera or feel. Those still need a build to play (th
 | `attack_jab` | player | `Punch_Jab` (UAL1) | trim 0–0.80 s, fingers; marker contact 0.17 | empty hand, first light punch, left fist. Trimmed at 0.6 s or less, the roll out of it snaps |
 | `attack_cross` | player | `Punch_Cross` (UAL1) | trim 0.07–0.80 s, fingers; marker contact 0.23 | second light punch, right fist |
 | `attack_hook` | player | `Melee_Hook` then `Melee_Hook_Rec` (UAL2) | joined (`then`), 0.8×, in place, fingers; markers charge 0.176, contact 0.28 | the unarmed heavy, held in its `charge` pose. The pack ends the hook in its lunge and stands him up in a second clip |
+| `walk` | player | `Walk_Loop` (UAL1) | 1.5×, loop, fingers | his legs while he blocks, at 1.2 m/s (`Guard.WALK_SPEED`); backwards, it plays in reverse. Nothing in the packs sits between this and the run |
+| `guard_shield` | player | `Idle_Shield_Loop` (UAL2) | loop, fingers | his upper body, blocking with a shield (`GuardPose`) |
+| `guard_blade` | player | `Sword_Block` (UAL2) | trim 0.20–0.60 s, fingers; marker guard 0.4 | the same with a blade, held at the mark |
+| `guard_fists` | player | `Punch_Jab` (UAL1) | trim 0–0.10 s, fingers; marker guard 0.0 | the same with bare arms: the jab starts from a raised guard |
 | `death` | player | `Death01` (UAL1) | in place | Hips/Root horizontal travel held at the first frame (the clip falls about 0.5 m backward) |
 | `idle` | Front-file | `Sword_Idle` (UAL1) | loop | reads hunched and forward, the art bible's Front-file posture |
 | `run` | Front-file | `Jog_Fwd_Loop` (UAL1) | 0.75×, loop | 4.6 m/s: **chase speed raised from 3.0 to 4.0, then to 4.6** (the levy's size; slid 0.80 m/s at 4.0) |
@@ -238,6 +242,10 @@ Photos can't show movement, camera or feel. Those still need a build to play (th
 | 7. Accept and record | nothing; a `docs/decisions.md` entry | — | not visible at gameplay distance, or not worth the cost | player knee creases (POC) | the user |
 
 **A short reaction over whatever is playing** (a flinch, a recoil) is laid over the pose, not played as a clip: 0.2 s is too short to blend a full-body clip in and out, and it would cut off the swing or the run. `scripts/combat/FlinchPose.gd` is a `SkeletonModifier3D` that adds how far a library clip has moved each upper-body bone from its own first frame; held props follow it. The clip needed 2.2 times its own motion to read at the gameplay camera.
+
+**A pose held over moving legs** (a guard) is laid over them by `scripts/combat/GuardPose.gd`, a `SkeletonModifier3D`: the legs play a stand or a walk, and the upper body comes from another clip. Undo the hips' turn at the lowest bone the clips move above them (`Chest`: they have no `Spine` track), or he swings 30 degrees between standing and walking. `get_bone_global_pose()` outside a modifier gives the pose before it: measure the result with a `BoneAttachment3D`.
+
+**A shield faces where its strap turns it, not where the clip's arm points.** The Line Shield is strapped 60 degrees round his arm to clear his legs while it hangs, so raised, it faced the floor. `guard_turn` in `make_held_props.gd` says how far it turns back as he blocks. Check a new shield's face against his heading, as `test_blocking.gd` does.
 
 **A colour over a whole character for a moment** (a hit, a status) is each instance's `material_overlay` (`scripts/combat/HitFlash.gd`): it fits every material and changes none. Use one `.gdshader` file for it. A `StandardMaterial3D` made on the spot compiles its shader every time, a 0.1 s freeze, and even a shared shader freezes on its first draw, so `HitFlash.warm_up()` draws it unseen as the level opens. A `--fixed-fps` recording hides such freezes: time them in a normal run.
 

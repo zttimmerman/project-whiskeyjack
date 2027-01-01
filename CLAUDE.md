@@ -95,7 +95,7 @@ res://
     ├── fonts/
     └── sources.json         # provenance of every downloaded asset (CC0 only)
 ```
-Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blender, tripo, godot-mcp, playtest-branch, lore), `.claude/agents/` (asset-judge, package-worker), `.claude/hooks/` (the Godot MCP guard), `.mcp.json` (the Godot MCP server), `.github/workflows/ci.yml` and `ci/` (CI and its baselines), `.githooks/` (pre-commit and pre-push), `tests/` (gdUnit4 suites, replay scenarios, critical paths), and the gitignored `.tripo-out/` (raw Tripo downloads, spend records, scratch work), `.downloads/` (CC0 packs) and `.replay-out/` and `reports/` (replay and test output).
+Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blender, tripo, godot-mcp, playtest-branch, lore, sound), `.claude/agents/` (asset-judge, package-worker), `.claude/hooks/` (the Godot MCP guard), `.mcp.json` (the Godot MCP server), `.github/workflows/ci.yml` and `ci/` (CI and its baselines), `.githooks/` (pre-commit and pre-push), `tests/` (gdUnit4 suites, replay scenarios, critical paths), and the gitignored `.tripo-out/` (raw Tripo downloads, spend records, scratch work), `.downloads/` (CC0 packs) and `.replay-out/` and `reports/` (replay and test output).
 
 ---
 
@@ -111,7 +111,7 @@ Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blende
 ### Combat
 - Real-time, no menus — all actions mapped to controller/keyboard inputs
 - Hitbox/Hurtbox component pattern: HitboxComponent emits `hit(target, damage)`, HurtboxComponent receives it
-- `HurtboxComponent` has `@export var impact_sfx: AudioStream` — assign the hit sound in the scene; plays via `AudioManager.play_sfx_at()` alongside the particle burst
+- Blow sounds come from `scripts/combat/HitSounds.gd`, by the hitbox's `kind` (blade, fist) and the hurtbox's `made_of` (flesh, bone); they play alongside the particle burst. The hero's grunts and cries are `HeroVoice.gd`
 - Attack combos tracked via a combo timer and attack index
 - Enemy stagger/knockback on successful hits
 - Player i-frames during dodge roll
@@ -160,8 +160,8 @@ Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blende
 ### Audio System (autoloads/AudioManager.gd)
 - Three buses created at startup, **Music**, **SFX** and **UI**, all routed to Master
 - `play_music(stream)` (looping OGG on Music, started in each world scene's `_ready()`), `stop_music()`, `play_ui(stream)` (one-shot on UI), `play_sfx_at(stream, world_position)` (a temporary, self-freeing `AudioStreamPlayer3D` on SFX)
-- Audio files are `.ogg` in `assets/audio/`, assigned through `.tscn` ext_resources
-- Footsteps are timer-based in Player (0.4 s, on the floor, lateral speed > 0.5); the sword swing starts 0.2 s before its clip's `contact` mark, where the hitbox opens (`_tick_blow()`)
+- **`assets/audio/` and `data/audio/` are written only by `scripts/audio/build_sounds.py`.** Read the `sound` skill before adding or changing a sound: CC0 only, with its source recorded, and loudness set by kind (`ci/check_sounds.py`), never in a scene
+- Footsteps are timer-based in Player (0.4 s, on the floor, lateral speed > 0.5); a swing's sound starts 0.06 s before its clip's `contact` mark, where the hitbox opens (`_tick_blow()`)
 
 ---
 
@@ -276,6 +276,7 @@ The `addons/godot_ai` editor plugin (pinned v4.3.0) lets Claude drive a running 
 | `scenes/props/Held*.tscn` | `scripts/tools/make_held_props.gd` |
 | `scenes/world/**/*_navmesh.tres` | `scripts/tools/bake_navmeshes.gd`: rerun it after changing level geometry, and commit the result |
 | `scenes/world/trials/*_brushes.tscn` | `scripts/tools/build_brush_maps.gd`, from `.map` files |
+| `assets/audio/`, `data/audio/` | `scripts/audio/build_sounds.py` |
 | `assets/textures/ui/` | `scripts/tools/make_ui_textures.py` |
 | `assets/textures/items/` (item pictures) | `scripts/tools/make_item_icons.gd` |
 | `assets/textures/surfaces/` | `scripts/tools/make_textures.py`, from the `.ptex` graphs and ramps in `assets/textures/src/`, with Material Maker 1.5p1 in the gitignored `.tools/` (Mac only) |

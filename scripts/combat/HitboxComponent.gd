@@ -8,6 +8,8 @@ enum Kind { BLADE, FIST }
 @export var damage: int = 10
 @export var knockback_force: float = 5.0
 @export var is_heavy: bool = false
+## Only a shield stops one
+@export var is_arrow: bool = false
 ## What strikes, for its sound (HitSounds)
 @export var kind: Kind = Kind.BLADE
 ## The blow lands on one of those it touches: `favoured`, else the nearest

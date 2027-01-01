@@ -13,6 +13,8 @@ extends SceneTree
 # The shield hangs on the forearm, whose frame is a quarter turn from the hand's: +Y still runs to the
 # fingers, but -X is the back of the arm and +Z the thumb side.
 
+# "guard_turn" is how far a shield turns back on his arm, in degrees, when he blocks (scripts/combat/Guard.gd): its turn
+# to the little finger keeps it clear of his legs while his arm hangs, and points its face at the floor when it's raised
 const PROPS := {
 	"res://scenes/props/HeldLevyBlade.tscn":
 	{
@@ -44,6 +46,7 @@ const PROPS := {
 		"basis": [Vector3(0.5, 0, -0.866025), Vector3(0, -1, 0), Vector3(-0.866025, 0, -0.5)],
 		# The shield's middle (RADIUS up it, generators/shield.py) 13 cm down the forearm, its back ARM off it
 		"offset": Vector3(-0.0589, 0.44, -0.034),
+		"guard_turn": 30.0,
 	},
 	"res://scenes/props/HeldLineShield.tscn":
 	{
@@ -54,6 +57,7 @@ const PROPS := {
 		# Its middle (HALF_HIGH up it, generators/line_shield.py) 13 cm down the forearm, its boards ARM off it (CENTRE
 		# in front of the model's origin)
 		"offset": Vector3(-0.004, 0.43, -0.0069),
+		"guard_turn": 60.0,
 	},
 }
 
@@ -68,6 +72,8 @@ func _init() -> void:
 		root.name = path.get_file().get_basename()
 		var prop: Node3D = (load(spec["glb"]) as PackedScene).instantiate()
 		prop.name = "Prop"
+		if spec.has("guard_turn"):
+			root.set_meta(&"guard_turn", spec["guard_turn"])
 		root.add_child(prop)
 		prop.owner = root
 		var basis: Basis

@@ -13,3 +13,4 @@ icon = ExtResource("2_icon")
 type = 0
 stats_modifier = {"attack": 5}
 held = ExtResource("3_held")
+block = 0.5
