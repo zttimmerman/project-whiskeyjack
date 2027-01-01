@@ -22,7 +22,7 @@ description: How to find, choose, cut and ship a sound in this project - sources
 
 - **CC0 only, read on the item's own page,** because the repository is public and hands out the raw files. OpenGameArt, Freesound and BigSoundBank mix licences within one search. Where a page offers several, take CC0 and note it.
 - Prefer packs uploaded by whoever recorded them. Reuse packs already in the recipe first: most hold many unused takes.
-- OpenGameArt needs no login. kenney.nl hides its downloads behind a script, so use Kenney's own uploads on OpenGameArt. Freesound's originals need the user's account; its previews are low-bitrate MP3s, good for a listening page and never for shipping. It also answers 429 to parallel requests.
+- OpenGameArt needs no login. kenney.nl hides its downloads behind a script, so use Kenney's own uploads on OpenGameArt. Freesound's originals need the user's account; its previews are low-bitrate MP3s, good for a listening page and never for shipping. Ask the user for the downloads by number, and give each its own pack, `freesound_<id>`. It also answers 429 to parallel requests.
 - Download to `.downloads/<pack>/`, one archive per folder. It's untrusted: list it before unpacking, and run nothing from it.
 
 ## 2. Choose
@@ -30,8 +30,8 @@ description: How to find, choose, cut and ship a sound in this project - sources
 Measure with ffmpeg and numpy (Blender's Python has it):
 
 - **Weight:** share of energy under 250 Hz. A fist lands at 80% or more; under 50% reads as a slap or wood.
-- **Air before the hit:** time from the first sound to the first moment within 12 dB of the loudest. Over about 20 ms is heard as a whoosh. `"strike": true` cuts it off.
-- **Metal:** a spectral centroid over about 5 kHz. Blade swings the user heard as a blade sit near 500 to 1,000 Hz; "sword" packs at 6 to 10 kHz ring.
+- **Air before the hit:** time from the first sound to the first moment within 12 dB of the loudest. Over about 20 ms is heard as a whoosh. `"strike": true` cuts it off. It can stop too early when a recording has a loud slide before its hit: read the level every 5 ms, and give `from` by hand.
+- **Metal:** a spectral centroid over about 5 kHz. Blade swings the user heard as a blade sit near 500 to 1,000 Hz; "sword" packs at 6 to 10 kHz ring. A ring shows as thin level lines in a spectrogram; `"lowpass"` below them keeps the body of the sound.
 - **Clipping:** samples at full scale. Some packs are clipped through and through.
 - **One voice:** only takes from one person, going by the pack's file names. Spectra tell different voices apart only roughly, and only among similar cries.
 
