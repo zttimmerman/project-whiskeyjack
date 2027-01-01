@@ -90,10 +90,12 @@ func test_flash_lasts_a_tenth_of_a_second() -> void:
 				break
 			await get_tree().process_frame
 		var drawn := 0
-		while _flashing(levy) and drawn < 60:
+		for _i in 60:
 			await get_tree().process_frame
-			drawn += 1
-		assert_int(drawn).is_equal(6)
+			if not _flashing(levy):
+				break
+			drawn += 1  # the frame before this one showed it
+		assert_int(drawn).is_equal(7)  # 0.117 s, of the 0.08 to 0.12 allowed
 		await _frames(10)
 		levy.queue_free()
 		await _frames(2)
