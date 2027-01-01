@@ -6,6 +6,8 @@ signal inventory_toggled
 const HeldProps := preload("res://scripts/combat/HeldProps.gd")
 const WorldRay := preload("res://scripts/combat/WorldRay.gd")
 const InteractFinder := preload("res://scripts/interaction/InteractFinder.gd")
+const HitSounds := preload("res://scripts/combat/HitSounds.gd")
+const HeroVoice := preload("res://scripts/combat/HeroVoice.gd")
 const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 const FlinchPose := preload("res://scripts/combat/FlinchPose.gd")
 const ChargeGlint := preload("res://scripts/combat/ChargeGlint.gd")
@@ -28,7 +30,7 @@ const HOOK_DAMAGE := Vector2(2.0, 3.4)
 const LIGHT_CLIPS: Array[String] = ["attack_cut_1", "attack_cut_2", "attack_cut_3"]
 const HEAVY_CLIP := "attack_cleave"
 const HOOK_CLIP := "attack_hook"
-const SWING_SOUND_LEAD := 0.2  # the swing sound swells for this long before its loudest part
+const SWING_SOUND_LEAD := 0.06  # every swing is loudest this long in (peak_at in scripts/audio/sounds.json)
 const SIGHT_HEIGHT := 0.8  # lock-on sight runs between both bodies at this height, as EventLog.line_of_sight
 const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull mask (value 2 = layer 2)
 
@@ -69,6 +71,7 @@ const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull m
 @onready var fist_hitbox: HitboxComponent = $FistHitbox
 @onready var _sfx_swing: AudioStreamPlayer3D = $SFXSwing
 @onready var _sfx_footstep: AudioStreamPlayer3D = $SFXFootstep
+@onready var voice: HeroVoice = $Voice
 # The model may have no clips yet (animation comes from the shared library)
 @onready var _anim_player: AnimationPlayer = get_node_or_null("PlayerModel/AnimationPlayer")
 
@@ -688,11 +691,12 @@ func _tick_blow() -> void:
 		fist_hitbox.position = fist
 	if _swing_sound_due and _attack_elapsed >= _contact_time - SWING_SOUND_LEAD:
 		_swing_sound_due = false
-		if _sfx_swing.stream:
-			_sfx_swing.play()
+		_sfx_swing.stream = HitSounds.swing(_blow.kind)
+		_sfx_swing.play()
 	if not _blow.is_active() and _attack_elapsed >= _contact_time - 0.0001:
 		_blow.favoured = get_lock_on_target()
 		_blow.activate()
+		voice.effort(_blow.is_heavy)
 
 
 func _close_hitboxes() -> void:
@@ -716,7 +720,6 @@ func _attack_light() -> void:
 	hitbox.is_heavy = false
 	hitbox.one_target = false
 	_start_attack(hitbox, LIGHT_CLIPS[_combo_index], attack_active_time, _combo_index)
-	_swing_sound_due = true
 	_combo_timer = combo_window
 	_combo_index = (_combo_index + 1) % LIGHT_CLIPS.size()
 
@@ -732,12 +735,10 @@ func _attack_heavy() -> void:
 	hitbox.is_heavy = true
 	hitbox.one_target = true
 	_start_charge(hitbox, HEAVY_CLIP, heavy_active_time, base * HEAVY_DAMAGE)
-	_swing_sound_due = true
 
 
 # Fists: jab, then cross, which does half again as much; or a hook, which charges like a blade's heavy. Only a charged
-# hook does as much as a blade's light swing. The blow is on the fist, from the clip's contact mark on. There's no CC0
-# sound for the throw yet
+# hook does as much as a blade's light swing. The blow is on the fist, from the clip's contact mark on
 func _punch(heavy: bool) -> void:
 	var base := inventory.attack_with(stats) if stats else 3
 	var is_cross := not heavy and _combo_index % 2 == 1
@@ -758,7 +759,7 @@ func _punch(heavy: bool) -> void:
 func _start_attack(blow: HitboxComponent, clip: String, active_time: float, combo_index: int) -> void:
 	_blow = blow
 	_blow_landed = false
-	_swing_sound_due = false
+	_swing_sound_due = true
 	_attack_elapsed = 0.0
 	_contact_time = _contact_of(clip)
 	_attack_timer = _contact_time + active_time

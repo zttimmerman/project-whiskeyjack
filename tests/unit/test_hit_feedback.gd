@@ -11,7 +11,7 @@ const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 # What a landed hit leaves in the world: its particles and its sound
 func _effects() -> int:
 	var sounds := get_tree().root.find_children("*", "AudioStreamPlayer3D", true, false).filter(
-		func(p: AudioStreamPlayer3D) -> bool: return p.stream == _player.get_node("HurtboxComponent").impact_sfx
+		func(p: AudioStreamPlayer3D) -> bool: return not _player.is_ancestor_of(p)
 	)
 	return sounds.size() + get_tree().root.find_children("*", "CPUParticles3D", true, false).size()
 

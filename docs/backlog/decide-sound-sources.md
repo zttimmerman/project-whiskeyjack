@@ -1,7 +1,7 @@
 ---
 id: decide-sound-sources
 title: "Where sounds may come from: the CC0-only rule, a Freesound account, the five old sounds"
-status: needs-user
+status: done
 kind: decision
 targets: []
 after: []
@@ -10,7 +10,7 @@ branch: null
 pr: null
 updated: 2026-12-31
 ---
-## Question
+## Goal
 
 From `docs/trials/sound-sources.md`:
 
@@ -27,3 +27,11 @@ From `docs/trials/sound-sources.md`:
 ## Recommendation
 
 1. Replace all five, unless the source is known. 2. Yes, made by the user. 3. Text only for now, then a free local trial before paying for anything.
+
+## Outcome
+
+Answered 2026-12-31.
+
+1. The five old sounds came from free public libraries, but the user doesn't remember which, so there's still no proof of a licence: all five are replaced (`audio-provenance`)
+2. The user will make a Freesound account if it's worth it. The originals worth fetching are listed in `docs/trials/sound-sources.md`
+3. The user expects we'll need to make our own dialogue and some sounds in time: `spike-generated-voices`. CC0 only until then

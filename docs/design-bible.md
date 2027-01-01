@@ -83,7 +83,7 @@ The third-person camera behind the player is the lens for everything else. Most 
   - **From in front only,** 120° in all, and from 0.1 s after the press.
   - **What it costs:** he walks at 1.2 m/s and can't strike. A heavy blow goes through whole and breaks his guard until he lets go of the button; no enemy has one yet. There's no stamina bar.
   - **It waits for a swing and ends a charge.** A dodge leaves it. Without a lock he faces where the camera looks, so he can back away behind it.
-  - **A blocked hit reads apart from a clean one:** a small jolt and a few sparks at his guard, no red and no flinch. `HurtboxComponent.blocked` reports it.
+  - **A blocked hit reads apart from a clean one:** a small jolt and a few sparks at his guard, no red, no flinch and no cry. `HurtboxComponent.blocked` reports it, and its sound goes there (silent until one is picked).
   - **Blocking alone is never the best way to win, and it's worth doing.** Against two levies (`fight_sim.gd`, 36 fights, his first blade), dodging alone takes 4.0 s and no damage, blocking alone 3.6 s and 8 HP, and both together 3.7 s and 2 HP. Holding the guard and never striking wins nothing, and costs 88 HP in 20 s, or 53 with a shield.
   - **Current:** met (`test_blocking.gd`, `tests/scenarios/block.json`).
 

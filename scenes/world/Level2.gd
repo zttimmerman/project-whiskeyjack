@@ -2,7 +2,7 @@ extends Node3D
 
 
 func _ready() -> void:
-	AudioManager.play_music(preload("res://assets/audio/music_ambient.ogg"))
+	AudioManager.play_music(preload("res://assets/audio/crypt_ambience.ogg"))
 	$EndTrigger.body_entered.connect(_on_end_trigger_body_entered)
 
 

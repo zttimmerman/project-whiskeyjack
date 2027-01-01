@@ -60,7 +60,7 @@ The Sonniss and Pixabay pages refused a direct download, so I read them through 
 | Raw files in a public repo | **No** | No rule against it found | No rule against it found |
 | If we stop paying | **Not stated** for sound effects | Nothing to pay; the licence ends above $1M | Nothing to pay |
 
-**The words that rule ElevenLabs out** (ElevenCreative Terms, 18 December 2026, Exhibit 4, section 2): we "may not sell, resell, license, sublicense, distribute, or otherwise commercially exploit Output, or any part of it, on a standalone basis, or make Output available as isolated audio files or samples". A folder of `.ogg` files on GitHub is just that. A finished game is allowed. Using it would mean keeping those files out of the public repository, so CI and any fresh copy would be missing them.
+**The words that rule ElevenLabs out** (ElevenCreative Terms, 18 December 2026, Exhibit 4, section 2): we "may not sell, resell, license, sublicense, distribute, or otherwise commercially exploit Output, or any part of it, on a standalone basis, or make Output available as isolated audio files or samples". A folder of `.ogg` files on GitHub is just that. The ban makes no exception for paid plans. A finished game is allowed. Using it would mean keeping those files out of the public repository, so CI and any fresh copy would be missing them.
 
 **MOSS's page doesn't say what it was trained on.** Stable Audio 3 does: licensed AudioSparx recordings and Freesound's CC0, CC-BY and Sampling+ ones. A smaller Apache-2.0 model made from MOSS, [OptimAI Sound Edge](https://huggingface.co/optimainetwork/OptimAI-Sound-Edge) (118 MB), says "Commercial use is fine", but also that about 1 sound in 10 has a stray voice in it.
 
@@ -72,8 +72,8 @@ The Sonniss and Pixabay pages refused a direct download, so I read them through 
 | Price | $6 a month, about 30 minutes of speech; $22 for about 121 | Free | Free | Free |
 | Licence | Terms of Service, 9 October 2026 | Apache-2.0 | Apache-2.0 | MIT |
 | Voices | Designed from a description, or cloned | Designed from a description | A fixed set | Copies a recording |
-| Raw files in a public repo | **Not stated.** The ban above is written for sound effects only. The general terms let us use downloaded output "outside of the Services but always subject to these Terms" | No rule against it found | No rule against it found | No rule against it found |
-| If we stop paying | **Not stated** | Nothing to pay | Nothing to pay | Nothing to pay |
+| Raw files in a public repo | **Not ruled out, and not named either.** The ban above is written for sound effects only. On a paid plan, output ["can be used commercially, and indefinitely, subject to our Service-Specific Terms"](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) | No rule against it found | No rule against it found | No rule against it found |
+| If we stop paying | What was made while paying stays ours to use. What's made outside a paid plan "cannot be used commercially" | Nothing to pay | Nothing to pay | Nothing to pay |
 | Worth knowing | The free plan is for "non-commercial purposes" only | Not tried on this Mac | Says it was "trained exclusively on permissive/non-copyrighted audio data" | Its makers call the code an archive with no support. Every file carries a hidden watermark |
 
 **Rules on voices.** ElevenLabs [forbids](https://elevenlabs.io/use-policy) "Cloning, synthesizing, or impersonating the voice, identity, or likeness of any living individual without their explicit and informed consent". Hold ourselves to that with every tool: designed voices, or a person who has agreed in writing. A voice uploaded to ElevenLabs also gives it a licence that is "perpetual and irrevocable", so don't upload the user's.
@@ -148,6 +148,20 @@ Proposed as `audio-provenance`:
 - Where a file held many takes, a script picked them from the louder half. The rest are there to choose from: 39 stabs, 25 fight grunts, 19 death grunts.
 - 09, 10 and 15 are from one pack, and by their file names the same man, so they're the nearest thing here to one hero's voice.
 - Several originals clip slightly (05, 11, 12, 25, 27, 28). Listen for harshness.
+
+## The user's verdicts (2026-12-31)
+
+| Moment | Liked | Not liked |
+|---|---|---|
+| Punch landing | 02, without the "added on woosh air". 01 "not terrible, but more like wood + meat" | 03 metallic; 04 "way too busy" |
+| Punch swing | 05 and 06 loved | 07 and 08 sound like a sword through air, so they suit the blade |
+| Effort | 09, 10, 12, then 11. 18 and 19 are effort, not pain | 13; 14 "sounds like a monkey" |
+| Hurt | 15 | 16 and 17 sound like a mortal blow: keep for death or a very heavy hit |
+| Death | 20, 21 | |
+| Flesh | 22 and 23 mixed | 22 alone is metal on metal; 24 and 25 are too short to judge, maybe as some of many |
+| Bone | All | |
+
+**Originals worth fetching once there's a Freesound account:** 06 ([420670](https://freesound.org/s/420670/)), 07 and 08 ([427979](https://freesound.org/s/427979/)), 12 ([474651](https://freesound.org/s/474651/)), 16 and 17 ([610998](https://freesound.org/s/610998/)), 22 ([504615](https://freesound.org/s/504615/)), 23 ([411122](https://freesound.org/s/411122/)). 12, 16 and 17 come from other packs than the hero's voice, so they suit other people.
 
 ## Not checked
 

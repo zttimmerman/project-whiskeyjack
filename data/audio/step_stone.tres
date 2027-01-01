@@ -1,0 +1,18 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/step_stone_1.ogg" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/step_stone_2.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/step_stone_3.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/step_stone_4.ogg" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/step_stone_5.ogg" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/step_stone_6.ogg" id="6"]
+
+[resource]
+random_pitch = 1.06
+streams_count = 6
+stream_0/stream = ExtResource("1")
+stream_1/stream = ExtResource("2")
+stream_2/stream = ExtResource("3")
+stream_3/stream = ExtResource("4")
+stream_4/stream = ExtResource("5")
+stream_5/stream = ExtResource("6")

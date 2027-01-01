@@ -6,6 +6,9 @@ signal hurt(hitbox: HitboxComponent, amount: int)
 ## A guard stopped some of a blow, which still took `amount` HP. Sent instead of hurt
 signal blocked(hitbox: HitboxComponent, amount: int)
 
+enum Body { FLESH, BONE }
+
+const HitSounds := preload("res://scripts/combat/HitSounds.gd")
 const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 const HIT_STOP_LIGHT := 0.06
 const HIT_STOP_HEAVY := 0.12
@@ -18,8 +21,8 @@ var invincible: bool = false
 # Whose guard may stop a blow (scripts/combat/Guard.gd); null for whoever has none
 var guard: Node = null
 
-# Assign an .ogg/.wav stream in the editor once assets/audio/sfx_impact.ogg exists.
-@export var impact_sfx: AudioStream = null
+## What he is made of, for the sound of a blow on him (HitSounds)
+@export var made_of: Body = Body.FLESH
 
 
 func _ready() -> void:
@@ -69,10 +72,11 @@ func take_blow(hitbox: HitboxComponent) -> void:
 			}
 		)
 	GameManager.trigger_hit_stop(HIT_STOP_HEAVY if hitbox.is_heavy else HIT_STOP_LIGHT)
+	# A blocked blow is silent for now: its own sound belongs on `blocked`
 	if stopped == 0.0:
 		HitFlash.flash(get_parent())
+		AudioManager.play_sfx_at(HitSounds.impact(hitbox.kind, made_of), global_position)
 	_spawn_hit_particles(hitbox if stopped else null)
-	AudioManager.play_sfx_at(impact_sfx, global_position)
 
 	# Push the parent CharacterBody3D away from the hitbox source
 	var body := get_parent() as CharacterBody3D

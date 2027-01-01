@@ -2,12 +2,8 @@ extends Node
 
 # AudioManager — global audio control autoload.
 # Three buses are created at startup: Music, SFX, UI — all routed to Master.
-# Audio files must exist under assets/audio/ before streams can be assigned:
-#   assets/audio/music_ambient.ogg  — looping area music
-#   assets/audio/sfx_swing.ogg      — sword swing (light + heavy)
-#   assets/audio/sfx_impact.ogg     — hit received
-#   assets/audio/sfx_footstep.ogg   — footstep tick
-#   assets/audio/sting_you_died.ogg — YOU DIED stinger
+# Every sound is built by scripts/audio/build_sounds.py, which also sets how loud it is (ci/check_sounds.py, KINDS):
+# mix there, not with volume here.
 
 var _music_player: AudioStreamPlayer
 var _ui_player: AudioStreamPlayer
@@ -18,6 +14,8 @@ func _ready() -> void:
 	_music_player = AudioStreamPlayer.new()
 	_music_player.bus = "Music"
 	add_child(_music_player)
+	# Several sounds at once can pass full scale: this keeps them under it instead of clipping
+	AudioServer.add_bus_effect(AudioServer.get_bus_index("Master"), AudioEffectHardLimiter.new())
 	_ui_player = AudioStreamPlayer.new()
 	_ui_player.bus = "UI"
 	add_child(_ui_player)
@@ -62,6 +60,7 @@ func play_sfx_at(stream: AudioStream, world_position: Vector3) -> void:
 	var p := AudioStreamPlayer3D.new()
 	p.stream = stream
 	p.bus = "SFX"
+	p.max_db = 0.0  # the default lets a close sound play 3 dB over the level it was built to
 	scene_root.add_child(p)
 	p.global_position = world_position
 	p.play()
