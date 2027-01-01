@@ -8,15 +8,25 @@ const WorldRay := preload("res://scripts/combat/WorldRay.gd")
 const InteractFinder := preload("res://scripts/interaction/InteractFinder.gd")
 const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 const FlinchPose := preload("res://scripts/combat/FlinchPose.gd")
+const ChargeGlint := preload("res://scripts/combat/ChargeGlint.gd")
 ## A hit holds his feet and his next attack this long, at most this often, so he can't be stun-locked (§3). It cuts a
 ## light attack short while its blow hasn't landed; a roll goes on, and he can always dodge
 const FLINCH_TIME := 0.2
 const FLINCH_INTERVAL := 1.0
-## A heavy goes through a hit from here on: its clip has blended in (blend_times, 0.15 s), so he's seen to be swinging
-const HEAVY_COMMIT_TIME := 0.15
+## The heavy charges while its key is held (§3), or the light's: a click is a light blow, begun on the press, and a
+## button still down this long after turns the wind-up into the charge, before the soonest light lands (0.16 s)
+const HOLD_TIME := 0.15
+## A charge is full this long after the press, and does no more after that
+const CHARGE_TIME := 1.0
+## His arm goes up at the clip's own speed, all but the last of it, which he draws out until the charge is full
+const CHARGE_DRAW := 2.0 / 30.0
+## What a heavy does, times his attack: let go at once, and at full charge
+const HEAVY_DAMAGE := Vector2(1.75, 3.0)
+const HOOK_DAMAGE := Vector2(2.0, 3.4)
 ## The light combo's clips, and the heavy's
 const LIGHT_CLIPS: Array[String] = ["attack_cut_1", "attack_cut_2", "attack_cut_3"]
 const HEAVY_CLIP := "attack_cleave"
+const HOOK_CLIP := "attack_hook"
 const SWING_SOUND_LEAD := 0.2  # the swing sound swells for this long before its loudest part
 const SIGHT_HEIGHT := 0.8  # lock-on sight runs between both bodies at this height, as EventLog.line_of_sight
 const CHARACTER_LIGHT_LAYER := 2  # render layer of CameraRig/FillLight's cull mask (value 2 = layer 2)
@@ -70,6 +80,9 @@ var _dodge_dir: Vector3 = Vector3.FORWARD
 var _dodge_elapsed: float = 0.0
 var _recovery_timer: float = 0.0
 
+## Shines once when a charge is full
+var charge_glint: ChargeGlint = null
+
 var _flinch_timer: float = 0.0
 var _flinch_wait: float = 0.0  # until a hit may make him flinch again
 var _flinch_pose: FlinchPose = null
@@ -90,7 +103,12 @@ var _cam_pitch: float = -0.2
 var _combo_index: int = 0
 var _combo_timer: float = 0.0
 var _attack_timer: float = 0.0  # until this attack's hitbox closes; until then no other attack or dodge starts
-var _attack_elapsed: float = 0.0
+var _attack_elapsed: float = 0.0  # seconds into the attack's clip, or since the press while he charges
+var _held_action: StringName = &""  # the attack button that began this attack, while it hasn't been let go
+var _charging: bool = false
+var _charge_from: float = 0.0  # how long the button was down before the charge began
+var _charge_mark: float = 0.0  # the clip's raised pose
+var _charge_damage := Vector2.ZERO
 var _contact_time: float = 0.0  # the attack clip's contact mark, seconds after the press
 var _blow_landed: bool = false
 var _blow: HitboxComponent = null  # this attack's hitbox, while it waits to open or is open
@@ -121,6 +139,8 @@ func _ready() -> void:
 	if is_instance_valid(hurtbox):
 		hurtbox.hurt.connect(_on_hurt)
 	HitFlash.warm_up(self)
+	charge_glint = ChargeGlint.new()
+	add_child(charge_glint)
 	for skeleton in $PlayerModel.find_children("*", "Skeleton3D", true, false):
 		_flinch_pose = FlinchPose.new()
 		skeleton.add_child(_flinch_pose)
@@ -188,7 +208,7 @@ func _poll_gameplay_actions() -> void:
 	if Input.is_action_just_pressed("lock_on"):
 		_toggle_lock_on()
 
-	if Input.is_action_just_pressed("dodge") and _can_act() and _attack_timer <= 0.0:
+	if Input.is_action_just_pressed("dodge") and _can_act() and (_attack_timer <= 0.0 or _charging):
 		_dodge()
 
 	if Input.is_action_just_pressed("interact"):
@@ -233,30 +253,33 @@ func _physics_process(delta: float) -> void:
 
 
 func _move(delta: float) -> void:
-	var input_dir := Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_forward", "move_backward"))
-
-	if input_dir.length_squared() > 0.01:
-		input_dir = input_dir.normalized()
-
-		# Project onto camera's horizontal plane
-		var cam_forward := -camera_rig.global_transform.basis.z
-		var cam_right := camera_rig.global_transform.basis.x
-		cam_forward.y = 0.0
-		cam_right.y = 0.0
-		cam_forward = cam_forward.normalized()
-		cam_right = cam_right.normalized()
-
-		# move_forward action maps to -Y in get_axis, so negate
-		var move_dir := cam_forward * (-input_dir.y) + cam_right * input_dir.x
+	var move_dir := _input_direction()
+	if move_dir:
 		velocity.x = move_dir.x * move_speed
 		velocity.z = move_dir.z * move_speed
-
-		# Rotate character to face movement direction unless locked on
-		if not _lock_on_target:
-			rotation.y = lerp_angle(rotation.y, atan2(-move_dir.x, -move_dir.z), 10.0 * delta)
 	else:
 		_slow_to_a_stop(delta)
+	_turn(delta)
 
+
+# Where the move keys point, on the camera's horizontal plane, or zero
+func _input_direction() -> Vector3:
+	var input_dir := Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_forward", "move_backward"))
+	if input_dir.length_squared() <= 0.01:
+		return Vector3.ZERO
+	var cam_forward := -camera_rig.global_transform.basis.z
+	var cam_right := camera_rig.global_transform.basis.x
+	cam_forward.y = 0.0
+	cam_right.y = 0.0
+	# move_forward maps to -Y in get_axis, so negate
+	return (cam_forward.normalized() * (-input_dir.y) + cam_right.normalized() * input_dir.x).normalized()
+
+
+# To his target, or without one to where the move keys point
+func _turn(delta: float) -> void:
+	var move_dir := _input_direction()
+	if move_dir and not _lock_on_target:
+		rotation.y = lerp_angle(rotation.y, atan2(-move_dir.x, -move_dir.z), 10.0 * delta)
 	_face_lock_on_target(delta)
 
 
@@ -284,17 +307,13 @@ func _apply_gravity(delta: float) -> void:
 
 func _dodge() -> void:
 	# Snap dodge direction from current input; fallback to character forward
-	var input_dir := Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_forward", "move_backward"))
-	if input_dir.length_squared() > 0.01:
-		var cam_forward := -camera_rig.global_transform.basis.z
-		var cam_right := camera_rig.global_transform.basis.x
-		cam_forward.y = 0.0
-		cam_right.y = 0.0
-		_dodge_dir = (cam_forward * (-input_dir.y) + cam_right * input_dir.x).normalized()
-	else:
+	_dodge_dir = _input_direction()
+	if not _dodge_dir:
 		_dodge_dir = -global_transform.basis.z
 
-	# A dodge past the active frames cancels the rest of the swing
+	# A dodge past the active frames cancels the rest of the swing, and at any time a charge
+	if _charging:
+		_close_hitboxes()
 	_swing_timer = 0.0
 	_lunge_timer = 0.0
 	_end_flinch()
@@ -345,6 +364,8 @@ func _can_attack() -> bool:
 func _try_attack(attack: StringName) -> void:
 	if not _can_attack():
 		return
+	_held_action = attack
+	_charge_from = 0.0
 	if not _is_armed():
 		_punch(attack == &"attack_heavy")
 	elif attack == &"attack_heavy":
@@ -553,6 +574,8 @@ func _on_hitbox_hit(_target: Node, _damage: int, blow: HitboxComponent) -> void:
 
 
 func _on_hurt(_hitbox: HitboxComponent, _amount: int) -> void:
+	if _charging:
+		_cut_attack()  # always, or two enemies would make a charge safe
 	if _is_dodging or _flinch_wait > 0.0 or (stats and stats.current_hp <= 0):
 		return
 	_flinch_timer = FLINCH_TIME
@@ -566,11 +589,11 @@ func _on_hurt(_hitbox: HitboxComponent, _amount: int) -> void:
 		EventLog.log_event("flinch", {"actor": EventLog.label(self), "duration_s": FLINCH_TIME})
 
 
-# A light attack until its blow lands or its contact mark has passed; a heavy only until it's committed
+# A light attack until its blow lands or its contact mark has passed; a heavy only while it charges (_on_hurt)
 func _can_be_cut() -> bool:
-	if _blow == null or _blow_landed:
+	if _blow == null or _blow_landed or _blow.is_heavy:
 		return false
-	return _attack_elapsed < (HEAVY_COMMIT_TIME if _blow.is_heavy else _contact_time) - 0.0001
+	return _attack_elapsed < _contact_time - 0.0001
 
 
 func _cut_attack() -> void:
@@ -614,7 +637,16 @@ func camera_shake(intensity: float, duration: float) -> void:
 
 
 func _tick_attack(delta: float) -> void:
+	_watch_button()
+	if _charging:
+		if _held_action:
+			_tick_charge(delta)
+			return
+		_release_charge()
 	_attack_elapsed += delta
+	if _held_action and _blow and _attack_elapsed >= HOLD_TIME - 0.0001:
+		_turn_into_charge()
+		return
 	if _attack_timer > 0.0:
 		_attack_timer -= delta
 		if _attack_timer <= 0.0:
@@ -639,11 +671,14 @@ func _tick_blow() -> void:
 		if _sfx_swing.stream:
 			_sfx_swing.play()
 	if not _blow.is_active() and _attack_elapsed >= _contact_time - 0.0001:
+		_blow.favoured = get_lock_on_target()
 		_blow.activate()
 
 
 func _close_hitboxes() -> void:
 	_attack_timer = 0.0
+	_held_action = &""
+	_charging = false
 	_blow = null
 	_swing_sound_due = false
 	for blow: HitboxComponent in [hitbox, fist_hitbox]:
@@ -659,6 +694,7 @@ func _attack_light() -> void:
 	hitbox.damage = base if _combo_index < 2 else base + base / 2
 	hitbox.knockback_force = 4.0
 	hitbox.is_heavy = false
+	hitbox.one_target = false
 	_start_attack(hitbox, LIGHT_CLIPS[_combo_index], attack_active_time, _combo_index)
 	_swing_sound_due = true
 	_combo_timer = combo_window
@@ -668,28 +704,32 @@ func _attack_light() -> void:
 func _attack_heavy() -> void:
 	if not is_instance_valid(hitbox):
 		return
-	# Resets any active combo; deals 3× base damage with strong knockback
+	# Resets any active combo; strong knockback
 	_combo_index = 0
 	_combo_timer = 0.0
 	var base: int = stats.attack if stats else 8
-	hitbox.damage = base * 3
 	hitbox.knockback_force = 10.0
 	hitbox.is_heavy = true
-	_start_attack(hitbox, HEAVY_CLIP, heavy_active_time, 0)
+	hitbox.one_target = true
+	_start_charge(hitbox, HEAVY_CLIP, heavy_active_time, base * HEAVY_DAMAGE)
 	_swing_sound_due = true
 
 
-# Fists: jab, then cross, which does half again as much; or a hook that does twice as much, still less than any blade's
-# light swing. The blow is on the fist, from the clip's contact mark on. There's no CC0 sound for the throw yet
+# Fists: jab, then cross, which does half again as much; or a hook, which charges like a blade's heavy. Only a charged
+# hook does as much as a blade's light swing. The blow is on the fist, from the clip's contact mark on. There's no CC0
+# sound for the throw yet
 func _punch(heavy: bool) -> void:
 	var base := inventory.attack_with(stats) if stats else 3
 	var is_cross := not heavy and _combo_index % 2 == 1
-	fist_hitbox.damage = base * 2 if heavy else (base + base / 2 if is_cross else base)
+	fist_hitbox.damage = base + base / 2 if is_cross else base
 	fist_hitbox.knockback_force = 5.0 if heavy else 2.0
 	fist_hitbox.is_heavy = heavy
+	fist_hitbox.one_target = heavy
 	_fist_socket = "hand_r" if heavy or is_cross else "hand_l"
-	var clip := "attack_hook" if heavy else ("attack_cross" if is_cross else "attack_jab")
-	_start_attack(fist_hitbox, clip, fist_active_time, 0 if heavy else int(is_cross))
+	if heavy:
+		_start_charge(fist_hitbox, HOOK_CLIP, fist_active_time, base * HOOK_DAMAGE)
+	else:
+		_start_attack(fist_hitbox, "attack_cross" if is_cross else "attack_jab", fist_active_time, int(is_cross))
 	_combo_timer = 0.0 if heavy else combo_window
 	_combo_index = 0 if heavy or is_cross else 1
 
@@ -703,31 +743,107 @@ func _start_attack(blow: HitboxComponent, clip: String, active_time: float, comb
 	_contact_time = _contact_of(clip)
 	_attack_timer = _contact_time + active_time
 	if EventLog.enabled:
-		EventLog.log_event(
-			"attack_started",
-			{
-				"actor": EventLog.label(self),
-				"kind": "heavy" if blow.is_heavy else "light",
-				"combo_index": combo_index,
-				"damage": blow.damage,
-				"contact_frame":
-				(
-					Engine.get_physics_frames()
-					- EventLog.frame_origin
-					+ roundi(_contact_time * Engine.physics_ticks_per_second)
-				)
-			}
-		)
+		var data := {"actor": EventLog.label(self), "combo_index": combo_index, "damage": blow.damage}
+		data["kind"] = "heavy" if blow.is_heavy else "light"
+		if not blow.is_heavy:  # a heavy lands when he lets go: see attack_released
+			data["contact_frame"] = _frame_in(_contact_time)
+		EventLog.log_event("attack_started", data)
 	_play_anim(clip, true)
 	_start_swing()
 
 
+# The logged frame this many seconds from now
+func _frame_in(seconds: float) -> int:
+	return Engine.get_physics_frames() - EventLog.frame_origin + roundi(seconds * Engine.physics_ticks_per_second)
+
+
 # When a clip's blow lands, or 0 for one that isn't marked
 func _contact_of(clip_name: String) -> float:
+	return _marker_of(clip_name, "contact")
+
+
+func _marker_of(clip_name: String, marker: String) -> float:
 	if not _anim_player or not _anim_player.has_animation(clip_name):
 		return 0.0
 	var clip := _anim_player.get_animation(clip_name)
-	return clip.get_marker_time("contact") if clip.has_marker("contact") else 0.0
+	return clip.get_marker_time(marker) if clip.has_marker(marker) else 0.0
+
+
+# ── The charge ────────────────────────────────────────────────────────────────
+
+
+func is_charging() -> bool:
+	return _charging
+
+
+# Held means down since the press: quick clicks have the button down again before the first blow lands
+func _watch_button() -> void:
+	if not _held_action:
+		return
+	var pressed_again := _attack_elapsed > 0.0 and Input.is_action_just_pressed(_held_action)
+	if pressed_again or not Input.is_action_pressed(_held_action):
+		_held_action = &""
+
+
+# The light blow's wind-up goes on into the heavy's
+func _turn_into_charge() -> void:
+	_charge_from = _attack_elapsed
+	_sfx_swing.stop()  # it began on the press, and gets loud as the light lands
+	_set_clip_speed(0.0)  # or the light's swing would go on under the blend: a blow that reaches out and misses
+	if _is_armed():
+		_attack_heavy()
+	else:
+		_punch(true)
+
+
+# He draws back into the clip's "charge" pose and stays there while the key is down. A key let go sooner is a quick
+# heavy: the clip plays straight through. `damage` is what it does let go at once, and full
+func _start_charge(blow: HitboxComponent, clip: String, active_time: float, damage: Vector2) -> void:
+	blow.damage = roundi(damage.x)
+	_start_attack(blow, clip, active_time, 0)
+	_lunge_timer = 0.0  # he lunges with the blow, not the charge
+	_charging = true
+	_charge_damage = damage
+	_charge_mark = _marker_of(clip, "charge")
+
+
+func _tick_charge(delta: float) -> void:
+	var before := _attack_elapsed
+	_attack_elapsed += delta
+	var draw_from := _charge_mark - CHARGE_DRAW
+	var full := CHARGE_TIME - _charge_from
+	if before < draw_from and _attack_elapsed >= draw_from:
+		_set_clip_speed(CHARGE_DRAW / (full - draw_from))
+	if before < full - 0.0001 and _attack_elapsed >= full - 0.0001:
+		_set_clip_speed(0.0)
+		charge_glint.shine(_socket_position("hand_r"))
+		if EventLog.enabled:
+			EventLog.log_event("charge_full", {"actor": EventLog.label(self)})
+
+
+# The blow, from wherever the draw has got to. Nothing stops it now
+func _release_charge() -> void:
+	_charging = false
+	var draw_from := _charge_mark - CHARGE_DRAW
+	var charge := clampf(inverse_lerp(draw_from, CHARGE_TIME - _charge_from, _attack_elapsed), 0.0, 1.0)
+	_blow.damage = roundi(lerpf(_charge_damage.x, _charge_damage.y, charge))
+	var held := _attack_elapsed
+	_attack_elapsed = minf(held, draw_from + charge * CHARGE_DRAW)
+	if EventLog.enabled:
+		var data := {"actor": EventLog.label(self), "damage": _blow.damage}
+		data["held_s"] = snappedf(held + _charge_from, 0.001)
+		data["contact_frame"] = _frame_in(_contact_time - _attack_elapsed)
+		EventLog.log_event("attack_released", data)
+	_attack_timer -= _attack_elapsed
+	_swing_timer -= _attack_elapsed
+	_set_clip_speed(1.0)
+	_lunge_over(_contact_time - _attack_elapsed)
+
+
+# The same clip played on at another speed, without a new blend. AnimationPlayer.speed_scale would slow blends too
+func _set_clip_speed(speed: float) -> void:
+	if _anim_player:
+		_anim_player.play(_anim_player.current_animation, 0.0, speed)
 
 
 func _socket_position(socket: String) -> Vector3:
@@ -746,18 +862,27 @@ func _start_swing() -> void:
 		_swing_timer = maxf(
 			_anim_player.current_animation_length / maxf(_anim_player.get_playing_speed(), 0.01), _attack_timer
 		)
+	_lunge_over(_contact_time)
+
+
+func _lunge_over(seconds: float) -> void:
 	_lunge_timer = 0.0
 	_lunge_velocity = Vector3.ZERO
 	var target := get_lock_on_target()
-	if target and _contact_time > 0.0:
+	if target and seconds > 0.0:
 		var to_target := target.global_position - global_position
 		to_target.y = 0.0
 		if to_target.length_squared() > 0.0001:
-			_lunge_velocity = to_target.normalized() * (attack_lunge_distance / _contact_time)
-			_lunge_timer = _contact_time
+			_lunge_velocity = to_target.normalized() * (attack_lunge_distance / seconds)
+			_lunge_timer = seconds
 
 
 func _tick_swing(delta: float) -> void:
+	if _charging:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		_turn(delta)
+		return
 	_swing_timer -= delta
 	var lunge := _lunge_velocity if _lunge_timer > 0.0 else Vector3.ZERO
 	# The last lunge frame may be partial, so the distance lands on attack_lunge_distance
@@ -826,6 +951,7 @@ func die() -> void:
 	emit_signal("died")
 	_interact_target = null
 	_end_flinch()
+	_close_hitboxes()
 	set_physics_process(false)
 	set_process_input(false)
 	velocity = Vector3.ZERO

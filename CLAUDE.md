@@ -115,6 +115,7 @@ Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blende
 - Attack combos tracked via a combo timer and attack index
 - Enemy stagger/knockback on successful hits
 - Player i-frames during dodge roll
+- A light button held for 0.15 s becomes the charged heavy; a clip's `charge` marker is the pose he holds. A heavy lands on one enemy (`HitboxComponent.one_target`): the one he's locked on to if the blade touches him, else the nearest it touches
 - Heavy attacks trigger camera shake; all hits trigger a particle burst at the hurtbox position
 - Death: emit `died` signal, trigger death animation, notify GameManager
 

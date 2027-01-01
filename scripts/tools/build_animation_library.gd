@@ -65,7 +65,8 @@ const LIBRARIES := {
 		"attack_light": ["UAL2", "Sword_Regular_A", {"fingers": true}],
 		"attack_heavy": ["UAL2", "Sword_Regular_C", {"fingers": true}],
 		# What he plays, cut from those: the light combo's three blows, each landing under 0.2 s after the press, and the
-		# heavy. C holds two swings: the first is the third light blow, the second, with its long wind-up, is the heavy
+		# heavy. C holds two swings: the second is the third light blow. The heavy is the overhead blow that ends the pack's
+		# heavy combo, from the moment he starts to raise his arm
 		"attack_cut_1":
 		[
 			"UAL2",
@@ -74,8 +75,7 @@ const LIBRARIES := {
 		],
 		"attack_cut_2": ["UAL2", "Sword_Regular_B", {"trim": [2.0 / 30.0, 15.0 / 30.0], "fingers": true}],
 		"attack_cut_3": ["UAL2", "Sword_Regular_C", {"trim": [15.0 / 30.0, 30.0 / 30.0], "fingers": true}],
-		"attack_cleave":
-		["UAL2", "Sword_Regular_C", {"trim": [9.0 / 30.0, 33.0 / 30.0], "speed": 0.75, "fingers": true}],
+		"attack_cleave": ["UAL2", "Sword_Heavy_Combo", {"trim": [2.1, 3.3], "fingers": true}],
 		# With nothing in his hand. Trimmed so a blow lands 0.17 s after the press, and to end back in his guard
 		"attack_jab": ["UAL1", "Punch_Jab", {"trim": [0.0, 0.8], "fingers": true}],
 		"attack_cross": ["UAL1", "Punch_Cross", {"trim": [0.07, 0.8], "fingers": true}],
@@ -178,10 +178,12 @@ const MARKERS := {
 	"Sword_Regular_A": {"tell": 0.17, "contact": 0.25},
 	"Sword_Regular_B": {"contact": 0.25},
 	"Sword_Regular_C": {"contact": [0.2, 0.683]},
+	# "charge" is the raised pose the hero holds while a heavy charges: the arm all but still, as far back as it goes
+	"Sword_Heavy_Combo": {"charge": 2.5, "contact": 2.617},
 	# The hero's punches: the arm is all but straight. The hook's fist covers 1 m in 0.03 s, so its mark is just after
 	"Punch_Jab": {"contact": 0.17},
 	"Punch_Cross": {"contact": 0.23},
-	"Melee_Hook": {"contact": 0.28},
+	"Melee_Hook": {"charge": 0.176, "contact": 0.28},
 	"Sword_Attack": {"tell": 0.32, "contact": 0.38},  # blade overhead, then the downward cut
 	"Spell_Simple_Enter": {"tell": 0.47, "contact": 0.53},  # STAND-IN draw: bow arm raised and aimed
 }
