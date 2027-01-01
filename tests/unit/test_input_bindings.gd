@@ -71,8 +71,11 @@ func test_e_rotates_camera_right() -> void:
 
 
 # The user's, 2026-12-31, as in Skyrim: the right button is the off hand's (a block, later a second weapon or a spell)
-func test_right_click_is_kept_for_the_off_hand() -> void:
+func test_right_click_is_the_off_hand() -> void:
 	var actions := _gameplay_actions()
+	var owners: Array[String] = []
 	for action: String in actions:
 		for event: InputEvent in actions[action]:
-			assert_str(_binding_key(event)).override_failure_message(action).is_not_equal("mouse button 2")
+			if _binding_key(event) == "mouse button 2":
+				owners.append(action)
+	assert_array(owners).contains_exactly(["off_hand"])
