@@ -4,6 +4,9 @@ extends Area3D
 ## A blow landed and took `amount` HP; not sent for one met by i-frames
 signal hurt(hitbox: HitboxComponent, amount: int)
 
+enum Body { FLESH, BONE }
+
+const HitSounds := preload("res://scripts/combat/HitSounds.gd")
 const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 const HIT_STOP_LIGHT := 0.06
 const HIT_STOP_HEAVY := 0.12
@@ -14,8 +17,8 @@ const HIT_STOP_HEAVY := 0.12
 # Invincibility frames — set true during dodge roll, etc.
 var invincible: bool = false
 
-# Assign an .ogg/.wav stream in the editor once assets/audio/sfx_impact.ogg exists.
-@export var impact_sfx: AudioStream = null
+## What he is made of, for the sound of a blow on him (HitSounds)
+@export var made_of: Body = Body.FLESH
 
 
 func _ready() -> void:
@@ -65,7 +68,7 @@ func take_blow(hitbox: HitboxComponent) -> void:
 	GameManager.trigger_hit_stop(HIT_STOP_HEAVY if hitbox.is_heavy else HIT_STOP_LIGHT)
 	HitFlash.flash(get_parent())
 	_spawn_hit_particles()
-	AudioManager.play_sfx_at(impact_sfx, global_position)
+	AudioManager.play_sfx_at(HitSounds.impact(hitbox.kind, made_of), global_position)
 
 	# Push the parent CharacterBody3D away from the hitbox source
 	var body := get_parent() as CharacterBody3D

@@ -12,7 +12,7 @@ var _dummy_stats: CharacterStats = null
 
 
 func _ready() -> void:
-	AudioManager.play_music(preload("res://assets/audio/music_ambient.ogg"))
+	AudioManager.play_music(preload("res://assets/audio/crypt_ambience.ogg"))
 
 	var player := get_node_or_null("Player")
 	if not player:

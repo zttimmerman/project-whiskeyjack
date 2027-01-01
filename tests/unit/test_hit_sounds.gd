@@ -31,6 +31,14 @@ func _strike_with(kind: HitboxComponent.Kind, at: Vector3, layer: int, damage: i
 	await _strike(at, layer, false, damage)
 
 
+func _until_open(blow: HitboxComponent) -> void:
+	for _i in 120:
+		if blow.is_active():
+			return
+		await _frames(1)
+	fail("the blow never came")
+
+
 func test_each_blow_on_each_body_has_its_own_sound() -> void:
 	var sounds: Array[AudioStream] = []
 	for kind: HitboxComponent.Kind in [BLADE, FIST]:
@@ -91,16 +99,15 @@ func test_no_take_comes_twice_running() -> void:
 
 
 func test_a_fist_and_a_blade_cut_the_air_differently() -> void:
+	_player.inventory.unequip_item("weapon", _player.stats)
 	await _press("attack_light")
-	while not _player.fist_hitbox.is_active():
-		await _frames(1)
+	await _until_open(_player.fist_hitbox)
 	assert_object(_player._sfx_swing.stream).is_same(HitSounds.FIST_SWING)
 	assert_bool(_player._sfx_swing.playing).is_true()
 	await _frames(60)
 	_equip("levy_blade")
 	await _press("attack_light")
-	while not _player.hitbox.is_active():
-		await _frames(1)
+	await _until_open(_player.hitbox)
 	assert_object(_player._sfx_swing.stream).is_same(HitSounds.BLADE_SWING)
 
 
@@ -122,8 +129,7 @@ func test_a_heavy_grunt_comes_with_the_blow_not_the_charge() -> void:
 	assert_bool(_player.is_charging()).is_true()
 	assert_bool(_player.voice.playing).is_false()
 	Input.action_release("attack_heavy")
-	while not _player.fist_hitbox.is_active():
-		await _frames(1)
+	await _until_open(_player.hitbox)
 	assert_bool(_player.voice.playing).is_true()
 
 

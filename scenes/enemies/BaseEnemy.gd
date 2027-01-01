@@ -48,6 +48,7 @@ var state: State = State.IDLE
 var _player: CharacterBody3D = null
 var _nav_agent: NavigationAgent3D = null
 var _hitbox: HitboxComponent = null
+const HitSounds := preload("res://scripts/combat/HitSounds.gd")
 const HeldProps := preload("res://scripts/combat/HeldProps.gd")
 const WorldRay := preload("res://scripts/combat/WorldRay.gd")
 const AttackTokens := preload("res://scripts/combat/AttackTokens.gd")
@@ -601,6 +602,8 @@ func die() -> void:
 	GameManager.award_player_xp(xp_reward)
 	# Recorded for the save's world state, so this enemy stays dead once a later save loads
 	SaveManager.record_enemy_killed(self)
+	if $HurtboxComponent.made_of == HurtboxComponent.Body.BONE:
+		AudioManager.play_sfx_at(HitSounds.BONE_COLLAPSE, global_position)
 	emit_signal("died")
 	# Free once the death clip has played, fading the model out over its last DEATH_FADE_TIME
 	var length := DEATH_FALLBACK_TIME

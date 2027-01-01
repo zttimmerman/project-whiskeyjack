@@ -137,6 +137,10 @@ jobs:
         run: python3 ci/data_lint.py
       - name: Test the dialogue lint's QuestManager member check and the name checks (ci/data_lint.py, ci/lore_names.py)
         run: python3 tests/tools/test_data_lint.py
+      - name: Check every sound in assets/audio/ is recorded, CC0, unchanged and at its level
+        run: python3 ci/check_sounds.py
+      - name: Test the sound check
+        run: python3 tests/tools/test_check_sounds.py
       - name: Test the backlog tool (scripts/tools/backlog.py)
         run: python3 tests/tools/test_backlog.py
       - name: Lint docs/backlog (schema, after links and cycles, design-bible target IDs, PRs on finished items)

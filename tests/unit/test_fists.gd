@@ -171,16 +171,6 @@ func test_he_cant_roll_before_the_handover_is_measured() -> void:
 	assert_float(player._attack_timer).is_greater_equal(measured["attack_jab"] - 2.0 / HZ)
 
 
-func test_a_fist_makes_no_sword_sound() -> void:
-	await _press("attack_light")
-	assert_bool(player._sfx_swing.playing).is_false()
-	_take("levy_blade")
-	while player._swing_timer > 0.0:
-		await _frames(1)
-	await _press("attack_light")
-	assert_bool(player._sfx_swing.playing).is_true()
-
-
 func test_he_punches_with_a_shield_on_his_arm() -> void:
 	_take("shield_wooden")
 	for blow: String in BLOWS:

@@ -28,6 +28,10 @@ if git diff --cached --name-only --diff-filter=ACMR -- 'data/dialogues/*.json' '
 	python3 ci/data_lint.py || fail=1
 fi
 
+if git diff --cached --name-only -- 'assets/audio/*' 'assets/sources.json' 'ci/check_sounds.py' | grep -q .; then
+	python3 ci/check_sounds.py || fail=1
+fi
+
 python3 ci/repo_weight.py --staged || fail=1
 
 exit $fail
