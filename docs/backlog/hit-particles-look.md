@@ -1,13 +1,13 @@
 ---
 id: hit-particles-look
 title: "Blood and bone on a hit, and no freeze on the first one"
-status: in-progress
+status: in-review
 kind: fix
 targets: []
 after: [hit-feedback]
 phase: gameplay-2
 branch: feature/blood-and-bone
-pr: null
+pr: 140
 updated: 2026-12-31
 ---
 ## Goal
