@@ -16,7 +16,7 @@ Clothes the hero can take off are measured in every swing he makes.
 
 ## Scope
 
-- his body and gear briefs list `attack_light` and `attack_heavy`, the pack's whole `Sword_Regular_A` and `C`. His second light blow is `Sword_Regular_B` (`attack_cut_2`), which nothing measures. Nor is his heavy since `heavy-charge`: `attack_cleave` is the end of `Sword_Heavy_Combo`, with his arm straight up, and he can hold it
+- his body and gear briefs list `attack_light` and `attack_heavy`, the pack's whole `Sword_Regular_A` and `C`. His second light blow is `Sword_Regular_B` (`attack_cut_2`), which nothing measures. Nor is his heavy since `heavy-charge`: `attack_cleave` is the end of `Sword_Heavy_Combo`, with his arm straight up, and he can hold it. Nor are the poses he blocks in (`guard_shield`, `guard_blade`, `guard_fists`, laid over his legs by `GuardPose`), which looked clean in photos
 - add both to the briefs, rebuild the gear, and fix or record any new gaps
 
 ## Acceptance

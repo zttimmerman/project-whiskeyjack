@@ -1,12 +1,12 @@
 ---
 id: blocking
 title: "Block with a shield, a blade or bare hands"
-status: ready
+status: in-progress
 kind: feature
 targets: []
 after: [heavy-charge]
 phase: gameplay-2
-branch: null
+branch: feature/blocking
 pr: null
 updated: 2026-12-31
 ---
@@ -31,3 +31,11 @@ The user, 2026-12-31: "Do we need a block button / animation / move? Even withou
 ## Serves
 
 Design bible §3; gives the Line Shield a use beyond its number
+
+## Outcome
+
+- Hold right click: a shield stops 80% of a blow, a blade 50%, bare arms 25%, from the front 120 degrees. Only a shield stops arrows. The numbers are `block` on each item
+- It costs a slow walk (1.2 m/s, the packs' only walk) and his blows. A heavy blow breaks the guard; no enemy has one yet
+- Clips, picked from photos at the game camera: `Idle_Shield_Loop`, `Sword_Block`, and the raised guard that opens `Punch_Jab`. `Shield_OneShot` and `Shield_Dash` are blows with the shield, and `Idle_Shield_Break` throws his arms wide. The Line Shield faced the floor in the shield clip, so it turns on his arm as he raises it
+- The pad has no block yet: the left trigger pages the inventory list. `adjust-keybinds` gives it to the off hand
+- Simulated against two levies: with a blade or a shield, block and dodge together are nearly as safe as dodging alone, and a little quicker. Bare arms hardly met a blow in those fights, so their worth is unproven
