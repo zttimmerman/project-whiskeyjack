@@ -249,6 +249,13 @@ Photos can't show movement, camera or feel. Those still need a build to play (th
 
 **A colour over a whole character for a moment** (a hit, a status) is each instance's `material_overlay` (`scripts/combat/HitFlash.gd`): it fits every material and changes none. Use one `.gdshader` file for it. A `StandardMaterial3D` made on the spot compiles its shader every time, a 0.1 s freeze, and even a shared shader freezes on its first draw, so `HitFlash.warm_up()` draws it unseen as the level opens. A `--fixed-fps` recording hides such freezes: time them in a normal run.
 
+**Particles** (`scripts/combat/HitBurst.gd`) are `CPUParticles3D` with small meshes and the three `hit_burst_*.tres` materials:
+- **They aren't ready until they've been drawn.** `warm_up()` draws each too small to see as the level opens. Loop them there: a level's first frame can last longer than a one-shot piece, and nothing gets drawn.
+- **A lit material has one shader in lamplight and another out of it,** and each freezes its first draw. Each lit burst carries its own lamp, too faint to see and on a render layer of its own, so one shader does for every place.
+- **Time it cold.** Shaders are cached on disk between runs, so a second run hides a freeze of 0.2 s (it showed 20 ms). For one run, add a throwaway flag such as `disable_fog = true` to the materials. Keep what's measured on screen while the level opens.
+- **Pick blood darker than it should look.** Torchlight turned `#a3180f` scarlet; `#2a0403` to `#640805` reads as blood.
+- Start them a few hundredths of a second in (`preprocess`), or the hit-stop freezes them in a clump.
+
 **A new attack clip:** measure the hand's path at 30 fps on the hero's rig first (position ahead of him, and speed), put `contact` where the arm is all but straight (for a blade, where its tip reaches furthest within 0.35 m of his centre line), and add its pairs to `HANDOVERS` and `CUTS` in `scripts/review/game_path.gd`. A trim that ends in fast motion can't be blended out of: end it where the hand has slowed, or carry on into the pack's recovery clip with `then`. A hitbox that follows a bone reads the pose drawn last frame, so a fist that covers a metre in one key needs its mark just after it arrives.
 
 **Holding a pose in the middle of a clip** (a charge): play the same clip again with a new speed, `play(clip, 0.0, speed)`; it goes on from where it is. `AnimationPlayer.speed_scale` would also slow the blend. Creep through the last 0.07 s of the draw instead of stopping dead, or he looks frozen. **Turning one attack into another mid-swing:** set the old clip's speed to 0 first. A blend goes on playing the clip it leaves, so the light blow swung on underneath and looked like a miss.

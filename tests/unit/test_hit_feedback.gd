@@ -13,7 +13,7 @@ func _effects() -> int:
 	var sounds := get_tree().root.find_children("*", "AudioStreamPlayer3D", true, false).filter(
 		func(p: AudioStreamPlayer3D) -> bool: return not _player.is_ancestor_of(p)
 	)
-	return sounds.size() + get_tree().root.find_children("*", "CPUParticles3D", true, false).size()
+	return sounds.size() + _world.find_children("*", "CPUParticles3D", true, false).size()
 
 
 func test_flash_is_on_the_one_who_is_hit() -> void:
@@ -187,7 +187,8 @@ func test_player_flinches_at_most_once_a_second() -> void:
 			_strike(_player.position, PLAYER_HURT_LAYER, false, 1)
 			next_blow += 0.3
 		await _frames(1)
-		game_time += Engine.time_scale / HZ
+		# His own steps: Engine.time_scale is already 0 after the step a blow lands in, which would go uncounted
+		game_time += _player.get_physics_process_delta_time()
 		if _player.is_flinching() and not was:
 			flinches += 1
 			starts.append(game_time)

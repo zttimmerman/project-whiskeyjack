@@ -3,8 +3,12 @@ extends Node
 ## The hero's block (design bible §3): what stops a blow, how much of it and from where, and how it looks. Player.gd
 ## says when he may raise it; HurtboxComponent asks stops() before a blow lands, and reports one it stopped.
 
+## What he raises
+enum With { ARMS, BLADE, SHIELD }
+
 const GuardPose := preload("res://scripts/combat/GuardPose.gd")
 const FlinchPose := preload("res://scripts/combat/FlinchPose.gd")
+const CLIPS := {With.ARMS: "guard_fists", With.BLADE: "guard_blade", With.SHIELD: "guard_shield"}
 ## The off hand's button. What's in that hand decides what it does (Inventory.off_hand_blocks)
 const ACTION := &"off_hand"
 const ARC_DEGREES := 120.0
@@ -93,10 +97,14 @@ func stops(hitbox: HitboxComponent) -> float:
 func _raise() -> void:
 	_up_for = 0.0
 	if _pose and _anim_player:
-		var clip := "guard_shield" if _inventory.has_shield() else "guard_fists"
-		if clip == "guard_fists" and _inventory.equipment["weapon"]:
-			clip = "guard_blade"
-		_pose.clip = _anim_player.get_animation(clip)
+		_pose.clip = _anim_player.get_animation(CLIPS[raised_with()])
+
+
+## A shield comes before the weapon in his other hand
+func raised_with() -> With:
+	if _inventory.has_shield():
+		return With.SHIELD
+	return With.BLADE if _inventory.equipment["weapon"] else With.ARMS
 
 
 # From whoever strikes, not from the blade, which may be past him already. An arrow strikes for itself
