@@ -93,7 +93,7 @@ The third-person camera behind the player is the lens for everything else. Most 
   - a **hit flash** on the target, 0.08–0.12 s: pale on enemies, a thin dark red on the hero, whose clothes and face stay readable;
   - a **health bar** on the locked or recently damaged enemy;
   - a **player flinch** when hit, 0.2 s, at most one per second, so you can't be stun-locked.
-  - **Current:** met (`test_hit_feedback.gd`, `test_enemy_health_bars.gd`). The flash lasts 0.1 s on the clock, through the hit-stop. The bar stays 4 s after a hit. The flinch holds his feet, and keeps an attack pressed in it until it ends; what it does to an attack under way is above.
+  - **Current:** met (`test_hit_feedback.gd`, `test_enemy_health_bars.gd`). The flash shows for 7 frames (0.117 s), through the hit-stop, and a long frame at the blow doesn't shorten it. The bar stays 4 s after a hit. The flinch holds his feet, and keeps an attack pressed in it until it ends; what it does to an attack under way is above.
 - **Hit-stop and hit effects never fire on a dodged (i-framed) hit.** **Current:** met (`dodged_hit_effects` in the `hit_feedback` replay). Nor on a corpse, and an arrow he rolls through flies on.
 
 **Enemy tells and fairness (pillar 1):**

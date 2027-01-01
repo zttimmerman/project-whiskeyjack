@@ -64,6 +64,14 @@ func _frames(count: int) -> void:
 		await get_tree().physics_frame
 
 
+# He looks for something on a physics frame and the prompt on a drawn one, and several physics frames can fall in one
+# drawn frame
+func _prompt_settles() -> void:
+	await _frames(3)
+	for _i in 2:
+		await get_tree().process_frame
+
+
 func test_interact_uses_the_thing_straight_ahead() -> void:
 	var ahead := _thing(Vector3(0, BODY_Y, -1.5))
 	await _frames(2)
@@ -191,9 +199,7 @@ func test_the_prompt_names_the_key_and_the_person() -> void:
 	npc.position = _bearing(20, 1.6)
 	add_child(auto_free(npc))
 	var prompt := _prompt()
-	await _frames(3)
-	await get_tree().process_frame  # it looks on a drawn frame, and three physics frames can fall in one
-	await get_tree().process_frame
+	await _prompt_settles()
 	assert_bool(prompt.visible).is_true()
 	assert_str((prompt.get_node("%Key") as Label).text).is_equal("F")
 	assert_str((prompt.get_node("%Action") as Label).text).is_equal("Talk to Idrenna")
@@ -205,28 +211,28 @@ func test_an_npc_with_nothing_to_say_has_no_prompt() -> void:
 	npc.position = _bearing(0, 1.6)
 	add_child(auto_free(npc))
 	var prompt := _prompt()
-	await _frames(3)
+	await _prompt_settles()
 	assert_bool(prompt.visible).is_false()
 
 
 func test_the_prompt_goes_when_the_key_would_do_nothing() -> void:
 	var thing := _thing(_bearing(0, 1.6))
 	var prompt := _prompt()
-	await _frames(3)
+	await _prompt_settles()
 	assert_bool(prompt.visible).is_true()
 	get_tree().paused = true
-	await _frames(3)
+	await _prompt_settles()
 	assert_bool(prompt.visible).override_failure_message("a menu or a talk is open").is_false()
 	get_tree().paused = false
-	await _frames(3)
+	await _prompt_settles()
 	assert_bool(prompt.visible).is_true()
 	thing.position = _bearing(0, 6)
-	await _frames(3)
+	await _prompt_settles()
 	assert_bool(prompt.visible).override_failure_message("out of reach").is_false()
 	thing.position = _bearing(0, 1.6)
 	await _frames(3)
 	player.die()
-	await _frames(3)
+	await _prompt_settles()
 	assert_bool(prompt.visible).override_failure_message("he's dead").is_false()
 
 
