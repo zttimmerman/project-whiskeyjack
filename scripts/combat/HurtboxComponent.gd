@@ -9,6 +9,7 @@ signal blocked(hitbox: HitboxComponent, amount: int)
 enum Body { FLESH, BONE }
 
 const HitSounds := preload("res://scripts/combat/HitSounds.gd")
+const HitBurst := preload("res://scripts/combat/HitBurst.gd")
 const HitFlash := preload("res://scripts/combat/HitFlash.gd")
 const HIT_STOP_LIGHT := 0.06
 const HIT_STOP_HEAVY := 0.12
@@ -76,7 +77,7 @@ func take_blow(hitbox: HitboxComponent) -> void:
 	if stopped == 0.0:
 		HitFlash.flash(get_parent())
 		AudioManager.play_sfx_at(HitSounds.impact(hitbox.kind, made_of), global_position)
-	_spawn_hit_particles(hitbox if stopped else null)
+	HitBurst.burst(self, hitbox, guard if stopped else null)
 
 	# Push the parent CharacterBody3D away from the hitbox source
 	var body := get_parent() as CharacterBody3D
@@ -87,33 +88,3 @@ func take_blow(hitbox: HitboxComponent) -> void:
 			push_dir = push_dir.normalized()
 		body.velocity += push_dir * hitbox.knockback_force * (1.0 - stopped)
 	(hurt if stopped == 0.0 else blocked).emit(hitbox, hp_before - stats.current_hp)
-
-
-# A few where the guard is, when it stopped the blow
-func _spawn_hit_particles(stopped: HitboxComponent = null) -> void:
-	var scene_root := get_tree().current_scene
-	if not scene_root:
-		return
-	var p := CPUParticles3D.new()
-	p.one_shot = true
-	p.explosiveness = 0.95
-	p.amount = 5 if stopped else 16
-	p.lifetime = 0.55
-	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	p.emission_sphere_radius = 0.2
-	p.direction = Vector3.UP
-	p.spread = 140.0
-	p.initial_velocity_min = 3.0
-	p.initial_velocity_max = 8.0
-	p.gravity = Vector3(0.0, -5.0, 0.0)
-	p.scale_amount_min = 0.25
-	p.scale_amount_max = 0.4
-	p.color = Color(1.0, 0.85, 0.2)
-	# CPUParticles3D.mesh is null by default — particles are invisible without one
-	var quad := QuadMesh.new()
-	quad.size = Vector2(0.25, 0.25)
-	p.mesh = quad
-	scene_root.add_child(p)
-	p.global_position = global_position.lerp(stopped.global_position, 0.7) if stopped else global_position
-	p.emitting = true
-	p.finished.connect(p.queue_free)
