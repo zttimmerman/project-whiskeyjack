@@ -180,6 +180,7 @@ Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blende
 move_forward, move_backward, move_left, move_right
 camera_left, camera_right, camera_up, camera_down
 attack_light, attack_heavy
+off_hand
 dodge
 interact
 lock_on
@@ -321,7 +322,7 @@ The `addons/godot_ai` editor plugin (pinned v4.3.0) lets Claude drive a running 
 - **No armatures, painted weights or keyframes by hand or through an MCP.** The only exceptions are deterministic steps or committed scripts: rigid rebinding, skirt reweighting, scripted keyframe clips, and weight transfer onto clothing shells. When each applies is in the asset-pipeline skill → Rigging rules.
 - **Human-shaped characters use a humanoid skeleton that maps onto `SkeletonProfileHumanoid`.** If a model has none, stop and ask the user how it should be rigged. Creatures keep their own rig, with a limb map (asset-pipeline skill).
 - **Never write bone names in scripts, scenes or call sites:** they live in the rig's `SocketMap` (`data/rigs/<rig>_sockets.tres`), and props attach through `held_props`.
-- **Clip names the game code plays:** player `idle`, `idle_guard`, `run`, `dodge_roll`, `attack_cut_1` to `_3`, `attack_cleave` (the heavy), `attack_jab`, `attack_cross`, `attack_hook`, `death`; enemies `idle`, `run`, `attack`, `stagger`, `death`.
+- **Clip names the game code plays:** player `idle`, `idle_guard`, `walk`, `run`, `dodge_roll`, `attack_cut_1` to `_3`, `attack_cleave` (the heavy), `attack_jab`, `attack_cross`, `attack_hook`, `guard_shield`, `guard_blade`, `guard_fists`, `death`; enemies `idle`, `run`, `attack`, `stagger`, `death`.
 
 ### Blender → Godot Integration Gotchas
 
