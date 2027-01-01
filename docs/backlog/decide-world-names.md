@@ -12,25 +12,26 @@ updated: 2026-12-31
 ---
 ## Question
 
-These are marked PROPOSED in `docs/world/08-ages.md`, or are gaps in it. Are they right?
+These are marked PROPOSED in `docs/world/08-ages.md`, or are a gap in it. Are they right?
 
-1. **Those who build upward.** You liked the idea; these parts are ours: their faith brings down the stair they're building; they help the Empire gather the Reaches, then turn on it; your sealed gap is the one ending that suits them; early on they look harmless, climbing the Longsteps and collecting what falls from the sky
-2. **Why would they help the Empire at all?** It wants no more ages, and they want more
-3. **Everything the Empire pours away lands on the fallen, and on what waits below.** Is that a cost its people never see, or does the story need another way?
-4. **What was the last age made from,** when the elder age's Reaches fell with it?
-5. **Below the step where Death was made, is Death's magic strongest or missing?**
-6. **Smaller ones:** rot and worn souls never finish; only Death's own magic ends anything in Stillreach; the commander held the throne against the fallen in the last melt; an elf brought to the throne strengthens the threads
+1. **A barrow on the Eastern Road stands in our world and in the last age at once.** If someone breaks its door in our world, is the door broken in the last age too?
+2. **Something that stands in two ages is held there by a Reach.** If that Reach is destroyed, does the thing crumble in our world? Then an Empire victory also brings down the barrows, the terraces and the Longsteps
+3. **If the Empire wins and all magic drains away, what happens to the commander on the throne and his soldiers?** They're inside the Reach that drains
+4. **Smaller ones:** you walk out of such a barrow into the age you came from; a Reach holds the well in Oskett too; rot and worn souls never finish; inside Stillreach only Death's own magic ends anything; the commander held the throne against the fallen in the last melt
+
+The song, the ward-stones, the Rite Ban and why the dead rise are being simplified with the user separately.
+
+What the Hollow Choir is counting, and what its warden is, stay open on purpose.
 
 ## Options
 
-2. They use it: only the Empire's god can gather the Reaches, and the melt they want is one betrayal away. Or they're split, and some fight it openly
-3. Leave it as a dark thread nobody in the game follows; or a character warns of it; or the Reaches are destroyed on the way out
-4. The other peoples' Reaches stayed when Stillreach's half fell, and melted; or leave it as a mystery
-5. Strongest down to the step where it was made, and only what the hero carries below that
+1. Yes, it's one barrow; or the two drift apart after the age ends
+2. Yes, it crumbles; or it stays as plain stone
+3. They go down the hole with the magic, still awake; or they're let go to Death first
 
 ## Recommendation
 
-Yes to 1 and 6. For 2, they use it. For 3, a character warns of it and isn't believed. For 4, the other Reaches stayed and melted. For 5, as in the options.
+The first option each time, and yes to 4.
 
 ## Answered (2026-12-30, the user)
 
@@ -54,3 +55,13 @@ Yes to 1 and 6. For 2, they use it. For 3, a character warns of it and isn't bel
 - **If the threads snap it's no release:** the fallen are lost to the Drop
 - **How long the Empire's age lasts** is never said: far longer than any before
 - **Things fall from above, and some want to build up to it:** the user's own idea, "another force to contend with"
+- **The last round of questions:** "Good with the rest". Those who build upward are settled, and they use the Empire, then betray it. The last age came from the giants' age, drained a second time. Below the step where Death was made there is no Death. A living elf on the throne strengthens the threads
+- **The Empire shuts the gap** after the magic has drained through it: the user's own idea. Only the hero binds the steps
+- **Anchored things:** one barrow standing in two ages, not a copy and not lifted up. The user asked for an explanation and a drawing, since "other agents like myself may get confused"
+- **Whoever holds the throne can rest or free the Watch,** but never use it as an army
+- **The fallen speak to the Empire** through one of their own, who climbed out long ago and passes as a human adviser at court
+- **The Empire's god may persist** in its ending, "implied to be the monotheistic god in a reality like ours". The game never says
+- **The Watch guards the gap,** and doesn't hold Stillreach together: "the throne was empty for a while and the reach didnt colapse"
+- **Husks aren't tied to the Watch:** "as long as the reach exists, undeath can happen." So only the Empire's ending is free of undeath
+- **Dwarves** mostly don't know what they were. Perhaps one of their Kept, or a god, does
+- **Falling stars** are what falls from the Drop, and "we may never know" what they were there
