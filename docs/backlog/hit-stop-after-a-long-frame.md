@@ -1,7 +1,7 @@
 ---
 id: hit-stop-after-a-long-frame
 title: "A long frame at the blow eats the hit-stop"
-status: in-review
+status: done
 kind: fix
 targets: []
 after: [flaky-pre-push-watch]
