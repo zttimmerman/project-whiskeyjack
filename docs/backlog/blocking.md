@@ -1,7 +1,7 @@
 ---
 id: blocking
 title: "Block with a shield, a blade or bare hands"
-status: in-review
+status: done
 kind: feature
 targets: []
 after: [heavy-charge]
