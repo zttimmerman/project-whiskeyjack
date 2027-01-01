@@ -404,6 +404,14 @@ class HitFeedback(unittest.TestCase):
         self.assertEqual(self.value("landed_hits_unshown", events), 1)
 
 
+    def test_a_blocked_hit_is_counted_and_needs_no_flash(self):
+        events = [ev(3, "damage_taken", target="Player", attacker="A", amount=5, stopped=0.5),
+                  ev(9, "damage_taken", target="Player", attacker="A", amount=9, stopped=0.0),
+                  ev(9, "hit_flash", target="Player")]
+        self.assertEqual(self.value("hits_blocked", events), 1)
+        self.assertEqual(self.value("landed_hits_unshown", events), 0)
+
+
 class CompareLogs(unittest.TestCase):
     """Determinism: two runs of one scenario must log the same events on the same frames."""
 

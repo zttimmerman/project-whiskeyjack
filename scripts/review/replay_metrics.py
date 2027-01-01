@@ -390,12 +390,20 @@ def _dodged_hit_effects(check, events):
 
 
 def _landed_hits_unshown(check, events):
-    """Landed blows that didn't flash whoever took them (§3: feedback on every hit)."""
-    hits = [e for e in of(events, "damage_taken") if e.get("attacker") != "scripted"]
+    """Landed blows that didn't flash whoever took them (§3: feedback on every hit). A blocked one shouldn't."""
+    hits = [e for e in of(events, "damage_taken") if e.get("attacker") != "scripted" and not e.get("stopped")]
     if not hits:
         return {"value": None, "detail": {"note": "no blow landed"}}
     unshown = [e for e in hits if not of(events, "hit_flash", frame=e["frame"], target=e["target"])]
     return {"value": len(unshown), "detail": {"landed": len(hits), "unshown": [e["frame"] for e in unshown][:10]}}
+
+
+def _hits_blocked(check, events):
+    """Blows the player's guard stopped some of (§3, blocking)."""
+    taken = of(events, "damage_taken", target=PLAYER)
+    blocked = [e for e in taken if e.get("stopped")]
+    return {"value": len(blocked), "detail": {"blocked": [[e["frame"], e["amount"]] for e in blocked],
+                                              "clean": len(taken) - len(blocked)}}
 
 
 def _frame_stamps(check, events):
@@ -436,6 +444,7 @@ METRICS = {
     # Not §9 target IDs: §3's feedback on every hit, and on no dodged one (tests/scenarios/hit_feedback.json)
     "dodged_hit_effects": _dodged_hit_effects,
     "landed_hits_unshown": _landed_hits_unshown,
+    "hits_blocked": _hits_blocked,
     # Not a §9 target ID: §3's rule that a hit cuts a light attack on its way (tests/scenarios/two_levies.json)
     "attacks_cut": _attacks_cut,
     # Not a design target: the harness's own frame stamps (tests/scenarios/replay_frame_stamps.json)
