@@ -1,13 +1,13 @@
 ---
 id: anchored-by-a-reach
 title: "Explain and draw how one barrow stands in two ages, and write in the user's answers"
-status: in-progress
+status: in-review
 kind: docs
 targets: []
 after: [the-torn-reach]
 phase: C
 branch: docs/anchored-by-a-reach
-pr: null
+pr: 136
 updated: 2026-12-31
 ---
 ## Goal
