@@ -30,6 +30,9 @@ func _try_connect_player() -> void:
 		p.died.connect(on_player_died)
 
 
+const HIT_STOP_FRAME := 1.0 / 60.0
+const HIT_STOP_CLOCK := 60.0  # seconds: any length, longer than a frame
+
 var _hit_stop_active: bool = false
 
 
@@ -42,9 +45,23 @@ func trigger_hit_stop(duration: float) -> void:
 	if EventLog.enabled:
 		EventLog.log_event("hit_stop", {"duration_s": duration})
 	Engine.time_scale = 0.0
-	await get_tree().create_timer(duration, true, false, true).timeout
+	await _hold(duration)
 	Engine.time_scale = 1.0
 	_hit_stop_active = false
+
+
+# A timer is given each frame's time in the frame after it. So a stop is charged first for the frame before the blow and
+# then for the blow's own, and a long one of either would use it up before it was seen: each counts as one 60th at most
+func _hold(duration: float) -> void:
+	var tree := get_tree()
+	var clock := tree.create_timer(HIT_STOP_CLOCK, true, false, true)
+	await tree.process_frame  # the blow's own frame: the clock hasn't been charged yet
+	for _i in 2:
+		var left := clock.time_left
+		await tree.process_frame
+		duration -= minf(left - clock.time_left, HIT_STOP_FRAME)
+	if duration > 0.0:
+		await tree.create_timer(duration, true, false, true).timeout
 
 
 func change_scene(scene_path: String) -> void:
