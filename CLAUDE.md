@@ -180,6 +180,7 @@ Outside `res://`: `.claude/skills/` (asset-pipeline, level-building, live-blende
 move_forward, move_backward, move_left, move_right
 camera_left, camera_right, camera_up, camera_down
 attack_light, attack_heavy
+off_hand
 dodge
 interact
 lock_on
@@ -321,7 +322,7 @@ The `addons/godot_ai` editor plugin (pinned v4.3.0) lets Claude drive a running 
 - **No armatures, painted weights or keyframes by hand or through an MCP.** The only exceptions are deterministic steps or committed scripts: rigid rebinding, skirt reweighting, scripted keyframe clips, and weight transfer onto clothing shells. When each applies is in the asset-pipeline skill → Rigging rules.
 - **Human-shaped characters use a humanoid skeleton that maps onto `SkeletonProfileHumanoid`.** If a model has none, stop and ask the user how it should be rigged. Creatures keep their own rig, with a limb map (asset-pipeline skill).
 - **Never write bone names in scripts, scenes or call sites:** they live in the rig's `SocketMap` (`data/rigs/<rig>_sockets.tres`), and props attach through `held_props`.
-- **Clip names the game code plays:** player `idle`, `idle_guard`, `run`, `dodge_roll`, `attack_cut_1` to `_3`, `attack_cleave` (the heavy), `attack_jab`, `attack_cross`, `attack_hook`, `death`; enemies `idle`, `run`, `attack`, `stagger`, `death`.
+- **Clip names the game code plays:** player `idle`, `idle_guard`, `walk`, `run`, `dodge_roll`, `attack_cut_1` to `_3`, `attack_cleave` (the heavy), `attack_jab`, `attack_cross`, `attack_hook`, `guard_shield`, `guard_blade`, `guard_fists`, `death`; enemies `idle`, `run`, `attack`, `stagger`, `death`.
 
 ### Blender → Godot Integration Gotchas
 
@@ -336,7 +337,7 @@ Models face −Y in Blender, which is backward in Godot, and the 1.8 m capsule c
 - **Existing code gets characterization tests before a refactor,** written after the fact, so behaviour is pinned before it changes.
 - **Commit the test before the implementation,** so the order shows in review. Throwaway spikes on scratch branches are fine, but the real branch starts with the failing test.
 - **CI requires tests to pass;** it doesn't police the order. CI (`.github/workflows/ci.yml`) must be green before merging.
-- **Running them:** `tests/run.sh` runs every gdUnit4 suite (`tests/unit/test_*.gd`; scene-reloading tests run as their own process from `tests/integration/`). A pending design target is a test with `do_skip := true, skip_reason := "pending: …"`; the implementing PR deletes the skip. Replay scenarios are `tests/scenarios/*.json`, run with `scripts/review/run_scenario.sh <scenario>` (two headless runs, compared, then metrics); each check carries a target, `pending` and a `baseline`, and the implementing PR updates the baseline and drops `pending`. `scripts/review/capture_evidence.sh <scenario>` renders an MP4, event frames and a contact sheet for review.
+- **Running them:** `tests/run.sh` runs every gdUnit4 suite (`tests/unit/test_*.gd`; scene-reloading tests run as their own process from `tests/integration/`), at a fixed 60 frames, one drawn frame per physics frame. A test that needs the real clock also runs in its own Godot there; to look for timing faults, run a suite without `--fixed-fps` and with `--frame-delay 20` or `40`. A pending design target is a test with `do_skip := true, skip_reason := "pending: …"`; the implementing PR deletes the skip. Replay scenarios are `tests/scenarios/*.json`, run with `scripts/review/run_scenario.sh <scenario>` (two headless runs, compared, then metrics); each check carries a target, `pending` and a `baseline`, and the implementing PR updates the baseline and drops `pending`. `scripts/review/capture_evidence.sh <scenario>` renders an MP4, event frames and a contact sheet for review.
 - **Every Godot and Blender call runs under a time limit** (`scripts/tools/godot_timeout.sh` / `.py`). On macOS a fatal Godot error waits at a modal alert forever, so exit 124 means it hung: raise the named `GODOT_TIMEOUT_*` / `BLENDER_TIMEOUT` variable, never remove the limit.
 - **Agent runs stay quiet:** use `--headless` whenever pixels aren't needed. A run that needs a window goes through `scripts/tools/quiet_godot.sh <godot> [args]`, which mutes it, parks the window past the screen's corner (autoload `QuietWindow`, off otherwise) and hands keyboard focus back; batch captures into few launches. Builds opened for the user to play keep normal sound and focus.
 - **Warnings only go down:** a new warning is fixed, never added to `ci/warnings-baseline.txt`; a fixed one's line is deleted.

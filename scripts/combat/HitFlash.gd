@@ -13,6 +13,10 @@ const STRENGTH := 0.35  # still plain on bare bone, and his belt and blade show 
 const HERO_COLOR := Color("#8c1f10")  # he's always on screen, and pale over all of him looked like a ghost
 const HERO_STRENGTH := 0.18  # his clothes and face stay readable (frames at the game camera, 0.12 to 0.55)
 const WARM_FRAMES := 4
+## The clock starts on the second frame after the blow's. A frame is given the time the one before it took, so a long
+## frame at the blow would use up the flash before anyone saw it
+const FRAMES_BEFORE := 3
+const SHOWN_BEFORE := 0.5 / 60.0  # seconds it has been on screen by then, at least
 const META := &"hit_flash"
 
 
@@ -25,11 +29,20 @@ static func flash(target: Node) -> void:
 	# Runs on through a pause too: a menu opened on the blow would copy him mid-flash
 	var tween := target.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	target.set_meta(META, tween)
-	tween.tween_interval(HOLD_SECONDS)
+	tween.tween_interval(HOLD_SECONDS - SHOWN_BEFORE)
 	tween.tween_property(layer, "shader_parameter/strength", 0.0, SECONDS - HOLD_SECONDS)
 	tween.tween_callback(_clear.bind(meshes, layer))
+	_start(tween, target.get_tree())
 	if EventLog.enabled:
 		EventLog.log_event("hit_flash", {"target": EventLog.label(target)})
+
+
+static func _start(tween: Tween, tree: SceneTree) -> void:
+	tween.pause()
+	for _i in FRAMES_BEFORE:
+		await tree.process_frame
+	if tween.is_valid():  # another blow, or his end, may have stopped it
+		tween.play()
 
 
 ## Lays the flash unseen for a few frames, so its shader is compiled as the level opens: the first draw takes about

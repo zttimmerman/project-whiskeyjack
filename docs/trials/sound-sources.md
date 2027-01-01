@@ -24,6 +24,7 @@
 
 - **The five sounds in `assets/audio/` have no recorded source or licence.** They came in with commit e95b83f (2026-02-24), and neither the commit nor `assets/sources.json` says from where. They're in a public repository. Replace them, unless the user knows their source.
 - Two of them measure too hot: `sfx_impact.ogg` peaks at +3.4 dBFS and `sfx_footstep.ogg` at +0.2, so both can clip.
+- **`sfx_impact.ogg` isn't Freesound 504615,** though the user downloaded that on the day the old files were added. Compared sample by sample at speeds from 0.7 to 1.4, they agree at 0.07 at best, where the same recording gives about 1. Nor do the old swing, hit and step match 420670 or 411122 (0.27 at best), so their source is still unknown.
 - `.downloads/` in the main checkout and every worktree holds no audio, inside archives or out: only models and textures.
 
 ## The test each source must pass
@@ -162,6 +163,8 @@ Proposed as `audio-provenance`:
 | Bone | All | |
 
 **Originals worth fetching once there's a Freesound account:** 06 ([420670](https://freesound.org/s/420670/)), 07 and 08 ([427979](https://freesound.org/s/427979/)), 12 ([474651](https://freesound.org/s/474651/)), 16 and 17 ([610998](https://freesound.org/s/610998/)), 22 ([504615](https://freesound.org/s/504615/)), 23 ([411122](https://freesound.org/s/411122/)). 12, 16 and 17 come from other packs than the hero's voice, so they suit other people.
+
+**Downloaded by the user on 2026-12-31:** all but 07 and 08. 06, 22 and 23 are in the game (`freesound-originals`).
 
 ## Not checked
 

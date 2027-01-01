@@ -34,8 +34,11 @@ export WHISKEYJACK_SAVE_SLOT="${WHISKEYJACK_SAVE_SLOT:-gdunit}"
 # A runtime error in a test stops at the debug> prompt, and with stdin at EOF Godot aborts; pointing
 # --remote-debug at a port nothing listens on skips the prompt (as gdUnit4's runtest.sh does; it logs
 # two "Remote Debugger" errors). stdin is /dev/null so nothing can wait on input.
+# --fixed-fps 60, as in the replays: one drawn frame for every physics frame, however busy the machine is. Without it a
+# slow frame holds several physics frames, and any test that counts one kind and looks at the other fails now and then.
+# What needs the real clock runs in a Godot of its own (tests/integration/)
 with_timeout GODOT_TIMEOUT_TESTS 1500 "tests/run.sh: gdUnit4 run" \
-	"$GODOT" --headless --path "$ROOT" -d --remote-debug tcp://127.0.0.1:0 \
+	"$GODOT" --headless --fixed-fps 60 --path "$ROOT" -d --remote-debug tcp://127.0.0.1:0 \
 	-s res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -c -rd res://reports \
 	"${ARGS[@]}" < /dev/null
 code=$?
