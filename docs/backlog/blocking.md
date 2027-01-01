@@ -1,13 +1,13 @@
 ---
 id: blocking
 title: "Block with a shield, a blade or bare hands"
-status: in-progress
+status: in-review
 kind: feature
 targets: []
 after: [heavy-charge]
 phase: gameplay-2
 branch: feature/blocking
-pr: null
+pr: 133
 updated: 2026-12-31
 ---
 ## Goal
