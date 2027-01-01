@@ -1,7 +1,7 @@
 ---
 id: flaky-pre-push-watch
 title: "Make the tests that failed now and then deterministic"
-status: in-review
+status: done
 kind: fix
 targets: []
 after: []
