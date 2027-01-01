@@ -128,6 +128,16 @@ const HANDOVERS := [
 	["attack_cut_2", "attack_cleave"],
 	["attack_cut_3", "attack_cleave"],
 	["attack_cleave", "attack_cut_1"],
+	# blocking: his legs (GuardPose lays his arms over them)
+	["idle_guard", "walk"],
+	["walk", "idle_guard"],
+	["run", "walk"],
+	["walk", "run"],
+	["walk", "idle"],
+	["walk", "dodge_roll"],
+	["walk", "death"],
+	["walk", "attack_cut_1"],
+	["walk", "attack_jab"],
 ]
 # One-shot handovers the game makes before the clip ends (measured at LOOP_PHASES, not at the finish)
 const CUTS := [

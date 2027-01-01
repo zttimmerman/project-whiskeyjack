@@ -1,0 +1,32 @@
+{
+  "name": "block",
+  "description": "Blocking with the blade he starts with (design bible §3): he locks on to the Corridor A levy, raises his guard as its blade goes up, takes the blow on it, and answers with light blows. A blocked blow costs half, and doesn't flash or cut him.",
+  "scene": "res://scenes/world/Level1.tscn",
+  "seed": 1,
+  "player": {"position": [0, 1, 0], "yaw_deg": -90, "pitch": -0.2},
+  "duration_frames": 300,
+  "steps": [
+    {"frame": 0, "action": "move_forward", "pressed": true},
+    {"frame": 5, "action": "lock_on", "pressed": true},
+    {"frame": 6, "action": "lock_on", "pressed": false},
+    {"frame": 20, "action": "move_forward", "pressed": false},
+    {"frame": 115, "action": "off_hand", "pressed": true},
+    {"frame": 155, "action": "off_hand", "pressed": false},
+    {"frame": 160, "action": "attack_light", "pressed": true},
+    {"frame": 162, "action": "attack_light", "pressed": false},
+    {"frame": 181, "action": "attack_light", "pressed": true},
+    {"frame": 183, "action": "attack_light", "pressed": false},
+    {"frame": 202, "action": "attack_light", "pressed": true},
+    {"frame": 204, "action": "attack_light", "pressed": false},
+    {"frame": 223, "action": "attack_light", "pressed": true},
+    {"frame": 225, "action": "attack_light", "pressed": false}
+  ],
+  "checks": [
+    {"id": "hits_blocked", "target": [1, 1], "baseline": 1},
+    {"id": "enc_first_fight_hp_cost", "target": [null, 0.1], "baseline": 0.05, "tolerance": 0.01},
+    {"id": "ttk_player_frontfile", "enemy": "EnemyCorridorA", "target": [3, 4], "baseline": 4},
+    {"id": "attacks_cut", "target": [0, 0], "baseline": 0},
+    {"id": "landed_hits_unshown", "target": [0, 0], "baseline": 0},
+    {"id": "cam_player_in_frame", "target": [1.0, null], "baseline": 1.0, "tolerance": 0.05}
+  ]
+}

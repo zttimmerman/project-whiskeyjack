@@ -82,6 +82,11 @@ const LIBRARIES := {
 		# the pack ends it in the lunge; its second half brings him back up
 		"attack_hook":
 		["UAL2", "Melee_Hook", {"then": "Melee_Hook_Rec", "in_place": true, "speed": 0.8, "fingers": true}],
+		# Blocking: his legs stand or walk, and GuardPose lays the upper body of one of these over them
+		"walk": ["UAL1", "Walk_Loop", {"loop": true, "speed": 1.5, "fingers": true}],
+		"guard_shield": ["UAL2", "Idle_Shield_Loop", {"loop": true, "fingers": true}],
+		"guard_blade": ["UAL2", "Sword_Block", {"trim": [0.2, 0.6], "fingers": true}],
+		"guard_fists": ["UAL1", "Punch_Jab", {"trim": [0.0, 0.1], "fingers": true}],
 		"death": ["UAL1", "Death01", {"in_place": true, "fingers": true}],
 	},
 	# Standing poses to choose from (scenes/world/trials/PlayerCompare.tscn, N key); no character plays these
@@ -181,7 +186,8 @@ const MARKERS := {
 	# "charge" is the raised pose the hero holds while a heavy charges: the arm all but still, as far back as it goes
 	"Sword_Heavy_Combo": {"charge": 2.5, "contact": 2.617},
 	# The hero's punches: the arm is all but straight. The hook's fist covers 1 m in 0.03 s, so its mark is just after
-	"Punch_Jab": {"contact": 0.17},
+	"Punch_Jab": {"contact": 0.17, "guard": 0.0},
+	"Sword_Block": {"guard": 0.4},  # "guard" is the pose held while he blocks
 	"Punch_Cross": {"contact": 0.23},
 	"Melee_Hook": {"charge": 0.176, "contact": 0.28},
 	"Sword_Attack": {"tell": 0.32, "contact": 0.38},  # blade overhead, then the downward cut

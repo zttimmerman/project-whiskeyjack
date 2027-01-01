@@ -75,6 +75,17 @@ func test_a_dodged_blow_is_silent() -> void:
 	assert_bool(_player.voice.playing).is_false()
 
 
+# It has no sound of its own yet, and it isn't steel in flesh
+func test_a_blocked_blow_is_silent() -> void:
+	Input.action_press("off_hand")
+	await _frames(15)
+	await _strike(_player.position + Vector3(0, 0, -0.6))
+	Input.action_release("off_hand")
+	assert_bool(_player.guard.is_recoiling()).is_true()
+	assert_array(_heard()).is_empty()
+	assert_bool(_player.voice.playing).is_false()
+
+
 # Bones, and nobody's voice
 func test_a_skeleton_falls_apart() -> void:
 	var levy := _levy(Vector3(5, BODY_Y, 0))

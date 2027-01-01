@@ -22,6 +22,7 @@ collision_mask = 1
 script = ExtResource("2_hitbox")
 metadata/_custom_type_script = "uid://c1eqqmvh0fwtd"
 damage = 14
+is_arrow = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent"]
 shape = SubResource("SphereShape3D_hitbox")
