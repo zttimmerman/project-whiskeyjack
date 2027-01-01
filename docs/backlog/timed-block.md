@@ -12,7 +12,7 @@ updated: 2026-12-31
 ---
 ## Goal
 
-`blocking` left this for a later step: raising the guard just before a blow lands stops it whole and opens the attacker up, so that timing pays more than holding the button.
+`blocking` left this for a later step: raising the guard just before a blow lands stops it whole and opens the attacker up, so that timing pays more than holding the button. An ordinary block hardly pays against two levies (`blocking`, Outcome).
 
 ## Scope
 
