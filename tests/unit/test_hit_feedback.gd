@@ -13,7 +13,7 @@ func _effects() -> int:
 	var sounds := get_tree().root.find_children("*", "AudioStreamPlayer3D", true, false).filter(
 		func(p: AudioStreamPlayer3D) -> bool: return not _player.is_ancestor_of(p)
 	)
-	return sounds.size() + get_tree().root.find_children("*", "CPUParticles3D", true, false).size()
+	return sounds.size() + _world.find_children("*", "CPUParticles3D", true, false).size()
 
 
 func test_flash_is_on_the_one_who_is_hit() -> void:
