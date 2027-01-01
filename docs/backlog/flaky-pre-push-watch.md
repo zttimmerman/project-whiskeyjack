@@ -1,13 +1,13 @@
 ---
 id: flaky-pre-push-watch
 title: "Make the tests that failed now and then deterministic"
-status: in-progress
+status: in-review
 kind: fix
 targets: []
 after: []
 phase: gameplay-2
 branch: fix/flaky-tests
-pr: null
+pr: 138
 updated: 2026-12-31
 ---
 ## Goal
