@@ -74,9 +74,6 @@ func _levy(at: Vector3) -> CharacterBody3D:
 
 # One blow on whoever stands at `at`: a hitbox opened there and closed two physics frames later
 func _strike(at: Vector3, layer: int = PLAYER_HURT_LAYER, heavy: bool = false, damage: int = 5) -> HitboxComponent:
-	# On a slow machine a few physics steps can still run inside the last blow's hit-stop, and find no overlaps
-	while Engine.time_scale == 0.0:
-		await get_tree().process_frame
 	var hitbox := HitboxComponent.new()
 	var shape := CollisionShape3D.new()
 	var sphere := SphereShape3D.new()
