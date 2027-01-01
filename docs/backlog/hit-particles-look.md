@@ -1,7 +1,7 @@
 ---
 id: hit-particles-look
 title: "Blood and bone on a hit, and no freeze on the first one"
-status: in-review
+status: done
 kind: fix
 targets: []
 after: [hit-feedback]
