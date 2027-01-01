@@ -11,7 +11,7 @@ Exactly one location, one quest, one enemy model (with two variants) and one NPC
 
 Level 1 contains no other enemy types: all 7 enemies are the skeleton model.
 
-**Premise:** the player's squad has just been posted to Fort Dremmel, and the player is sent alone to Oskett on road patrol. Idrenna, who won't say "Keeper" in front of a soldier, asks for the dead on the road to be put down. She knows nobody is left inside them. She can't sing them quiet without breaking the Rite Ban.
+**Premise:** the player's squad has just been posted to Fort Dremmel, and the player is sent alone to Oskett on road patrol. Idrenna, who won't say "Keeper" in front of a soldier, asks for the dead on the road to be put down. She knows nobody is left inside them. She believes singing would quiet them, and she can't sing without breaking the Rite Ban.
 
 ## Quest stages (implemented)
 

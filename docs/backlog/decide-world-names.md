@@ -19,6 +19,8 @@ These are marked PROPOSED in `docs/world/08-ages.md`, or are a gap in it. Are th
 3. **If the Empire wins and all magic drains away, what happens to the commander on the throne and his soldiers?** They're inside the Reach that drains
 4. **Smaller ones:** you walk out of such a barrow into the age you came from; a Reach holds the well in Oskett too; rot and worn souls never finish; inside Stillreach only Death's own magic ends anything; the commander held the throne against the fallen in the last melt
 
+5. **The Hessane rite had two parts.** The song let the commander's soldiers rest, and the fire on the ward-stones kept the barrow dead down. Is that right, and do the Hessane not know it, so they say they "sang them down"?
+
 What the Hollow Choir is counting, and what its warden is, stay open on purpose.
 
 ## Options
@@ -29,7 +31,7 @@ What the Hollow Choir is counting, and what its warden is, stay open on purpose.
 
 ## Recommendation
 
-The first option each time, and yes to 4.
+The first option each time, and yes to 4 and 5.
 
 ## Answered (2026-12-30, the user)
 
@@ -60,6 +62,7 @@ The first option each time, and yes to 4.
 - **The fallen speak to the Empire** through one of their own, who climbed out long ago and passes as a human adviser at court
 - **The Empire's god may persist** in its ending, "implied to be the monotheistic god in a reality like ours". The game never says
 - **The Watch guards the gap,** and doesn't hold Stillreach together: "the throne was empty for a while and the reach didnt colapse"
-- **Husks aren't tied to the Watch:** "as long as the reach exists, undeath can happen. Maybe the power leaks less." So only the Empire's ending is free of undeath
+- **Husks aren't tied to the Watch:** "as long as the reach exists, undeath can happen." So only the Empire's ending is free of undeath
 - **Dwarves** mostly don't know what they were. Perhaps one of their Kept, or a god, does
 - **Falling stars** are what falls from the Drop, and "we may never know" what they were there
+- **The song reaches only the Watch:** "scoped maybe to the watch itself. Generic necromancy magic from the undead realm could control other undead that are not the watch specifically"

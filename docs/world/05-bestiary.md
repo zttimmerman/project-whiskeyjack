@@ -6,7 +6,7 @@
 
 ## 1. Barrow-levy *(humanoid; canon, `archer_enemy.glb`)*
 
-**Why the March makes them inevitable:** the terraces are one enormous graveyard. The builders' levies were buried standing, in file order, with their kit. Stillreach lies just under the stone, and the Hessane rites kept it quiet. Breach a barrow (the road, the Charter, a Sett-boar) and it gets the bones up. **Nobody is left inside.** The levies attack whatever moves. Every barrow is a squad; every terrace, a company.
+**Why the March makes them inevitable:** the terraces are one enormous graveyard. The builders' levies were buried standing, in file order, with their kit. Stillreach lies just under the stone, and the fire on the Hessane ward-stones kept the dead down. The stones are cold now. Breach a barrow too (the road, the Charter, a Sett-boar) and it gets the bones up. **Nobody is left inside.** The levies attack whatever moves. Every barrow is a squad; every terrace, a company.
 
 **Why melee and archer share a silhouette:** every levy was issued the same harness, a short blade *and* a short recurve bow, and was drilled to loose arrows and then close. The body remembers the drill, not whom to fight. The **Front-file** (head of each row) advance with blades. The **Back-file** hold and shoot. It's the same body and kit; only the posture and what's in hand differ.
 

@@ -4,14 +4,14 @@ Years before the game starts. The Line keeps the dates; the Hessane keep the gru
 
 - **52 — the Rain Campaign.** The Empire annexes the March. Fort Dremmel's founding stone reads *"To secure the Eastern Road."* Nobody alive knows what lay east worth securing.
 - **47 — the Road is cut** straight through the terraces, breaching about a dozen barrows. Reports of "walkers" are logged as desertion.
-- **38 — the Rite Ban.** After a tithe riot at Oskett, Hessane gatherings are outlawed. The ward-stones go cold.
+- **38 — the Rite Ban.** After a tithe riot at Oskett, Hessane gatherings are outlawed. The singing stops, and the ward-stones go cold.
 - **25 — the Southern Draw.** Most of the garrison marches to a war on the salt coast, which is still going. The March becomes a posting for the old, the punished and the unlucky.
 - **11 — the Charter's writ.** The Lantern Charter arrives with authority to excavate; the Line is ordered to assist.
 - **6 — the Wet Winter.** The Charter opens the Hollow Choir. Risings become regular.
 - **2 — the last dispatch.** Pay for half the garrison, and no new orders.
 - **Now.** Fort Dremmel is at a third of its strength. The player's squad has just arrived; the first duty is road patrol to Oskett.
 
-**Moral shape:** the Empire caused the risings twice, with the road and the ban, and its soldiers didn't do either but die for both. The rites worked, and the Keepers also ran a tithe revolt. The Charter may be the Empire's only hope, and it's making everything worse.
+**Moral shape:** the Empire caused the risings twice, with the road and the ban, and its soldiers didn't do either but die for both. The rites worked, though not for the reason the Hessane give, and the Keepers also ran a tithe revolt. The Charter may be the Empire's only hope, and it's making everything worse.
 
 ---
 

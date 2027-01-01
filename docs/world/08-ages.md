@@ -98,7 +98,7 @@ Undeath can hold a soul only at the moment of dying. A body whose soul has alrea
 
 - **The dead in ranks that Act I may show** are the Watch's last rank, where the shaft comes nearest the surface: deep in the Hollow Choir, or under a breached barrow. Never on the open road.
 - **Nobody guards the dead. The Watch is the guard,** and the rest guard nothing. What it guards is the gap. It doesn't control Stillreach, or hold it together.
-- **Husks have nothing to do with the Watch.** Stillreach is undeath's Reach, so while it exists, the dead can rise and necromancy works.
+- **Husks have nothing to do with the Watch.** Stillreach is undeath's Reach, so while it exists, the dead can rise and necromancy works. A leak lifts husks, and a necromancer can command them. Neither works on the Watch.
 - **Mistakes already made:** calling every one with a soul evil. Thinking a burial sends a soul to Stillreach: it goes to Death.
 - **"Husk" is our word, not a name.** In the game they're Barrow-levies, or "the dead".
 
@@ -165,11 +165,15 @@ Then the age ended. Every barrier fails in a melt, so the gap opened wider than 
 
 **6. The Tread.** The new step set above the old one, and around whatever Stillreach still held. So the terraces and barrows weren't lifted up or buried: they stand in the March today, and in the last age too. Every human alive descends from those families. The **Hessane** stayed; the rest became Tethrane.
 
-The Hessane song was the soldiers' own order, *stand easy:* rest at your post, and wake if something comes. It quiets Stillreach itself. The Watch, who hear it as their order, can rest, and less undeath leaks into the graves. Less, never none: the dead walked when the road was cut, while the song was still sung. A husk hears nothing, since nobody is inside. The Hessane have forgotten the Watch. They think they're singing to the graves.
+The Hessane rite had two parts, and they did two different jobs (**PROPOSED**):
+- **The song** was the soldiers' own order, *stand easy:* rest at your post, and wake if something comes. **It reaches only the Watch,** and lets them rest. It does nothing to Stillreach, and a husk can't hear it, since nobody is inside.
+- **The fire** on the ward-stones kept the bones in the barrows down, because fire beats undeath.
 
-**7. Now.** Thirty-eight years ago the Empire banned the song. Stillreach grew restless, and two things followed:
-- **Unseen:** the Watch woke, below, and it's wearing out. When the last can't stand, nothing protects the throne.
-- **Seen:** more of its power leaks into the graves, and husks rise and kill people.
+The Hessane have forgotten the Watch, and don't know there were two jobs. They say they "sang them down" (**PROPOSED**).
+
+**7. Now.** Thirty-eight years ago the Empire banned the whole rite, and two separate things followed:
+- **Unseen:** with no song, the Watch woke, below, and it's wearing out. That's what the fallen wanted. When the last can't stand, nothing protects the throne.
+- **Seen:** the ward-stones went cold, so undeath leaking into the graves lifts the husks, and they kill people. Breached barrows make it worse: a few had walked since the road was cut, and many more since the Charter started digging.
 
 ### Inside Stillreach
 
@@ -185,7 +189,7 @@ So a man of the Watch who is cut down can't die and can't stand. He lies where h
 **The heads of the Empire** want no more melts. They mean to be the last step: an ordered, human, permanent world. The elves tried to hold their world against the end of an age. **The Empire means to take away what ends ages, which is magic itself.** Picture a bath. The gap is the plughole, and all the magic in the world drains out through it into the Drop, not down the steps. Then they shut it behind: a locked door, not a mended wall. None of them asks where the water goes.
 - For that they need a god strong enough to gather the Reaches, and they are building one on purpose, which no people has done before: one language, one law, one oath. They need the throne, because it decides what passes through the gap, and can shut it.
 - They drive every other people out, elves first, because any people left would make a Reach again. Elves would also recognise the plan (**PROPOSED**).
-- They banned the song because the fallen told them the leak could be followed down to the throne. **One of the fallen climbed out long ago, and has lived at the Empire's court ever since, passing as a human adviser.** Most who enforce this think it's only government.
+- They banned the rite because the fallen told them the leak could be followed down to the throne. **One of the fallen climbed out long ago, and has lived at the Empire's court ever since, passing as a human adviser.** The fallen cared only about the song. Most who enforce this think it's only government.
 - **They're partly right:** if it works, the stair never falls. **Their mistake:** gathering the Reaches drops every barrier for a moment, and that moment is what the fallen are waiting for.
 
 **The elder race** know the ban burns out the Watch. They need that moment too, and then to win the race to the throne. They could settle back into the gap, and it might even mend the stair. But they'd be a dead step under two others, and their kings would never accept that. A few of the kinder fallen might. Most believe they're only going home. Their great powers know what the landing would break.
@@ -214,7 +218,7 @@ So a man of the Watch who is cut down can't die and can't stand. He lies where h
 
 - **The dead on the Eastern Road are husks.** Clearing them harms nobody, and Idrenna is right to ask.
 - **The harm comes later,** when the hero first crosses the Watch's line. They look like the ones on the road. He cuts down men who are still in there, and each leaves a hole in the line.
-- **Bringing back the song really does protect the world.** It quiets Stillreach, so the Watch can rest and the leak shrinks. Where the song returns, the raised dead get rarer. They never stop altogether.
+- **The player can undo the ban in two separate ways.** Bring back the song, and the Watch rests. Relight the ward-stones, and the graves near them stay down. Neither does the other's job.
 
 ## 6. The dead, and who rules them
 
@@ -242,8 +246,8 @@ A direction, not a decision. Tell them apart by what happens to the stair.
 
 1. **The Empire wins. There are no more ages, and no magic.** It has all drained out through the gap, and the Empire has shut the gap behind it. The hole is still there under the door, so the stair isn't mended. It's safe because nothing will ever be built on it again. What the Reaches held in our world crumbles: barrows, terraces, Longsteps (**PROPOSED**). Fire still burns and people still die, but nothing answers, and the dead go nowhere. Undeath is gone too, in this ending only. The ways between steps die, so the others may as well be another universe. **The Empire's god may still be there:** the one god of a world like ours. Everyone believes in it, and nothing answers. The game never says whether it remains, and never names or mocks a real religion. The game never says how long it lasts: far longer than any age before.
 2. **The stair falls.** The fallen land, or a melt runs wild. Either is too much weight, and every age, living and dead, goes into the Drop.
-3. **Both are stopped, and the gap is left open.** The Tread lives, until the next melt brings it all down. The hero decides who keeps the throne: he takes the throne himself; he leaves the commander to it until the Watch is used up; or he lets them all go to Death, with nobody left on guard. Stillreach is still there in each, so the dead can still rise. They're rarer where the song is sung.
-4. **The hero seals the gap.** This is the hardest to earn. He takes the throne, and uses what's left of Stillreach to bind the giants' step to the last age: bound, not merged. Nobody else can do this. He releases the Watch to Death, and the stair can bear new ages. Undeath is rarer, not gone, because Stillreach is what binds the steps. The price is that he never leaves, and that all the fallen are condemned, including those who had no say.
+3. **Both are stopped, and the gap is left open.** The Tread lives, until the next melt brings it all down. The hero decides who keeps the throne: he takes the throne himself; he leaves the commander to it until the Watch is used up; or he lets them all go to Death, with nobody left on guard. Stillreach is still there in each, so husks can still rise wherever no ward-stone is lit.
+4. **The hero seals the gap.** This is the hardest to earn. He takes the throne, and uses what's left of Stillreach to bind the giants' step to the last age: bound, not merged. Nobody else can do this. He releases the Watch to Death, and the stair can bear new ages. Stillreach is what binds the steps, so husks can still rise wherever no ward-stone is lit. The price is that he never leaves, and that all the fallen are condemned, including those who had no say.
 
 ## 9. Who knows, and when the player does
 
@@ -258,7 +262,7 @@ A direction, not a decision. Tell them apart by what happens to the stair.
 | **May be said, and misread** | "before", "the old people", "the builders", which everyone takes to mean the past. That someone once made a place to stand, told as how the world began, never as the first of several (**PROPOSED**) |
 | **Never** | another step or age; the melt; the gap or the Drop; the fallen, or that one of them advises the Empire; the built god; what those who build upward are building, or anything above; why the song was really banned; that dwarves were giants; what elves are ashamed of; **that some of the dead still have their souls, or that any of them guard anything** |
 
-**In Oskett,** the player learns that the dead were soldiers, that the Hessane sang them down until the Empire stopped it, and that the road let them out. The area's one wrong guess, from anyone but Idrenna, is that the dead want their land back.
+**In Oskett,** the player is told that the dead were soldiers, that the Hessane sang them down until the Empire stopped it, and that the road let them out. The Hessane believe the middle part. It was the fire that did it. The area's one wrong guess, from anyone but Idrenna, is that the dead want their land back.
 
 ## 10. What today's facts turn out to be
 

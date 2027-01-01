@@ -22,7 +22,7 @@ Soldiers in rain-darkened Garrison Teal wool tunics over Saddle Leather harness 
 
 ## The Hessane *(the March's people)*
 
-Terrace farmers and hereditary barrow-keepers. Their **Keepers'** rites and lit **ward-stones** kept the dead asleep until the Empire banned the rites thirty-eight years ago. A few Keepers still practice them in secret.
+Terrace farmers and hereditary barrow-keepers. Their **Keepers** sang over the barrows and kept the **ward-stones** lit, and the dead stayed down until the Empire banned the rites thirty-eight years ago. A few Keepers still practice them in secret.
 **Aims:** keep the graves still, restore the rites, and see the Empire leave, but only once the dead are quiet.
 **Conflicts:** they defy the Line's ban and sabotage the Charter's digs.
 **Gameplay hook:** Keepers give quests. A **ward-stone**, once lit with the player's Kindle, stops fallen Barrow-levies within its radius from rising again. Relighting stones is how cleared ground stays cleared.
