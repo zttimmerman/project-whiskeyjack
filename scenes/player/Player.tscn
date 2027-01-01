@@ -5,9 +5,8 @@
 [ext_resource type="Script" uid="uid://lgxb5k27hssk" path="res://scripts/stats/CharacterStats.gd" id="3_stats"]
 [ext_resource type="Script" uid="uid://c1eqqmvh0fwtd" path="res://scripts/combat/HitboxComponent.gd" id="4_hitbox"]
 [ext_resource type="Script" uid="uid://dpncksi3hcov5" path="res://scripts/inventory/Inventory.gd" id="5_inv"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx_swing.ogg" id="6_swing"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx_footstep.ogg" id="7_step"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx_impact.ogg" id="8_impact"]
+[ext_resource type="AudioStream" path="res://data/audio/step_stone.tres" id="7_step"]
+[ext_resource type="Script" path="res://scripts/combat/HeroVoice.gd" id="8_voice"]
 [ext_resource type="PackedScene" path="res://assets/meshes/hero_body.glb" id="9_model"]
 [ext_resource type="Script" path="res://scenes/player/GearModel.gd" id="34_gear"]
 
@@ -64,7 +63,6 @@ collision_mask = 16
 script = ExtResource("2_gfjak")
 metadata/_custom_type_script = "uid://dwaci7nqyra4a"
 stats = SubResource("CharacterStats_player")
-impact_sfx = ExtResource("8_impact")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent" unique_id=892345123]
 shape = SubResource("CapsuleShape3D_hurtbox")
@@ -84,17 +82,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.6)
 collision_layer = 8
 collision_mask = 4
 script = ExtResource("4_hitbox")
+kind = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FistHitbox"]
 shape = SubResource("SphereShape3D_fist")
 
 [node name="SFXSwing" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("6_swing")
+max_db = 0.0
 bus = "SFX"
 
 [node name="SFXFootstep" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("7_step")
+max_db = 0.0
 bus = "SFX"
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+max_db = 0.0
+bus = "SFX"
+script = ExtResource("8_voice")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerModel"]
 root_node = NodePath("..")

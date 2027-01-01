@@ -1,13 +1,13 @@
 ---
 id: audio-provenance
 title: "Record and check every sound's source and loudness, and replace the five unrecorded ones"
-status: proposed
+status: in-review
 kind: chore
 targets: []
 after: [sound-sources-spike, decide-sound-sources]
 phase: gameplay-2
-branch: null
-pr: null
+branch: feature/hit-sounds
+pr: 132
 updated: 2026-12-31
 ---
 ## Goal
@@ -30,3 +30,7 @@ updated: 2026-12-31
 ## Serves
 
 `hit-sounds`, `enemy-tell-sounds`, `pickup-feedback`
+
+## Outcome
+
+Built 2026-12-31: `scripts/audio/build_sounds.py`, `ci/check_sounds.py` (CI and pre-commit) and the `sound` skill. All five old files are replaced from CC0. The music became a loop of cave air, not a tune; whether the crypt should have music is the user's to say.
