@@ -50,6 +50,7 @@ Some things stand in our world and in an older one. We say they're **anchored.**
 - **Change it in one age and it's changed in both (PROPOSED).** Break its door here, and it's broken there.
 - **Only what the Reach holds is shared.** Everything around it belongs to its own age: a wet hill here, a mountain there.
 - **If the Reach goes, what it holds in our world crumbles (PROPOSED).**
+- **Walk out of it and you're in the age you came from,** unless the barrier is thin there. Then it's a way across (**PROPOSED**).
 - **Doesn't mean:** that the past can be changed. The other age is what's left of it today.
 - **Mistakes already made:** a mirror, or a copy. Lifted up, or carried into the new age like furniture: it never moved. Thinking the barrow is inside Stillreach: it's in the world, and only held from there. The soldiers of the Watch are the ones inside Stillreach.
 
@@ -70,7 +71,7 @@ Two pictures of a Reach that didn't melt, from outside and from inside.
 - **What's left up here:** a whole human layer beside the last age, running up to the March. It's whole because it wasn't there when Stillreach tore. Only the elves' layer was, and humans built theirs an age later. Below it, beside the gap, are broken pieces of the city, hanging. The throne is on one of them.
 - **The threads (the rope)** are the torn Reach itself, stretched between its two halves and still refusing to part. Fewer hold every year. The fallen climb them, and mean to use them to **pull the halves together.**
 - **Today's elves feel the threads,** because their ancestors helped make that Reach. Some of their peoples, not yet named, feel more for their fallen kin than others do. If a living elf, not a fallen one, sat on the throne, it would strengthen the threads, even if he were a captive. That helps the fallen.
-- **If the last thread snaps it's no release.** The fallen are lost to the Drop, still awake, with whatever waits below.
+- **If the last thread snaps it's no release.** The fallen are lost to the Drop, still awake, with whatever waits below. The half of Stillreach up here stays.
 - **Mistakes already made:** drawing Stillreach whole, or the elves' city beside the last age. Saying the fallen want to go back into the gap: **they want to land on top.**
 
 ### The gap, the dropped step and the Drop
@@ -96,7 +97,8 @@ Undeath can hold a soul only at the moment of dying. A body whose soul has alrea
 | **Being awake** | wears out nothing | wears them out | wears them out |
 
 - **The dead in ranks that Act I may show** are the Watch's last rank, where the shaft comes nearest the surface: deep in the Hollow Choir, or under a breached barrow. Never on the open road.
-- **Nobody guards the dead. The Watch is the guard,** and the rest guard nothing.
+- **Nobody guards the dead. The Watch is the guard,** and the rest guard nothing. What it guards is the gap. It doesn't control Stillreach, or hold it together.
+- **Husks have nothing to do with the Watch.** Stillreach is undeath's Reach, so while it exists, the dead can rise and necromancy works.
 - **Mistakes already made:** calling every one with a soul evil. Thinking a burial sends a soul to Stillreach: it goes to Death.
 - **"Husk" is our word, not a name.** In the game they're Barrow-levies, or "the dead".
 
@@ -130,7 +132,7 @@ Whole peoples are exterminated, and gods with them. A few live, by sheltering in
 
 What becomes of the Reaches:
 - **Most melt,** and become nature.
-- **Some are held,** because someone inside refuses to let go.
+- **Some are held,** because someone inside refuses to let go. Stillreach doesn't need anyone: nothing there can finish, itself included, and it stood for an age with its throne empty.
 - **Some are too old to touch:** Fire, healing and Death.
 
 Cold, sky and sea return in most ages as a new Reach, made by a new people.
@@ -145,7 +147,7 @@ Nobody in the world has this list.
 
 **2. Death.** An early people, worn past bearing, begged for an end and made one. Everything that has lived since has died, so Death is almost a law of nature: ancient, eldritch and grim, but not cruel.
 
-**3. The giants' age.** Giants cut the Longsteps. When their age ended they sheltered in their own Reach, the Understair, and came out smaller. They're the **dwarves.** The stairs kept their size. **Elves** were born around this time too.
+**3. The giants' age.** Giants cut the Longsteps. When their age ended they sheltered in their own Reach, the Understair, and came out smaller. They're the **dwarves.** The stairs kept their size. Today most dwarves have founding myths that are mostly wrong. **Elves** were born around this time too.
 
 **4. The elder race's age.** They were the elves at their height. Their step was whole, majestic and beautiful, and so was their Reach. They lived mostly in their world. The city inside the Reach was its mirror, and only some of them lived there. Their kings would not die, and would not give up their crowns. Over centuries that refusal, by a whole people, became **undeath,** and the Reach of it is **Stillreach.** Nothing there can finish, so *still* means "not over yet" as much as "motionless". Its throne stood where the Reach met their world.
 
@@ -163,11 +165,11 @@ Then the age ended. Every barrier fails in a melt, so the gap opened wider than 
 
 **6. The Tread.** The new step set above the old one, and around whatever Stillreach still held. So the terraces and barrows weren't lifted up or buried: they stand in the March today, and in the last age too. Every human alive descends from those families. The **Hessane** stayed; the rest became Tethrane.
 
-The Hessane song was the soldiers' own order, *stand easy:* rest at your post, and wake if something comes. Only the Watch can hear it, because a husk has nobody inside to listen. But while the Watch rests, Stillreach is calm and the graves are quiet too. A breached barrow can still let a few walk, as they did when the road was cut. The Hessane have forgotten the Watch. They think they're singing to the graves.
+The Hessane song was the soldiers' own order, *stand easy:* rest at your post, and wake if something comes. It quiets Stillreach itself. The Watch, who hear it as their order, can rest, and less undeath leaks into the graves. Less, never none: the dead walked when the road was cut, while the song was still sung. A husk hears nothing, since nobody is inside. The Hessane have forgotten the Watch. They think they're singing to the graves.
 
-**7. Now.** Thirty-eight years ago the Empire banned the song. One thing followed from another:
+**7. Now.** Thirty-eight years ago the Empire banned the song. Stillreach grew restless, and two things followed:
 - **Unseen:** the Watch woke, below, and it's wearing out. When the last can't stand, nothing protects the throne.
-- **Seen:** with the Watch awake, Stillreach is restless. Its power leaks into the graves, and husks rise and kill people.
+- **Seen:** more of its power leaks into the graves, and husks rise and kill people.
 
 ### Inside Stillreach
 
@@ -183,7 +185,7 @@ So a man of the Watch who is cut down can't die and can't stand. He lies where h
 **The heads of the Empire** want no more melts. They mean to be the last step: an ordered, human, permanent world. The elves tried to hold their world against the end of an age. **The Empire means to take away what ends ages, which is magic itself.** Picture a bath. The gap is the plughole, and all the magic in the world drains out through it into the Drop, not down the steps. Then they shut it behind: a locked door, not a mended wall. None of them asks where the water goes.
 - For that they need a god strong enough to gather the Reaches, and they are building one on purpose, which no people has done before: one language, one law, one oath. They need the throne, because it decides what passes through the gap, and can shut it.
 - They drive every other people out, elves first, because any people left would make a Reach again. Elves would also recognise the plan (**PROPOSED**).
-- They banned the song because the elder race told them the leak could be followed down to the throne. Most who enforce this think it's only government.
+- They banned the song because the fallen told them the leak could be followed down to the throne. **One of the fallen climbed out long ago, and has lived at the Empire's court ever since, passing as a human adviser.** Most who enforce this think it's only government.
 - **They're partly right:** if it works, the stair never falls. **Their mistake:** gathering the Reaches drops every barrier for a moment, and that moment is what the fallen are waiting for.
 
 **The elder race** know the ban burns out the Watch. They need that moment too, and then to win the race to the throne. They could settle back into the gap, and it might even mend the stair. But they'd be a dead step under two others, and their kings would never accept that. A few of the kinder fallen might. Most believe they're only going home. Their great powers know what the landing would break.
@@ -192,7 +194,8 @@ So a man of the Watch who is cut down can't die and can't stand. He lies where h
 - Every age adds weight, so their faith brings down the stair they're building.
 - The Empire wants no more ages, and they want more. They help it anyway, because only its god can gather the Reaches. Then they betray it and let the melt run.
 - Sealing the gap is the one ending that suits them: the stair could grow again.
-- Early in the game they seem harmless. They climb the Longsteps, and collect what falls from the sky.
+- Early in the game they seem harmless. They climb the Longsteps, where almost nobody else goes, so people think them odd. They collect falling stars.
+- **What falls from the Drop appears in our world as falling stars.** Nobody ever learns what they were out there. Authors don't decide it either.
 
 ### The last push
 
@@ -211,7 +214,7 @@ So a man of the Watch who is cut down can't die and can't stand. He lies where h
 
 - **The dead on the Eastern Road are husks.** Clearing them harms nobody, and Idrenna is right to ask.
 - **The harm comes later,** when the hero first crosses the Watch's line. They look like the ones on the road. He cuts down men who are still in there, and each leaves a hole in the line.
-- **Bringing back the song really does protect the world.** It lets the Watch rest. Then Stillreach calms, the leak stops, and the husks drop. Only a few may still walk, where a barrow has been broken open.
+- **Bringing back the song really does protect the world.** It quiets Stillreach, so the Watch can rest and the leak shrinks. Where the song returns, the raised dead get rarer. They never stop altogether.
 
 ## 6. The dead, and who rules them
 
@@ -227,7 +230,7 @@ The schools, and what each does in play, are in `03-magic.md`.
 
 There are three depths. **Touch:** you borrow. **Carry:** it comes when you call. **Walk:** you go inside, and you earn your place by force, bargain or sacrifice. Ordinary spells have ordinary game limits and cost nothing of yourself. Only the deepest forms do. Surviving one killing blow is an ordinary spell. Refusing to die for good is not, and it wears your soul.
 
-**On older steps.** Touch borrows from a Reach nearby, so it fails there, unless that Reach runs through the step, as Fire does. Carry is in you, and goes where you go. The hero should be past Touch by then (section 12). **In play no school is switched off or weakened,** and the oldest, Fire, Healing and Death, get stronger the deeper you go. **Death's magic does so only down to the step where Death was made. Below that there is no Death.** Someone powerful enough, one of the Kept or a god, can still draw on a Reach from far off, and the hero carries his own magic with him. So things can still be killed there, because a mortal brings death with him. Any weapon works.
+**On older steps.** Touch borrows from a Reach nearby, so it fails there, unless that Reach runs through the step, as Fire does. Carry is in you, and goes where you go. The hero should be past Touch by the time it matters. Until then he has Fire, which runs through every step. **In play no school is switched off or weakened,** and the oldest, Fire, Healing and Death, get stronger the deeper you go. **Death's magic does so only down to the step where Death was made. Below that there is no Death.** Someone powerful enough, one of the Kept or a god, can still draw on a Reach from far off, and the hero carries his own magic with him. So things can still be killed there, because a mortal brings death with him. Any weapon works.
 
 **The Kept.** Go deep enough and a Reach keeps you. You stop ageing. You may use several Reaches, but only one can keep you. Some are fighters who never cast a spell. They can be killed by one another, or by being cut off from their Reach.
 
@@ -237,23 +240,23 @@ There are three depths. **Touch:** you borrow. **Carry:** it comes when you call
 
 A direction, not a decision. Tell them apart by what happens to the stair.
 
-1. **The Empire wins. There are no more ages, and no magic.** It has all drained out through the gap, and the Empire has shut the gap behind it. The hole is still there under the door, so the stair isn't mended. It's safe because nothing will ever be built on it again. What the Reaches held in our world crumbles: barrows, terraces, Longsteps (**PROPOSED**). Fire still burns and people still die, but nothing answers, and the dead go nowhere. The ways between steps die too, so the others may as well be another universe. The game never says how long it lasts: far longer than any age before.
+1. **The Empire wins. There are no more ages, and no magic.** It has all drained out through the gap, and the Empire has shut the gap behind it. The hole is still there under the door, so the stair isn't mended. It's safe because nothing will ever be built on it again. What the Reaches held in our world crumbles: barrows, terraces, Longsteps (**PROPOSED**). Fire still burns and people still die, but nothing answers, and the dead go nowhere. Undeath is gone too, in this ending only. The ways between steps die, so the others may as well be another universe. **The Empire's god may still be there:** the one god of a world like ours. Everyone believes in it, and nothing answers. The game never says whether it remains, and never names or mocks a real religion. The game never says how long it lasts: far longer than any age before.
 2. **The stair falls.** The fallen land, or a melt runs wild. Either is too much weight, and every age, living and dead, goes into the Drop.
-3. **Both are stopped, and the gap is left open.** The Tread lives, until the next melt brings it all down. The hero decides who keeps the throne: he takes the throne himself; he leaves the commander to it until the Watch is used up; or he lets them all go to Death, with nobody left on guard. **OPEN:** what becomes of the husks in each.
-4. **The hero seals the gap.** This is the hardest to earn. He takes the throne, and uses what's left of Stillreach to bind the giants' step to the last age: bound, not merged. Nobody else can do this. He releases the Watch to Death, and the stair can bear new ages. The price is that he never leaves, and that all the fallen are condemned, including those who had no say.
+3. **Both are stopped, and the gap is left open.** The Tread lives, until the next melt brings it all down. The hero decides who keeps the throne: he takes the throne himself; he leaves the commander to it until the Watch is used up; or he lets them all go to Death, with nobody left on guard. Stillreach is still there in each, so the dead can still rise. They're rarer where the song is sung.
+4. **The hero seals the gap.** This is the hardest to earn. He takes the throne, and uses what's left of Stillreach to bind the giants' step to the last age: bound, not merged. Nobody else can do this. He releases the Watch to Death, and the stair can bear new ages. Undeath is rarer, not gone, because Stillreach is what binds the steps. The price is that he never leaves, and that all the fallen are condemned, including those who had no say.
 
 ## 9. Who knows, and when the player does
 
 **The twist comes near the end of Act I: there are older steps, and the player stands on one.** It's proved by going there, not by being told: a dwarf's statue as tall as a tower, beside a door built to fit it. After that the player learns this age may end soon.
 
-**Ordinary people** think the Tread is all that ever was or will be, and the Empire teaches it. Speak of an older age, and they think you mean the past. **Those who know** are dragons, elves, a few of the Kept, half-mad scholars, and the inner circle of those who build upward (**PROPOSED**). Dwarves don't: they forgot what they were, as everyone forgets. None says it before commoners or mortal kings.
+**Ordinary people** think the Tread is all that ever was or will be, and the Empire teaches it. Speak of an older age, and they think you mean the past. **Those who know** are dragons, elves, a few of the Kept, half-mad scholars, and the inner circle of those who build upward (**PROPOSED**). The average dwarf doesn't know they were giants, or why they sheltered the elves. Perhaps one of their Kept, or a god of theirs, does. None says it before commoners or mortal kings.
 
 | Before the twist | |
 |---|---|
-| **May be shown, never explained** | the Longsteps' size; some dead that stand in ranks and don't attack; the name "the Tread"; rites in a dead language, sung facing east |
+| **May be shown, never explained** | the Longsteps' size; some dead that stand in ranks and don't attack; the name "the Tread"; rites in a dead language, sung facing east; falling stars, and the odd pilgrims who collect them |
 | **May be shown and said freely** | elves, dwarves and other non-humans, living in the world and driven off by the Empire. People have theories about the Longsteps, and one is that giants cut them |
 | **May be said, and misread** | "before", "the old people", "the builders", which everyone takes to mean the past. That someone once made a place to stand, told as how the world began, never as the first of several (**PROPOSED**) |
-| **Never** | another step or age; the melt; the gap or the Drop; the fallen; the built god; what those who build upward are building, or anything above; why the song was really banned; that dwarves were giants; what elves are ashamed of; **that some of the dead still have their souls, or that any of them guard anything** |
+| **Never** | another step or age; the melt; the gap or the Drop; the fallen, or that one of them advises the Empire; the built god; what those who build upward are building, or anything above; why the song was really banned; that dwarves were giants; what elves are ashamed of; **that some of the dead still have their souls, or that any of them guard anything** |
 
 **In Oskett,** the player learns that the dead were soldiers, that the Hessane sang them down until the Empire stopped it, and that the road let them out. The area's one wrong guess, from anyone but Idrenna, is that the dead want their land back.
 
@@ -288,11 +291,7 @@ A quick search, not a legal check. **The first three are close. Keep the differe
 
 ## 12. Gaps in the story
 
-Each of these would change the story. Ask the user before writing anything that depends on one. The answers are only suggestions.
+Each would change the story. Ask the user before writing anything that depends on one.
 
-- **If the Empire wins, what happens to the commander and his soldiers?** Their Reach drains away with the rest. *Suggested:* they go down the hole with it, still awake. The heads of the Empire know, and nobody tells the people.
-- **If the gap is left open (the third ending), do the dead keep walking?** *Suggested:* they stop if the hero takes the throne and lets the soldiers rest, or frees them all. They go on walking if he leaves the commander there, until someone sings again.
-- **If you walk into a barrow that stands in two ages, which one do you walk out into?** *Suggested:* the one you came from, unless the barrier is thin there. Then the barrow is a way across.
-- **Who carries word between the fallen elves and the heads of the Empire?** The Watch stands between them. *Suggested:* one of the fallen climbed out long ago, looks human, and lives in the capital.
-- **How did the dwarves forget that ages end,** when they sheltered elves from the last one? *Suggested:* they remember the debt, but not what it was for.
-- **How much magic does the hero have when he first stands on an older step,** near the end of Act I? Borrowed magic fails there. *Suggested:* only Fire, which works on every step.
+- **What is the Hollow Choir counting, and what is the Choir-warden?** Open on purpose. In Act I the warden must not look like a guard.
+- **If the Empire wins, what happens to the commander and his soldiers?** Stillreach drains away with them inside. *Suggested:* they go with it, still awake. The heads of the Empire know, and nobody tells the people.

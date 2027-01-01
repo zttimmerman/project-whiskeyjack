@@ -19,7 +19,7 @@ The user, 2026-12-31: "another faction, maybe not as big as the emprie or the dr
 - What they call themselves, and what others call them. Search each name for clashes, add it to `canon.json` as `proposed`, and take it to the user
 - Not "stairway to heaven", which is a famous song
 - What a stranger sees of them in Act I, when nobody may say what they're building
-- Their place in `02-factions.md`, and who climbs the Longsteps in `01-geography.md`, which says no people go there
+- Their place in `02-factions.md`
 
 ## Acceptance
 

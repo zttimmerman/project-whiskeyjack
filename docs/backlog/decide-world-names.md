@@ -12,26 +12,24 @@ updated: 2026-12-31
 ---
 ## Question
 
-These are marked PROPOSED in `docs/world/08-ages.md`, or are gaps in it. Are they right?
+These are marked PROPOSED in `docs/world/08-ages.md`, or are a gap in it. Are they right?
 
 1. **A barrow on the Eastern Road stands in our world and in the last age at once.** If someone breaks its door in our world, is the door broken in the last age too?
 2. **Something that stands in two ages is held there by a Reach.** If that Reach is destroyed, does the thing crumble in our world? Then an Empire victory also brings down the barrows, the terraces and the Longsteps
-3. **If the Empire wins and all magic drains away, what happens to the commander on the throne and his soldiers?**
-4. **If the hero stops everyone but leaves the gap open, do the dead keep walking?**
-5. **Who carries word between the fallen elves and the heads of the Empire?** The commander's soldiers stand between them
-6. **Smaller ones:** a Reach holds the well in Oskett, as it does the barrows; rot and worn souls never finish; inside Stillreach only Death's own magic ends anything; the commander held the throne against the fallen in the last melt
+3. **If the Empire wins and all magic drains away, what happens to the commander on the throne and his soldiers?** They're inside the Reach that drains
+4. **Smaller ones:** you walk out of such a barrow into the age you came from; a Reach holds the well in Oskett too; rot and worn souls never finish; inside Stillreach only Death's own magic ends anything; the commander held the throne against the fallen in the last melt
+
+What the Hollow Choir is counting, and what its warden is, stay open on purpose.
 
 ## Options
 
 1. Yes, it's one barrow; or the two drift apart after the age ends
 2. Yes, it crumbles; or it stays as plain stone
-3. They go down the hole with the magic, still awake; or the Empire frees them to Death first
-4. It depends who has the throne: they stop if the hero rests or frees the soldiers, and go on if he leaves the commander there; or they never stop
-5. One of the fallen who climbed out long ago, looks human and lives in the capital; or they speak only in dreams
+3. They go down the hole with the magic, still awake; or they're let go to Death first
 
 ## Recommendation
 
-The first option each time, and yes to 6.
+The first option each time, and yes to 4.
 
 ## Answered (2026-12-30, the user)
 
@@ -59,3 +57,9 @@ The first option each time, and yes to 6.
 - **The Empire shuts the gap** after the magic has drained through it: the user's own idea. Only the hero binds the steps
 - **Anchored things:** one barrow standing in two ages, not a copy and not lifted up. The user asked for an explanation and a drawing, since "other agents like myself may get confused"
 - **Whoever holds the throne can rest or free the Watch,** but never use it as an army
+- **The fallen speak to the Empire** through one of their own, who climbed out long ago and passes as a human adviser at court
+- **The Empire's god may persist** in its ending, "implied to be the monotheistic god in a reality like ours". The game never says
+- **The Watch guards the gap,** and doesn't hold Stillreach together: "the throne was empty for a while and the reach didnt colapse"
+- **Husks aren't tied to the Watch:** "as long as the reach exists, undeath can happen. Maybe the power leaks less." So only the Empire's ending is free of undeath
+- **Dwarves** mostly don't know what they were. Perhaps one of their Kept, or a god, does
+- **Falling stars** are what falls from the Drop, and "we may never know" what they were there

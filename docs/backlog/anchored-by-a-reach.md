@@ -16,7 +16,7 @@ The user, 2026-12-31, on things anchored by a Reach: "we may need to add explana
 
 ## Scope
 
-- `docs/world/08-ages.md`: the new picture, and the twelve answers
+- `docs/world/08-ages.md`: the new picture, and the user's answers
 - The drawings page, the lore skill and its fresh-reader test
 - Only gaps that would change the story, in plain words, each with a suggested answer
 
